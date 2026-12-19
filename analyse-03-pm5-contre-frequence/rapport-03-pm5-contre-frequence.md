@@ -475,35 +475,54 @@ Strate ecartee : 7+ variants, aucun variant du groupe A n'y porte de frequence. 
 | # | Mesure | Seuil | Valeur | IC 95 % | Verdict |
 |---|---|---:|---:|---:|---|
 | **H10** | part des VUS portant une frequence | >= 0,10 | **0,1840** | — | atteinte |
-| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **rejetee** |
-| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | atteinte |
+| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **non tranchee** (l'IC atteint le seuil) |
+| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | **non tranchee** (l'IC depasse le seuil) |
 
 ---
 
 ## 12. Ce que la phase 2 etablit, et ce qu'elle laisse ouvert
 
-**H8 est rejetee, mais pas dans le sens d'une absence d'effet.** La probabilite qu'un VUS
-du groupe A soit plus rare qu'un VUS du groupe B vaut **0,5825**, avec un intervalle de
-confiance de [0,5650 ; 0,6003] qui **exclut nettement 0,50**. L'effet predit par
-l'explication 2 est donc **bien present et dans le bon sens** ; il n'atteint simplement pas
-le seuil de 0,60 fixe a l'aveugle comme amplitude digne d'interet.
+> **Correction.** Cette section rendait d'abord un verdict sur chaque hypothese — « H8 est
+> rejetee », « H9 est atteinte » — **sur la seule estimation ponctuelle, alors que les deux
+> intervalles chevauchent leur seuil**. Une relecture adverse externe l'a releve ; le point
+> est juste, et la formulation est corrigee ci-dessous. **Ni H8 ni H9 n'est tranchee**,
+> meme si cela vide la section de son contenu positif.
 
-**H9 est atteinte** — les medianes du groupe A valent 0,3760 fois celles du groupe B —
-**mais il faut la lire avec mefiance**, et pour une raison mesurable. Les trois cohortes
+**H8 n'est pas tranchee.** La probabilite qu'un VUS du groupe A soit plus rare qu'un VUS du
+groupe B vaut **0,5825**, avec un intervalle de confiance de [0,5650 ; 0,6003]. Cet
+intervalle **exclut 0,50** — l'effet predit par l'explication 2 est donc bien present et
+dans le bon sens — mais sa borne haute **atteint 0,6003**, c'est-a-dire le seuil
+pre-enregistre lui-meme. Ces donnees ne permettent donc pas de dire si l'amplitude atteint
+ou non le seuil de 0,60.
+
+*La version d'origine insistait sur l'exclusion de 0,50 sans dire que l'intervalle n'excluait
+pas 0,60 — alors que 0,60, et non 0,50, etait le seuil de l'hypothese. L'omission etait
+asymetrique et allait dans le sens du recit.*
+
+**H9 n'est pas tranchee non plus.** Le rapport des medianes vaut 0,3760, sous le seuil de
+0,50 ; mais son intervalle [0,3305 ; 0,5527] **depasse ce seuil par le haut**. Le verdict
+« atteinte » reposait sur le point, pas sur l'intervalle. Et il faut de toute facon la lire
+avec mefiance, pour une raison mesurable. Les trois cohortes
 (ESP, ExAC, 1000 Genomes) rapportent leurs frequences sur tres peu de valeurs distinctes :
 242 valeurs pour 91 301 variants dans la strate de profondeur 2, dont 23,20 % concentres
 sur la seule valeur 1e-05. Avec autant d'ex aequo, une mediane est un instrument grossier,
 et le tableau 11 le montre : les medianes des deux groupes sont **egales** des la
 profondeur 4.
 
-**H8 traite les ex aequo explicitement**, en leur attribuant un demi-point ; H9 non. **La
-statistique la plus robuste est donc celle qui n'atteint pas son seuil**, et c'est elle
-qu'il faut croire.
+**H8 traite les ex aequo explicitement**, en leur attribuant un demi-point ; H9 non. La
+statistique la plus robuste est donc H8 — celle dont l'intervalle atteint tout juste son
+seuil sans le franchir.
 
-Le pre-enregistrement avait prevu ce cas et sa lecture :
+Le pre-enregistrement avait prevu une lecture proche, pour le cas ou les deux hypotheses se
+separeraient :
 
 > « H8 atteinte, H9 non (ou l'inverse) : effet present mais d'amplitude discutable ;
 > rapporte comme tel, sans trancher »
+
+Le cas survenu est different — **aucune des deux n'est tranchee** — mais la consigne
+« rapporte comme tel, sans trancher » s'y applique a plus forte raison. Ce qui subsiste,
+et qui ne depend d'aucun des deux seuils, est l'exclusion de 0,50 par l'IC de H8 : **un
+effet de direction etablie et d'amplitude indeterminee**.
 
 **Ce que la phase 2 apporte malgre tout.** C'est la premiere mesure de tout ce travail qui
 **pouvait** departager les deux explications, et elle penche — faiblement, mais dans une

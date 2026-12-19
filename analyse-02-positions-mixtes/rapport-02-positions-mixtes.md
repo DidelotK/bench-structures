@@ -365,9 +365,21 @@ application **systematique** de PM5, qui produirait exactement la meme stabilite
 | 2 etoiles et plus | 0,117 | 7 068 | 0,171 | 1 850 |
 | 3 etoiles et plus | 0,273 | 127 | 0,271 | 108 |
 
-**H4 est rejetee.** Le seuil pre-enregistre etait un Spearman > 0,50 entre le nombre de
-variants etiquetes par gene et la fraction de positions mixtes ; on mesure **0,117** au
-niveau primaire. Lecture honnete : la correlation est positive et faible. Elle est faible en
+> **H4 etait mal specifiee, et je le declare plutot que de la corriger apres coup.** Son
+> intitule affirme que « l'effet n'est pas qu'une affaire de profondeur », mais son seuil
+> demande un Spearman **superieur** a 0,50 entre profondeur et fraction mixte. Or un
+> Spearman **eleve** signifierait que la profondeur explique **bien** la variation entre
+> genes — c'est-a-dire exactement le contraire de l'intitule. Le seuil et l'etiquette
+> pointent en sens inverse, et la note de lecture du pre-enregistrement (« si <= 0,50, la
+> profondeur n'explique pas la variation ») suit le seuil, pas l'etiquette. **Quelle que
+> soit l'issue, on pouvait donc raconter la meme histoire** : l'hypothese n'etait pas
+> falsifiable telle qu'ecrite. Le defaut a ete trouve par une relecture adverse externe,
+> apres publication. Le seuil n'est pas deplace ; la mesure est rapportee ci-dessous pour
+> ce qu'elle vaut, sans verdict.
+
+**La mesure.** Le Spearman entre le nombre de variants etiquetes par gene et la fraction de
+positions mixtes vaut **0,117** au niveau primaire, contre un seuil pre-enregistre de 0,50.
+Lecture honnete : la correlation est positive et faible. Elle est faible en
 grande partie parce que la fraction vaut **zero pour l'immense majorite des genes** — la
 mesure est ecrasee par les ex aequo, et un Spearman est mal adapte a une variable aussi
 degeneree. Ce qu'on peut dire sans se tromper, c'est que la profondeur d'annotation seule ne
@@ -397,10 +409,10 @@ observe/attendu sous nul B — est **plat** d'un niveau a l'autre (tableau 5 : 0
 | **H1** | La rarete est mecanique (nul A) | ratio obs/att >= 0,90 | **0,167** | **rejetee** |
 | **H2** | Sous-representation active (nul B) | ratio obs/att <= 0,80 | **0,048** | atteint |
 | **H3** | H2 statistiquement etablie | p < 0,01 | **0,0001** | atteint |
-| **H4** | L'effet n'est pas qu'une affaire de profondeur | Spearman > 0,50 | **0,117** | **rejetee** |
+| **H4** | L'effet n'est pas qu'une affaire de profondeur | Spearman > 0,50 | **0,117** | **mal specifiee** (section 7) |
 | **H5** | Le resultat depend du niveau de preuve | rapport > 2,0 ou < 0,5 | **0,454** | atteint |
 
-Trois atteintes, deux rejetees. Aucun seuil n'a ete deplace apres coup ; les seuils figurent
+Trois atteintes, une rejetee, une mal specifiee. Aucun seuil n'a ete deplace apres coup ; les seuils figurent
 dans [`QUESTION.md`](QUESTION.md), commite avant le premier comptage
 (`git log` le date).
 

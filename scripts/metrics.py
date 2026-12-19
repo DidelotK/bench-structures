@@ -124,7 +124,15 @@ def auprc_cpu(scores: np.ndarray, labels: np.ndarray) -> float:
 def bootstrap_auroc(scores: np.ndarray, labels: np.ndarray, n_boot: int = 10_000,
                     seed: int = 0, device: str = "cuda") -> dict:
     """IC a 95 % de l'AUROC par bootstrap stratifie (positifs et negatifs reechantillonnes
-    separement, ce qui preserve la prevalence du jeu original)."""
+    separement, ce qui preserve la prevalence du jeu original).
+    ATTENTION. QUESTION.md ligne 75 annoncait un bootstrap « stratifie par gene ». Cette
+    fonction ne le fait pas : elle ne groupe rien par gene, et traite donc les 2 002
+    variants comme independants alors que l'identite de gene porte 0,800 d'AUROC a elle
+    seule. Les IC qu'elle produit sont trop etroits. L'ecart est declare dans le rapport
+    (section 8bis) et les intervalles groupes par gene, trois a quatre fois plus larges,
+    sont calcules par scripts/09_bootstrap_grappe.py. Garder cette fonction telle quelle
+    pour que les chiffres publies restent rejouables a l'identique.
+    """
     pos = np.flatnonzero(labels == 1)
     neg = np.flatnonzero(labels == 0)
     point = auroc_cpu(scores, labels)
@@ -161,12 +169,18 @@ def paired_delta(scores_a: np.ndarray, scores_b: np.ndarray, labels: np.ndarray,
                  n_boot: int = 10_000, seed: int = 0, device: str = "cuda") -> dict:
     """IC de la difference d'AUROC entre deux predicteurs, sur les MEMES
     reechantillonnages (bootstrap apparie). C'est ce qui permet de dire si un ecart
-    est distinguable de zero : des IC separes qui se chevauchent ne le disent pas."""
+    est distinguable de zero : des IC separes qui se chevauchent ne le disent pas.
+    Meme limite que bootstrap_auroc : stratifie par etiquette, pas par gene. Voir
+    scripts/09_bootstrap_grappe.py pour les deltas groupes par gene.
+
+    `part_tirages_positifs` est la PART des reechantillonnages ou le delta est positif.
+    Ce n'est pas une p-valeur : elle vaut 1,000 quand l'ecart est franc, la ou une
+    p-valeur vaudrait 0. L'ancien nom `p_gt_0` se lisait a l'envers."""
     pos = np.flatnonzero(labels == 1)
     neg = np.flatnonzero(labels == 0)
     if len(pos) == 0 or len(neg) == 0:
         return {"delta": float("nan"), "ci_low": float("nan"),
-                "ci_high": float("nan"), "p_gt_0": float("nan")}
+                "ci_high": float("nan"), "part_tirages_positifs": float("nan")}
     point = auroc_cpu(scores_a, labels) - auroc_cpu(scores_b, labels)
     g = torch.Generator(device=device).manual_seed(seed)
     sa = torch.as_tensor(scores_a, dtype=torch.float64, device=device)
@@ -190,7 +204,7 @@ def paired_delta(scores_a: np.ndarray, scores_b: np.ndarray, labels: np.ndarray,
         "delta": point,
         "ci_low": float(np.percentile(d, 2.5)),
         "ci_high": float(np.percentile(d, 97.5)),
-        "p_gt_0": float((d > 0).mean()),
+        "part_tirages_positifs": float((d > 0).mean()),
         "n_boot": int(len(d)),
     }
 

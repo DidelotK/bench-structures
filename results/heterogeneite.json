@@ -1,0 +1,623 @@
+{
+  "seed": 0,
+  "n_simulations": 10000,
+  "n_bootstrap": 10000,
+  "seuil_H2_pre_enregistre": 0.15,
+  "statut": "correction post-hoc ; aucun seuil pre-enregistre n'est deplace",
+  "modeles": {
+    "650M": {
+      "genes_evaluables": [
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "MLH1",
+        "MSH2",
+        "TP53"
+      ],
+      "predicteurs": {
+        "score_esm": {
+          "etendue_observee": 0.08946418212378582,
+          "franchit_le_seuil_pre_enregistre": false,
+          "etendue_nulle_mediane": 0.06330888619122915,
+          "etendue_nulle_ic95": [
+            0.025854796701320827,
+            0.12565408191694297
+          ],
+          "p_etendue_superieure_au_nul": 0.1796,
+          "Q_cochran": 11.110159407984696,
+          "ddl": 5,
+          "I2": 0.5499614527216793,
+          "p_Q_monte_carlo": 0.0512,
+          "auroc_commune_ponderee": 0.9316977328308609,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.8899958488999585,
+              "ecart_type": 0.030403598760056216,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.9563120082107424,
+              "ecart_type": 0.012449068600846101,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.8941264496820053,
+              "ecart_type": 0.02499963426799577,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.8668478260869565,
+              "ecart_type": 0.039114961355193406,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.9175920514319111,
+              "ecart_type": 0.02611527794913493,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.9338536585365854,
+              "ecart_type": 0.015084422730367053,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_pos_entropy": {
+          "etendue_observee": 0.14291279618914454,
+          "franchit_le_seuil_pre_enregistre": false,
+          "etendue_nulle_mediane": 0.0698631036652757,
+          "etendue_nulle_ic95": [
+            0.0284469727292394,
+            0.13518392966735923
+          ],
+          "p_etendue_superieure_au_nul": 0.0156,
+          "Q_cochran": 25.968452429939415,
+          "ddl": 5,
+          "I2": 0.8074586842057856,
+          "p_Q_monte_carlo": 0.0,
+          "auroc_commune_ponderee": 0.9074871642380176,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.8559568285595683,
+              "ecart_type": 0.03493383098233719,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.949298665754362,
+              "ecart_type": 0.013901179177944895,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.8836513280957725,
+              "ecart_type": 0.02436887850399293,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.8063858695652174,
+              "ecart_type": 0.03712013936709009,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.8214494447691408,
+              "ecart_type": 0.03424151212385186,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.912,
+              "ecart_type": 0.018813652254206295,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_blosum62": {
+          "etendue_observee": 0.16270246676182942,
+          "franchit_le_seuil_pre_enregistre": true,
+          "etendue_nulle_mediane": 0.09610665518478351,
+          "etendue_nulle_ic95": [
+            0.04075622322826937,
+            0.18221835578444165
+          ],
+          "p_etendue_superieure_au_nul": 0.0583,
+          "Q_cochran": 18.77466085627976,
+          "ddl": 5,
+          "I2": 0.7336836048184808,
+          "p_Q_monte_carlo": 0.0028,
+          "auroc_commune_ponderee": 0.7339604325155749,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7401411374014114,
+              "ecart_type": 0.04813623204536575,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.6907458091002395,
+              "ecart_type": 0.027681449787720223,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.7103441825664047,
+              "ecart_type": 0.03172127795082017,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6962182971014492,
+              "ecart_type": 0.05490638385719544,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.853448275862069,
+              "ecart_type": 0.03173349375728007,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6953821138211382,
+              "ecart_type": 0.03651265144233789,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_grantham": {
+          "etendue_observee": 0.1817075035262905,
+          "franchit_le_seuil_pre_enregistre": true,
+          "etendue_nulle_mediane": 0.09908993872057958,
+          "etendue_nulle_ic95": [
+            0.041475682350557735,
+            0.18922285299674466
+          ],
+          "p_etendue_superieure_au_nul": 0.0337,
+          "Q_cochran": 14.555910581558521,
+          "ddl": 5,
+          "I2": 0.656496928035907,
+          "p_Q_monte_carlo": 0.0119,
+          "auroc_commune_ponderee": 0.7008604602683435,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7083852220838522,
+              "ecart_type": 0.051485031637700435,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.7148990762914813,
+              "ecart_type": 0.02768316577660854,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.6195052375607931,
+              "ecart_type": 0.03373675178083025,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6642889492753623,
+              "ecart_type": 0.054644625525804874,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.8012127410870836,
+              "ecart_type": 0.03603542622705203,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6832520325203252,
+              "ecart_type": 0.034597116966092155,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_hydropathy": {
+          "etendue_observee": 0.13377997177258827,
+          "franchit_le_seuil_pre_enregistre": false,
+          "etendue_nulle_mediane": 0.0985677096538255,
+          "etendue_nulle_ic95": [
+            0.04251193382096148,
+            0.18243184855405317
+          ],
+          "p_etendue_superieure_au_nul": 0.1895,
+          "Q_cochran": 8.88561419367729,
+          "ddl": 5,
+          "I2": 0.43729269682248467,
+          "p_Q_monte_carlo": 0.1194,
+          "auroc_commune_ponderee": 0.687000941518504,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7100456621004566,
+              "ecart_type": 0.05076480793445899,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.6783270612384537,
+              "ecart_type": 0.029663901672004424,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.6604002992891882,
+              "ecart_type": 0.03300233413488962,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6439085144927537,
+              "ecart_type": 0.04843495729609345,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.7776884862653419,
+              "ecart_type": 0.036285426951069136,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6509918699186992,
+              "ecart_type": 0.0378227802299808,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        }
+      }
+    },
+    "3B": {
+      "genes_evaluables": [
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "MLH1",
+        "MSH2",
+        "TP53"
+      ],
+      "predicteurs": {
+        "score_esm": {
+          "etendue_observee": 0.12384201758169844,
+          "franchit_le_seuil_pre_enregistre": false,
+          "etendue_nulle_mediane": 0.0641504349665023,
+          "etendue_nulle_ic95": [
+            0.025700250059776924,
+            0.12942894374060548
+          ],
+          "p_etendue_superieure_au_nul": 0.0347,
+          "Q_cochran": 25.41886150102298,
+          "ddl": 5,
+          "I2": 0.8032956747571572,
+          "p_Q_monte_carlo": 0.0001,
+          "auroc_commune_ponderee": 0.9376524183921529,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.8613532586135326,
+              "ecart_type": 0.03845859507518821,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.9662333219295245,
+              "ecart_type": 0.010876653287412831,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.8915076692854471,
+              "ecart_type": 0.023674304923759014,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.842391304347826,
+              "ecart_type": 0.034945783287056595,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.8917299824663939,
+              "ecart_type": 0.026180023343638562,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.944910569105691,
+              "ecart_type": 0.013943593326681516,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_pos_entropy": {
+          "etendue_observee": 0.23628969331191396,
+          "franchit_le_seuil_pre_enregistre": true,
+          "etendue_nulle_mediane": 0.08327549165167641,
+          "etendue_nulle_ic95": [
+            0.0325268010614921,
+            0.16873483290964736
+          ],
+          "p_etendue_superieure_au_nul": 0.0006,
+          "Q_cochran": 58.14662311559755,
+          "ddl": 5,
+          "I2": 0.9140104836344525,
+          "p_Q_monte_carlo": 0.0,
+          "auroc_commune_ponderee": 0.9112843328714193,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.763387297633873,
+              "ecart_type": 0.048229554503661495,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.9525487512829285,
+              "ecart_type": 0.014112801104456325,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.8665357276468387,
+              "ecart_type": 0.02564082074345241,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.7162590579710145,
+              "ecart_type": 0.04709044195293812,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.755260081823495,
+              "ecart_type": 0.03806458360629577,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.9378861788617886,
+              "ecart_type": 0.01488301325236615,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_blosum62": {
+          "etendue_observee": 0.16270246676182942,
+          "franchit_le_seuil_pre_enregistre": true,
+          "etendue_nulle_mediane": 0.09610665518478351,
+          "etendue_nulle_ic95": [
+            0.04075622322826937,
+            0.18221835578444165
+          ],
+          "p_etendue_superieure_au_nul": 0.0583,
+          "Q_cochran": 18.77466085627976,
+          "ddl": 5,
+          "I2": 0.7336836048184808,
+          "p_Q_monte_carlo": 0.0028,
+          "auroc_commune_ponderee": 0.7339604325155749,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7401411374014114,
+              "ecart_type": 0.04813623204536575,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.6907458091002395,
+              "ecart_type": 0.027681449787720223,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.7103441825664047,
+              "ecart_type": 0.03172127795082017,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6962182971014492,
+              "ecart_type": 0.05490638385719544,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.853448275862069,
+              "ecart_type": 0.03173349375728007,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6953821138211382,
+              "ecart_type": 0.03651265144233789,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_grantham": {
+          "etendue_observee": 0.1817075035262905,
+          "franchit_le_seuil_pre_enregistre": true,
+          "etendue_nulle_mediane": 0.09908993872057958,
+          "etendue_nulle_ic95": [
+            0.041475682350557735,
+            0.18922285299674466
+          ],
+          "p_etendue_superieure_au_nul": 0.0337,
+          "Q_cochran": 14.555910581558521,
+          "ddl": 5,
+          "I2": 0.656496928035907,
+          "p_Q_monte_carlo": 0.0119,
+          "auroc_commune_ponderee": 0.7008604602683435,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7083852220838522,
+              "ecart_type": 0.051485031637700435,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.7148990762914813,
+              "ecart_type": 0.02768316577660854,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.6195052375607931,
+              "ecart_type": 0.03373675178083025,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6642889492753623,
+              "ecart_type": 0.054644625525804874,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.8012127410870836,
+              "ecart_type": 0.03603542622705203,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6832520325203252,
+              "ecart_type": 0.034597116966092155,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        },
+        "score_hydropathy": {
+          "etendue_observee": 0.13377997177258827,
+          "franchit_le_seuil_pre_enregistre": false,
+          "etendue_nulle_mediane": 0.0985677096538255,
+          "etendue_nulle_ic95": [
+            0.04251193382096148,
+            0.18243184855405317
+          ],
+          "p_etendue_superieure_au_nul": 0.1895,
+          "Q_cochran": 8.88561419367729,
+          "ddl": 5,
+          "I2": 0.43729269682248467,
+          "p_Q_monte_carlo": 0.1194,
+          "auroc_commune_ponderee": 0.687000941518504,
+          "par_gene": [
+            {
+              "gene": "ATM",
+              "auroc": 0.7100456621004566,
+              "ecart_type": 0.05076480793445899,
+              "n_pathogene": 73,
+              "n_benin": 33
+            },
+            {
+              "gene": "BRCA1",
+              "auroc": 0.6783270612384537,
+              "ecart_type": 0.029663901672004424,
+              "n_pathogene": 158,
+              "n_benin": 185
+            },
+            {
+              "gene": "BRCA2",
+              "auroc": 0.6604002992891882,
+              "ecart_type": 0.03300233413488962,
+              "n_pathogene": 99,
+              "n_benin": 216
+            },
+            {
+              "gene": "MLH1",
+              "auroc": 0.6439085144927537,
+              "ecart_type": 0.04843495729609345,
+              "n_pathogene": 138,
+              "n_benin": 32
+            },
+            {
+              "gene": "MSH2",
+              "auroc": 0.7776884862653419,
+              "ecart_type": 0.036285426951069136,
+              "n_pathogene": 116,
+              "n_benin": 59
+            },
+            {
+              "gene": "TP53",
+              "auroc": 0.6509918699186992,
+              "ecart_type": 0.0378227802299808,
+              "n_pathogene": 205,
+              "n_benin": 75
+            }
+          ]
+        }
+      }
+    }
+  }
+}

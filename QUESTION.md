@@ -296,3 +296,37 @@ jeu d'evaluation, ni une metrique primaire, ni un seuil. Elle ne peut faire basc
 verdict H1-H7, qui restent calcules exactement comme prevu. Son resultat principal est
 d'ailleurs un **denominateur** (12 positions exploitables sur 1 425), pas une performance
 de modele : sur 21 paires, aucun predicteur n'est departageable, et le rapport le dit.
+
+---
+
+## Corrections posterieures a la publication (19 decembre 2026)
+
+Declarees apres une relecture adverse externe qui a identifie deux defauts de
+specification touchant des chiffres deja affiches comme conclusions. **Aucun seuil
+pre-enregistre n'est deplace et aucun verdict n'est reecrit** : ce qui suit constate des
+defauts et ajoute les instruments qui manquaient. La section 8bis du rapport les expose.
+
+**1. Le seuil de H2 n'etait pas calibre.** H2 compare l'**etendue** (max − min) de l'AUROC
+par gene a un seuil de 0,15. Cette statistique n'a ni esperance nulle connue ni
+distribution tabulee et **croit avec le nombre de genes** ; rien ne garantissait que 0,15
+separe l'homogeneite de l'heterogeneite. De fait, **trois des quatre predicteurs naifs
+franchissent ce seuil sur le meme jeu de six genes** (le tableau C1 du rapport les
+denombre). Conclure de « 0,089 < 0,15 » que
+« la performance n'est pas heterogene entre genes » confondait absence de preuve et preuve
+d'absence. `scripts/08_heterogeneite.py` ajoute une distribution nulle de l'etendue et un
+Q de Cochran avec I² : a 650M ces donnees **ne tranchent pas**, a 3B elles **soutiennent
+l'heterogeneite**. Le verdict « H2 rejetee » reste affiche tel quel ; son interpretation
+est retiree.
+
+**2. Le bootstrap n'etait pas groupe par gene.** La ligne 75 ci-dessus annonce des IC
+« stratifie par gene ». L'implementation de `scripts/metrics.py` reechantillonne les
+positifs et les negatifs separement : elle stratifie par **etiquette**. **Cet ecart
+n'avait pas ete declare** dans la section des ecarts du rapport — c'est un manquement
+reel, et non une decision. `scripts/09_bootstrap_grappe.py` refait les IC en
+reechantillonnant les genes : ils sont **trois a quatre fois plus larges**. Deux
+consequences sont rapportees : l'intervalle de H4 descend sous son seuil, et l'ecart de H5
+a 650M n'est plus distinguable de zero.
+
+**Ce qui reste inchange.** H1, H3, H6 et H7 tiennent sous les intervalles corriges. Les
+chiffres publies restent rejouables a l'identique : `bootstrap_auroc` n'a pas ete modifiee,
+seul son docstring l'a ete, pour qu'il decrive ce qu'elle fait reellement.

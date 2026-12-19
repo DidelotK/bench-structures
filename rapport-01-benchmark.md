@@ -24,9 +24,11 @@ clinique pour ESM-2** (section 3).
 Mais **trois des cinq hypotheses pre-enregistrees sont rejetees**, et ce sont elles qui
 portent l'information :
 
-1. **La performance n'est pas heterogene entre genes** (etendue 0,089 ; seuil 0,15). Sur
-   les six genes evaluables, ESM-2 est remarquablement uniforme. C'est l'hypothese
-   centrale du travail, et elle est fausse.
+1. **L'etendue de l'AUROC par gene est de 0,089, sous le seuil pre-enregistre de 0,15.**
+   H2 est donc rejetee sur son critere. **Mais la lecture que ce rapport en donnait —
+   « la performance n'est pas heterogene » — etait fausse, et la section 8bis la corrige :**
+   le seuil n'etait pas calibre, et les vrais tests d'heterogeneite ne soutiennent pas
+   l'homogeneite. A 3B ils soutiennent **l'heterogeneite**.
 2. **Le signal d'ESM-2 est presque entierement positionnel.** Une ablation qui ignore
    *quelle* substitution est en jeu et ne retient que « cette position est-elle
    contrainte ? » atteint deja 0,890. Le log-odds complet n'ajoute que
@@ -284,13 +286,19 @@ AUROC intra-gene, ESM-2 650M, six genes a >= 20 variants par classe :
 **Etendue : 0,089.** Le seuil pre-enregistre etait 0,15. **H2 est rejetee.**
 
 C'etait l'hypothese centrale du travail : je m'attendais a ce que la stratification par
-gene revele de fortes disparites, et ce n'est pas le cas. Sur ces six genes, ESM-2 est
-uniforme, et les intervalles de confiance se chevauchent tous largement. Le seul ecart
-qui resiste a l'oeil est BRCA1 (0,956) contre MLH1 (0,867), et meme la les IC se touchent.
+gene revele de fortes disparites. Le seul ecart qui resiste a l'oeil est BRCA1 (0,956)
+contre MLH1 (0,867), et les IC se touchent.
 
-Ce resultat negatif a une portee limitee qu'il faut enoncer clairement : **les six genes
-evaluables sont tous des genes a perte de fonction**. L'uniformite observee est une
-uniformite *entre suppresseurs de tumeur et genes de reparation*, pas entre mecanismes.
+> **Correction.** Ce rapport concluait ici que « sur ces six genes, ESM-2 est uniforme ».
+> **Cette conclusion n'etait pas justifiee**, et la section 8bis la remplace. L'etendue
+> max − min sur six genes n'a ni esperance nulle connue ni distribution tabulee ; la
+> comparer a un seuil choisi a l'avance ne distingue pas l'homogeneite reelle du manque
+> de puissance. Le verdict « H2 rejetee » tient sur son critere ; **l'interpretation qui
+> en etait tiree, non**.
+
+Ce resultat a une portee limitee qu'il faut enoncer clairement : **les six genes
+evaluables sont tous des genes a perte de fonction**. Ce qui est observe l'est donc
+*entre suppresseurs de tumeur et genes de reparation*, pas entre mecanismes.
 Comme la section 2.1 le montre, les donnees ne permettent pas de tester l'autre moitie de
 la question. C'est precisement la raison pour laquelle le perimetre annonce a ete resserre
 (amendement `26920a2`) plutot que la conclusion elargie.
@@ -316,8 +324,11 @@ quel variant est considere**.
 
 Seuil pre-enregistre : 0,05. **H5 est rejetee aux deux tailles.**
 
-L'apport est statistiquement distinguable de zero (p > 0 = 1,000 sur 10 000
-reechantillonnages) mais tres faible. Pour le quantifier il faut raisonner **au-dessus du
+L'apport est tres faible. Il etait annonce comme « distinguable de zero » sur la foi
+d'une part de 1,000 des 10 000 reechantillonnages au-dessus de zero — une **part de
+tirages positifs**, et non une p-valeur, que la redaction d'origine (« p > 0 = 1,000 »)
+laissait lire a l'envers. **La section 8bis retire cette affirmation** : sous le bootstrap
+correct, groupe par gene, l'IC de cet ecart a 650M inclut zero. Pour le quantifier il faut raisonner **au-dessus du
 hasard** : une AUROC de 0,5 ne discrimine rien, donc le rapport brut 0,890/0,910
 surestimerait la part positionnelle. En normalisant,
 (0,890 − 0,5) / (0,910 − 0,5) = **95,2 %** pour le 650M, **92,8 %** pour le 3B
@@ -568,19 +579,128 @@ sur 13 834 variants ne porte aucune information sur l'un d'eux en particulier.
 
 `results/verdicts.json`. Les seuils ont ete fixes avant tout calcul.
 
-| # | Hypothese | Seuil | Obtenu (650M) | Verdict |
-|---|---|---|---|---|
-| H1 | AUROC poolee >= 0,80 | 0,80 | **0,910** | atteint |
-| H2 | etendue de l'AUROC par gene > 0,15 | 0,15 | **0,089** | **rejetee** |
-| H3 | ESM-2 bat la meilleure base naive de >= 0,10 | 0,10 | **+0,231** [0,207–0,256] | atteint |
-| H4 | ESM-2 bat le null d'identite de gene de >= 0,03 | 0,03 | **+0,110** [0,088–0,131] | atteint |
-| H5 | log-odds bat l'entropie de position de >= 0,05 | 0,05 | **+0,020** [0,011–0,029] | **rejetee** |
+| # | Hypothese | Seuil | Obtenu (650M) | Obtenu (3B) | Verdict |
+|---|---|---|---|---|---|
+| H1 | AUROC poolee >= 0,80 | 0,80 | **0,910** | 0,909 | atteint |
+| H2 | etendue de l'AUROC par gene > 0,15 | 0,15 | **0,089** | **0,124** | **rejetee**, mais voir 8bis |
+| H3 | ESM-2 bat la meilleure base naive de >= 0,10 | 0,10 | **+0,231** [0,207–0,256] | +0,231 | atteint |
+| H4 | ESM-2 bat le null d'identite de gene de >= 0,03 | 0,03 | **+0,110** [0,088–0,131] | +0,109 | atteint, **fragilise par 8bis** |
+| H5 | log-odds bat l'entropie de position de >= 0,05 | 0,05 | **+0,020** [0,011–0,029] | +0,029 | **rejetee** |
 | H6 | 3B bat 650M de >= 0,02 en intra-gene | 0,02 | **−0,014** | **rejetee** |
 | H7 | verdict de H3 identique aux deux tailles | — | identique | atteint |
 
 **Trois rejets sur sept.** Les hypotheses confirmees (H1, H3, H4) sont les moins
 informatives : elles disent qu'ESM-2 fonctionne a peu pres comme annonce. Les rejets (H2,
 H5, H6) sont le contenu de ce rapport.
+
+Les IC indiques dans ce tableau sont ceux initialement publies, calcules par un bootstrap
+stratifie **par etiquette**. La section 8bis montre qu'ils sont trop etroits et donne les
+intervalles corrects.
+
+---
+
+## 8bis. Correction post-publication
+
+Cette section est **posterieure a la publication du rapport**. Elle a ete declenchee par une
+relecture adverse externe, qui a identifie deux defauts de specification touchant des
+chiffres deja affiches comme conclusions. Les deux sont reels, je les ai verifies, et ils
+sont corriges ici. **Aucun seuil pre-enregistre n'est deplace** et les verdicts d'origine
+restent affiches tels quels.
+
+### A. Le seuil de H2 n'etait pas calibre
+
+H2 comparait l'**etendue** (max − min) de l'AUROC par gene a un seuil de 0,15. Cette
+statistique n'a ni esperance nulle connue ni distribution tabulee, et elle **croit avec le
+nombre de genes**. Rien ne garantissait que 0,15 separe l'homogeneite de l'heterogeneite.
+
+#### Tableau C1 — le seuil pre-enregistre de H2 n'etait pas calibre
+
+| Predicteur | Etendue, 650M | Etendue, 3B | Franchit le seuil 0,15 ? |
+|---|---:|---:|---|
+| ESM-2 (log-odds masque) | 0,0895 | 0,1238 | non |
+| entropie de position (ablation) | 0,1429 | 0,2363 | **oui**, a 3B |
+| hydrophobicite | 0,1338 | 0,1338 | non |
+| BLOSUM62 | 0,1627 | 0,1627 | **oui**, a 650M et 3B |
+| Grantham | 0,1817 | 0,1817 | **oui**, a 650M et 3B |
+
+**3 des 4 predicteurs naifs franchissent le seuil** sur le meme jeu de 6 genes (entropie de position, BLOSUM62, Grantham). Personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes » : le seuil ne separait donc pas ce qu'il pretendait separer.
+
+### B. Ce que disent de vrais tests
+
+Deux instruments remplacent le seuil : une **distribution nulle de l'etendue elle-meme**,
+simulee en faisant varier chaque gene autour d'une valeur commune avec sa propre variance
+d'echantillonnage ; et le **Q de Cochran** avec son I², dont la p-valeur est obtenue par
+Monte-Carlo pour ne dependre d'aucune loi tabulee.
+
+#### Tableau C2 — distribution nulle de l'etendue, et test d'heterogeneite
+
+| Modele | Etendue observee | Etendue mediane sous homogeneite | IC 95 % du nul | p | I² | p du Q de Cochran |
+|---|---:|---:|---:|---:|---:|---:|
+| ESM-2 650M | 0,0895 | 0,0633 | [0,0259 ; 0,1257] | 0,1796 | 0,550 | 0,0512 |
+| ESM-2 3B | 0,1238 | 0,0642 | [0,0257 ; 0,1294] | 0,0347 | 0,803 | 0,0001 |
+
+Le nul simule des genes qui ne different **pas**, chacun avec sa propre variance d'echantillonnage. **L'etendue observee a 650M est superieure a la mediane du nul**, pas inferieure : 0,0895 est ce que l'homogeneite produit deja, et un peu plus. Le raisonnement « 0,089 < 0,15 donc homogene » etait donc faux dans son principe meme.
+
+**Le raisonnement d'origine etait faux dans son principe.** L'etendue observee a 650M
+(0,0895) est **superieure** a la mediane de ce que l'homogeneite produit (0,0633) : elle
+n'est pas « petite », elle est ordinaire. Et a 3B, l'heterogeneite est **statistiquement
+soutenue** — I² = 0,803, p = 0,0001.
+
+> **Conclusion corrigee de H2.** A 650M, ces donnees **ne tranchent pas** : p = 0,1796 sur
+> l'etendue, I² = 0,550 avec p = 0,0512 sur le Q, soit une heterogeneite suggeree mais non
+> etablie. A 3B, **l'heterogeneite est soutenue**. Ecrire que « la performance n'est pas
+> heterogene entre genes » etait une confusion entre absence de preuve et preuve d'absence,
+> que les IC par gene — larges de 0,10 a 0,16 — rendaient d'autant plus probable.
+
+Un indice allait deja dans ce sens plus haut dans ce rapport : en relachant le seuil
+d'effectif a 12 genes, l'etendue passe de 0,089 a **0,497**. Je l'avais presente comme du
+bruit ; c'est au moins autant un signe que six genes ne suffisaient pas a voir la variation.
+
+### C. Le bootstrap n'etait pas groupe par gene
+
+[`QUESTION.md`](QUESTION.md) ligne 75 annonce des intervalles « stratifie par gene ».
+L'implementation livree dans [`scripts/metrics.py`](scripts/metrics.py) reechantillonne les
+**positifs et les negatifs** separement : elle est stratifiee par **etiquette**. Le
+docstring de la fonction decrit fidelement ce qu'elle fait, mais ce n'est pas ce que le
+pre-enregistrement annoncait, et **l'ecart n'avait pas ete declare**.
+
+La consequence n'est pas cosmetique : les IC publies traitent 2 002 variants comme
+independants, alors que **ce rapport etablit lui-meme que l'identite de gene porte 0,800
+d'AUROC a elle seule** (H4). La grappe de gene sous-estime donc la variance.
+
+#### Tableau C3 — intervalles de confiance : par etiquette contre par grappe de gene
+
+| Quantite | IC 95 % par etiquette (publie) | Largeur | IC 95 % par grappe de gene | Largeur |
+|---|---:|---:|---:|---:|
+| AUROC poolee ESM-2 650M | [0,8967 ; 0,9226] | 0,0259 | [0,8397 ; 0,9483] | **0,1087** |
+| H3 : ESM − meilleure base naive | [0,2065 ; 0,2561] | 0,0496 | [0,1458 ; 0,2861] | **0,1403** |
+| H4 : ESM − null d'identite | [0,0878 ; 0,1313] | 0,0434 | [0,0236 ; 0,2188] | **0,1952** |
+| H5 : ESM − entropie de position | [0,0107 ; 0,0290] | 0,0182 | [-0,0026 ; 0,0481] | **0,0507** |
+
+14 genes reechantillonnes avec remise. Les IC publies traitaient 2 002 variants comme independants ; ce travail etablit pourtant lui-meme que l'identite de gene porte 0,800 d'AUROC a elle seule.
+
+**Les intervalles corrects sont trois a quatre fois plus larges.**
+
+#### Tableau C4 — ce que la correction change aux verdicts
+
+| # | Verdict publie | Ce que la correction change |
+|---|---|---|
+| H1 | atteint | **inchange** : la borne basse par grappe reste au-dessus de 0,80 |
+| **H2** | **rejetee** | **le verdict tient sur son seuil, mais sa lecture etait fausse.** Le seuil n'etait pas calibre, et les vrais tests ne soutiennent pas l'homogeneite : a 3B, I² = 0,803 et p = 0,0001 **soutiennent l'heterogeneite** |
+| H3 | atteint | **inchange** : IC par grappe [0,1458 ; 0,2861], toujours au-dessus de 0,10 |
+| **H4** | atteint | **fragilise** : la borne basse par grappe tombe a 0,0236, **sous le seuil de 0,03**. Le point reste au-dessus, l'intervalle non |
+| **H5** | **rejetee** | verdict inchange, mais l'ecart n'est **plus distinguable de zero** a 650M : IC par grappe [-0,0026 ; 0,0481] |
+| H6, H7 | rejetee / atteint | **inchanges** |
+
+**Deux conclusions bougent.** H4 reste atteinte sur son estimation ponctuelle mais son
+intervalle descend desormais **sous** le seuil : le verdict n'est plus robuste. Et l'ecart
+de H5 a 650M n'est **plus distinguable de zero** — ce qui ne change pas son verdict, deja
+un rejet, mais retire son appui a l'affirmation que le log-odds complet apporte un gain
+mesurable sur l'ablation positionnelle. A 3B, cet ecart reste distinguable de zero.
+
+Les scripts sont [`scripts/08_heterogeneite.py`](scripts/08_heterogeneite.py) et
+[`scripts/09_bootstrap_grappe.py`](scripts/09_bootstrap_grappe.py) ; leurs sorties sont
+dans `results/heterogeneite.json` et `results/bootstrap_grappe.json`.
 
 ### Ecarts au pre-enregistrement, declares
 
@@ -594,7 +714,15 @@ H5, H6) sont le contenu de ce rapport.
    ecrit apres lecture des **effectifs** mais avant toute AUROC. Les seuils H1–H7 sont
    inchanges.
 
-Aucun seuil n'a ete deplace apres avoir vu un resultat.
+4. **Le bootstrap n'etait pas groupe par gene, contrairement a ce qu'annoncait
+   [`QUESTION.md`](QUESTION.md) ligne 75.** L'implementation stratifiait par **etiquette**.
+   **Cet ecart n'avait pas ete declare** : il a ete trouve par une relecture adverse
+   externe, apres publication. La section 8bis le corrige et donne les intervalles
+   groupes par gene, trois a quatre fois plus larges.
+
+Aucun seuil n'a ete deplace apres avoir vu un resultat. L'ecart 4 ci-dessus est en
+revanche un manquement reel a la declaration, et non une decision : il est signale comme
+tel.
 
 ---
 
@@ -665,8 +793,9 @@ Par ordre d'interet decroissant, de mon point de vue :
    aussi d'assumer un decalage d'ascertainment entre positifs somatiques et negatifs
    germinaux, que Lee reconnait lui-meme comme une limite. A faire proprement, en
    pre-enregistrant a nouveau.
-5. **Etendre le panel** aux genes a forte annotation hors cancer, pour tester si
-   l'uniformite observee (H2 rejetee) tient au-dela de six genes a perte de fonction.
+5. **Etendre le panel** aux genes a forte annotation hors cancer. La section 8bis montre
+   que six genes ne suffisaient pas a trancher l'heterogeneite — et qu'a 3B elle est deja
+   soutenue. C'est desormais la suite la plus utile du lot.
 6. **Stratifier par domaine proteique** plutot que par gene — par exemple le domaine de
    liaison a l'ADN de TP53 contre ses regions desordonnees. C'est la stratification que les
    effectifs actuels ne permettent pas, et celle ou une heterogeneite serait la plus
@@ -707,11 +836,19 @@ L'inference reste en revanche **deterministe sur un meme systeme** : rejouer le 
 sous Windows redonne des metriques strictement identiques. La variabilite est
 inter-plateforme, pas aleatoire.
 
+> **A declarer** : les chiffres de cette comparaison Windows / WSL2 proviennent d'une
+> execution croisee ponctuelle dont les artefacts **n'ont pas ete conservees dans
+> `results/`**. Ils ne sont donc pas rejouables depuis ce depot, a la difference de tout
+> le reste du rapport. Les deux releves d'environnement, eux, sont persistes
+> (`results/gpu_check.json` pour WSL2, `results/gpu_check_windows.json` pour Windows).
+
 *Ce que cela change aux conclusions : rien de mesurable.* L'AUROC poolee passe de
 0,909685586676 a 0,909692435262, soit **6,8e-06** d'ecart ; l'ecart maximal sur une AUROC
 par gene est de 6,8e-04 et la mediane intra-gene bouge de 4,7e-05. La marge la plus serree
-entre un resultat et son seuil pre-enregistre est de **0,0202** (H2 a 3B), soit environ
-**2 000 fois** la variabilite inter-plateforme. Aucun verdict ne bascule. Les chiffres
+entre un resultat et son seuil pre-enregistre est de **0.0206** (H5 a 3B), devant
+0.0262 (H2 a 3B) — soit plus de mille fois la variabilite inter-plateforme ci-dessus.
+Aucun verdict ne bascule pour cette raison. *(Le chiffre de 0,0202 attribue a H2 dans la
+version d'origine n'existait dans aucun fichier de resultats ; il est corrige ici.)* Les chiffres
 publies dans ce rapport sont ceux de l'execution Windows ; la troisieme decimale est
 stable, la sixieme ne l'est pas, et aucune conclusion ne repose sur la sixieme.
 

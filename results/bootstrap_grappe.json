@@ -1,0 +1,211 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "statut": "ecart au pre-enregistrement, corrige ; QUESTION.md ligne 75 annoncait un bootstrap stratifie par gene, l'implementation livree stratifiait par etiquette",
+  "modeles": {
+    "650M": {
+      "n_genes_reechantillonnes": 14,
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "KRAS",
+        "MLH1",
+        "MSH2",
+        "PIK3CA",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "predicteurs": {
+        "score_esm": {
+          "auroc": 0.9096855866762336,
+          "ic95_grappe_gene": [
+            0.8396551775292656,
+            0.9483186014911983
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_pos_entropy": {
+          "auroc": 0.8899152987932791,
+          "ic95_grappe_gene": [
+            0.8038012098753996,
+            0.9369201131336196
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_blosum62": {
+          "auroc": 0.6783677395767153,
+          "ic95_grappe_gene": [
+            0.6410176056486925,
+            0.7215633634565577
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_grantham": {
+          "auroc": 0.6581870633367787,
+          "ic95_grappe_gene": [
+            0.6146774354961222,
+            0.7014047763176297
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_hydropathy": {
+          "auroc": 0.6490057433297405,
+          "ic95_grappe_gene": [
+            0.6139940494511131,
+            0.6805299969443299
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_gene_null": {
+          "auroc": 0.7997873777395662,
+          "ic95_grappe_gene": [
+            0.6930178136329341,
+            0.8617017638700617
+          ],
+          "n_tirages_valides": 10000
+        }
+      },
+      "deltas": {
+        "H3_esm_moins_meilleure_base": {
+          "comparateur": "score_blosum62",
+          "delta": 0.2313178470995183,
+          "ic95_grappe_gene": [
+            0.14582050374900427,
+            0.2861401763825965
+          ],
+          "part_tirages_positifs": 1.0,
+          "ic_exclut_zero": true
+        },
+        "H4_esm_moins_null_identite_gene": {
+          "comparateur": "score_gene_null",
+          "delta": 0.10989820893666735,
+          "ic95_grappe_gene": [
+            0.023630214647227282,
+            0.21882547495256985
+          ],
+          "part_tirages_positifs": 0.9896,
+          "ic_exclut_zero": true
+        },
+        "H5_esm_moins_entropie_position": {
+          "comparateur": "score_pos_entropy",
+          "delta": 0.01977028788295443,
+          "ic95_grappe_gene": [
+            -0.0025806836410155547,
+            0.04807329955451136
+          ],
+          "part_tirages_positifs": 0.9604,
+          "ic_exclut_zero": false
+        }
+      },
+      "meilleure_base_naive": "score_blosum62"
+    },
+    "3B": {
+      "n_genes_reechantillonnes": 14,
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "KRAS",
+        "MLH1",
+        "MSH2",
+        "PIK3CA",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "predicteurs": {
+        "score_esm": {
+          "auroc": 0.9088511127898927,
+          "ic95_grappe_gene": [
+            0.8418890466471046,
+            0.9479470984479417
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_pos_entropy": {
+          "auroc": 0.8794822679567296,
+          "ic95_grappe_gene": [
+            0.7863974596510639,
+            0.9315793656324836
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_blosum62": {
+          "auroc": 0.6783677395767153,
+          "ic95_grappe_gene": [
+            0.6410176056486925,
+            0.7215633634565577
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_grantham": {
+          "auroc": 0.6581870633367787,
+          "ic95_grappe_gene": [
+            0.6146774354961222,
+            0.7014047763176297
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_hydropathy": {
+          "auroc": 0.6490057433297405,
+          "ic95_grappe_gene": [
+            0.6139940494511131,
+            0.6805299969443299
+          ],
+          "n_tirages_valides": 10000
+        },
+        "score_gene_null": {
+          "auroc": 0.7997873777395662,
+          "ic95_grappe_gene": [
+            0.6930178136329341,
+            0.8617017638700617
+          ],
+          "n_tirages_valides": 10000
+        }
+      },
+      "deltas": {
+        "H3_esm_moins_meilleure_base": {
+          "comparateur": "score_blosum62",
+          "delta": 0.23048337321317747,
+          "ic95_grappe_gene": [
+            0.13591561226563284,
+            0.29116905083958017
+          ],
+          "part_tirages_positifs": 1.0,
+          "ic_exclut_zero": true
+        },
+        "H4_esm_moins_null_identite_gene": {
+          "comparateur": "score_gene_null",
+          "delta": 0.10906373505032652,
+          "ic95_grappe_gene": [
+            0.03164428414306697,
+            0.2191048683472364
+          ],
+          "part_tirages_positifs": 0.9945,
+          "ic_exclut_zero": true
+        },
+        "H5_esm_moins_entropie_position": {
+          "comparateur": "score_pos_entropy",
+          "delta": 0.029368844833163155,
+          "ic95_grappe_gene": [
+            0.014751689556378358,
+            0.05789455683128296
+          ],
+          "part_tirages_positifs": 0.9999,
+          "ic_exclut_zero": true
+        }
+      },
+      "meilleure_base_naive": "score_blosum62"
+    }
+  }
+}

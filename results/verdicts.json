@@ -35,8 +35,8 @@
       "delta": 0.2313178470995183,
       "ci_low": 0.20651945894061854,
       "ci_high": 0.25610641017130953,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "verdict": "atteint"
   },
@@ -50,8 +50,8 @@
       "delta": 0.10989820893666735,
       "ci_low": 0.08783731921049495,
       "ci_high": 0.13128305101353804,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "verdict": "atteint"
   },
@@ -65,8 +65,8 @@
       "delta": 0.01977028788295443,
       "ci_low": 0.010728968782036916,
       "ci_high": 0.028953385888330053,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "part_positionnelle_au_dessus_du_hasard": 0.9517427790336728,
     "note_part": "(AUROC_entropie - 0,5) / (AUROC_logodds - 0,5)",
@@ -108,8 +108,8 @@
       "delta": 0.23048337321317747,
       "ci_low": 0.20522977796883576,
       "ci_high": 0.2553193495739652,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "verdict": "atteint"
   },
@@ -123,8 +123,8 @@
       "delta": 0.10906373505032652,
       "ci_low": 0.08766869911632164,
       "ci_high": 0.12976753791219275,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "verdict": "atteint"
   },
@@ -138,8 +138,8 @@
       "delta": 0.029368844833163155,
       "ci_low": 0.020390809302698064,
       "ci_high": 0.038655712089651184,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "part_positionnelle_au_dessus_du_hasard": 0.9281673843743317,
     "note_part": "(AUROC_entropie - 0,5) / (AUROC_logodds - 0,5)",
@@ -160,5 +160,10 @@
     "verdict_3B": "atteint",
     "verdict": "atteint"
   },
-  "_note_primaire": "esm2_t36_3B_UR50D"
+  "_modele_primaire_pre_enregistre": "esm2_t33_650M_UR50D",
+  "_modeles_evalues": [
+    "esm2_t33_650M_UR50D",
+    "esm2_t36_3B_UR50D"
+  ],
+  "_note": "le 3B a ete ajoute par amendement pour H6 et H7 seulement ; le rapport est bati sur le 650M"
 }

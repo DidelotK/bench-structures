@@ -53,7 +53,7 @@ phenomene general, pas une signature de la regle.
 |---|---|
 | [`SETUP.md`](SETUP.md) | Procedure PyTorch CUDA 12.8 validee pour Blackwell **sm_120**, et comment verifier qu'un kernel tourne vraiment sur le GPU plutot que de se fier a `torch.cuda.is_available()` |
 | [`QUESTION.md`](QUESTION.md) | **Pre-enregistrement** : hypothese falsifiable, seuils de decision et criteres d'inclusion, figes avant tout calcul. Les amendements sont horodates et justifies |
-| [`rapport-01-benchmark.md`](rapport-01-benchmark.md) | Le rapport : metriques par gene, comparaison aux valeurs publiees, analyse de circularite, limites |
+| [`rapport-01-benchmark.md`](rapport-01-benchmark.md) | Le rapport : metriques par gene, comparaison aux valeurs publiees, analyse de circularite, limites. Sa **section 8bis** corrige apres publication deux defauts trouves par une relecture adverse : le seuil de H2 n'etait pas calibre, et le bootstrap n'etait pas groupe par gene |
 | `scripts/` | Le harnais, rejouable de bout en bout |
 | `results/` | Tous les chiffres, en JSON, produits par les scripts |
 | [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |

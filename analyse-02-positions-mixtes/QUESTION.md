@@ -215,3 +215,26 @@ spatiale a laquelle le deficit cesse d'etre surprenant.
 
 Aucune de ces issues n'invalide H2 et H3 : elles disent a quelle **echelle** le
 regroupement opere, ce que B seul ne pouvait pas dire.
+
+---
+
+## Defaut de specification releve apres publication (H4)
+
+Declare le 19 decembre 2026, apres une relecture adverse externe. **Aucun seuil n'est
+deplace** : ce qui suit est un constat, pas un amendement.
+
+H4 est **mal specifiee**. Son intitule — « l'effet n'est pas qu'une affaire de profondeur »
+— et son seuil — Spearman **> 0,50** — pointent en sens inverse : un Spearman eleve
+signifierait que la profondeur explique **bien** la variation de la fraction mixte entre
+genes, soit le contraire de l'intitule. La note de lecture (« si <= 0,50, la profondeur
+n'explique pas la variation entre genes ») suit le seuil et non l'etiquette. Resultat :
+les deux issues possibles permettaient d'affirmer le contenu de l'intitule, ce qui rend
+l'hypothese **non falsifiable telle qu'ecrite**.
+
+Une specification correcte aurait porte sur la part de variance de la fraction mixte
+expliquee par la profondeur, avec un seuil **bas** pour soutenir l'intitule — par exemple
+un R² partiel sous un plafond fixe a l'avance, ou le ratio de nul B apres appariement sur
+la profondeur. Le nul C de l'analyse 03, qui apparie sur la profondeur, fait d'ailleurs ce
+travail correctement.
+
+H1, H2, H3 et H5 ne sont pas touchees : leurs seuils et leurs intitules sont coherents.

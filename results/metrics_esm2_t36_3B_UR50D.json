@@ -1061,36 +1061,36 @@
       "delta": 0.23048337321317747,
       "ci_low": 0.20522977796883576,
       "ci_high": 0.2553193495739652,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "esm_moins_score_grantham": {
       "delta": 0.25066404945311405,
       "ci_low": 0.22446340010178054,
       "ci_high": 0.2760997644086351,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "esm_moins_score_hydropathy": {
       "delta": 0.25984536946015224,
       "ci_low": 0.23359128796619114,
       "ci_high": 0.2857444176120349,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "esm_moins_score_gene_null": {
       "delta": 0.10906373505032652,
       "ci_low": 0.08766869911632164,
       "ci_high": 0.12976753791219275,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     },
     "esm_moins_score_pos_entropy": {
       "delta": 0.029368844833163155,
       "ci_low": 0.020390809302698064,
       "ci_high": 0.038655712089651184,
-      "p_gt_0": 1.0,
-      "n_boot": 10000
+      "n_boot": 10000,
+      "part_tirages_positifs": 1.0
     }
   }
 }

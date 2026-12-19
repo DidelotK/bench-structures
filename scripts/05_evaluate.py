@@ -255,7 +255,10 @@ def verdicts(models: dict) -> dict:
             "verdict_3B": v["H3_t36"]["verdict"],
             "verdict": "atteint" if same else "NON atteint",
         }
-    v["_note_primaire"] = primary["model"] if primary else None
+    # Le modele primaire est celui du pre-enregistrement : le 650M. Le 3B a ete
+    # ajoute par amendement pour H6 et H7 seulement.
+    v["_modele_primaire_pre_enregistre"] = m650["model"] if m650 else None
+    v["_modeles_evalues"] = [x["model"] for x in (m650, m3b) if x]
     return v
 
 
