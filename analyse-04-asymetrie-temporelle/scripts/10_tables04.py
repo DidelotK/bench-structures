@@ -1,7 +1,6 @@
 """Genere les tableaux du rapport 04 depuis results/*.json, dans l'ordre de lecture."""
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,6 +11,8 @@ cens = json.loads((RESULTS / "census04.json").read_text())
 sci = json.loads((RESULTS / "scission2024.json").read_text())
 tp = json.loads((RESULTS / "temporel.json").read_text())
 ctr = json.loads((RESULTS / "contrainte.json").read_text())
+fen = json.loads((RESULTS / "fenetre.json").read_text())
+ag = json.loads((RESULTS / "agregats.json").read_text())
 
 
 def n(x, d=0):
@@ -34,11 +35,11 @@ L = ["| Instantane | Taille | Faux-sens uniques | Dont >= 1 etoile | MD5 |",
      "|---|---:|---:|---:|---|"]
 for an in sorted(prov):
     c = cens[an]["compte"]
-    L.append(f"| {an}-12 | {n(prov[an]['taille_octets'] / 1e6, 1)} Mo "
+    L.append(f"| {an}-12 | {n(ag['tailles_mo'][an], 1)} Mo "
              f"| {n(c['10_variants_uniques'])} "
              f"| {n(c['11_au_moins_1_etoile_et_taxonomie'])} "
              f"| `{prov[an]['md5'][:16]}…` |")
-L += ["", f"Total telecharge : {n(sum(v['taille_octets'] for v in prov.values()) / 1e9, 2)} Go. "
+L += ["", f"Total telecharge : {n(ag['total_go'], 2)} Go. "
           f"Le NCBI ne publie pas de `.md5` pour ces archives ; celui de chaque fichier est "
           f"calcule et enregistre."]
 tab("les onze instantanes annuels", L)
@@ -71,17 +72,13 @@ tab("controle de la scission germinal / somatique de 2024 (H5)",
 
 # ---- 4. le dispositif, agrege par transition ----
 for nom, lib in (("pathogene", "pathogene"), ("benin", "benin")):
-    par_t = defaultdict(lambda: [0, 0, 0])
-    for s in tp[nom]["strates"]:
-        a = par_t[s["transition"]]
-        a[0] += s["n_residus_cas"]
-        a[1] += s["n_residus_temoin_disponibles"]
-        a[2] += s["n_residus_temoin_retenus"]
+    par_t = ag["par_transition"][f"{nom}_temoin_large"]
     L = ["| Transition | Residus cas | Temoins disponibles | Temoins retenus |",
          "|---|---:|---:|---:|"]
-    for t in sorted(par_t):
-        a = par_t[t]
-        L.append(f"| {t} | {n(a[0])} | {n(a[1])} | {n(a[2])} |")
+    for t, a in par_t.items():
+        L.append(f"| {t} | {n(a['n_residus_cas'])} "
+                 f"| {n(a['n_residus_temoin_disponibles'])} "
+                 f"| {n(a['n_residus_temoin_retenus'])} |")
     L += ["", f"{n(tp[nom]['n_strates'])} strates (profondeur a T-1) x (transition) "
               f"non vides. {n(tp[nom]['n_residus_reechantillonnes'])} residus sont "
               f"reechantillonnes par le bootstrap. L'echantillonnage des temoins est "
@@ -129,6 +126,47 @@ tab("cas contre temoin apparie sur la contrainte",
      f"**{n(ctr['garde_fou_temoin_large_recalcule'], 4)}**, identique a H1 — les deux "
      f"implementations ne divergent pas."])
 
+# ---- le bras a fenetre appariee ----
+fp, fb = fen["pathogene"], fen["benin_post_hoc"]
+if fp.get("calculable"):
+    tab("cas contre temoin a fenetre appariee",
+        ["| Bras | Taux cas | Taux temoin | Rapport MH | IC 95 % |",
+         "|---|---:|---:|---:|---:|",
+         f"| **pathogene (H8)** | {pc(fp['taux_cas'], 3)} | {pc(fp['taux_temoin'], 3)} "
+         f"| **{n(fp['rapport_mh'], 3)}** "
+         f"| [{n(fp['ic95'][0], 3)} ; {n(fp['ic95'][1], 3)}] |",
+         f"| benin (post-hoc) | {pc(fb['taux_cas'], 3)} | {pc(fb['taux_temoin'], 3)} "
+         f"| **{n(fb['rapport_mh'], 3)}** "
+         f"| [{n(fb['ic95'][0], 3)} ; {n(fb['ic95'][1], 3)}] |"])
+else:
+    tab("le bras a fenetre appariee est structurellement degenere",
+        ["| Bras | Variants cas | Evenements cas | Variants temoin | Evenements temoin |",
+         "|---|---:|---:|---:|---:|",
+         f"| pathogene (H8) | {n(fp['n_variants_cas'])} | {n(fp['evenements_cas'])} "
+         f"| {n(fp['n_variants_temoin'])} | **{n(fp['evenements_temoin'])}** |",
+         f"| benin (post-hoc) | {n(fb['n_variants_cas'])} | {n(fb['evenements_cas'])} "
+         f"| {n(fb['n_variants_temoin'])} | **{n(fb['evenements_temoin'])}** |",
+         "",
+         "**Zero evenement temoin, exactement**, et non « trop peu ». Un residu sans "
+         "declencheur dans la fenetre n'a par definition aucun variant pathogene a T+1, "
+         "or c'est precisement l'evenement mesure : le declencheur et l'evenement sont la "
+         "meme sorte de chose. Le denominateur de Mantel-Haenszel est nul par "
+         "construction et **H8 n'est pas rendu**."])
+
+# ---- recapitulatif des trois temoins ----
+tab("ce que chaque temoin controle, et ce qu'il laisse passer",
+    ["| Temoin | Derive globale | Contrainte | Duree d'observation | Rapport MH |",
+     "|---|---|---|---|---:|",
+     f"| large, section 5 (H1) | oui | **non** | non | {n(ctr['H1_pour_comparaison'], 3)} |",
+     f"| apparie sur la contrainte, section 10 (H6) | oui | oui | **non** "
+     f"| {n(ctr['H6_rapport_mh'], 3)} |",
+     f"| **a fenetre appariee, section 12 (H8)** | oui | oui | oui "
+     f"| **{'non calculable' if not fp.get('calculable') else n(fp['rapport_mh'], 3)}** |",
+     "",
+     "Chaque ligne ajoute un controle a la precedente. La derniere aurait ete la seule "
+     "dont le rapport soit interpretable comme un effet de **date d'arrivee** — et elle "
+     "est structurellement impossible. **L'asymetrie temporelle n'est donc pas etablie.**"])
+
 # ---- 7. verdicts ----
 V = [("H1", "rapport MH du reclassement vers pathogene", ">= 1,50",
       n(tp["pathogene"]["reclassement"]["rapport_mh"], 3), tp["H1_atteinte"]),
@@ -143,13 +181,18 @@ V = [("H1", "rapport MH du reclassement vers pathogene", ">= 1,50",
      ("H6", "**rapport MH, temoin apparie sur la contrainte**", ">= 1,50",
       n(ctr["H6_rapport_mh"], 3), ctr["H6_atteinte"]),
      ("H7", "borne basse de l'IC 95 % de H6", "> 1,00",
-      n(ctr["H6_ic95"][0], 3), ctr["H7_atteinte"])]
+      n(ctr["H6_ic95"][0], 3), ctr["H7_atteinte"]),
+     ("H8", "**rapport MH, fenetre appariee — resultat principal**", ">= 1,50",
+      n(fp["rapport_mh"], 3) if fp.get("calculable") else "—", fen["H8_atteinte"]),
+     ("H9", "borne basse de l'IC 95 % de H8", "> 1,00",
+      n(fp["ic95"][0], 3) if fp.get("calculable") else "—", fen["H9_atteinte"])]
 tab("verdicts pre-enregistres",
     ["| # | Mesure | Seuil | Valeur | Verdict |", "|---|---|---:|---:|---|"]
     + [f"| **{k}** | {lab} | {se} | **{va}** | "
-       f"{'atteinte' if ok else '**rejetee**'} |" for k, lab, se, va, ok in V])
+       f"{'non rendu' if ok is None else ('atteinte' if ok else '**rejetee**')} |"
+       for k, lab, se, va, ok in V])
 
-out = ["<!-- Genere par scripts/05_tables04.py. Ne pas editer a la main. -->\n"]
+out = ["<!-- Genere par scripts/10_tables04.py. Ne pas editer a la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):
     out.append(f"### Tableau {i} — {titre}\n")
     out.extend(lignes)
@@ -157,4 +200,5 @@ for i, (titre, lignes) in enumerate(S, 1):
 (RESULTS / "tables04.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(f"results/tables04.md ({len(S)} tableaux)")
 for k, lab, se, va, ok in V:
-    print(f"  {k} {va:>10s}  seuil {se:>7s}  {'atteinte' if ok else 'REJETEE'}")
+    print(f"  {k} {va:>10s}  seuil {se:>7s}  "
+          f"{'NON RENDU' if ok is None else ('atteinte' if ok else 'REJETEE')}")

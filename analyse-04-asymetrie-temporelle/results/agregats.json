@@ -1,0 +1,211 @@
+{
+  "tailles_mo": {
+    "2016": 11.3,
+    "2017": 22.3,
+    "2018": 33.9,
+    "2019": 40.7,
+    "2020": 66.9,
+    "2021": 95.3,
+    "2022": 145.3,
+    "2023": 218.0,
+    "2024": 287.3,
+    "2025": 412.1,
+    "2026": 458.6
+  },
+  "total_go": 1.79,
+  "par_transition": {
+    "pathogene_temoin_large": {
+      "2016->2017": {
+        "n_residus_cas": 135,
+        "n_residus_temoin_disponibles": 30719,
+        "n_residus_temoin_retenus": 2700
+      },
+      "2017->2018": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 67665,
+        "n_residus_temoin_retenus": 5280
+      },
+      "2018->2019": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 112079,
+        "n_residus_temoin_retenus": 5280
+      },
+      "2019->2020": {
+        "n_residus_cas": 576,
+        "n_residus_temoin_disponibles": 131284,
+        "n_residus_temoin_retenus": 11520
+      },
+      "2020->2021": {
+        "n_residus_cas": 611,
+        "n_residus_temoin_disponibles": 212649,
+        "n_residus_temoin_retenus": 12220
+      },
+      "2021->2022": {
+        "n_residus_cas": 1209,
+        "n_residus_temoin_disponibles": 273397,
+        "n_residus_temoin_retenus": 24180
+      },
+      "2022->2023": {
+        "n_residus_cas": 1544,
+        "n_residus_temoin_disponibles": 415833,
+        "n_residus_temoin_retenus": 30880
+      },
+      "2023->2024": {
+        "n_residus_cas": 1908,
+        "n_residus_temoin_disponibles": 844896,
+        "n_residus_temoin_retenus": 38160
+      },
+      "2024->2025": {
+        "n_residus_cas": 1824,
+        "n_residus_temoin_disponibles": 1097237,
+        "n_residus_temoin_retenus": 36467
+      },
+      "2025->2026": {
+        "n_residus_cas": 1916,
+        "n_residus_temoin_disponibles": 1601334,
+        "n_residus_temoin_retenus": 38320
+      }
+    },
+    "benin_temoin_large": {
+      "2016->2017": {
+        "n_residus_cas": 211,
+        "n_residus_temoin_disponibles": 27682,
+        "n_residus_temoin_retenus": 4220
+      },
+      "2017->2018": {
+        "n_residus_cas": 554,
+        "n_residus_temoin_disponibles": 63244,
+        "n_residus_temoin_retenus": 11080
+      },
+      "2018->2019": {
+        "n_residus_cas": 187,
+        "n_residus_temoin_disponibles": 107579,
+        "n_residus_temoin_retenus": 3740
+      },
+      "2019->2020": {
+        "n_residus_cas": 2393,
+        "n_residus_temoin_disponibles": 125887,
+        "n_residus_temoin_retenus": 47860
+      },
+      "2020->2021": {
+        "n_residus_cas": 1195,
+        "n_residus_temoin_disponibles": 191884,
+        "n_residus_temoin_retenus": 23900
+      },
+      "2021->2022": {
+        "n_residus_cas": 1526,
+        "n_residus_temoin_disponibles": 249125,
+        "n_residus_temoin_retenus": 30520
+      },
+      "2022->2023": {
+        "n_residus_cas": 5615,
+        "n_residus_temoin_disponibles": 384575,
+        "n_residus_temoin_retenus": 112300
+      },
+      "2023->2024": {
+        "n_residus_cas": 5125,
+        "n_residus_temoin_disponibles": 788896,
+        "n_residus_temoin_retenus": 102500
+      },
+      "2024->2025": {
+        "n_residus_cas": 5038,
+        "n_residus_temoin_disponibles": 1026557,
+        "n_residus_temoin_retenus": 100760
+      },
+      "2025->2026": {
+        "n_residus_cas": 4169,
+        "n_residus_temoin_disponibles": 1509498,
+        "n_residus_temoin_retenus": 83380
+      }
+    },
+    "pathogene_contrainte": {
+      "2016->2017": {
+        "n_residus_cas": 135,
+        "n_residus_temoin_disponibles": 946,
+        "n_residus_temoin_retenus": 946
+      },
+      "2017->2018": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 1680,
+        "n_residus_temoin_retenus": 1680
+      },
+      "2018->2019": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 3416,
+        "n_residus_temoin_retenus": 3416
+      },
+      "2019->2020": {
+        "n_residus_cas": 576,
+        "n_residus_temoin_disponibles": 3437,
+        "n_residus_temoin_retenus": 3437
+      },
+      "2020->2021": {
+        "n_residus_cas": 611,
+        "n_residus_temoin_disponibles": 4333,
+        "n_residus_temoin_retenus": 4333
+      },
+      "2021->2022": {
+        "n_residus_cas": 1209,
+        "n_residus_temoin_disponibles": 4254,
+        "n_residus_temoin_retenus": 4254
+      },
+      "2022->2023": {
+        "n_residus_cas": 1544,
+        "n_residus_temoin_disponibles": 4000,
+        "n_residus_temoin_retenus": 4000
+      },
+      "2023->2024": {
+        "n_residus_cas": 1908,
+        "n_residus_temoin_disponibles": 3019,
+        "n_residus_temoin_retenus": 3019
+      },
+      "2024->2025": {
+        "n_residus_cas": 1823,
+        "n_residus_temoin_disponibles": 1656,
+        "n_residus_temoin_retenus": 1656
+      }
+    },
+    "pathogene_fenetre": {
+      "2016->2018": {
+        "n_residus_cas": 135,
+        "n_residus_temoin_disponibles": 816,
+        "n_residus_temoin_retenus": 816
+      },
+      "2017->2019": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 1547,
+        "n_residus_temoin_retenus": 1547
+      },
+      "2018->2020": {
+        "n_residus_cas": 264,
+        "n_residus_temoin_disponibles": 2935,
+        "n_residus_temoin_retenus": 2935
+      },
+      "2019->2021": {
+        "n_residus_cas": 576,
+        "n_residus_temoin_disponibles": 3070,
+        "n_residus_temoin_retenus": 3070
+      },
+      "2020->2022": {
+        "n_residus_cas": 611,
+        "n_residus_temoin_disponibles": 3405,
+        "n_residus_temoin_retenus": 3405
+      },
+      "2021->2023": {
+        "n_residus_cas": 1209,
+        "n_residus_temoin_disponibles": 3118,
+        "n_residus_temoin_retenus": 3118
+      },
+      "2022->2024": {
+        "n_residus_cas": 1544,
+        "n_residus_temoin_disponibles": 2444,
+        "n_residus_temoin_retenus": 2444
+      },
+      "2023->2025": {
+        "n_residus_cas": 1908,
+        "n_residus_temoin_disponibles": 1438,
+        "n_residus_temoin_retenus": 1438
+      }
+    }
+  }
+}

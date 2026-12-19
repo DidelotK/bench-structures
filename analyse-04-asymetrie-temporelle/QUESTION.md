@@ -431,3 +431,57 @@ propagation d'etiquettes dans un residu, et ce rapport le dira ainsi.
 
 C'est deja ce qu'indique le bras apparie sur la contrainte de la section 10, et cette note
 est ecrite en le sachant.
+
+---
+
+## 13. Note du 2026-12-19 — le bras a fenetre appariee est structurellement impossible
+
+Le bras exige par la section 11 et defini par la section 12 **ne peut pas etre calcule**, et
+la raison n'est pas un defaut d'implementation mais une impossibilite logique que je n'avais
+pas vue en ecrivant la section 12.
+
+**L'argument.** Le temoin y est defini comme « n'ayant pas recu son declencheur dans la
+fenetre ». Or le declencheur **est** la premiere occurrence d'un pathogene au residu, et
+l'evenement mesure **est** « un variant du residu est pathogene a T+1 ». Un residu sans
+declencheur dans la fenetre n'a donc, par definition, **aucun** variant pathogene a T+1 : il
+ne peut pas presenter l'evenement.
+
+**Le denominateur de Mantel-Haenszel est nul par construction.** Mesure a l'appui, ecrite par
+`scripts/08_fenetre.py` dans `results/fenetre.json` : **13 895 variants temoins, 0 evenement**
+pour le bras pathogene ; **27 892 variants temoins, 0 evenement** pour le bras benin. Zero
+exactement, et non « trop peu ».
+
+**Le probleme est general, pas propre a ma fenetre.** Tout temoin qu'on apparie sur la
+contrainte *en exigeant qu'il n'ait pas encore son declencheur* ne peut pas exhiber
+l'evenement, puisque l'evenement et le declencheur sont la meme sorte de chose. Et tout
+temoin qu'on autorise a avoir un declencheur dans la fenetre **est un cas**. Il n'existe pas
+de troisieme possibilite sur cet axe.
+
+### Consequence sur les conclusions, par application de ma propre regle
+
+La section 11 engageait ce rapport : « Ce rapport ne conclura pas a une asymetrie temporelle
+sans ce bras. » Le bras est impossible.
+
+> **Donc : l'asymetrie temporelle dirigee n'est pas etablie par cette analyse.** H6 est
+> atteinte, mais son biais de duree d'observation — declare en section 11, et qui joue en
+> faveur de l'hypothese — ne peut pas etre leve. H1 et H6 sont rapportes pour ce qu'ils
+> sont, et H8 n'est pas rendu.
+
+La clause souveraine de la section 12 va dans le meme sens, et independamment : a contrainte
+appariee, le bras **benin** vaut 3,58 contre 2,60 pour le pathogene. Le benin **depasse** le
+pathogene. Comme il n'existe pas de « PM5 du benin », aucune valeur de H8 n'aurait autorise
+une lecture PM5.
+
+### Ce qu'il faudrait faire a la place, et ce qui y resisterait
+
+La piste qui echappe a la degenerescence est un **modele de hasard** : comparer, a profondeur
+et annee calendaires appariees, le taux d'acquisition du **premier** pathogene parmi les
+residus qui n'en ont pas, au taux d'acquisition du **second** parmi les residus qui en ont
+exactement un. Les deux taux ont des evenements en nombre, donc le dispositif n'est pas
+degenere.
+
+**Ce qui y resisterait**, et qu'il faut dire d'avance : un residu portant deja un pathogene
+est connu pour etre critique, et un residu qui finira avec deux pathogenes est
+vraisemblablement plus contraint qu'un residu qui s'arretera a un. Le confondant de
+l'analyse 03 section 10 serait donc **encore** present, simplement deplace. C'est une piste a
+tenter, pas une solution annoncee.

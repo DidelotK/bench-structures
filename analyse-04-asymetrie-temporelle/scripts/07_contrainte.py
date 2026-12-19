@@ -56,7 +56,6 @@ def premiere(etiquette):
 
 
 cible, T = premiere(CL_P)
-cible_courante_P = cible
 print(f"{cles.size:,} variants, {R:,} residus")
 
 
@@ -68,12 +67,11 @@ def mh(A, N1, B, N0):
     return num / den if den > 0 else None
 
 
-def monte(definition_temoin, cible, T, exclusion):
+def monte(definition_temoin, cible, T, exclusion, etiquette):
     # variant appartenant a un residu et portant la classe cible a la date T de CE residu
     tr = T[res_inv]
     declencheur = (tr >= 0) & (np.take_along_axis(
-        M, np.clip(tr, 0, None)[:, None], axis=1)[:, 0] == (
-            CL_P if cible is cible_courante_P else CL_B))
+        M, np.clip(tr, 0, None)[:, None], axis=1)[:, 0] == etiquette)
     rng = np.random.default_rng(SEED)
     sg, rs, ct, ev, detail, sgid = [], [], [], [], [], 0
     for lo, hi, lab in STRATES:
@@ -133,7 +131,7 @@ def stat(L, nsg, w=None):
 
 # --- garde-fou : le temoin large doit retrouver H1 de results/temporel.json ---
 tp = json.loads((RESULTS / "temporel.json").read_text())
-L0, _, nsg0, _ = monte(lambda t: (T == -1) | (T > t), cible, T, "cible_a_t")
+L0, _, nsg0, _ = monte(lambda t: (T == -1) | (T > t), cible, T, "cible_a_t", CL_P)
 h1_recalcule = stat(L0, nsg0)
 h1_attendu = tp["pathogene"]["reclassement"]["rapport_mh"]
 assert abs(h1_recalcule - h1_attendu) < 1e-9, (
@@ -143,13 +141,13 @@ print(f"garde-fou : temoin large, regle litterale, recalcule a {h1_recalcule:.6f
 
 # le meme temoin large sous la regle symetrique : de combien la regle d'exclusion
 # deplace-t-elle H1 a elle seule ?
-L1, _, nsg1, _ = monte(lambda t: (T == -1) | (T > t), cible, T, "declencheur")
+L1, _, nsg1, _ = monte(lambda t: (T == -1) | (T > t), cible, T, "declencheur", CL_P)
 h1_sym = stat(L1, nsg1)
 print(f"           temoin large, regle symetrique     : {h1_sym:.6f}")
 
 # --- le bras apparie sur la contrainte ---
-L, detail, nsg, Reff = monte(lambda t: T > t, cible, T, "declencheur")
-L_litt, _, nsg_l, _ = monte(lambda t: T > t, cible, T, "cible_a_t")
+L, detail, nsg, Reff = monte(lambda t: T > t, cible, T, "declencheur", CL_P)
+L_litt, _, nsg_l, _ = monte(lambda t: T > t, cible, T, "cible_a_t", CL_P)
 h6_litteral = stat(L_litt, nsg_l)
 pt = stat(L, nsg)
 A = np.bincount(L["sg"], weights=L["ev"], minlength=2 * nsg)
@@ -181,9 +179,8 @@ out = {"seed": SEED, "n_bootstrap": N_BOOT, "seuils": SEUILS,
 # de H4 (rejetee) tient a la contrainte plutot qu'au temps, exactement comme le bras
 # pathogene le fait pour H1.
 cible_b, T_b = premiere(CL_B)
-cible_courante_P = None  # bascule la classe du declencheur sur le benin
 Lb, detail_b, nsgb, Reffb = monte(lambda t: T_b > t, cible_b, T_b,
-                                  "declencheur")
+                                  "declencheur", CL_B)
 ptb = stat(Lb, nsgb)
 Ab = np.bincount(Lb["sg"], weights=Lb["ev"], minlength=2 * nsgb)
 Nb = np.bincount(Lb["sg"], weights=Lb["ct"], minlength=2 * nsgb)

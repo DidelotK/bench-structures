@@ -13,6 +13,7 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 |---|---|---|
 | **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **95 % du signal au-dessus du hasard est positionnel** : l'entropie de la position seule atteint 0,890. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
 | **02** — [rapport](analyse-02-positions-mixtes/rapport-02-positions-mixtes.md) | Pourquoi seulement 12 ? Ces positions « mixtes » sont-elles rares par accident d'echantillonnage ? | **Non.** Sur ClinVar entier, elles sont 6 fois plus rares qu'un placement aleatoire et 20 fois plus rares qu'une permutation a profondeur d'annotation identique. Le regroupement des etiquettes persiste jusqu'a l'echelle du residu |
+| **04** — [rapport](analyse-04-asymetrie-temporelle/rapport-04-asymetrie-temporelle.md) | Les etiquettes se propagent-elles dans le temps a l'interieur d'un residu, comme PM5 le predit et comme la contrainte ne le predit pas ? | **Non etabli, et le rapport demontre pourquoi** : le dispositif qui l'aurait etabli est structurellement impossible. Mais le controle de falsification tranche : a contrainte appariee, le benin depasse le pathogene, alors qu'il n'existe aucun PM5 du benin |
 | **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable. Sa phase 2, sur les frequences alleliques, trouve la trace predite par la contrainte dans le bon sens mais sous le seuil fixe a l'aveugle |
 
 L'analyse 02 n'utilise **aucun modele et aucun GPU** : c'est du comptage et des
@@ -31,9 +32,20 @@ hors du circuit de curation. Verdict mitige et rapporte comme tel : la trace pre
 contrainte **existe et va dans le bon sens** (58,25 % des comparaisons appariees sur la
 profondeur, intervalle de confiance excluant 50 %) mais **n'atteint pas** le seuil de 60 %
 fixe a l'aveugle. L'explication 2 gagne son premier appui reel, d'amplitude modeste ; PM5
-n'est ni confirme ni exclu, puisque cette mesure ne peut pas l'etayer. Le **test temporel**,
-vraisemblablement le discriminant le plus propre, est decrit mais **non entame** : c'est une
-extension de perimetre.
+n'est ni confirme ni exclu, puisque cette mesure ne peut pas l'etayer. L'**analyse 04** mene le test temporel.
+
+L'analyse 04 a construit **trois temoins successifs** pour le test temporel. Le premier
+donne un rapport de 25,634 mais ne controle pas la contrainte ; le deuxieme, apparie sur
+elle, le ramene a 2,605 mais ne controle pas la duree d'observation ; le troisieme, qui
+aurait controle les deux, est **structurellement impossible** — son temoin est defini comme
+n'ayant pas encore recu son declencheur, or le declencheur est la premiere occurrence de la
+classe meme qu'on mesure, et il n'y a donc aucun evenement temoin possible.
+
+**L'asymetrie temporelle n'est donc pas etablie**, conformement a la regle d'arret ecrite
+avant d'en connaitre le resultat. Et le controle de falsification tranche independamment :
+a contrainte appariee, le bras **benin** (3,576) **depasse** le pathogene (2,605), alors
+qu'il n'existe aucun « PM5 du benin ». La propagation d'etiquettes dans un residu est un
+phenomene general, pas une signature de la regle.
 
 ## Ce que ce depot contient
 
@@ -45,6 +57,7 @@ extension de perimetre.
 | `scripts/` | Le harnais, rejouable de bout en bout |
 | `results/` | Tous les chiffres, en JSON, produits par les scripts |
 | [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |
+| [`analyse-04-asymetrie-temporelle/`](analyse-04-asymetrie-temporelle/) | L'analyse 04, le test temporel. Onze instantanes annuels de ClinVar, 2016 a 2026, 1,79 Go telecharges par script et jamais commites |
 | [`analyse-03-pm5-contre-frequence/`](analyse-03-pm5-contre-frequence/) | L'analyse 03, meme discipline. Elle garde les VUS, que les analyses 01 et 02 ecartaient : 2 277 937 variants faux-sens au lieu de 187 049. Sa phase 2 ajoute une seule source, le VCF de ClinVar **de la meme version** que le fichier tabulaire, pour ses champs de frequence et rien d'autre |
 
 ## Rejouer
