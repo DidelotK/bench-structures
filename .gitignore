@@ -1,0 +1,12 @@
+# Donnees : jamais commitees, toujours re-telechargeables par script
+data/
+.venv/
+__pycache__/
+*.pyc
+# Poids de modeles
+models/
+.cache/
+hf_cache/
+# Sorties volumineuses
+results/*.png
+results/scores_*.csv

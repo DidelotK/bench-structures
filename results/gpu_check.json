@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "checks": {
+    "python": {
+      "pass": true,
+      "value": "3.12.10"
+    },
+    "platform": {
+      "pass": true,
+      "value": "Windows 11"
+    },
+    "torch_version": {
+      "pass": true,
+      "value": "2.11.0+cu128"
+    },
+    "torch_cuda_build": {
+      "pass": true,
+      "value": "12.8"
+    },
+    "nvidia_smi": {
+      "pass": true,
+      "value": "NVIDIA GeForce RTX 5090, 617.42, 32607 MiB"
+    },
+    "cuda_is_available": {
+      "pass": true,
+      "value": true
+    },
+    "device_name": {
+      "pass": true,
+      "value": "NVIDIA GeForce RTX 5090"
+    },
+    "compute_capability": {
+      "pass": true,
+      "value": "sm_120"
+    },
+    "torch_arch_list": {
+      "pass": true,
+      "value": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ]
+    },
+    "arch_compiled_for_this_gpu": {
+      "pass": true,
+      "value": "sm_120 present dans le build"
+    },
+    "vram_total_GiB": {
+      "pass": true,
+      "value": 31.8
+    },
+    "kernel_matmul_fp32": {
+      "pass": true,
+      "value": "GEMM fp32 512x512 correct (erreur max 4.29e-05)"
+    },
+    "kernel_matmul_fp16": {
+      "pass": true,
+      "value": "GEMM fp16 execute"
+    },
+    "kernel_matmul_bf16": {
+      "pass": true,
+      "value": "GEMM bf16 execute"
+    },
+    "kernel_attention": {
+      "pass": true,
+      "value": "SDPA fp16 OK, sortie (2, 8, 128, 64)"
+    },
+    "gpu_throughput": {
+      "pass": true,
+      "value": "211.4 TFLOPS fp16 (GEMM 4096)"
+    },
+    "vram_allocation": {
+      "pass": true,
+      "value": "8.0 GiB alloues puis liberes"
+    }
+  },
+  "errors": []
+}

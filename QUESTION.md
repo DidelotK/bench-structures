@@ -1,0 +1,147 @@
+# QUESTION — pre-enregistrement
+
+**Redige et commite le 2026-12-19, AVANT d'avoir calcule le moindre score.**
+Les seuils ci-dessous sont decides a l'aveugle. Tout ecart ulterieur sera signale
+comme tel dans le rapport, jamais corrige en silence.
+
+---
+
+## 1. La biologie, en deux paragraphes
+
+Une proteine est une chaine d'acides amines. Un variant **faux-sens** (*missense*)
+remplace un acide amine par un autre a une position donnee — par exemple
+`p.Arg273His` dans TP53 : l'arginine en position 273 devient une histidine. Selon la
+position et la nature du remplacement, l'effet va de nul a la perte complete de fonction.
+Dans les genes du cancer, perdre la fonction d'un **suppresseur de tumeur** (TP53, BRCA1,
+PTEN) ou activer de force un **oncogene** (KRAS, PIK3CA) favorise la transformation
+tumorale. Savoir predire quel variant casse la proteine est donc un probleme central.
+
+**ClinVar** est l'archive publique du NIH ou les laboratoires de diagnostic deposent leur
+interpretation clinique de chaque variant : *pathogenic*, *benign*, ou **VUS** (*variant of
+uncertain significance*, signification incertaine). C'est la reference de fait pour evaluer
+les predicteurs. **ESM-2** est un modele de langage de proteines : entraine uniquement a
+predire des acides amines masques dans des millions de sequences naturelles (UniRef), sans
+jamais voir la moindre etiquette clinique. On peut lui demander, sans reentrainement
+(*zero-shot*), a quel point un acide amine donne est attendu a une position donnee : c'est
+le **log-odds masque**, `log p(mutant) - log p(sauvage)`. Un score tres negatif signifie
+« ce residu n'apparait jamais ici dans la nature », ce qui est un indice de contrainte
+fonctionnelle.
+
+---
+
+## 2. Ce qui est deja publie (verifie sur le web le 2026-12-19)
+
+| Travail | Ce qu'il etablit | Ce qu'il ne couvre pas |
+|---|---|---|
+| **ProteinGym** (Notin et al., NeurIPS 2023) | Benchmark de reference. Son volet clinique score les predicteurs en AUROC contre ClinVar, et **moyenne deja gene par gene** (« it is preferable to assess performance on a gene-by-gene basis »). ~62–78k variants, ~2 200–2 500 proteines. ESM-2 650M : AUROC clinique publiee ~0,88 ; Spearman DMS moyen 0,414. | Aucun decoupage par panel de genes. Pas de null d'identite de gene. Pas de traitement des VUS. Le volet clinique agrege des milliers de genes, dont la plupart ont tres peu de variants. |
+| **« Gene identity, not variant effect, dominates ClinVar benchmarks »** (bioRxiv, aout 2026) | Resultat majeur : un **null qui n'utilise aucune information sur le variant** — seulement la fraction pathogene de son gene — atteint **AUROC 0,921** en validation croisee. Les predicteurs supervises ne le depassent que de 0,036 a 0,044. L'evaluation **intra-gene** renverse les classements. | Son volet ESM-2 ne porte que sur **133 genes evaluables / 6 839 variants** (genes mitochondriaux + controles), et les auteurs ecrivent eux-memes qu'il est « far too small ». **Aucun gene du cancer n'y est analyse** (TP53, BRCA1/2, PTEN, KRAS, PIK3CA, MLH1 sont absents). Leur contrainte « >= 3 variants par classe » les prive justement des genes les mieux annotes. |
+
+**Le creux que ce travail occupe.** Le null d'identite de gene est un instrument de mesure
+publie en 2026, mais il n'a jamais ete applique a ESM-2 sur les genes du cancer — qui sont
+precisement les mieux annotes de ClinVar, donc les seuls ou une AUROC intra-gene est
+estimable avec assez de variants pour etre stable. C'est aussi le panel de genes sur lequel
+ces predicteurs sont reellement utilises en diagnostic. Angle retenu :
+**stratification par gene sur un panel cancer, contre un null d'identite de gene et des
+lignes de base sans modele.**
+
+---
+
+## 3. La question, en une phrase falsifiable
+
+> Sur un panel de genes du cancer bien annotes dans ClinVar, le score zero-shot d'ESM-2
+> (log-odds masque) separe les variants faux-sens pathogenes des benins avec une **AUROC
+> intra-gene mediane >= 0,75**, et depasse d'au moins **0,10 d'AUROC** toute ligne de base
+> naive sans modele.
+
+Falsifiable dans les deux sens : si l'AUROC intra-gene mediane tombe sous 0,75, ou si
+BLOSUM62 arrive a moins de 0,10 d'ESM-2, l'hypothese est rejetee et c'est le resultat.
+
+---
+
+## 4. Hypotheses pre-enregistrees et regles de decision
+
+| # | Hypothese | Metrique | Seuil decide a l'aveugle | Si non atteint |
+|---|---|---|---|---|
+| **H1** | ESM-2 650M reproduit l'ordre de grandeur publie | AUROC poolee sur le panel | **>= 0,80** | On rapporte l'ecart aux ~0,88 publies et on cherche la cause (panel, filtres, scoring) avant toute autre conclusion |
+| **H2** | La performance est **heterogene entre genes** — c'est l'hypothese centrale de stratification | etendue (max - min) de l'AUROC par gene, genes avec >= 20 variants par classe | **> 0,15** | Si l'etendue est <= 0,15, la performance est uniforme et la stratification par gene n'apporte rien : resultat negatif a publier tel quel |
+| **H3** | ESM-2 bat nettement les lignes de base naives | AUROC poolee et mediane intra-gene, ESM-2 moins la meilleure base naive | **>= 0,10** | Si < 0,10, **c'est le resultat** : le modele n'apporte pas grand-chose sur un panel de substitutions physico-chimiques |
+| **H4** | ESM-2 apporte de l'information au-dela de l'identite du gene | AUROC poolee ESM-2 moins AUROC du null d'identite de gene | **>= 0,03** | Si < 0,03, le benchmark poole ne mesure pas l'effet du variant : on ne rapporte alors que l'intra-gene |
+| **H5** | Le signal n'est pas seulement positionnel | AUROC(log-odds complet) moins AUROC(entropie de position seule) | **>= 0,05** | Si < 0,05, le modele identifie les positions contraintes mais pas quelle substitution est deletere : nuance importante a rapporter |
+
+**Metrique primaire** : AUROC intra-gene (mediane sur les genes evaluables).
+**Metrique secondaire** : AUPRC par gene, rapportee **avec la prevalence de chaque gene**
+(une AUPRC ne s'interprete pas sans sa ligne de base = fraction de positifs).
+**Incertitude** : intervalles de confiance a 95 % par bootstrap, 2 000 reechantillonnages,
+**seed fixe a 0**, stratifie par gene.
+
+---
+
+## 5. Construction du jeu d'evaluation — criteres figes a l'avance
+
+**Source** : `variant_summary.txt.gz` de ClinVar (NCBI FTP), MD5 enregistre.
+
+**Panel de genes** (14, choisis pour la qualite d'annotation et la diversite de mecanisme,
+avant tout calcul) :
+suppresseurs de tumeur — TP53, BRCA1, BRCA2, PTEN, RB1, VHL, APC, ATM, CDH1, STK11 ;
+reparation des mesappariements — MLH1, MSH2 ; oncogenes — KRAS, PIK3CA.
+
+**Inclusion** :
+- type `single nucleotide variant`, consequence faux-sens (`p.Xaa###Yaa`, trois lettres) ;
+- assemblage GRCh38 ;
+- classification **sans ambiguite** : `Pathogenic`/`Likely pathogenic` sans aucun terme
+  benin ou `Conflicting`, ou `Benign`/`Likely benign` sans aucun terme pathogene ;
+- **niveau de preuve >= 2 etoiles** : `criteria provided, multiple submitters, no conflicts`,
+  `reviewed by expert panel`, ou `practice guideline`. Sont **exclus** :
+  `no assertion criteria provided`, `no assertion provided`, `no classification provided`,
+  `criteria provided, single submitter`, `criteria provided, conflicting classifications`.
+- le residu sauvage doit **correspondre a la sequence UniProt canonique** a cette position
+  (accessions figees dans `scripts/genes.py`) ; taux de retention rapporte.
+
+**Exclusion** : synonymes, non-sens, decalages du cadre de lecture, variants d'epissage,
+indels, doublons (on garde le niveau de preuve le plus eleve).
+
+**VUS** : extraits dans un fichier separe, **jamais** utilises pour calculer une metrique
+(ils n'ont pas d'etiquette de verite). Ils servent a une analyse descriptive : ou se situe
+la distribution des scores des VUS par rapport aux pathogenes et aux benins.
+
+**Desequilibre des classes** : rapporte par gene, sans reequilibrage. L'AUROC y est
+insensible ; l'AUPRC ne l'est pas, d'ou l'obligation de la lire avec sa prevalence.
+
+---
+
+## 6. Le piege principal : la circularite
+
+Si un modele a vu ClinVar pendant son entrainement, le benchmark ne mesure plus rien.
+Trois niveaux a distinguer, dont le troisieme est le plus insidieux :
+
+1. **Circularite de type 1/2** (Grimm et al.) — le meme variant, ou la meme proteine, dans
+   l'entrainement et dans le test. **ESM-2 en est exempt par construction** : il est
+   entraine sur UniRef (sequences seules), sans aucune etiquette clinique. C'est la raison
+   du choix d'ESM-2 comme premier modele : c'est un predicteur *never-trained*, le seul cas
+   ou un benchmark ClinVar garde un sens direct.
+2. **Confusion par l'identite du gene** — etablie par le preprint d'aout 2026 : le gene
+   seul porte deja AUROC 0,921. **Controle ici** par le null d'identite de gene (base de
+   pathogenicite du gene, en validation croisee a 10 plis, seed 0) et par l'AUROC
+   intra-gene comme metrique primaire.
+3. **Circularite par les criteres ACMG** — c'est celle dont on parle le moins. Les
+   laboratoires qui deposent dans ClinVar appliquent les criteres ACMG/AMP, qui incluent
+   **PP3** (« evidence computationnelle appuyant un effet delétère ») et **BP4** (l'inverse).
+   Autrement dit, une partie des etiquettes de ClinVar a ete etablie *en s'appuyant sur des
+   predicteurs in silico*. Aucun filtre sur `review_status` ne l'elimine : un variant
+   3 etoiles peut parfaitement avoir ete classe avec PP3 dans son faisceau d'arguments.
+   Cela affecte **tout** benchmark ClinVar, y compris celui-ci. Il n'est pas corrigeable
+   avec les donnees publiques disponibles — `variant_summary.txt.gz` ne contient pas le
+   detail des criteres invoques. **Ce sera declare comme limite, pas contourne.** La seule
+   attenuation possible est que ESM-2 n'est pas lui-meme un des predicteurs couramment
+   invoques pour PP3 (ce sont plutot REVEL, CADD, PolyPhen-2, SIFT) ; la correlation reste
+   indirecte, via la conservation que tous captent.
+
+---
+
+## 7. Garde-fous
+
+- Aucun chiffre du rapport ne sera ecrit a la main : tout sort de `scripts/05_evaluate.py`
+  et de `results/*.json`, rejouables.
+- Aucune interpretation clinique d'un variant particulier. Ce depot evalue des **modeles**,
+  pas des patients, et ne constitue pas un avis medical.
+- Un resultat negatif (ESM-2 ne battant pas les bases naives) est publie tel quel.
