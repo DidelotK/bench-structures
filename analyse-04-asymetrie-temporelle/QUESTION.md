@@ -220,3 +220,42 @@ chiffres du rapport sortent de scripts rejouables presents dans ce dossier ; auc
 ecrit a la main, et un verificateur le controle avec son propre controle negatif. Aucune
 conclusion clinique, aucune interpretation d'un variant particulier. Rien n'est publie en
 ligne, aucun compte n'est cree.
+
+---
+
+## 9. Amendement du 2026-12-19 — echantillonnage apparie des temoins
+
+**Redige et commite avant le calcul qu'il regit**, et avant d'avoir vu la moindre
+statistique. La justification ci-dessous ne depend d'aucune donnee.
+
+La section 5 definit les temoins comme *tous* les residus appariables. A l'echelle de
+ClinVar entier sur onze instantanes, le vivier de temoins se compte en centaines de
+milliers de residus par transition, et un bootstrap groupe de 10 000 tirages sur un vivier
+de cette taille n'est pas calculable dans un temps raisonnable.
+
+**Regle retenue : au plus 20 temoins tires au sort par cas**, dans chaque strate
+(profondeur a T-1) x (transition T-1 -> T), sans remise, graine 0. Quand une strate compte
+moins de 20 temoins par cas, ils sont tous gardes.
+
+**Pourquoi 20.** Dans un dispositif apparie, passer de « tous les temoins » a *k* temoins
+par cas multiplie la variance de l'estimateur par environ (1 + 1/*k*). A *k* = 20, cela fait
+**1,05** : on paie 5 % de precision. C'est un prix connu d'avance, independant des donnees,
+et il achete un bootstrap calculable.
+
+Le tirage est fait **une seule fois**, avant tout calcul, et le meme echantillon sert au
+point et a l'intervalle — l'un ne doit pas decrire un dispositif que l'autre ne decrit pas.
+Le nombre de temoins disponibles **et** le nombre retenus sont rapportes par strate, pour
+que l'ampleur de l'echantillonnage soit verifiable.
+
+Aucun seuil de la section 6 n'est modifie.
+
+### Un biais du dispositif, declare ici
+
+Un temoin est defini comme « n'acquerant pas la classe cible **a T ni avant** ». Certains en
+acquierent une **apres** T : ils deviennent alors des cas a une date ulterieure, tout en
+comptant comme temoins pour la transition etudiee. S'il existe un effet, ces temoins-la en
+portent une part, ce qui **rapproche le rapport de 1**.
+
+**Le biais joue donc vers l'absence d'effet, et un H1 atteint serait conservateur.** La
+definition pre-enregistree n'est pas modifiee pour autant : la corriger apres coup
+reviendrait a choisir le dispositif en fonction de ce qu'il produit.

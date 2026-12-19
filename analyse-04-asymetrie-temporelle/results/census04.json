@@ -1,0 +1,650 @@
+{
+  "2016": {
+    "n_colonnes": 30,
+    "compte": {
+      "00_lignes_brutes": 354889,
+      "02_assemblage": 188607,
+      "03_type": 35308,
+      "04_pas_faux_sens": 46554,
+      "05_non_sens_ou_synonyme": 9283,
+      "06_gene_absent_de_swissprot": 6525,
+      "07_position_hors_sequence": 135,
+      "08_residu_sauvage_discordant": 4499,
+      "09_faux_sens_valide": 63978,
+      "10_variants_uniques": 63709,
+      "11_au_moins_1_etoile_et_taxonomie": 41725
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 13,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        681
+      ],
+      [
+        "not reported for simple variant",
+        247
+      ],
+      [
+        "risk factor",
+        245
+      ],
+      [
+        "drug response",
+        85
+      ],
+      [
+        "affects",
+        63
+      ],
+      [
+        "association",
+        28
+      ],
+      [
+        "protective",
+        20
+      ]
+    ]
+  },
+  "2017": {
+    "n_colonnes": 30,
+    "compte": {
+      "00_lignes_brutes": 668482,
+      "02_assemblage": 350818,
+      "03_type": 52150,
+      "04_pas_faux_sens": 129731,
+      "05_non_sens_ou_synonyme": 12948,
+      "06_gene_absent_de_swissprot": 1689,
+      "07_position_hors_sequence": 307,
+      "08_residu_sauvage_discordant": 10418,
+      "09_faux_sens_valide": 110421,
+      "10_variants_uniques": 109948,
+      "11_au_moins_1_etoile_et_taxonomie": 87176
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 73,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        678
+      ],
+      [
+        "risk factor",
+        251
+      ],
+      [
+        "drug response",
+        89
+      ],
+      [
+        "affects",
+        58
+      ],
+      [
+        "pathogenic, other",
+        47
+      ],
+      [
+        "pathogenic, risk factor",
+        39
+      ],
+      [
+        "conflicting interpretations of pathogenicity, risk factor",
+        35
+      ],
+      [
+        "association",
+        28
+      ],
+      [
+        "pathogenic, drug response",
+        26
+      ],
+      [
+        "benign/likely benign, risk factor",
+        18
+      ]
+    ]
+  },
+  "2018": {
+    "n_colonnes": 31,
+    "compte": {
+      "00_lignes_brutes": 938049,
+      "02_assemblage": 486982,
+      "03_type": 70454,
+      "04_pas_faux_sens": 173479,
+      "05_non_sens_ou_synonyme": 18536,
+      "06_gene_absent_de_swissprot": 2091,
+      "07_position_hors_sequence": 545,
+      "08_residu_sauvage_discordant": 16818,
+      "09_faux_sens_valide": 169144,
+      "10_variants_uniques": 168312,
+      "11_au_moins_1_etoile_et_taxonomie": 146095
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 55,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        629
+      ],
+      [
+        "risk factor",
+        241
+      ],
+      [
+        "drug response",
+        108
+      ],
+      [
+        "pathogenic, other",
+        79
+      ],
+      [
+        "affects",
+        58
+      ],
+      [
+        "conflicting interpretations of pathogenicity, risk factor",
+        38
+      ],
+      [
+        "association",
+        29
+      ],
+      [
+        "pathogenic, drug response",
+        28
+      ],
+      [
+        "protective",
+        22
+      ],
+      [
+        "pathogenic/likely pathogenic, risk factor",
+        17
+      ]
+    ]
+  },
+  "2019": {
+    "n_colonnes": 31,
+    "compte": {
+      "00_lignes_brutes": 1106676,
+      "02_assemblage": 583111,
+      "03_type": 80205,
+      "04_pas_faux_sens": 201484,
+      "05_non_sens_ou_synonyme": 21814,
+      "06_gene_absent_de_swissprot": 1511,
+      "07_position_hors_sequence": 798,
+      "08_residu_sauvage_discordant": 19964,
+      "09_faux_sens_valide": 197789,
+      "10_variants_uniques": 196725,
+      "11_au_moins_1_etoile_et_taxonomie": 172480
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 48,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        601
+      ],
+      [
+        "risk factor",
+        231
+      ],
+      [
+        "drug response",
+        159
+      ],
+      [
+        "association",
+        78
+      ],
+      [
+        "pathogenic, other",
+        77
+      ],
+      [
+        "affects",
+        64
+      ],
+      [
+        "pathogenic, drug response",
+        28
+      ],
+      [
+        "protective",
+        22
+      ],
+      [
+        "pathogenic, risk factor",
+        13
+      ],
+      [
+        "likely benign, other",
+        11
+      ]
+    ]
+  },
+  "2020": {
+    "n_colonnes": 34,
+    "compte": {
+      "00_lignes_brutes": 1653993,
+      "02_assemblage": 852984,
+      "03_type": 100656,
+      "04_pas_faux_sens": 334918,
+      "05_non_sens_ou_synonyme": 29410,
+      "06_gene_absent_de_swissprot": 2125,
+      "07_position_hors_sequence": 1141,
+      "08_residu_sauvage_discordant": 25258,
+      "09_faux_sens_valide": 307501,
+      "10_variants_uniques": 305384,
+      "11_au_moins_1_etoile_et_taxonomie": 278957
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 48,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        569
+      ],
+      [
+        "drug response",
+        383
+      ],
+      [
+        "risk factor",
+        212
+      ],
+      [
+        "association",
+        83
+      ],
+      [
+        "affects",
+        71
+      ],
+      [
+        "pathogenic, other",
+        71
+      ],
+      [
+        "pathogenic, drug response",
+        26
+      ],
+      [
+        "protective",
+        21
+      ],
+      [
+        "pathogenic, risk factor",
+        13
+      ],
+      [
+        "conflicting interpretations of pathogenicity, other",
+        11
+      ]
+    ]
+  },
+  "2021": {
+    "n_colonnes": 34,
+    "compte": {
+      "00_lignes_brutes": 2307604,
+      "02_assemblage": 1183144,
+      "03_type": 138502,
+      "04_pas_faux_sens": 523350,
+      "05_non_sens_ou_synonyme": 35015,
+      "06_gene_absent_de_swissprot": 2540,
+      "07_position_hors_sequence": 1611,
+      "08_residu_sauvage_discordant": 28535,
+      "09_faux_sens_valide": 394907,
+      "10_variants_uniques": 392150,
+      "11_au_moins_1_etoile_et_taxonomie": 362036
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 53,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        553
+      ],
+      [
+        "drug response",
+        405
+      ],
+      [
+        "risk factor",
+        222
+      ],
+      [
+        "association",
+        107
+      ],
+      [
+        "affects",
+        86
+      ],
+      [
+        "pathogenic, other",
+        68
+      ],
+      [
+        "pathogenic, drug response",
+        31
+      ],
+      [
+        "protective",
+        19
+      ],
+      [
+        "pathogenic, risk factor",
+        16
+      ],
+      [
+        "conflicting interpretations of pathogenicity, other",
+        15
+      ]
+    ]
+  },
+  "2022": {
+    "n_colonnes": 34,
+    "compte": {
+      "00_lignes_brutes": 3238153,
+      "02_assemblage": 1649311,
+      "03_type": 179984,
+      "04_pas_faux_sens": 718020,
+      "05_non_sens_ou_synonyme": 47110,
+      "06_gene_absent_de_swissprot": 2909,
+      "07_position_hors_sequence": 2278,
+      "08_residu_sauvage_discordant": 42728,
+      "09_faux_sens_valide": 595813,
+      "10_variants_uniques": 591162,
+      "11_au_moins_1_etoile_et_taxonomie": 562311
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 22,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        537
+      ],
+      [
+        "drug response",
+        380
+      ],
+      [
+        "risk factor",
+        210
+      ],
+      [
+        "association",
+        114
+      ],
+      [
+        "affects",
+        83
+      ],
+      [
+        "protective",
+        21
+      ],
+      [
+        "likely risk allele",
+        6
+      ],
+      [
+        "confers sensitivity",
+        4
+      ],
+      [
+        "pathogenic/pathogenic, low penetrance",
+        1
+      ],
+      [
+        "pathogenic/likely risk allele",
+        1
+      ]
+    ]
+  },
+  "2023": {
+    "n_colonnes": 34,
+    "compte": {
+      "00_lignes_brutes": 4780033,
+      "02_assemblage": 2423588,
+      "03_type": 215003,
+      "04_pas_faux_sens": 902410,
+      "05_non_sens_ou_synonyme": 56552,
+      "06_gene_absent_de_swissprot": 6059,
+      "07_position_hors_sequence": 4972,
+      "08_residu_sauvage_discordant": 77555,
+      "09_faux_sens_valide": 1093894,
+      "10_variants_uniques": 1087353,
+      "11_au_moins_1_etoile_et_taxonomie": 1060909
+    },
+    "a_colonne_oncogenicity": false,
+    "vocabulaire_clinical_significance": 26,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        530
+      ],
+      [
+        "drug response",
+        371
+      ],
+      [
+        "risk factor",
+        184
+      ],
+      [
+        "association",
+        113
+      ],
+      [
+        "affects",
+        83
+      ],
+      [
+        "likely risk allele",
+        53
+      ],
+      [
+        "protective",
+        19
+      ],
+      [
+        "likely pathogenic/likely risk allele",
+        16
+      ],
+      [
+        "pathogenic/likely risk allele",
+        4
+      ],
+      [
+        "confers sensitivity",
+        4
+      ]
+    ]
+  },
+  "2024": {
+    "n_colonnes": 40,
+    "compte": {
+      "00_lignes_brutes": 6162354,
+      "02_assemblage": 3112385,
+      "03_type": 264892,
+      "04_pas_faux_sens": 1170367,
+      "05_non_sens_ou_synonyme": 70107,
+      "06_gene_absent_de_swissprot": 6618,
+      "07_position_hors_sequence": 6770,
+      "08_residu_sauvage_discordant": 100226,
+      "09_faux_sens_valide": 1430989,
+      "10_variants_uniques": 1422134,
+      "11_au_moins_1_etoile_et_taxonomie": 1381836
+    },
+    "a_colonne_oncogenicity": true,
+    "vocabulaire_clinical_significance": 28,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        508
+      ],
+      [
+        "drug response",
+        366
+      ],
+      [
+        "risk factor",
+        150
+      ],
+      [
+        "association",
+        103
+      ],
+      [
+        "affects",
+        74
+      ],
+      [
+        "likely risk allele",
+        50
+      ],
+      [
+        "protective",
+        15
+      ],
+      [
+        "likely pathogenic/likely risk allele",
+        14
+      ],
+      [
+        "pathogenic/likely pathogenic/pathogenic, low penetrance",
+        6
+      ],
+      [
+        "pathogenic/likely risk allele",
+        5
+      ]
+    ]
+  },
+  "2025": {
+    "n_colonnes": 43,
+    "compte": {
+      "00_lignes_brutes": 8364862,
+      "02_assemblage": 4214561,
+      "03_type": 307450,
+      "04_pas_faux_sens": 1472503,
+      "05_non_sens_ou_synonyme": 87486,
+      "06_gene_absent_de_swissprot": 8379,
+      "07_position_hors_sequence": 10614,
+      "08_residu_sauvage_discordant": 147998,
+      "09_faux_sens_valide": 2115871,
+      "10_variants_uniques": 2102402,
+      "11_au_moins_1_etoile_et_taxonomie": 2008324
+    },
+    "a_colonne_oncogenicity": true,
+    "vocabulaire_clinical_significance": 32,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        478
+      ],
+      [
+        "drug response",
+        374
+      ],
+      [
+        "risk factor",
+        140
+      ],
+      [
+        "association",
+        101
+      ],
+      [
+        "affects",
+        65
+      ],
+      [
+        "likely risk allele",
+        48
+      ],
+      [
+        "protective",
+        14
+      ],
+      [
+        "likely pathogenic/likely risk allele",
+        12
+      ],
+      [
+        "pathogenic/likely risk allele",
+        6
+      ],
+      [
+        "pathogenic/likely pathogenic/pathogenic, low penetrance",
+        4
+      ]
+    ]
+  },
+  "2026": {
+    "n_colonnes": 43,
+    "compte": {
+      "00_lignes_brutes": 9356507,
+      "02_assemblage": 4711932,
+      "03_type": 351978,
+      "04_pas_faux_sens": 1616911,
+      "05_non_sens_ou_synonyme": 101329,
+      "06_gene_absent_de_swissprot": 11998,
+      "07_position_hors_sequence": 11958,
+      "08_residu_sauvage_discordant": 167092,
+      "09_faux_sens_valide": 2383309,
+      "10_variants_uniques": 2366924,
+      "11_au_moins_1_etoile_et_taxonomie": 2276878
+    },
+    "a_colonne_oncogenicity": true,
+    "vocabulaire_clinical_significance": 40,
+    "hors_taxonomie_plus_frequents": [
+      [
+        "other",
+        456
+      ],
+      [
+        "drug response",
+        375
+      ],
+      [
+        "risk factor",
+        134
+      ],
+      [
+        "association",
+        97
+      ],
+      [
+        "affects",
+        67
+      ],
+      [
+        "likely risk allele",
+        41
+      ],
+      [
+        "protective",
+        14
+      ],
+      [
+        "likely pathogenic/likely risk allele",
+        14
+      ],
+      [
+        "pathogenic/likely pathogenic/pathogenic, low penetrance",
+        5
+      ],
+      [
+        "pathogenic/likely risk allele",
+        4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "2016": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2016/variant_summary_2016-12.txt.gz",
+    "taille_octets": 11323882,
+    "md5": "1f48decdf7191c2548f7a9d7b782fcae",
+    "md5_publie_ncbi": null
+  },
+  "2017": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2017/variant_summary_2017-12.txt.gz",
+    "taille_octets": 22275994,
+    "md5": "4dc627d8a1bb741f162676df539d178a",
+    "md5_publie_ncbi": null
+  },
+  "2018": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2018/variant_summary_2018-12.txt.gz",
+    "taille_octets": 33943880,
+    "md5": "875e94606aa46f042739e9d12802d702",
+    "md5_publie_ncbi": null
+  },
+  "2019": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2019/variant_summary_2019-12.txt.gz",
+    "taille_octets": 40736206,
+    "md5": "02e731b6ca8114328fe141e69204a351",
+    "md5_publie_ncbi": null
+  },
+  "2020": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2020/variant_summary_2020-12.txt.gz",
+    "taille_octets": 66898694,
+    "md5": "b5514cf2cd04dbef59f94d99a6abb0ba",
+    "md5_publie_ncbi": null
+  },
+  "2021": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2021/variant_summary_2021-12.txt.gz",
+    "taille_octets": 95321946,
+    "md5": "3ee0fffdc759cc98de5b92478a4fba16",
+    "md5_publie_ncbi": null
+  },
+  "2022": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2022/variant_summary_2022-12.txt.gz",
+    "taille_octets": 145316022,
+    "md5": "a31399b9f6a9454d82a6297af7ce522e",
+    "md5_publie_ncbi": null
+  },
+  "2023": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2023/variant_summary_2023-12.txt.gz",
+    "taille_octets": 217978467,
+    "md5": "d3c5f786ef778115f559f53b10a7e5b5",
+    "md5_publie_ncbi": null
+  },
+  "2024": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2024/variant_summary_2024-12.txt.gz",
+    "taille_octets": 287254064,
+    "md5": "a6b2a4efaa501affb1b0360e11309577",
+    "md5_publie_ncbi": null
+  },
+  "2025": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/variant_summary_2025-12.txt.gz",
+    "taille_octets": 412142377,
+    "md5": "28b6e20193a582dcf804fecf98af1c7f",
+    "md5_publie_ncbi": null
+  },
+  "2026": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/variant_summary_2026-12.txt.gz",
+    "taille_octets": 458604222,
+    "md5": "0df8dab38e3446f6ca6c5a2457778bb4",
+    "md5_publie_ncbi": null
+  }
+}
