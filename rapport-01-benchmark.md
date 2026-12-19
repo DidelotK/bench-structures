@@ -32,9 +32,11 @@ portent l'information :
 2. **Le signal d'ESM-2 est presque entierement positionnel.** Une ablation qui ignore
    *quelle* substitution est en jeu et ne retient que « cette position est-elle
    contrainte ? » atteint deja 0,890. Le log-odds complet n'ajoute que
-   **+0,020 [0,011–0,029]**, soit **95 % du pouvoir discriminant au-dessus du hasard
-   qui est purement positionnel**. Le modele sait *ou* les mutations comptent, a peine
-   *lesquelles*.
+   **+0,020**, soit **95 % du pouvoir discriminant au-dessus du hasard qui est purement
+   positionnel**. Le modele sait *ou* les mutations comptent, a peine *lesquelles*.
+   *(L'intervalle publie ici, [0,011–0,029], etait trop etroit : groupe par gene comme le
+   pre-enregistrement l'annoncait, il devient [−0,003 ; 0,048] et **inclut
+   zero**. Voir 8bis. Le rapport 0,890 / 0,910, lui, ne bouge pas.)*
 3. **Passer de 650M a 3B n'apporte aucun gain** : la mediane intra-gene bouge de −0,014.
    Deja connu sur des essais DMS ; ce travail l'etend aux etiquettes cliniques en
    intra-gene.
@@ -321,6 +323,7 @@ quel variant est considere**.
 | log-odds complet | 0,910 | 0,909 |
 | entropie de position seule | 0,890 | 0,879 |
 | **apport specifique a la substitution** | **+0,020 [0,011–0,029]** | **+0,029 [0,020–0,039]** |
+| *le meme, IC groupe par gene (8bis)* | *[−0,003 ; 0,048]* | *[0,015 ; 0,058]* |
 
 Seuil pre-enregistre : 0,05. **H5 est rejetee aux deux tailles.**
 
