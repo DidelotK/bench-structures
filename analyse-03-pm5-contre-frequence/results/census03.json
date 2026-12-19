@@ -1,0 +1,32 @@
+{
+  "tier1_au_moins_1_etoile": {
+    "etoiles_minimum": 1,
+    "n_variants": 2277937,
+    "n_genes": 18224,
+    "n_positions": 1838135,
+    "n_positions_a_2_variants_ou_plus": 335416,
+    "n_variants_aux_positions_a_2_ou_plus": 775218,
+    "par_classe": {
+      "P": 57864,
+      "B": 128475,
+      "VUS_incertain": 1978822,
+      "VUS_conflit": 112775,
+      "VUS_absent": 1
+    }
+  },
+  "tier2_au_moins_2_etoiles": {
+    "etoiles_minimum": 2,
+    "n_variants": 348830,
+    "n_genes": 8254,
+    "n_positions": 299301,
+    "n_positions_a_2_variants_ou_plus": 40523,
+    "n_variants_aux_positions_a_2_ou_plus": 90052,
+    "par_classe": {
+      "P": 24615,
+      "B": 38005,
+      "VUS_incertain": 286207,
+      "VUS_conflit": 2,
+      "VUS_absent": 1
+    }
+  }
+}

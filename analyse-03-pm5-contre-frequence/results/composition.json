@@ -1,0 +1,136 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "tiers": {
+    "tier1_au_moins_1_etoile": {
+      "n_positions": 1838135,
+      "n_positions_avec_P_et_2_variants": 22146,
+      "n_autres": 36650,
+      "composition_autres": {
+        "P": 15720,
+        "B": 309,
+        "VUS_incertain": 14739,
+        "VUS_conflit": 5881,
+        "VUS_absent": 1
+      },
+      "parts_autres": {
+        "P": 0.42892223738062757,
+        "B": 0.008431105047748976,
+        "VUS_incertain": 0.40215552523874487,
+        "VUS_conflit": 0.16046384720327422,
+        "VUS_absent": 2.728512960436562e-05
+      },
+      "n_positions_sans_P_et_2_variants": 313270,
+      "composition_positions_sans_P": {
+        "P": 0,
+        "B": 40090,
+        "VUS_incertain": 615546,
+        "VUS_conflit": 60786,
+        "VUS_absent": 0
+      },
+      "parts_positions_sans_P": {
+        "P": 0.0,
+        "B": 0.05595863890276959,
+        "VUS_incertain": 0.8591947204301376,
+        "VUS_conflit": 0.08484664066709285,
+        "VUS_absent": 0.0
+      },
+      "pathogenes_seconds": {
+        "n": 26172,
+        "n_P_ou_LP_exacts": 19499,
+        "part_likely_pathogenic": 0.5982358069644598,
+        "soumetteurs_median": 2.0,
+        "soumetteurs_moyen": 3.6085893321106526,
+        "part_au_moins_2_etoiles": 0.5112715879565949
+      },
+      "pathogenes_seuls": {
+        "n": 31692,
+        "n_P_ou_LP_exacts": 25785,
+        "part_likely_pathogenic": 0.7393445801822766,
+        "soumetteurs_median": 1.0,
+        "soumetteurs_moyen": 2.7240628549791746,
+        "part_au_moins_2_etoiles": 0.3544743152846144
+      },
+      "H3_ratio_part_likely_pathogenic": 0.809143426488596,
+      "H3_ic95": [
+        0.797054909825579,
+        0.8212931675184127
+      ],
+      "H4_ratio_soumetteurs_median": 2.0,
+      "H4_ic95": [
+        2.0,
+        2.0
+      ],
+      "H5_ratio_part_2_etoiles": 1.4423374724515226,
+      "H5_ic95": [
+        1.4142846966398641,
+        1.471262804976749
+      ]
+    },
+    "tier2_au_moins_2_etoiles": {
+      "n_positions": 299301,
+      "n_positions_avec_P_et_2_variants": 5426,
+      "n_autres": 7574,
+      "composition_autres": {
+        "P": 5432,
+        "B": 54,
+        "VUS_incertain": 2086,
+        "VUS_conflit": 1,
+        "VUS_absent": 1
+      },
+      "parts_autres": {
+        "P": 0.7171903881700554,
+        "B": 0.007129654079746501,
+        "VUS_incertain": 0.2754158964879852,
+        "VUS_conflit": 0.0001320306311064167,
+        "VUS_absent": 0.0001320306311064167
+      },
+      "n_positions_sans_P_et_2_variants": 35097,
+      "composition_positions_sans_P": {
+        "P": 0,
+        "B": 4170,
+        "VUS_incertain": 72881,
+        "VUS_conflit": 1,
+        "VUS_absent": 0
+      },
+      "parts_positions_sans_P": {
+        "P": 0.0,
+        "B": 0.05411929605980377,
+        "VUS_incertain": 0.9458677256917406,
+        "VUS_conflit": 1.2978248455588434e-05,
+        "VUS_absent": 0.0
+      },
+      "pathogenes_seconds": {
+        "n": 9374,
+        "n_P_ou_LP_exacts": 4906,
+        "part_likely_pathogenic": 0.45006114961271915,
+        "soumetteurs_median": 4.0,
+        "soumetteurs_moyen": 6.266908470236825,
+        "part_au_moins_2_etoiles": 1.0
+      },
+      "pathogenes_seuls": {
+        "n": 15241,
+        "n_P_ou_LP_exacts": 7178,
+        "part_likely_pathogenic": 0.5724435775982167,
+        "soumetteurs_median": 4.0,
+        "soumetteurs_moyen": 5.46125582310872,
+        "part_au_moins_2_etoiles": 1.0
+      },
+      "H3_ratio_part_likely_pathogenic": 0.7862104969384518,
+      "H3_ic95": [
+        0.7546898045425936,
+        0.8195390695643782
+      ],
+      "H4_ratio_soumetteurs_median": 1.0,
+      "H4_ic95": [
+        1.0,
+        1.0
+      ],
+      "H5_ratio_part_2_etoiles": 1.0,
+      "H5_ic95": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}
