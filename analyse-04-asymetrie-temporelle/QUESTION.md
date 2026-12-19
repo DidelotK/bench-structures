@@ -372,3 +372,62 @@ le sien**. S'il existe un effet PM5, le temoin a moins d'occasions de le manifes
   meme nombre d'instantanes, le temoin n'ayant pas encore recu son declencheur pendant cette
   fenetre — **avant** d'affirmer quoi que ce soit. Ce rapport ne conclura pas a une asymetrie
   temporelle sans ce bras.
+
+---
+
+## 12. Amendement du 2026-12-19 — le bras a fenetre appariee, exige par la section 11
+
+**Redige et commite avant le calcul qu'il regit.** La section 11 l'exigeait : H6 est
+atteinte, donc le biais de fenetre est une explication concurrente vivante et ce rapport ne
+peut pas conclure a une asymetrie temporelle sans ce bras.
+
+### Le dispositif
+
+Le defaut du bras de la section 10 est que le cas dispose de plus d'instantanes **apres son
+declencheur** que le temoin apres le sien. On supprime la dissymetrie en bornant la fenetre
+des deux cotes et en exigeant que le temoin n'ait **pas encore** recu son declencheur
+pendant cette fenetre.
+
+> **Cas** : residu dont le premier pathogene arrive a T. Fenetre d'observation
+> **[T-1, T+1]**.
+> **Temoin** : residu dont le premier pathogene arrive a **T' >= T+2** — donc pas de
+> declencheur dans la fenetre — observe sur **la meme fenetre [T-1, T+1]**.
+>
+> Dans les deux groupes : on ecarte le propre declencheur du residu, on ne retient que les
+> variants presents a T-1 **et encore presents a T+1**, et l'evenement est « etre pathogene
+> a T+1 ».
+
+Les deux groupes sont alors observes sur **exactement deux pas d'instantane**, a profondeur
+et transition appariees, et ne different que par **une seule chose** : le declencheur du cas
+est tombe dans la fenetre, celui du temoin non. C'est la question de la section 10, enfin
+posee sans biais de duree.
+
+Fenetre figee a **un instantane apres T**. Un pas plus long reintroduirait de la
+dissymetrie, puisqu'il faudrait repousser d'autant la contrainte sur T'.
+
+### Hypotheses, seuils decides a l'aveugle
+
+| # | Mesure | Seuil |
+|---|---|---|
+| **H8** | rapport MH du reclassement sur fenetre appariee, cas contre temoin | **>= 1,50** |
+| **H9** | borne basse de l'IC 95 % de H8 | **> 1,00** |
+
+**H8 devient le resultat principal de l'analyse 04.** H1 et H6 restent rapportes comme les
+etapes qui y menent, avec ce que chacune ne controlait pas.
+
+### Lecture decidee a l'aveugle
+
+| Issue | Conclusion |
+|---|---|
+| H8 et H9 atteintes | a contrainte **et** a duree d'observation egales, la seule arrivee du declencheur change la suite : **asymetrie temporelle dirigee etablie**, ce que la contrainte seule n'explique pas |
+| H8 rejetee | l'asymetrie de H6 tenait a la duree d'observation, pas au declencheur. **Le resultat principal est negatif** |
+
+### Le controle de falsification reste souverain
+
+Le bras benin est recalcule sur la meme fenetre, en **post-hoc descriptif**. Il n'existe pas
+de « PM5 du benin ». **Si le benin egale ou depasse le pathogene, aucune valeur de H8
+n'autorise une lecture PM5** — l'asymetrie temporelle serait alors un phenomene general de
+propagation d'etiquettes dans un residu, et ce rapport le dira ainsi.
+
+C'est deja ce qu'indique le bras apparie sur la contrainte de la section 10, et cette note
+est ecrite en le sachant.
