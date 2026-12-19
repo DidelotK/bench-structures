@@ -7,6 +7,5 @@ __pycache__/
 models/
 .cache/
 hf_cache/
-# Sorties volumineuses
-results/*.png
-results/scores_*.csv
+# Les figures de results/ sont versionnees : le rapport les cite et elles font
+# 208 Ko au total. Les CSV de scores, eux, vivent dans data/ et sont regeneres.

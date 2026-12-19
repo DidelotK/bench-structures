@@ -82,6 +82,53 @@ PyTorch emet `Failed to initialize NumPy` s'il est importe avant l'installation 
 C'est inoffensif (il bascule sur ses propres conversions) mais cela masque des erreurs :
 installer `requirements.txt` avant de lancer quoi que ce soit.
 
+## Piege rencontre : le controle d'application de Windows bloque les .pyd neufs
+
+Au premier import d'une extension compilee fraichement installee, Python a echoue avec :
+
+```
+ImportError: DLL load failed while importing _tools:
+Une strategie de controle d'application a bloque ce fichier.
+```
+
+Rencontre successivement sur `scipy.sparse.csgraph._tools`,
+`sklearn.metrics._pairwise_distances_reduction._sorting` et `Bio.Align._aligncore`. C'est
+le controle d'application de Windows (Smart App Control / WDAC) qui evalue chaque `.pyd`
+nouvellement ecrit.
+
+**Le detail qui rend ce piege dangereux** : le blocage n'est pas systematique et peut
+disparaitre au second import du meme fichier. Un harnais qui en depend echoue donc de
+maniere **intermittente**, ce qui est bien pire qu'un echec franc — on croit avoir corrige
+quelque chose alors qu'on a seulement rejoue.
+
+**Choix retenu ici** : supprimer la dependance plutot que vivre avec. Les metriques
+(AUROC, AUPRC, rangs avec ex aequo, validation croisee) sont en **numpy pur**, et BLOSUM62
+est ecrite en clair dans `scripts/04_baselines.py`, verifiee par symetrie et contre des
+valeurs publiees. `scripts/metrics.py` tente malgre tout un recoupement avec scikit-learn
+et le saute proprement s'il est indisponible. Le harnais ne depend donc ni de scipy, ni de
+scikit-learn, ni de biopython pour produire un chiffre.
+
+Si vous preferez debloquer plutot que contourner, c'est un reglage machine
+(Securite Windows > Controle des applications), a la main de l'utilisateur.
+
+## Verification du chemin GPU des metriques
+
+Le bootstrap tourne sur GPU (10 000 reechantillonnages x 6 predicteurs x plusieurs genes).
+Un portage GPU silencieusement faux coutant plus cher qu'un calcul lent, `metrics.py`
+compare les deux chemins avant toute production de chiffres :
+
+```powershell
+.\.venv\Scripts\python.exe -I scripts\metrics.py
+```
+
+Cas couverts : AUROC calculables a la main, scores continus, **forts ex aequo** (le vrai
+risque : BLOSUM62 ne prend que ~20 valeurs distinctes, et une mauvaise gestion des rangs
+moyens fausserait l'AUROC), classes desequilibrees 95/5, petits effectifs, et
+reproductibilite du bootstrap a seed fixe. Tous les calculs de rangs sont en **float64**.
+Resultat obtenu : ecart GPU/CPU de **0,00e+00** sur tous les cas.
+
+`scripts/05_evaluate.py` relance ce test au demarrage et s'arrete s'il echoue.
+
 ## Versions figees
 
 Voir `requirements.txt` (versions exactes) et `results/environment.json`
