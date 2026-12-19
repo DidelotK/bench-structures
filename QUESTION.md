@@ -268,3 +268,31 @@ muet, et etablit deja que 42 predicteurs sur 49 font moins bien sur les oncogene
 revendication du rapport est resserree en consequence, et cette voie est listee en travail
 ulterieur plutot qu'ajoutee ici — elle aurait change le jeu d'evaluation apres les premieres
 AUROC, ce que ce pre-enregistrement interdit.
+
+---
+
+## 11. Amendement du 2026-12-19 (4) — analyse post-hoc declaree
+
+**Aucun seuil n'est modifie. Aucune hypothese pre-enregistree n'est ajoutee.**
+
+Une analyse **descriptive et post-hoc** a ete ajoutee apres avoir vu les resultats de H5,
+et elle est declaree comme telle plutot que presentee au meme rang que H1-H7 :
+`scripts/07_substitution_signal.py`.
+
+**Motif.** H5 compare le log-odds complet a l'entropie de la position masquee. Les deux
+sortent de la **meme distribution** : c'est une **ablation emboitee**, pas une ligne de
+base independante, puisqu'une position tres contrainte produit mecaniquement un log-odds
+important pour n'importe quelle substitution. Le « 95,2 % » de H5 doit donc se lire
+« une statistique derivee de la seule position recupere 95 % du pouvoir discriminant
+au-dessus du hasard », et non « 95 % du signal est positionnel ».
+
+**La mesure ajoutee.** Restriction aux positions portant **les deux classes**, et
+comparaison des seules paires pathogene/benin de **la meme position**. L'information
+positionnelle y est constante par construction, donc ce qui subsiste est du signal de
+substitution pur. Controle de coherence : l'entropie de position y vaut exactement 0,500.
+
+**Pourquoi cela ne contamine pas le pre-enregistrement.** Cette analyse ne redefinit ni le
+jeu d'evaluation, ni une metrique primaire, ni un seuil. Elle ne peut faire basculer aucun
+verdict H1-H7, qui restent calcules exactement comme prevu. Son resultat principal est
+d'ailleurs un **denominateur** (12 positions exploitables sur 1 425), pas une performance
+de modele : sur 21 paires, aucun predicteur n'est departageable, et le rapport le dit.

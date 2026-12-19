@@ -18,16 +18,24 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 
 ## Rejouer
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu128
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\run_all.ps1
+Environnement de reference : **WSL2 / Ubuntu 24.04** (voir [`SETUP.md`](SETUP.md) pour
+les raisons). Le depot reste cote Windows, les donnees et le venv vivent cote Linux.
+
+```bash
+mkdir -p ~/bench-structures && cd ~/bench-structures
+python3 -m venv .venv
+./.venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+./.venv/bin/python -m pip install -r /mnt/c/.../bench-structures/requirements.txt
+cd /mnt/c/.../bench-structures && ./run_all.sh
 ```
+
+Windows natif fonctionne aussi et donne des resultats **identiques** (`.\run_all.ps1`) ;
+voir SETUP.md section 5 pour la seule reserve.
 
 `data/` est dans `.gitignore` : aucune donnee n'est commitee, tout est retelecharge par
 `scripts/01_download.py` (ClinVar 460 Mo, sequences UniProt, poids ESM-2 depuis
 Hugging Face). Les MD5 sont enregistres dans `results/data_provenance.json`.
+Le repertoire de donnees se deplace par `BENCH_DATA_DIR` (voir `scripts/paths.py`).
 
 ## Principes
 
@@ -36,6 +44,8 @@ Hugging Face). Les MD5 sont enregistres dans `results/data_provenance.json`.
   se retrouve dans `results/*.json`.
 - Le chemin GPU des metriques est valide contre un chemin CPU en float64
   (`python -I scripts/metrics.py`) avant toute production de chiffres.
+- **Reproduction croisee** : le harnais a ete rejoue sous Windows et sous WSL2. Jeu de
+  donnees, metriques et verdicts sont identiques des deux cotes (ecart max 0,00e+00).
 - **Pas de conclusion clinique.** Ce depot evalue des modeles, pas des patients, et ne
   constitue en aucun cas un avis medical sur un variant particulier.
 

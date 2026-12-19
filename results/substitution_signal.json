@@ -1,0 +1,260 @@
+{
+  "esm2_t33_650M_UR50D": {
+    "n_positions_etiquetees": 1425,
+    "n_positions_deux_classes": 12,
+    "fraction_positions_deux_classes": 0.0084,
+    "n_variants_sur_ces_positions": 33,
+    "fraction_variants": 0.0165,
+    "par_gene": {
+      "APC": {
+        "n_positions": 51,
+        "n_positions_deux_classes": 0
+      },
+      "ATM": {
+        "n_positions": 94,
+        "n_positions_deux_classes": 0
+      },
+      "BRCA1": {
+        "n_positions": 246,
+        "n_positions_deux_classes": 3
+      },
+      "BRCA2": {
+        "n_positions": 273,
+        "n_positions_deux_classes": 0
+      },
+      "CDH1": {
+        "n_positions": 80,
+        "n_positions_deux_classes": 0
+      },
+      "KRAS": {
+        "n_positions": 21,
+        "n_positions_deux_classes": 0
+      },
+      "MLH1": {
+        "n_positions": 113,
+        "n_positions_deux_classes": 2
+      },
+      "MSH2": {
+        "n_positions": 129,
+        "n_positions_deux_classes": 0
+      },
+      "PIK3CA": {
+        "n_positions": 39,
+        "n_positions_deux_classes": 0
+      },
+      "PTEN": {
+        "n_positions": 102,
+        "n_positions_deux_classes": 0
+      },
+      "RB1": {
+        "n_positions": 48,
+        "n_positions_deux_classes": 0
+      },
+      "STK11": {
+        "n_positions": 17,
+        "n_positions_deux_classes": 0
+      },
+      "TP53": {
+        "n_positions": 150,
+        "n_positions_deux_classes": 6
+      },
+      "VHL": {
+        "n_positions": 62,
+        "n_positions_deux_classes": 1
+      }
+    },
+    "intra_position": {
+      "score_esm": {
+        "auroc": 1.0,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      },
+      "score_pos_entropy": {
+        "auroc": 0.5,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_boot": 2000
+      },
+      "score_blosum62": {
+        "auroc": 0.9523809523809523,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.8235294117647058,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      },
+      "score_grantham": {
+        "auroc": 0.8571428571428571,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.6470588235294118,
+        "ci_high": 0.9666935483870966,
+        "n_boot": 2000
+      },
+      "score_hydropathy": {
+        "auroc": 0.8571428571428571,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.6470588235294118,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      }
+    },
+    "poolee_sur_sous_ensemble": {
+      "score_esm": {
+        "auroc": 0.8571428571428571,
+        "n": 33
+      },
+      "score_pos_entropy": {
+        "auroc": 0.498015873015873,
+        "n": 33
+      },
+      "score_blosum62": {
+        "auroc": 0.9146825396825397,
+        "n": 33
+      },
+      "score_grantham": {
+        "auroc": 0.8571428571428571,
+        "n": 33
+      },
+      "score_hydropathy": {
+        "auroc": 0.8829365079365079,
+        "n": 33
+      }
+    }
+  },
+  "esm2_t36_3B_UR50D": {
+    "n_positions_etiquetees": 1425,
+    "n_positions_deux_classes": 12,
+    "fraction_positions_deux_classes": 0.0084,
+    "n_variants_sur_ces_positions": 33,
+    "fraction_variants": 0.0165,
+    "par_gene": {
+      "APC": {
+        "n_positions": 51,
+        "n_positions_deux_classes": 0
+      },
+      "ATM": {
+        "n_positions": 94,
+        "n_positions_deux_classes": 0
+      },
+      "BRCA1": {
+        "n_positions": 246,
+        "n_positions_deux_classes": 3
+      },
+      "BRCA2": {
+        "n_positions": 273,
+        "n_positions_deux_classes": 0
+      },
+      "CDH1": {
+        "n_positions": 80,
+        "n_positions_deux_classes": 0
+      },
+      "KRAS": {
+        "n_positions": 21,
+        "n_positions_deux_classes": 0
+      },
+      "MLH1": {
+        "n_positions": 113,
+        "n_positions_deux_classes": 2
+      },
+      "MSH2": {
+        "n_positions": 129,
+        "n_positions_deux_classes": 0
+      },
+      "PIK3CA": {
+        "n_positions": 39,
+        "n_positions_deux_classes": 0
+      },
+      "PTEN": {
+        "n_positions": 102,
+        "n_positions_deux_classes": 0
+      },
+      "RB1": {
+        "n_positions": 48,
+        "n_positions_deux_classes": 0
+      },
+      "STK11": {
+        "n_positions": 17,
+        "n_positions_deux_classes": 0
+      },
+      "TP53": {
+        "n_positions": 150,
+        "n_positions_deux_classes": 6
+      },
+      "VHL": {
+        "n_positions": 62,
+        "n_positions_deux_classes": 1
+      }
+    },
+    "intra_position": {
+      "score_esm": {
+        "auroc": 0.9047619047619048,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.7619047619047619,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      },
+      "score_pos_entropy": {
+        "auroc": 0.5,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_boot": 2000
+      },
+      "score_blosum62": {
+        "auroc": 0.9523809523809523,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.8235294117647058,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      },
+      "score_grantham": {
+        "auroc": 0.8571428571428571,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.6470588235294118,
+        "ci_high": 0.9666935483870966,
+        "n_boot": 2000
+      },
+      "score_hydropathy": {
+        "auroc": 0.8571428571428571,
+        "n_strates": 12,
+        "n_paires": 21,
+        "ci_low": 0.6470588235294118,
+        "ci_high": 1.0,
+        "n_boot": 2000
+      }
+    },
+    "poolee_sur_sous_ensemble": {
+      "score_esm": {
+        "auroc": 0.746031746031746,
+        "n": 33
+      },
+      "score_pos_entropy": {
+        "auroc": 0.498015873015873,
+        "n": 33
+      },
+      "score_blosum62": {
+        "auroc": 0.9146825396825397,
+        "n": 33
+      },
+      "score_grantham": {
+        "auroc": 0.8571428571428571,
+        "n": 33
+      },
+      "score_hydropathy": {
+        "auroc": 0.8829365079365079,
+        "n": 33
+      }
+    }
+  }
+}

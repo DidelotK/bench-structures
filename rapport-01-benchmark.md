@@ -33,7 +33,15 @@ portent l'information :
    **+0,020 [0,011–0,029]**, soit **95 % du pouvoir discriminant au-dessus du hasard
    qui est purement positionnel**. Le modele sait *ou* les mutations comptent, a peine
    *lesquelles*.
-3. **Passer de 650M a 3B n'ameliore rien** : la mediane intra-gene *baisse* de 0,014.
+3. **Passer de 650M a 3B n'apporte aucun gain** : la mediane intra-gene bouge de −0,014.
+   Deja connu sur des essais DMS ; ce travail l'etend aux etiquettes cliniques en
+   intra-gene.
+
+Un test post-hoc precise le point 2 en neutralisant la position : **sur 1 425 positions
+etiquetees, 12 seulement (0,8 %) portent a la fois un variant pathogene et un variant
+benin**. La question clinique « ce changement-ci est-il delétère ? » est donc a peine
+testable avec ClinVar, independamment de tout modele — et les 21 paires disponibles ne
+permettent de departager aucun predicteur.
 
 Resultat supplementaire, independant de tout modele : **8 genes du panel sur 14 ne sont
 pas evaluables**, faute de variants benins annotes — dont les deux oncogenes (84
@@ -309,22 +317,89 @@ quel variant est considere**.
 Seuil pre-enregistre : 0,05. **H5 est rejetee aux deux tailles.**
 
 L'apport est statistiquement distinguable de zero (p > 0 = 1,000 sur 10 000
-reechantillonnages) mais tres faible. Pour le quantifier correctement il faut raisonner
-**au-dessus du hasard** : une AUROC de 0,5 ne discrimine rien, donc le rapport brut
-0,890/0,910 surestimerait la part positionnelle. En normalisant,
-(0,890 − 0,5) / (0,910 − 0,5) = **95,2 %** pour le 650M et **92,8 %** pour le 3B
+reechantillonnages) mais tres faible. Pour le quantifier il faut raisonner **au-dessus du
+hasard** : une AUROC de 0,5 ne discrimine rien, donc le rapport brut 0,890/0,910
+surestimerait la part positionnelle. En normalisant,
+(0,890 − 0,5) / (0,910 − 0,5) = **95,2 %** pour le 650M, **92,8 %** pour le 3B
 (`part_positionnelle_au_dessus_du_hasard` dans `results/verdicts.json`).
 
-Autrement dit : **environ 95 % du pouvoir discriminant d'ESM-2 sur ce panel s'obtient sans
-jamais regarder quel acide amine remplace quel autre.** Le modele identifie tres bien les
-positions ou toute mutation est suspecte ; il ne hierarchise que marginalement les
-substitutions a l'interieur d'une position.
+**Comment lire ce 95,2 %, et comment ne pas le lire.** Entropie et log-odds sortent de la
+**meme distribution masquee** : ce n'est pas une ligne de base independante mais une
+**ablation emboitee**. Une position tres contrainte produit mecaniquement un log-odds
+important pour *n'importe quelle* substitution, si bien que les deux quantites sont
+couplees par construction. L'enonce defendable est donc : **une statistique derivee de la
+seule position recupere 95 % du pouvoir discriminant au-dessus du hasard** — et non
+« 95 % du signal est positionnel » au sens d'une decomposition propre. La difference n'est
+pas cosmetique, et la section suivante la tranche par une mesure qui ne souffre pas de ce
+couplage.
 
-Cela a deux consequences pratiques. D'abord, pour trier des positions, un calcul
-d'entropie suffit et coute la meme chose. Ensuite et surtout, cela **affaiblit l'argument**
+**Pourquoi cela compte au-dela de la metrique.** Un laboratoire de diagnostic ne demande
+jamais « cette position est-elle importante ? » — il demande « **ce changement-ci
+est-il delétère ?** ». C'est precisement la part du signal ou ESM-2 n'apporte presque rien
+sur ce panel. Un modele peut donc afficher une AUROC de 0,910 tout en etant peu informatif
+sur la question reellement posee.
+
+Deux autres consequences. D'abord, pour seulement **trier des positions**, un calcul
+d'entropie suffit et coute la meme passe avant. Ensuite, cela **affaiblit l'argument**
 selon lequel un modele de langage de proteines apporterait une comprehension fine de l'effet
 d'un variant : sur ce panel, ce qu'il apporte ressemble beaucoup a une mesure de
 conservation positionnelle apprise. Le lien avec la circularite est direct (section 6.3).
+
+### Le test qui tranche : isoler le signal de substitution
+
+**Analyse descriptive et post-hoc**, ajoutee apres avoir vu les resultats de H5. Elle ne
+teste aucune hypothese pre-enregistree et ne deplace aucun seuil (amendement, QUESTION.md
+section 11). `scripts/07_substitution_signal.py`.
+
+L'idee est simple. On se restreint aux **positions portant a la fois un variant pathogene
+et un variant benin** etiquetes, et on ne compare que des paires issues de **la meme
+position**. L'information positionnelle y est alors **constante par construction** : meme
+residu sauvage, meme contexte, meme entropie. Tout pouvoir discriminant qui subsiste est du
+**signal de substitution pur**. Controle de coherence du code : l'entropie de position y
+vaut exactement **0,500**, comme elle le doit.
+
+**Le resultat principal est le denominateur, pas l'AUROC.**
+
+| | |
+|---|---|
+| positions etiquetees sur le panel | **1 425** |
+| positions portant les **deux** classes | **12** (0,8 %) |
+| variants concernes | 33 sur 2 002 (1,6 %) |
+| paires pathogene/benin exploitables | **21** |
+
+**Sur 1 425 positions etiquetees, 12 seulement permettent de poser la question clinique.**
+Autrement dit, la question « ce changement-ci est-il delétère ? », par opposition a « cette
+position est-elle importante ? », est **a peine testable avec ClinVar** a >= 2 etoiles, et
+cela ne depend d'aucun modele. C'est une limite de l'archive, pas des predicteurs.
+
+**Ce qu'on ne peut pas conclure sur les modeles.** Sur ces 21 paires :
+
+| Predicteur | AUROC intra-position | IC 95 % (bootstrap sur les positions) |
+|---|---|---|
+| ESM-2 650M | 1,000 | [1,000 ; 1,000] |
+| ESM-2 3B | 0,905 | [0,762 ; 1,000] |
+| BLOSUM62 | 0,952 | [0,824 ; 1,000] |
+| Grantham | 0,857 | [0,647 ; 0,967] |
+| entropie de position | **0,500** | [0,500 ; 0,500] *(controle)* |
+
+Ces chiffres **ne permettent aucune comparaison entre predicteurs**. L'intervalle
+[1,000 ; 1,000] d'ESM-2 650M n'est pas une marque de precision : il signifie que le modele
+ordonne correctement les 21 paires dans chaque reechantillonnage, ce qu'un bootstrap sur
+12 positions ne peut pas distinguer du hasard. BLOSUM62, qui n'utilise ni position ni
+proteine, atteint 0,952 sur les memes paires. Et le 650M (1,000) contre le 3B (0,905) sur
+des paires identiques est du bruit pur. **A ce n, le benchmark ne tranche rien.**
+
+**Biais d'ascertainment, a declarer.** ClinVar concentre ses etiquettes sur quelques
+positions tres etudiees — les hotspots de TP53, par exemple. L'entropie seule peut donc
+bien fonctionner simplement parce que le jeu etiquete est concentre sur des positions
+notoirement contraintes, ou toute substitution est delétère. Le test ci-dessus y repond en
+partie, en neutralisant la position ; mais il n'y repond qu'a hauteur de 12 positions.
+
+**Ce qu'il faut en retenir.** Le 95,2 % de H5 dit qu'une statistique positionnelle suffit a
+reproduire presque tout le classement. Le test ci-dessus dit pourquoi on ne peut pas
+facilement aller plus loin : **les donnees cliniques publiques ne contiennent presque pas
+le contraste qu'il faudrait** pour mesurer le signal de substitution. Les deux se
+completent, et le second est le plus utile a qui voudrait concevoir un meilleur benchmark.
 
 ### L'echelle n'aide pas
 
@@ -338,8 +413,20 @@ Seuil pre-enregistre : +0,02. **H6 est rejetee** — et l'ecart est *negatif*. U
 VRAM (5,69 contre 1,62 Gio) ne fait pas mieux ici, il fait legerement moins bien en
 intra-gene.
 
-**Ce resultat est corrobore de maniere independante par ProteinGym**, sur un tout autre
-benchmark et une tout autre metrique. Sa table DMS classe la famille ESM-2 ainsi :
+**Ce n'est pas une decouverte, c'est une replication — dans un domaine nouveau.** Que
+650M egale ou depasse 3B et 15B en prediction d'effet de variant est **deja rapporte** :
+un preprint de 2025 sur le passage a l'echelle des modeles de langage proteiques
+(`10.1101/2025.04.25.650688`) le constate en Spearman, et des travaux de 2026 situent le
+pic de la famille entre 650M et 3B. La litterature decrit un **plateau avec legere baisse**,
+l'*inverse scaling* franc ne valant guere que pour 15B.
+
+La formulation prudente est donc : **aucun gain au-dela de 650M**, et non « le 3B fait
+moins bien ». Mon −0,014 intra-gene est coherent avec un plateau, pas avec une degradation.
+Ce que ce travail ajoute est etroit mais reel : ces resultats portent sur des **essais
+DMS**, alors qu'il s'agit ici d'**etiquettes cliniques evaluees en intra-gene**. C'est une
+**extension de domaine** d'un resultat connu.
+
+ProteinGym le montre d'ailleurs sur sa propre table DMS :
 
 | Modele | Spearman moyen (ProteinGym DMS) | Rang |
 |---|---|---|
@@ -348,10 +435,10 @@ benchmark et une tout autre metrique. Sa table DMS classe la famille ESM-2 ainsi
 | ESM2 (15B) | 0,401 | 19 |
 | ESM2 (150M) | 0,387 | 25 |
 
-La performance **decroit** de 650M a 15B. Deux evaluations sans rapport l'une avec l'autre
-— etiquettes cliniques ici, essais de mutagenese la — convergent donc sur le meme constat :
-**au-dela de 650M, agrandir ESM-2 ne sert pas la prediction d'effet de variant.** C'est une
-information pratique directe pour qui dispose d'un budget VRAM limite. **H7 est atteinte** : le verdict de H3 est identique aux deux tailles, donc la
+La performance **ne progresse pas** de 650M a 15B. Conclusion pratique, et c'est la seule
+que ces chiffres autorisent : **au-dela de 650M, agrandir ESM-2 ne sert pas la prediction
+d'effet de variant** — ni sur des essais DMS, ni sur des etiquettes cliniques en intra-gene.
+Pour un budget VRAM donne, le 650M (1,62 Gio) est le bon choix face au 3B (5,69 Gio). **H7 est atteinte** : le verdict de H3 est identique aux deux tailles, donc la
 conclusion « ESM-2 bat largement les bases naives » ne depend pas de la taille choisie.
 
 À noter tout de même, le 3B deplace la repartition du signal : son apport specifique a la
@@ -394,6 +481,26 @@ Ce null est implemente ici (`gene_null`, validation croisee a 10 plis, seed 0) :
   beaucoup moins d'information de gene que 13 195. Le confondant est donc **plus faible
   ici**, ce qui rend ce panel plus favorable a une mesure honnete.
 - **ESM-2 le depasse de +0,110 [0,088–0,131]** (H4 atteint, seuil 0,03).
+
+  Ce +0,110 appelle une comparaison tentante, qu'il faut poser **avec sa reserve**. Chez
+  eux, verbatim : « Every method lies between 0.036 and 0.044 above the null » — pour des
+  predicteurs **supervises**, entraines sur des etiquettes cliniques. Ici, un modele qui
+  n'a **jamais vu ClinVar** depasse le null de deux a trois fois plus.
+
+  **Ce qu'on ne peut pas en conclure.** Les deux marges ne sont pas comparables terme a
+  terme, et pas seulement parce que les panels different. La raison est mecanique : mon
+  null est **plus faible** (0,800 contre 0,921), parce que 14 genes portent bien moins
+  d'information de gene que 13 195. Une marge se mesure au-dessus d'un plancher, et mon
+  plancher est plus bas ; une partie de l'ecart de +0,110 n'est donc qu'un effet de
+  cadrage. Les plafonds different aussi.
+
+  **Ce qu'on peut en dire.** ESM-2 ne *peut pas* avoir appris la fraction pathogene par
+  gene, puisqu'aucune etiquette clinique n'est entree dans son entrainement : sa marge
+  au-dessus du null est acquise autrement que par ce raccourci. L'hypothese qu'une
+  supervision sur ClinVar **couterait** de l'information propre au variant, en apprenant
+  l'identite du gene a la place, est compatible avec ces chiffres mais **n'est pas testee
+  ici** : il faudrait evaluer supervises et non-supervises sur le *meme* panel, ce que ce
+  travail ne fait pas. C'est note comme piste, pas comme resultat.
 - Surtout, la **metrique primaire est l'AUROC intra-gene**, dans laquelle la base de
   pathogenicite du gene est constante par construction et ne peut donc rien apporter. Les
   chiffres de la section 4 sont immunises contre ce confondant.
@@ -512,6 +619,13 @@ Aucun seuil n'a ete deplace apres avoir vu un resultat.
   trancher si ESM-2 fait mieux qu'une conservation classique.
 - Pas de **calibration** evaluee (ECE, Brier). Seules des metriques de rang sont
   rapportees, ce qui ne dit rien de la fiabilite d'un score pris isolement.
+- L'ablation de H5 est **emboitee** (entropie et log-odds viennent de la meme
+  distribution), et le test qui la corrige ne dispose que de **12 positions**. La part
+  positionnelle est donc solidement etablie comme *suffisante pour reproduire le
+  classement*, mais la taille du signal de substitution **n'est pas mesurable ici**.
+- L'inference fp16 n'est pas reproductible au bit pres entre systemes d'exploitation
+  (ecart maximal 8,2e-02 sur les log-odds, 6,8e-06 sur l'AUROC poolee). Sans consequence
+  sur les verdicts, mais a savoir avant de comparer des chiffres a la sixieme decimale.
 - Un seul modele teste, en deux tailles. AlphaMissense, ESM-1v, EVE et les modeles de
   structure (Boltz, OpenFold) ne sont pas evalues — notamment parce que les predicteurs
   supervises poseraient le probleme de circularite de la section 6.1, qu'ESM-2 evite.
@@ -535,8 +649,14 @@ Par ordre d'interet decroissant, de mon point de vue :
    seule facon de sortir de la circularite ACMG, et donc la suite la plus utile.
 2. **Une vraie ligne de base de conservation** a partir d'un alignement d'orthologues, pour
    trancher la question que la section 5 laisse ouverte : ESM-2 fait-il mieux qu'une mesure
-   de conservation classique, ou reproduit-il surtout celle-ci ?
-3. **Recuperer les oncogenes par des negatifs gnomAD**, selon la recette de Lee 2026b
+   de conservation classique, ou reproduit-il surtout celle-ci ? C'est le comparateur
+   manquant le plus important, et le seul qui soit independant du modele teste.
+3. **Un jeu d'evaluation concu pour le signal de substitution.** Le test de la section 5
+   montre que ClinVar n'offre que 12 positions a deux classes sur 1 425. Les campagnes DMS,
+   qui mesurent *toutes* les substitutions a *chaque* position, fournissent ce contraste par
+   construction : c'est la source naturelle pour mesurer ce que ce rapport ne peut que
+   borner.
+4. **Recuperer les oncogenes par des negatifs gnomAD**, selon la recette de Lee 2026b
    (negatifs = benins ClinVar **ou** frequence allelique gnomAD >= 0,001 sans signal
    positif). Cela restaurerait la diversite de mecanisme perdue (section 2.1) et rendrait
    KRAS et PIK3CA evaluables. **Ecarte ici volontairement** : l'idee est arrivee apres le
@@ -545,9 +665,9 @@ Par ordre d'interet decroissant, de mon point de vue :
    aussi d'assumer un decalage d'ascertainment entre positifs somatiques et negatifs
    germinaux, que Lee reconnait lui-meme comme une limite. A faire proprement, en
    pre-enregistrant a nouveau.
-4. **Etendre le panel** aux genes a forte annotation hors cancer, pour tester si
+5. **Etendre le panel** aux genes a forte annotation hors cancer, pour tester si
    l'uniformite observee (H2 rejetee) tient au-dela de six genes a perte de fonction.
-5. **Stratifier par domaine proteique** plutot que par gene — par exemple le domaine de
+6. **Stratifier par domaine proteique** plutot que par gene — par exemple le domaine de
    liaison a l'ADN de TP53 contre ses regions desordonnees. C'est la stratification que les
    effectifs actuels ne permettent pas, et celle ou une heterogeneite serait la plus
    plausible.
@@ -565,7 +685,34 @@ Environnement, seeds et versions : `results/environment.json`, `requirements.txt
 Le chemin GPU des metriques est valide contre un chemin CPU en float64 avant toute
 production de chiffres (`python -I scripts/metrics.py`).
 
-**Materiel.** RTX 5090 (Blackwell sm_120), 211 TFLOPS fp16 mesures. Scoring de 9 651
+**Reproduction croisee Windows / WSL2.** Le harnais a ete rejoue sous WSL2 (Ubuntu 24.04,
+memes versions epinglees). Il faut distinguer deux regimes, et le second est une limite
+reelle qu'il serait malhonnete de taire.
+
+*Ce qui est identique octet pour octet* (apres normalisation des fins de ligne) : la
+construction du jeu de donnees — journal de filtrage des 9 364 263 lignes de ClinVar,
+composition par gene, et MD5 de `variants.csv` (`91ec5a96141c4e054043990f1b36b23a`) — ainsi
+que toutes les metriques calculees a partir de scores donnes, bootstrap GPU a 10 000
+reechantillonnages compris (ecart maximal **0,00e+00**). Sous Linux, le test de concordance
+recoupe en plus les metriques avec scikit-learn (0,00e+00 sur AUROC et AUPRC), controle
+impossible sous Windows.
+
+*Ce qui ne l'est pas* : **l'inference ESM-2 en fp16 n'est pas reproductible au bit pres
+d'un systeme a l'autre.** En rejouant le scoring du 650M sous Linux, 3,9 % seulement des
+log-odds sont strictement identiques, l'ecart median est de 3,9e-03 et l'ecart maximal de
+**8,2e-02**. C'est le comportement attendu : le choix des noyaux cuBLAS et l'ordre des
+reductions different, et le fp16 n'a pas la marge pour absorber cela.
+
+*Ce que cela change aux conclusions : rien de mesurable.* L'AUROC poolee passe de
+0,909685586676 a 0,909692435262, soit **6,8e-06** d'ecart ; l'ecart maximal sur une AUROC
+par gene est de 6,8e-04 et la mediane intra-gene bouge de 4,7e-05. La marge la plus serree
+entre un resultat et son seuil pre-enregistre est de **0,0202** (H2 a 3B), soit environ
+**2 000 fois** la variabilite inter-plateforme. Aucun verdict ne bascule. Les chiffres
+publies dans ce rapport sont ceux de l'execution Windows ; la troisieme decimale est
+stable, la sixieme ne l'est pas, et aucune conclusion ne repose sur la sixieme.
+
+**Materiel.** RTX 5090 (Blackwell sm_120), 211 TFLOPS fp16 mesures sous Windows,
+196 TFLOPS sous WSL2. Scoring de 9 651
 positions masquees : **196 s** pour le 650M (1,62 Gio de VRAM), **445 s** pour le 3B
 (5,69 Gio). Le benchmark entier tient tres largement dans 32 Go — c'est ClinVar qui
 limite ce travail, pas le GPU.
