@@ -197,3 +197,83 @@ comme l'a ete le nul C de l'analyse 02.
 - Rien publie en ligne, aucun compte cree.
 - Aucune conclusion clinique, aucune interpretation d'un variant particulier. Ce travail
   porte sur la structure d'une base de donnees.
+
+---
+
+## 8. Amendement du 2026-12-19 — pourquoi la phase 1 ne peut pas suffire
+
+Ecrit apres les mesures de H3 a H5, avant le calcul de H7. Les attendus sous permutation
+(H1, H2, H6) n'etaient pas connus a l'ecriture.
+
+### Ce qu'on observe, et pourquoi ca ne conclut pas
+
+Les trois signatures PM5 ne sont pas seulement rejetees, elles sont **inversees** : les
+pathogenes « seconds » a un residu reposent sur **plus** de preuve propre (H4 = 2,000),
+sont plus souvent a >= 2 etoiles (H5 = 1,442) et sont plus fermement classes *Pathogenic*
+plutot que *Likely pathogenic* (H3 = 0,809).
+
+Deux precisions s'imposent, et elles vont dans le sens de la prudence.
+
+**D'abord, H3, H4 et H5 ne sont pas trois resultats independants.** Plus de soumetteurs
+signifie plus de preuve, donc un classement plus ferme et un meilleur niveau de preuve.
+H3 et H5 decoulent largement de H4. Le rapport presentera **une** observation, pas trois.
+
+**Ensuite, cette inversion est exactement la direction du confondant declare en
+section 2** : les residus « chauds » attirent l'attention clinique. Le pre-enregistrement
+disait qu'observer les signatures aurait ete conservateur ; la reciproque n'est pas vraie,
+et **ne pas les observer ne refute pas PM5**. Le rapport ne le pretendra pas.
+
+### Le probleme est structurel, pas une question de raffinement
+
+Toute statistique conditionnee a « la position porte un pathogene » est confondue, parce
+que ce conditionnement est un proxy de « le residu est fonctionnellement critique », et que
+**les deux explications passent par cette meme variable** : PM5 par la regle, la contrainte
+par la biologie. Raffiner la statistique ne defait pas le conditionnement.
+
+Deux choses seulement echappent a ce piege, et aucune n'est dans la phase 1 :
+
+1. **Le temps.** PM5 exige que l'autre pathogene soit **deja connu** au moment du
+   classement ; la contrainte biologique est indifferente a l'ordre d'arrivee. C'est le
+   discriminant le plus propre, et il demande les archives datees de ClinVar.
+2. **La frequence allelique.** La contrainte fait une prediction quantitative sur la
+   frequence en population ; PM5 n'en fait aucune. C'est la phase 2.
+
+Le rapport de phase 1 defendra donc cette these : **aucune statistique conditionnee a la
+position ne separe les deux explications**, et la phase 2 n'est pas un complement mais
+le seul discriminant accessible sans donnees nouvelles d'archives.
+
+### H7 — la verification de cette these, plutot que son affirmation
+
+Une these pareille se teste au lieu de s'asserter. On apparie donc sur l'attention, en se
+restreignant aux variants de **preuve minimale** — exactement 1 soumetteur et exactement
+1 etoile — ou l'attention clinique est tenue a peu pres constante.
+
+Pour chaque variant `v` de ce sous-ensemble, `autre_P(v)` vaut vrai si **un autre** variant
+du meme residu est classe `P`.
+
+| # | Mesure | Seuil |
+|---|---|---|
+| **H7** | part des variants classes `P` (plutot que `VUS_incertain`) parmi les variants a preuve minimale, aux positions ou `autre_P` est vrai / la ou il est faux | **>= 1,50** |
+
+**Lecture decidee a l'aveugle, et elle est dissymetrique a dessein :**
+
+- **H7 atteinte** : l'association survit a l'appariement sur l'attention. Cela **n'etablit
+  pas** PM5 — le confondant « residu critique » demeure, intact — mais la piste reste
+  ouverte et le rapport le dira ainsi.
+- **H7 rejetee** : la voie par la preuve est epuisee, et la these ci-dessus est confirmee
+  par l'echec d'une tentative serieuse plutot que par decret.
+
+### Observation post-hoc declaree : le taux de conflits
+
+A >= 1 etoile, la part de `VUS_conflit` parmi les « autres » vaut 16,05 % aux positions
+portant un pathogene contre 8,48 % ailleurs. C'est une observation **non pre-enregistree**,
+rapportee comme descriptive et sans verdict.
+
+Son interet : une application **systematique** de PM5 devrait **reduire** le desaccord
+entre soumetteurs a ces positions, pas le doubler. Mais plus de soumetteurs offre aussi
+plus d'occasions de diverger, et ce confondant n'est pas controle. L'observation est donc
+suggestive et rien de plus.
+
+A noter : a >= 2 etoiles, `VUS_conflit` est structurellement **vide** — ClinVar attribue
+1 etoile au statut *conflicting classifications*. Toute lecture de la classe conflit au
+niveau >= 2 etoiles serait un artefact du filtre, et le rapport le signalera.
