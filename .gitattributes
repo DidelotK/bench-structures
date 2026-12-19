@@ -1,0 +1,8 @@
+# Les scripts shell doivent rester en LF, meme avec core.autocrlf=true cote Windows :
+# le depot est rejoue sous WSL2 et un CRLF casse le shebang.
+*.sh text eol=lf
+*.py text eol=lf
+*.md text
+*.json text
+*.npy binary
+*.png binary
