@@ -9,5 +9,11 @@
   "seed": 0,
   "n_boot": 10000,
   "n_boot_preenregistre": 2000,
-  "note_n_boot": "releve de 2000 a 10000 : meme estimateur, IC plus serres, aucun seuil de decision modifie"
+  "note_n_boot": "releve de 2000 a 10000 : meme estimateur, IC plus serres, aucun seuil de decision modifie",
+  "chemins": {
+    "root": "C:\\Users\\PC\\Workspace\\recherche-bio\\bench-structures",
+    "data": "C:\\Users\\PC\\Workspace\\recherche-bio\\bench-structures\\data",
+    "data_depuis_env": false,
+    "results": "C:\\Users\\PC\\Workspace\\recherche-bio\\bench-structures\\results"
+  }
 }

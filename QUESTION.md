@@ -222,3 +222,49 @@ serait du bruit deguise en couverture. Le seuil de la **metrique primaire reste 
 classe**. Les genes a >= 3 par classe sont rapportes dans un tableau **separe et
 explicitement signale comme non fiable**, jamais melanges a la metrique primaire ni a la
 mediane intra-gene.
+
+---
+
+## 10. Amendement du 2026-12-19 (3) — corrections de l'etat de l'art
+
+**Les seuils H1 a H7 ne sont pas modifies.** Cet amendement ne corrige que la section 2
+(« ce qui est deja publie »), dont deux affirmations se sont averees mal etayees apres
+verification directe des sources. La section 2 est **laissee telle quelle** ci-dessus, pour
+ne pas reecrire un pre-enregistrement apres coup ; les corrections sont ici, et la version
+corrigee de l'etat de l'art se trouve en section 1 bis du rapport.
+
+**Correction 1 — « ProteinGym : ESM-2 650M, AUROC clinique ~0,88 » est faux.** Verification
+faite sur le PDF NeurIPS 2023 (49 pages, texte extrait et inspecte). La table A17
+(« Clinical substitution benchmark — Ranking based on AUROC ») compte **29 modeles et ne
+contient aucun ESM-2** ; le modele de langage proteique le mieux classe y est **ESM-1b a
+0,892**. ESM-2 n'apparait que dans la table DMS, dont l'en-tete est
+« Ranking Model Type **Spearman** Std. error », avec ESM2 (650M) = 0,414. Le 0,414 cite en
+section 2 comme « Spearman DMS » etait donc correct ; c'est le « ~0,88 » attribue a
+ProteinGym qui ne correspond a rien. La valeur 0,884 appartient a arXiv 2405.06729, sur
+**son propre** jeu ClinVar, et n'est pas comparable terme a terme.
+
+Consequence sur H1 : **le seuil de 0,80 reste inchange**, il avait ete decide a l'aveugle et
+ne dependait pas de cette ancre. Seule tombe la clause « rapporter l'ecart aux ~0,88
+publies », faute de valeur de reference existante.
+
+**Correction 2 — le volet ESM-2 du preprint « Gene identity » (746180) : affirmation
+confirmee, mais elle avait ete ecrite sans etre etayee.** La section 2 affirmait que ce
+volet ne portait que sur 133 genes evaluables / 6 839 variants, sans gene du cancer. Apres
+relecture directe (caracteres 0 a 119 778, en trois passes), c'est **verbatim exact** :
+« The test is small: 133 evaluable genes against 1,860 in the main analysis, because ESM-2
+was scored only on the mitochondrial and control sets », et « far too small to reproduce
+the reversal ». Les cinq predicteurs de leur analyse a 1 055 genes sont AlphaMissense,
+VARITY, gMVP, PolyPhen-2 et SIFT — ESM-2 n'en fait pas partie.
+
+En revanche, l'affirmation « aucun gene du cancer n'y est analyse » est trop forte : ces
+noms n'apparaissent nulle part dans le texte lu, mais leur jeu de controle compte 955 genes
+apparies dont la liste n'a pas ete inspectee (table S4). Le recouvrement exact est **inconnu**,
+et le rapport le declare.
+
+**Correction 3 — le deficit d'etiquettes sur les oncogenes n'autorise pas a dire
+qu'aucun benchmark n'est possible.** Lee (bioRxiv `10.64898/2026.07.16.739080`) construit
+des negatifs a partir de la frequence populationnelle gnomAD (AF >= 0,001) la ou ClinVar est
+muet, et etablit deja que 42 predicteurs sur 49 font moins bien sur les oncogenes. La
+revendication du rapport est resserree en consequence, et cette voie est listee en travail
+ulterieur plutot qu'ajoutee ici — elle aurait change le jeu d'evaluation apres les premieres
+AUROC, ce que ce pre-enregistrement interdit.

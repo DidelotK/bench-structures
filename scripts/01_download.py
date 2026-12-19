@@ -12,11 +12,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from genes import ACCESSIONS  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
-UNIPROT = ROOT / "data" / "uniprot"
+from paths import RAW, ROOT, UNIPROT, describe  # noqa: E402
+
 RAW.mkdir(parents=True, exist_ok=True)
 UNIPROT.mkdir(parents=True, exist_ok=True)
+print(f"donnees -> {RAW.parent}")
 
 CLINVAR_URL = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz"
 UA = {"User-Agent": "bench-structures/0.1 (research benchmark script)"}
@@ -78,6 +78,7 @@ meta = {
                 for g, v in sequences.items()},
 }
 (UNIPROT / "sequences.json").write_text(json.dumps(sequences, indent=2))
+meta["chemins"] = describe()
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "data_provenance.json").write_text(json.dumps(meta, indent=2))
 

@@ -34,11 +34,9 @@ import pandas as pd
 import torch
 from transformers import AutoTokenizer, EsmForMaskedLM
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import PROCESSED, RESULTS, ROOT, UNIPROT  # noqa: E402
 
-PROCESSED = ROOT / "data" / "processed"
-RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
 
 MAX_RESIDUES = 1022  # fenetre d'entrainement d'ESM-2, hors tokens <cls>/<eos>
@@ -70,7 +68,7 @@ def main() -> None:
         sys.exit("CUDA indisponible : lancer d'abord scripts/00_check_gpu.py")
     device = "cuda"
 
-    seqs = json.loads((ROOT / "data" / "uniprot" / "sequences.json").read_text())
+    seqs = json.loads((UNIPROT / "sequences.json").read_text())
     labeled = pd.read_csv(PROCESSED / "variants.csv")
     vus = pd.read_csv(PROCESSED / "vus.csv")
     allv = pd.concat([labeled, vus], ignore_index=True)

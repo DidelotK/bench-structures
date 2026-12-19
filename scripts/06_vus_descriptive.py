@@ -16,8 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from genes import GENES  # noqa: E402
 
-PROCESSED = ROOT / "data" / "processed"
-RESULTS = ROOT / "results"
+from paths import PROCESSED, RESULTS  # noqa: E402
 
 out = {}
 for path in sorted(PROCESSED.glob("final_*_labeled.csv")):

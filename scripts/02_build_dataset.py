@@ -21,14 +21,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from genes import AA3_TO_1, GENES, PANEL, REVIEW_STARS, REVIEW_STATUS_OK  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw" / "variant_summary.txt.gz"
-OUT = ROOT / "data" / "processed"
-RESULTS = ROOT / "results"
+from paths import PROCESSED as OUT  # noqa: E402
+from paths import RAW as RAW_DIR  # noqa: E402
+from paths import RESULTS, UNIPROT  # noqa: E402
+
+RAW = RAW_DIR / "variant_summary.txt.gz"
 OUT.mkdir(parents=True, exist_ok=True)
 RESULTS.mkdir(exist_ok=True)
 
-SEQS = json.loads((ROOT / "data" / "uniprot" / "sequences.json").read_text())
+SEQS = json.loads((UNIPROT / "sequences.json").read_text())
 
 # p.Arg273His — on exige les trois lettres et on refuse Ter (non-sens) et '=' (synonyme).
 MISSENSE_RE = re.compile(r"\(p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})\)")

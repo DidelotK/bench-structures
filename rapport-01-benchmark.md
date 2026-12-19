@@ -15,9 +15,11 @@ ecrit a la main. `.\run_all.ps1` rejoue l'ensemble.
 ## Resume
 
 Sur 2 002 variants faux-sens de 14 genes du cancer, filtres a >= 2 etoiles dans ClinVar,
-**ESM-2 650M atteint une AUROC poolee de 0,910 [0,897–0,923]**, conforme aux ~0,88 publies
-a l'echelle de ClinVar entier. Il domine tres largement les lignes de base sans modele
-(+0,231 [0,207–0,256] sur BLOSUM62) et le null d'identite de gene (+0,110 [0,088–0,131]).
+**ESM-2 650M atteint une AUROC poolee de 0,910 [0,897–0,923]**. Il domine tres largement
+les lignes de base sans modele (+0,231 [0,207–0,256] sur BLOSUM62) et le null d'identite de
+gene (+0,110 [0,088–0,131]). Aucune valeur publiee n'est directement comparable : contrairement
+a ce qu'affirmait une version anterieure de ce rapport, **ProteinGym ne publie pas d'AUROC
+clinique pour ESM-2** (section 3).
 
 Mais **trois des cinq hypotheses pre-enregistrees sont rejetees**, et ce sont elles qui
 portent l'information :
@@ -67,6 +69,56 @@ avoir memorise les etiquettes qu'on lui demande de retrouver (voir section 6).
 
 ---
 
+## 1 bis. Etat de l'art, et ce que ce travail revendique
+
+Deux preprints de 2026 occupent ce terrain. Les deux ont ete relus directement pour ce
+rapport, et les citations ci-dessous sont verbatim.
+
+**(a) « Gene identity, not variant effect, dominates ClinVar benchmarks of missense
+pathogenicity predictors »**, bioRxiv `10.64898/2026.08.21.746180` (aout 2026). Etablit
+qu'un **null n'utilisant aucune information sur le variant** — seulement la fraction
+pathogene de son gene — atteint **AUROC 0,921 [0,915–0,927]** en validation croisee a
+10 plis, et que les predicteurs supervises ne le depassent que de 0,036 a 0,044. L'evaluation
+intra-gene renverse les classements. Implementation publiee sous le nom `genenull`.
+
+Leur analyse large (intra-gene sur 1 860 genes, intersection a 1 055 genes) porte sur
+AlphaMissense, VARITY, gMVP, PolyPhen-2 et SIFT. **ESM-2 n'en fait pas partie** :
+« The test is small: 133 evaluable genes against 1,860 in the main analysis, *because
+ESM-2 was scored only on the mitochondrial and control sets* » — 6 839 variants, 890 genes,
+133 evaluables — et les auteurs jugent ce test « far too small to reproduce the reversal ».
+
+**(b) « An openly licensed benchmark and per-gene calibration map for missense pathogenicity
+predictors on activating cancer drivers »** (Lee 2026b), bioRxiv
+`10.64898/2026.07.16.739080` (juillet 2026). Benchmark de 49 predicteurs sur 768 genes du
+Cancer Gene Census, avec des negatifs tires de gnomAD. Ses AUROC sont **poolees par outil** ;
+son analyse par gene porte sur des **seuils** de decision (Youden's J, 118 genes), pas sur
+des AUROC par gene. Il evalue **ESM1b**, pas ESM-2.
+
+### Revendication, formulee etroitement
+
+Ce travail n'etablit **ni** que le confondant d'identite de gene existe (c'est (a)), **ni**
+que les predicteurs peinent sur les oncogenes (c'est (b)). Il apporte trois choses
+qu'aucun des deux ne contient :
+
+1. l'**AUROC intra-gene d'ESM-2 zero-shot sur un panel cancer**, confrontee a un null
+   d'identite de gene re-implemente independamment ;
+2. une **ablation separant la contrainte de position de l'effet de substitution**
+   (section 5) — absente des deux papiers ;
+3. un **axe d'echelle 650M / 3B** — egalement absent des deux.
+
+### Reserve de verification, declaree
+
+Les noms TP53, BRCA1, BRCA2, ATM, MLH1 et MSH2 n'apparaissent nulle part dans le texte de
+(a) qui a ete lu (caracteres 0 a 119 778, en trois passes), et son jeu ESM-2 y est decrit
+comme mitochondrial plus un controle apparie de 955 genes. Cela ne permet pas d'**exclure**
+que certains de mes genes figurent dans ce controle : il faudrait inspecter leur table S4,
+ce qui n'a pas ete fait. **Le recouvrement exact est donc inconnu**, et c'est ecrit ici
+plutot que passe sous silence.
+
+Signalons enfin que (a) et (b) sont des preprints non relus par les pairs, (b) a auteur
+unique et avec de legeres incoherences internes (AlphaMissense rapporte a 0,868 puis 0,870).
+Ils sont cites comme travaux a situer, pas comme autorites.
+
 ## 2. Le jeu d'evaluation
 
 Construit par `scripts/02_build_dataset.py`, journal complet dans
@@ -112,10 +164,28 @@ suspicion clinique forte, ou en contexte tumoral, n'en accumulent presque pas. U
 laboratoire ne depose pas « benin » sur un variant qu'il n'a jamais eu l'occasion de voir
 chez des sujets non atteints.
 
-**Consequence.** Les predicteurs de pathogenicite sont employes en diagnostic sur KRAS et
-PIK3CA, mais aucun benchmark fonde sur ClinVar ne peut y mesurer quoi que ce soit. Ce n'est
-pas un defaut du filtrage : c'est un defaut de l'archive, et il est invisible tant qu'on
-agrege tous les genes ensemble.
+**Consequence, et ce qu'elle n'est pas.** Les predicteurs sont employes en diagnostic sur
+KRAS et PIK3CA, mais **avec des etiquettes ClinVar seules** on ne peut rien y mesurer. Ce
+n'est pas un defaut du filtrage : c'est un defaut de l'archive, invisible tant qu'on agrege
+tous les genes ensemble.
+
+Il ne faut pas en conclure qu'aucun benchmark n'est possible sur ces genes — une version
+anterieure de ce rapport le disait, a tort. **Lee (2026b)** contourne l'obstacle en changeant
+de source d'etiquettes : positifs issus des residus hotspots, de CIViC ou d'une recurrence
+COSMIC >= 10 echantillons, et surtout **negatifs issus de la frequence populationnelle**
+(« Negatives were ClinVar benign/likely-benign or gnomAD common variants (AF >= 0.001)
+lacking any positive signal »). gnomAD fournit les negatifs la ou ClinVar est muet.
+
+Lee etablit en outre, sur 768 genes du Cancer Gene Census et 49 predicteurs, que **42
+d'entre eux (86 %) obtiennent une AUROC plus faible sur les variants d'oncogenes que de
+suppresseurs** (ecart moyen 0,030, test du signe p = 3,6x10-7). **La difficulte des
+predicteurs sur les oncogenes n'est donc pas un resultat de ce travail**, et il ne la
+revendique pas.
+
+Ce que ce rapport ajoute ici est plus etroit : la mesure de l'**ampleur du deficit
+d'etiquettes ClinVar a >= 2 etoiles** sur un panel restreint (3 benins pour 84 pathogenes),
+et la demonstration chiffree qu'abaisser le seuil d'evaluabilite pour compenser produit du
+bruit (ci-dessous).
 
 **Pourquoi ne pas abaisser le seuil a 3 par classe ?** Parce que le resultat devient du
 bruit. En relachant le seuil on recupere 12 genes sur 14, et l'etendue des AUROC passe de
@@ -151,18 +221,40 @@ Les AUPRC sont toujours donnees avec leur ligne de base (la prevalence), sans qu
 ne veulent rien dire : 0,733 pour BLOSUM62 peut sembler bon, mais le hasard donne deja
 0,615 sur un jeu a 61,5 % de pathogenes.
 
-### Comparaison aux valeurs publiees
+### Comparaison aux valeurs publiees — et une citation corrigee
 
-| Source | Jeu | ESM-2 650M |
+**ProteinGym ne publie aucune AUROC clinique pour ESM-2.** Une version anterieure de ce
+rapport citait « ProteinGym, volet clinique, ESM-2 650M ~0,88 ». C'est faux, et la
+verification merite d'etre detaillee parce que l'erreur est instructive.
+
+La table A17 de ProteinGym (« Clinical substitution benchmark — Ranking based on AUROC
+between model prediction and ClinVar benign/pathogenic annotation ») contient **29 modeles,
+et aucun ESM-2**. Le modele de langage proteique le mieux place y est **ESM-1b, AUROC
+0,892** (rang 16), derriere ClinPred 0,981 et REVEL 0,928.
+
+ESM-2 n'apparait que dans la table des **DMS**, dont l'en-tete est
+« Ranking Model Type **Spearman** Std. error » : ESM2 (650M) = **0,414**, et non une AUROC.
+C'est exactement le nombre qui circulait comme « AUROC clinique » : une correlation de
+Spearman sur un benchmark experimental, reetiquetee en chemin.
+
+| Source | Metrique et jeu | ESM-2 650M |
 |---|---|---|
-| Littérature (fine-tuning ESM, 2024) | ClinVar entier, 114 221 variants / 11 298 proteines | AUROC 0,884 |
-| ProteinGym (volet clinique) | ~62–78 k variants, ~2 200 proteines | ~0,88 |
-| **Ce travail** | **2 002 variants, 14 genes du cancer, >= 2 etoiles** | **0,910 [0,897–0,923]** |
+| ProteinGym, table A17 (clinique) | AUROC vs ClinVar, 29 modeles | **ESM-2 absent** (ESM-1b : 0,892) |
+| ProteinGym, table DMS | **Spearman** moyen sur ~250 essais | 0,414 — *pas une AUROC* |
+| arXiv 2405.06729 (fine-tuning ESM, 2024) | auROC sur **son propre** jeu ClinVar, 114 221 variants / 11 298 proteines | 0,884 |
+| **Ce travail** | AUROC, 2 002 variants, 14 genes du cancer, >= 2 etoiles | **0,910 [0,897–0,923]** |
 
-L'ecart (+0,03) va dans le sens attendu et ne constitue pas un desaccord : ce panel ne
-retient que des genes a forte penetrance et bien annotes, avec un filtre de preuve plus
-strict que la plupart des benchmarks publies. Le protocole de scoring reproduit donc bien
-l'ordre de grandeur de la litterature. **H1 est atteint** (seuil 0,80).
+Le seul point de comparaison reel est donc arXiv 2405.06729, et il n'est **pas comparable
+terme a terme** : jeu ClinVar distinct, filtres d'inclusion differents, niveaux de preuve
+et equilibre de classes differents. Un benchmark ne se compare qu'a un benchmark defini sur
+le meme perimetre. L'ecart de +0,026 entre 0,884 et 0,910 est donc **ininterpretable** en
+l'etat, et ce rapport n'en tire rien.
+
+**H1 est atteint** (0,910 contre un seuil de 0,80). Ce seuil avait ete fixe a l'aveugle et
+tient par lui-meme : il ne dependait pas de l'ancrage externe, et la correction de citation
+ci-dessus ne le deplace pas. En revanche, la clause de H1 qui prevoyait « de rapporter
+l'ecart aux ~0,88 publies » n'a plus d'objet, puisque cette valeur de reference n'existe pas
+pour ESM-2.
 
 ---
 
@@ -244,7 +336,22 @@ conservation positionnelle apprise. Le lien avec la circularite est direct (sect
 Seuil pre-enregistre : +0,02. **H6 est rejetee** — et l'ecart est *negatif*. Un modele
 4,6 fois plus gros, 2,3 fois plus lent (445 s contre 196 s) et 3,5 fois plus gourmand en
 VRAM (5,69 contre 1,62 Gio) ne fait pas mieux ici, il fait legerement moins bien en
-intra-gene. **H7 est atteinte** : le verdict de H3 est identique aux deux tailles, donc la
+intra-gene.
+
+**Ce resultat est corrobore de maniere independante par ProteinGym**, sur un tout autre
+benchmark et une tout autre metrique. Sa table DMS classe la famille ESM-2 ainsi :
+
+| Modele | Spearman moyen (ProteinGym DMS) | Rang |
+|---|---|---|
+| ESM2 (650M) | **0,414** | 15 |
+| ESM2 (3B) | 0,406 | 18 |
+| ESM2 (15B) | 0,401 | 19 |
+| ESM2 (150M) | 0,387 | 25 |
+
+La performance **decroit** de 650M a 15B. Deux evaluations sans rapport l'une avec l'autre
+— etiquettes cliniques ici, essais de mutagenese la — convergent donc sur le meme constat :
+**au-dela de 650M, agrandir ESM-2 ne sert pas la prediction d'effet de variant.** C'est une
+information pratique directe pour qui dispose d'un budget VRAM limite. **H7 est atteinte** : le verdict de H3 est identique aux deux tailles, donc la
 conclusion « ESM-2 bat largement les bases naives » ne depend pas de la taille choisie.
 
 À noter tout de même, le 3B deplace la repartition du signal : son apport specifique a la
@@ -429,9 +536,18 @@ Par ordre d'interet decroissant, de mon point de vue :
 2. **Une vraie ligne de base de conservation** a partir d'un alignement d'orthologues, pour
    trancher la question que la section 5 laisse ouverte : ESM-2 fait-il mieux qu'une mesure
    de conservation classique, ou reproduit-il surtout celle-ci ?
-3. **Etendre le panel** aux genes a forte annotation hors cancer, pour tester si
+3. **Recuperer les oncogenes par des negatifs gnomAD**, selon la recette de Lee 2026b
+   (negatifs = benins ClinVar **ou** frequence allelique gnomAD >= 0,001 sans signal
+   positif). Cela restaurerait la diversite de mecanisme perdue (section 2.1) et rendrait
+   KRAS et PIK3CA evaluables. **Ecarte ici volontairement** : l'idee est arrivee apres le
+   calcul des premieres AUROC, et changer le jeu d'evaluation a ce stade aurait ete de la
+   flexibilite post-hoc, precisement ce que le pre-enregistrement interdit. Cela demande
+   aussi d'assumer un decalage d'ascertainment entre positifs somatiques et negatifs
+   germinaux, que Lee reconnait lui-meme comme une limite. A faire proprement, en
+   pre-enregistrant a nouveau.
+4. **Etendre le panel** aux genes a forte annotation hors cancer, pour tester si
    l'uniformite observee (H2 rejetee) tient au-dela de six genes a perte de fonction.
-4. **Stratifier par domaine proteique** plutot que par gene — par exemple le domaine de
+5. **Stratifier par domaine proteique** plutot que par gene — par exemple le domaine de
    liaison a l'ADN de TP53 contre ses regions desordonnees. C'est la stratification que les
    effectifs actuels ne permettent pas, et celle ou une heterogeneite serait la plus
    plausible.

@@ -3,11 +3,11 @@
   "checks": {
     "python": {
       "pass": true,
-      "value": "3.12.10"
+      "value": "3.12.3"
     },
     "platform": {
       "pass": true,
-      "value": "Windows 11"
+      "value": "Linux 6.18.58.1-microsoft-standard-WSL2"
     },
     "torch_version": {
       "pass": true,
@@ -54,7 +54,7 @@
     },
     "kernel_matmul_fp32": {
       "pass": true,
-      "value": "GEMM fp32 512x512 correct (erreur max 4.29e-05)"
+      "value": "GEMM fp32 512x512 correct (erreur max 4.10e-05)"
     },
     "kernel_matmul_fp16": {
       "pass": true,
@@ -70,7 +70,7 @@
     },
     "gpu_throughput": {
       "pass": true,
-      "value": "211.4 TFLOPS fp16 (GEMM 4096)"
+      "value": "196.2 TFLOPS fp16 (GEMM 4096)"
     },
     "vram_allocation": {
       "pass": true,

@@ -19,8 +19,8 @@ from genes import GENES, PANEL  # noqa: E402
 from metrics import (auprc_cpu, auroc_cpu, bootstrap_auroc,  # noqa: E402
                      paired_delta, test_concordance)
 
-PROCESSED = ROOT / "data" / "processed"
-RESULTS = ROOT / "results"
+from paths import PROCESSED, RESULTS, describe  # noqa: E402
+
 RESULTS.mkdir(exist_ok=True)
 
 SEED = 0
@@ -378,6 +378,7 @@ def main() -> None:
         "n_boot_preenregistre": 2000,
         "note_n_boot": "releve de 2000 a 10000 : meme estimateur, IC plus serres, "
                        "aucun seuil de decision modifie",
+        "chemins": describe(),
     }
     (RESULTS / "environment.json").write_text(json.dumps(env, indent=2, ensure_ascii=False))
 

@@ -31,9 +31,8 @@ import pandas as pd
 # une matrice publiee et figee, on l'ecrit donc en clair, avec des assertions contre
 # des valeurs connues. La validation croisee du null tient en dix lignes de numpy.
 
-ROOT = Path(__file__).resolve().parent.parent
-PROCESSED = ROOT / "data" / "processed"
-RESULTS = ROOT / "results"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import PROCESSED, RESULTS  # noqa: E402
 
 SEED = 0
 AA20 = "ACDEFGHIKLMNPQRSTVWY"
