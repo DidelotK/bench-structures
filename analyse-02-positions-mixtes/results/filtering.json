@@ -1,0 +1,17 @@
+{
+  "00_lignes_brutes": 9364263,
+  "02_assemblage": 4715923,
+  "03_type": 352499,
+  "04_pas_faux_sens": 1618668,
+  "05_non_sens_ou_synonyme": 101459,
+  "06_faux_sens": 2575714,
+  "07_preuve_exclue": 222550,
+  "08_classification_ambigue": 2,
+  "09_autre_classification": 2149409,
+  "10_gene_absent_de_swissprot": 1414,
+  "11_position_hors_sequence": 844,
+  "12_residu_sauvage_discordant": 12931,
+  "13_retenu_avant_dedup": 188564,
+  "14_doublons_fusionnes": 1515,
+  "15_variants_uniques": 187049
+}

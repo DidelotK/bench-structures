@@ -1,0 +1,35 @@
+{
+  "tier1_au_moins_1_etoile": {
+    "etoiles_minimum": 1,
+    "n_genes": 14762,
+    "n_variants": 187049,
+    "n_pathogene": 58188,
+    "n_benin": 128861,
+    "n_positions_etiquetees": 167622,
+    "n_positions_mixtes": 302,
+    "fraction_positions_mixtes": 0.001802,
+    "n_genes_avec_au_moins_une_position_mixte": 202
+  },
+  "tier2_au_moins_2_etoiles": {
+    "etoiles_minimum": 2,
+    "n_genes": 7068,
+    "n_variants": 62666,
+    "n_pathogene": 24655,
+    "n_benin": 38011,
+    "n_positions_etiquetees": 56623,
+    "n_positions_mixtes": 52,
+    "fraction_positions_mixtes": 0.000918,
+    "n_genes_avec_au_moins_une_position_mixte": 41
+  },
+  "tier3_au_moins_3_etoiles": {
+    "etoiles_minimum": 3,
+    "n_genes": 127,
+    "n_variants": 4703,
+    "n_pathogene": 3319,
+    "n_benin": 1384,
+    "n_positions_etiquetees": 3782,
+    "n_positions_mixtes": 15,
+    "fraction_positions_mixtes": 0.003966,
+    "n_genes_avec_au_moins_une_position_mixte": 8
+  }
+}

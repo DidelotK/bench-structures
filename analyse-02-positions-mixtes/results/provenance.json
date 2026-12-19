@@ -1,0 +1,30 @@
+{
+  "clinvar": {
+    "path": "C:\\Users\\PC\\Workspace\\recherche-bio\\bench-structures\\data\\raw\\variant_summary.txt.gz",
+    "md5": "2695614285848a7e59f03cce90280fc3",
+    "identique_analyse_01": true
+  },
+  "proteome": {
+    "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id:9606+AND+reviewed:true&format=fasta&compressed=true",
+    "fichier": "human_reviewed.fasta.gz",
+    "taille_octets": 7507552,
+    "md5": "d7a131ad4ed621685dfa887c12740f99",
+    "n_entrees_fasta": 20429,
+    "n_entrees_sans_symbole_de_gene": 125,
+    "n_symboles_de_genes": 20211,
+    "n_symboles_avec_plusieurs_accessions": 58,
+    "regle_si_plusieurs": "on retient la sequence la plus longue",
+    "exemples_multi": {
+      "AKAP7": 2,
+      "BBC3": 2,
+      "CALCA": 2,
+      "CASC2": 2,
+      "CDKN2A": 2,
+      "CTAGE1": 2,
+      "CUX1": 2,
+      "DDIT3": 2,
+      "EPM2A": 2,
+      "ERCC6": 2
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "seed": 0,
+  "n_tirages": 10000,
+  "tier_primaire": "tier2_au_moins_2_etoiles",
+  "tiers": {
+    "tier1_au_moins_1_etoile": {
+      "n_genes": 14762,
+      "n_variants": 187049,
+      "observe_positions_etiquetees": 167622,
+      "observe_positions_mixtes": 302,
+      "observe_fraction": 0.0018016728114447983,
+      "nul_A": {
+        "attendu_mixtes_forme_close": 1548.6296497707249,
+        "attendu_mixtes_simulation": 1548.5992,
+        "ecart_relatif_formule_vs_simulation": 1.9662396835344105e-05,
+        "attendu_positions_etiquetees": 178565.13336287107,
+        "attendu_fraction": 0.008672631776460401,
+        "ratio_observe_sur_attendu": 0.19501111840698077,
+        "intervalle_95_simulation": [
+          1478.0,
+          1618.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "nul_B": {
+        "n_genes_pouvant_produire_une_mixte": 1587,
+        "n_positions_a_2_variants_ou_plus": 12996,
+        "attendu_mixtes": 3566.2277,
+        "ecart_type": 39.64097366853316,
+        "ratio_observe_sur_attendu": 0.08468331957603269,
+        "intervalle_95_simulation": [
+          3488.0,
+          3644.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "H4_spearman_profondeur_vs_fraction": {
+        "tous_genes": 0.18087524326037324,
+        "n_tous_genes": 14762,
+        "genes_avec_les_deux_classes": 0.2851987412028355,
+        "n_genes_avec_les_deux_classes": 3197
+      },
+      "secondes": 245.0
+    },
+    "tier2_au_moins_2_etoiles": {
+      "n_genes": 7068,
+      "n_variants": 62666,
+      "observe_positions_etiquetees": 56623,
+      "observe_positions_mixtes": 52,
+      "observe_fraction": 0.0009183547321759709,
+      "nul_A": {
+        "attendu_mixtes_forme_close": 311.2262416251462,
+        "attendu_mixtes_simulation": 311.0436,
+        "ecart_relatif_formule_vs_simulation": 0.0005868451972188009,
+        "attendu_positions_etiquetees": 60724.63650085636,
+        "attendu_fraction": 0.005125205510629235,
+        "ratio_observe_sur_attendu": 0.1670810267426966,
+        "intervalle_95_simulation": [
+          280.0,
+          343.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "nul_B": {
+        "n_genes_pouvant_produire_une_mixte": 797,
+        "n_positions_a_2_variants_ou_plus": 4105,
+        "attendu_mixtes": 1086.5578,
+        "ecart_type": 22.535830260377637,
+        "ratio_observe_sur_attendu": 0.047857555299865316,
+        "intervalle_95_simulation": [
+          1042.0,
+          1132.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "H4_spearman_profondeur_vs_fraction": {
+        "tous_genes": 0.11683016914503853,
+        "n_tous_genes": 7068,
+        "genes_avec_les_deux_classes": 0.1710137371209389,
+        "n_genes_avec_les_deux_classes": 1850
+      },
+      "secondes": 81.2
+    },
+    "tier3_au_moins_3_etoiles": {
+      "n_genes": 127,
+      "n_variants": 4703,
+      "observe_positions_etiquetees": 3782,
+      "observe_positions_mixtes": 15,
+      "observe_fraction": 0.003966155473294554,
+      "nul_A": {
+        "attendu_mixtes_forme_close": 58.21394740742871,
+        "attendu_mixtes_simulation": 58.2978,
+        "ecart_relatif_formule_vs_simulation": 0.0014404210039979113,
+        "attendu_positions_etiquetees": 4350.879225631219,
+        "attendu_fraction": 0.013379812306553537,
+        "ratio_observe_sur_attendu": 0.25767020908267496,
+        "intervalle_95_simulation": [
+          45.0,
+          72.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "nul_B": {
+        "n_genes_pouvant_produire_une_mixte": 76,
+        "n_positions_a_2_variants_ou_plus": 628,
+        "attendu_mixtes": 171.4338,
+        "ecart_type": 8.619295028288478,
+        "ratio_observe_sur_attendu": 0.0874973313313944,
+        "intervalle_95_simulation": [
+          154.0,
+          188.0
+        ],
+        "p_unilateral": 9.999000099990002e-05
+      },
+      "H4_spearman_profondeur_vs_fraction": {
+        "tous_genes": 0.27302715945213546,
+        "n_tous_genes": 127,
+        "genes_avec_les_deux_classes": 0.27106091956892686,
+        "n_genes_avec_les_deux_classes": 108
+      },
+      "secondes": 5.3
+    }
+  },
+  "H5_rapport_fraction_1etoile_sur_3etoiles": 0.4542617715256151
+}
