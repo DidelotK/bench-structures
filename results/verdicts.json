@@ -1,0 +1,164 @@
+{
+  "H1_t33": {
+    "hypothese": "AUROC poolee >= 0,80",
+    "seuil": 0.8,
+    "obtenu": 0.9096855866762336,
+    "ecart": 0.10968558667623352,
+    "verdict": "atteint"
+  },
+  "H2_t33": {
+    "hypothese": "etendue de l'AUROC par gene > 0,15 (>= 20 par classe)",
+    "seuil": 0.15,
+    "obtenu": 0.08946418212378582,
+    "ecart": -0.060535817876214176,
+    "n_genes": 6,
+    "min": 0.8668478260869565,
+    "max": 0.9563120082107424,
+    "verdict": "NON atteint"
+  },
+  "H3_t33": {
+    "hypothese": "ESM-2 depasse la meilleure base naive de >= 0,10 d'AUROC",
+    "seuil": 0.1,
+    "poolee": {
+      "meilleure_base": "score_blosum62",
+      "auroc_base": 0.6783677395767153,
+      "ecart": 0.2313178470995183,
+      "verdict": "atteint"
+    },
+    "intra_gene": {
+      "meilleure_base": "score_blosum62",
+      "mediane_base": 0.703281239833927,
+      "ecart": 0.20257801072303128,
+      "verdict": "atteint"
+    },
+    "ic_ecart_poole": {
+      "delta": 0.2313178470995183,
+      "ci_low": 0.20651945894061854,
+      "ci_high": 0.25610641017130953,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "verdict": "atteint"
+  },
+  "H4_t33": {
+    "hypothese": "AUROC poolee depasse le null d'identite de gene de >= 0,03",
+    "seuil": 0.03,
+    "auroc_null": 0.7997873777395662,
+    "obtenu": 0.10989820893666735,
+    "ecart": 0.07989820893666735,
+    "ic": {
+      "delta": 0.10989820893666735,
+      "ci_low": 0.08783731921049495,
+      "ci_high": 0.13128305101353804,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "verdict": "atteint"
+  },
+  "H5_t33": {
+    "hypothese": "log-odds complet depasse l'entropie de position de >= 0,05",
+    "seuil": 0.05,
+    "auroc_entropie": 0.8899152987932791,
+    "obtenu": 0.01977028788295443,
+    "ecart": -0.030229712117045573,
+    "ic": {
+      "delta": 0.01977028788295443,
+      "ci_low": 0.010728968782036916,
+      "ci_high": 0.028953385888330053,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "part_positionnelle_au_dessus_du_hasard": 0.9517427790336728,
+    "note_part": "(AUROC_entropie - 0,5) / (AUROC_logodds - 0,5)",
+    "verdict": "NON atteint"
+  },
+  "H1_t36": {
+    "hypothese": "AUROC poolee >= 0,80",
+    "seuil": 0.8,
+    "obtenu": 0.9088511127898927,
+    "ecart": 0.10885111278989268,
+    "verdict": "atteint"
+  },
+  "H2_t36": {
+    "hypothese": "etendue de l'AUROC par gene > 0,15 (>= 20 par classe)",
+    "seuil": 0.15,
+    "obtenu": 0.12384201758169844,
+    "ecart": -0.026157982418301556,
+    "n_genes": 6,
+    "min": 0.842391304347826,
+    "max": 0.9662333219295245,
+    "verdict": "NON atteint"
+  },
+  "H3_t36": {
+    "hypothese": "ESM-2 depasse la meilleure base naive de >= 0,10 d'AUROC",
+    "seuil": 0.1,
+    "poolee": {
+      "meilleure_base": "score_blosum62",
+      "auroc_base": 0.6783677395767153,
+      "ecart": 0.23048337321317747,
+      "verdict": "atteint"
+    },
+    "intra_gene": {
+      "meilleure_base": "score_blosum62",
+      "mediane_base": 0.703281239833927,
+      "ecart": 0.18833758604199358,
+      "verdict": "atteint"
+    },
+    "ic_ecart_poole": {
+      "delta": 0.23048337321317747,
+      "ci_low": 0.20522977796883576,
+      "ci_high": 0.2553193495739652,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "verdict": "atteint"
+  },
+  "H4_t36": {
+    "hypothese": "AUROC poolee depasse le null d'identite de gene de >= 0,03",
+    "seuil": 0.03,
+    "auroc_null": 0.7997873777395662,
+    "obtenu": 0.10906373505032652,
+    "ecart": 0.07906373505032652,
+    "ic": {
+      "delta": 0.10906373505032652,
+      "ci_low": 0.08766869911632164,
+      "ci_high": 0.12976753791219275,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "verdict": "atteint"
+  },
+  "H5_t36": {
+    "hypothese": "log-odds complet depasse l'entropie de position de >= 0,05",
+    "seuil": 0.05,
+    "auroc_entropie": 0.8794822679567296,
+    "obtenu": 0.029368844833163155,
+    "ecart": -0.020631155166836848,
+    "ic": {
+      "delta": 0.029368844833163155,
+      "ci_low": 0.020390809302698064,
+      "ci_high": 0.038655712089651184,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "part_positionnelle_au_dessus_du_hasard": 0.9281673843743317,
+    "note_part": "(AUROC_entropie - 0,5) / (AUROC_logodds - 0,5)",
+    "verdict": "NON atteint"
+  },
+  "H6": {
+    "hypothese": "3B ameliore l'AUROC intra-gene mediane de >= 0,02 sur 650M",
+    "seuil": 0.02,
+    "mediane_650M": 0.9058592505569583,
+    "mediane_3B": 0.8916188258759206,
+    "obtenu": -0.0142404246810377,
+    "ecart": -0.034240424681037704,
+    "verdict": "NON atteint"
+  },
+  "H7": {
+    "hypothese": "le verdict de H3 est le meme aux deux tailles",
+    "verdict_650M": "atteint",
+    "verdict_3B": "atteint",
+    "verdict": "atteint"
+  },
+  "_note_primaire": "esm2_t36_3B_UR50D"
+}

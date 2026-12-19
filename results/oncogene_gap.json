@@ -1,0 +1,200 @@
+{
+  "par_gene": [
+    {
+      "gene": "APC",
+      "role": "suppresseur",
+      "n_pathogene": 14,
+      "n_benin": 42,
+      "fraction_benins": 0.75,
+      "n_vus": 3936,
+      "ratio_vus_sur_etiquetes": 70.28571428571429,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "ATM",
+      "role": "suppresseur",
+      "n_pathogene": 73,
+      "n_benin": 33,
+      "fraction_benins": 0.3113207547169811,
+      "n_vus": 3717,
+      "ratio_vus_sur_etiquetes": 35.06603773584906,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "BRCA1",
+      "role": "suppresseur",
+      "n_pathogene": 158,
+      "n_benin": 185,
+      "fraction_benins": 0.5393586005830904,
+      "n_vus": 693,
+      "ratio_vus_sur_etiquetes": 2.020408163265306,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "BRCA2",
+      "role": "suppresseur",
+      "n_pathogene": 99,
+      "n_benin": 216,
+      "fraction_benins": 0.6857142857142857,
+      "n_vus": 1285,
+      "ratio_vus_sur_etiquetes": 4.079365079365079,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "CDH1",
+      "role": "suppresseur",
+      "n_pathogene": 15,
+      "n_benin": 76,
+      "fraction_benins": 0.8351648351648352,
+      "n_vus": 772,
+      "ratio_vus_sur_etiquetes": 8.483516483516484,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "KRAS",
+      "role": "oncogene",
+      "n_pathogene": 35,
+      "n_benin": 0,
+      "fraction_benins": 0.0,
+      "n_vus": 15,
+      "ratio_vus_sur_etiquetes": 0.42857142857142855,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "MLH1",
+      "role": "reparation MMR",
+      "n_pathogene": 138,
+      "n_benin": 32,
+      "fraction_benins": 0.18823529411764706,
+      "n_vus": 861,
+      "ratio_vus_sur_etiquetes": 5.064705882352941,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "MSH2",
+      "role": "reparation MMR",
+      "n_pathogene": 116,
+      "n_benin": 59,
+      "fraction_benins": 0.33714285714285713,
+      "n_vus": 701,
+      "ratio_vus_sur_etiquetes": 4.005714285714285,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "PIK3CA",
+      "role": "oncogene",
+      "n_pathogene": 49,
+      "n_benin": 3,
+      "fraction_benins": 0.057692307692307696,
+      "n_vus": 99,
+      "ratio_vus_sur_etiquetes": 1.9038461538461537,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "PTEN",
+      "role": "suppresseur",
+      "n_pathogene": 187,
+      "n_benin": 6,
+      "fraction_benins": 0.031088082901554404,
+      "n_vus": 301,
+      "ratio_vus_sur_etiquetes": 1.5595854922279793,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "RB1",
+      "role": "suppresseur",
+      "n_pathogene": 17,
+      "n_benin": 34,
+      "fraction_benins": 0.6666666666666666,
+      "n_vus": 642,
+      "ratio_vus_sur_etiquetes": 12.588235294117647,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "STK11",
+      "role": "suppresseur",
+      "n_pathogene": 21,
+      "n_benin": 2,
+      "fraction_benins": 0.08695652173913043,
+      "n_vus": 398,
+      "ratio_vus_sur_etiquetes": 17.304347826086957,
+      "evaluable_20_par_classe": false
+    },
+    {
+      "gene": "TP53",
+      "role": "suppresseur",
+      "n_pathogene": 205,
+      "n_benin": 75,
+      "fraction_benins": 0.26785714285714285,
+      "n_vus": 243,
+      "ratio_vus_sur_etiquetes": 0.8678571428571429,
+      "evaluable_20_par_classe": true
+    },
+    {
+      "gene": "VHL",
+      "role": "suppresseur",
+      "n_pathogene": 104,
+      "n_benin": 8,
+      "fraction_benins": 0.07142857142857142,
+      "n_vus": 171,
+      "ratio_vus_sur_etiquetes": 1.5267857142857142,
+      "evaluable_20_par_classe": false
+    }
+  ],
+  "par_role": {
+    "suppresseur": {
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "n_pathogene": 893,
+      "n_benin": 677,
+      "n_evaluables_20": 4,
+      "fraction_benins": 0.43121019108280256,
+      "n_genes": 10
+    },
+    "oncogene": {
+      "genes": [
+        "KRAS",
+        "PIK3CA"
+      ],
+      "n_pathogene": 84,
+      "n_benin": 3,
+      "n_evaluables_20": 0,
+      "fraction_benins": 0.034482758620689655,
+      "n_genes": 2
+    },
+    "reparation MMR": {
+      "genes": [
+        "MLH1",
+        "MSH2"
+      ],
+      "n_pathogene": 254,
+      "n_benin": 91,
+      "n_evaluables_20": 2,
+      "fraction_benins": 0.263768115942029,
+      "n_genes": 2
+    }
+  },
+  "genes_evaluables_20": [
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "MLH1",
+    "MSH2",
+    "TP53"
+  ],
+  "n_evaluables_20": 6,
+  "n_genes_panel": 14,
+  "n_vus_total": 13834,
+  "n_etiquetes_total": 2002,
+  "ratio_vus_global": 6.91
+}

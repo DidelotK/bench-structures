@@ -1,0 +1,24 @@
+{
+  "model": "facebook/esm2_t36_3B_UR50D",
+  "dtype": "float16",
+  "seed": 0,
+  "batch_size": 4,
+  "scoring": "masked marginals: log p(mut) - log p(wt), position masquee",
+  "window_max_residues": 1022,
+  "n_positions_scored": 9651,
+  "n_labeled": 2002,
+  "n_vus": 13834,
+  "elapsed_seconds": 444.7,
+  "positions_per_second": 21.7,
+  "weights_vram_GiB": 5.288,
+  "peak_vram_GiB": 5.692,
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5090",
+  "windowed_genes": [
+    "APC",
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "PIK3CA"
+  ]
+}

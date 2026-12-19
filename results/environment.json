@@ -1,0 +1,13 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows 11",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "seed": 0,
+  "n_boot": 10000,
+  "n_boot_preenregistre": 2000,
+  "note_n_boot": "releve de 2000 a 10000 : meme estimateur, IC plus serres, aucun seuil de decision modifie"
+}

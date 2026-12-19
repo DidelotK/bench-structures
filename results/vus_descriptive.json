@@ -1,0 +1,214 @@
+{
+  "esm2_t33_650M_UR50D": {
+    "benin": {
+      "n": 771,
+      "mediane": -0.81878662109375,
+      "q1": -2.82476806640625,
+      "q3": 0.0731353759765625,
+      "moyenne": -1.7113833993911667
+    },
+    "pathogene": {
+      "n": 1231,
+      "mediane": -9.179687773808837,
+      "q1": -11.03417961433297,
+      "q3": -6.688964761793613,
+      "moyenne": -8.418054475099934
+    },
+    "vus": {
+      "n": 13834,
+      "mediane": -1.3055420219898224,
+      "q1": -4.630066031590104,
+      "q3": -0.1295166015625,
+      "moyenne": -2.6302112456695417
+    },
+    "fraction_vus_sous_mediane_pathogene": 0.06729796154402197,
+    "fraction_vus_au_dessus_mediane_benin": 0.41079947954315454,
+    "par_gene": {
+      "APC": {
+        "n_vus": 3936,
+        "mediane_vus": -0.6038818359375,
+        "mediane_patho": -4.8925780318677425,
+        "mediane_benin": -0.1392822265625
+      },
+      "ATM": {
+        "n_vus": 3717,
+        "mediane_vus": -1.0781249701976776,
+        "mediane_patho": -6.532714910805225,
+        "mediane_benin": -0.3208010196685791
+      },
+      "BRCA1": {
+        "n_vus": 693,
+        "mediane_vus": -0.4346923828125,
+        "mediane_patho": -9.497558878516429,
+        "mediane_benin": -0.441162109375
+      },
+      "BRCA2": {
+        "n_vus": 1285,
+        "mediane_vus": -0.66015625,
+        "mediane_patho": -8.820312056690454,
+        "mediane_benin": -0.406494140625
+      },
+      "CDH1": {
+        "n_vus": 772,
+        "mediane_vus": -6.197006277740002,
+        "mediane_patho": -7.902832030318677,
+        "mediane_benin": -4.437988393008709
+      },
+      "MLH1": {
+        "n_vus": 861,
+        "mediane_vus": -6.345703311264515,
+        "mediane_patho": -10.709625314717414,
+        "mediane_benin": -5.478515699040145
+      },
+      "MSH2": {
+        "n_vus": 701,
+        "mediane_vus": -8.086425848305225,
+        "mediane_patho": -11.690429710150056,
+        "mediane_benin": -4.772460848093033
+      },
+      "PIK3CA": {
+        "n_vus": 99,
+        "mediane_vus": -1.100341796875,
+        "mediane_patho": -1.2529296875,
+        "mediane_benin": -1.44580078125
+      },
+      "PTEN": {
+        "n_vus": 301,
+        "mediane_vus": -5.164062265306711,
+        "mediane_patho": -10.630066359066404,
+        "mediane_benin": -0.20947265625
+      },
+      "RB1": {
+        "n_vus": 642,
+        "mediane_vus": -0.9200439453125,
+        "mediane_patho": -3.302734375,
+        "mediane_benin": -0.4183349609375
+      },
+      "STK11": {
+        "n_vus": 398,
+        "mediane_vus": -6.342163106426597,
+        "mediane_patho": -9.84423839347437,
+        "mediane_benin": -1.1757812798023224
+      },
+      "TP53": {
+        "n_vus": 243,
+        "mediane_vus": -2.001953125,
+        "mediane_patho": -6.769531309604645,
+        "mediane_benin": -0.723846435546875
+      },
+      "VHL": {
+        "n_vus": 171,
+        "mediane_vus": -3.187500014901161,
+        "mediane_patho": -8.702148213982582,
+        "mediane_benin": -2.659179650247097
+      }
+    },
+    "avertissement": "descriptif uniquement : aucun seuil de reclassement n'est propose ni valide, et ceci n'est pas un avis clinique"
+  },
+  "esm2_t36_3B_UR50D": {
+    "benin": {
+      "n": 771,
+      "mediane": -1.0941162109375,
+      "q1": -4.714355368167162,
+      "q3": -0.0168609619140625,
+      "moyenne": -2.529734069896042
+    },
+    "pathogene": {
+      "n": 1231,
+      "mediane": -10.349609139368113,
+      "q1": -12.093017352832248,
+      "q3": -7.8753660338697955,
+      "moyenne": -9.703775301988966
+    },
+    "vus": {
+      "n": 13834,
+      "mediane": -3.0126953087747097,
+      "q1": -7.2089844901056495,
+      "q3": -0.5334739685058594,
+      "moyenne": -4.007974188228079
+    },
+    "fraction_vus_sous_mediane_pathogene": 0.08601995084574238,
+    "fraction_vus_au_dessus_mediane_benin": 0.3348995229145583,
+    "par_gene": {
+      "APC": {
+        "n_vus": 3936,
+        "mediane_vus": -1.1269530653953552,
+        "mediane_patho": -7.57513420144096,
+        "mediane_benin": -0.357879638671875
+      },
+      "ATM": {
+        "n_vus": 3717,
+        "mediane_vus": -3.0117186903953552,
+        "mediane_patho": -8.273437410593033,
+        "mediane_benin": -0.9335937201976776
+      },
+      "BRCA1": {
+        "n_vus": 693,
+        "mediane_vus": -0.8369140625,
+        "mediane_patho": -10.895507700235612,
+        "mediane_benin": -0.63385009765625
+      },
+      "BRCA2": {
+        "n_vus": 1285,
+        "mediane_vus": -0.962890625,
+        "mediane_patho": -9.093749535968527,
+        "mediane_benin": -0.676513671875
+      },
+      "CDH1": {
+        "n_vus": 772,
+        "mediane_vus": -7.319579883478582,
+        "mediane_patho": -6.412353716790676,
+        "mediane_benin": -5.505859296768904
+      },
+      "MLH1": {
+        "n_vus": 861,
+        "mediane_vus": -8.285888345912099,
+        "mediane_patho": -11.9726562940632,
+        "mediane_benin": -8.641601287468802
+      },
+      "MSH2": {
+        "n_vus": 701,
+        "mediane_vus": -10.03759773875936,
+        "mediane_patho": -12.73828125698492,
+        "mediane_benin": -8.272948980331421
+      },
+      "PIK3CA": {
+        "n_vus": 99,
+        "mediane_vus": -2.2636719346046448,
+        "mediane_patho": -4.938964866101742,
+        "mediane_benin": -1.5850830078125
+      },
+      "PTEN": {
+        "n_vus": 301,
+        "mediane_vus": -9.216797245666385,
+        "mediane_patho": -11.911621012812247,
+        "mediane_benin": -7.034179684123956
+      },
+      "RB1": {
+        "n_vus": 642,
+        "mediane_vus": -1.50677490234375,
+        "mediane_patho": -4.165038883686066,
+        "mediane_benin": -0.69110107421875
+      },
+      "STK11": {
+        "n_vus": 398,
+        "mediane_vus": -8.274901939090341,
+        "mediane_patho": -11.689452769234776,
+        "mediane_benin": -4.048828090541065
+      },
+      "TP53": {
+        "n_vus": 243,
+        "mediane_vus": -2.642578125,
+        "mediane_patho": -7.154296841588803,
+        "mediane_benin": -0.769287109375
+      },
+      "VHL": {
+        "n_vus": 171,
+        "mediane_vus": -4.687866151332855,
+        "mediane_patho": -9.952148373922682,
+        "mediane_benin": -3.905029058456421
+      }
+    },
+    "avertissement": "descriptif uniquement : aucun seuil de reclassement n'est propose ni valide, et ceci n'est pas un avis clinique"
+  }
+}

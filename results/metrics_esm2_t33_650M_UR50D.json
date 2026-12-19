@@ -1,0 +1,1096 @@
+{
+  "model": "esm2_t33_650M_UR50D",
+  "n_variants": 2002,
+  "n_pathogene": 1231,
+  "n_benin": 771,
+  "prevalence": 0.6148851148851149,
+  "n_boot": 10000,
+  "seed": 0,
+  "pooled": {
+    "score_esm": {
+      "nom": "ESM-2 (log-odds masque)",
+      "auroc": 0.9096855866762336,
+      "ci_low": 0.8966911187534309,
+      "ci_high": 0.9226247654359231,
+      "auprc": 0.9400596104746064,
+      "auprc_baseline": 0.6148851148851149
+    },
+    "score_pos_entropy": {
+      "nom": "entropie de position ESM-2 (ablation)",
+      "auroc": 0.8899152987932791,
+      "ci_low": 0.8750970523685045,
+      "ci_high": 0.9044901965122785,
+      "auprc": 0.9230106578587405,
+      "auprc_baseline": 0.6148851148851149
+    },
+    "score_blosum62": {
+      "nom": "BLOSUM62 (naif)",
+      "auroc": 0.6783677395767153,
+      "ci_low": 0.6538597314722037,
+      "ci_high": 0.7019237151788903,
+      "auprc": 0.7332695600034227,
+      "auprc_baseline": 0.6148851148851149
+    },
+    "score_grantham": {
+      "nom": "distance de Grantham (naif)",
+      "auroc": 0.6581870633367787,
+      "ci_low": 0.6333656929030735,
+      "ci_high": 0.6821398223160654,
+      "auprc": 0.7382301700552479,
+      "auprc_baseline": 0.6148851148851149
+    },
+    "score_hydropathy": {
+      "nom": "variation d'hydrophobicite (naif)",
+      "auroc": 0.6490057433297405,
+      "ci_low": 0.6243326579573723,
+      "ci_high": 0.6734573164499879,
+      "auprc": 0.7326719691994203,
+      "auprc_baseline": 0.6148851148851149
+    },
+    "score_gene_null": {
+      "nom": "null d'identite de gene (VC 10 plis)",
+      "auroc": 0.7997873777395662,
+      "ci_low": 0.7804503024441024,
+      "ci_high": 0.8190441138508968,
+      "auprc": 0.8586630470130195,
+      "auprc_baseline": 0.6148851148851149
+    }
+  },
+  "per_gene": {
+    "ATM": {
+      "role": "suppresseur",
+      "n": 106,
+      "n_pathogene": 73,
+      "n_benin": 33,
+      "prevalence": 0.6886792452830188,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8899958488999585,
+          "ci_low": 0.8248235782482358,
+          "ci_high": 0.9435450394354504,
+          "auprc": 0.957430354979868
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8559568285595683,
+          "ci_low": 0.7812370278123703,
+          "ci_high": 0.9190535491905355,
+          "auprc": 0.9432493692291835
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.7401411374014114,
+          "ci_low": 0.6436280614362806,
+          "ci_high": 0.8296025321710253,
+          "auprc": 0.8511745844286223
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.7083852220838522,
+          "ci_low": 0.6062681610626817,
+          "ci_high": 0.8038657119136571,
+          "auprc": 0.8602864351981157
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.7100456621004566,
+          "ci_low": 0.6068908260689082,
+          "ci_high": 0.8048982980489829,
+          "auprc": 0.8605464701693686
+        }
+      }
+    },
+    "BRCA1": {
+      "role": "suppresseur",
+      "n": 343,
+      "n_pathogene": 158,
+      "n_benin": 185,
+      "prevalence": 0.4606413994169096,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9563120082107424,
+          "ci_low": 0.9302762572699281,
+          "ci_high": 0.9778994184057476,
+          "auprc": 0.9666878730020886
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.949298665754362,
+          "ci_low": 0.9202873759835786,
+          "ci_high": 0.9739137872049265,
+          "auprc": 0.9526012408684302
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6907458091002395,
+          "ci_low": 0.6346536093055081,
+          "ci_high": 0.7455212966130688,
+          "auprc": 0.588678363967682
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.7148990762914813,
+          "ci_low": 0.6588265480670544,
+          "ci_high": 0.7680469551830311,
+          "auprc": 0.6903817589434065
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6783270612384537,
+          "ci_low": 0.6200983578515225,
+          "ci_high": 0.7338714505644885,
+          "auprc": 0.5910533604970368
+        }
+      }
+    },
+    "BRCA2": {
+      "role": "suppresseur",
+      "n": 315,
+      "n_pathogene": 99,
+      "n_benin": 216,
+      "prevalence": 0.3142857142857143,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8941264496820053,
+          "ci_low": 0.84240436775159,
+          "ci_high": 0.9402368593340815,
+          "auprc": 0.8818576716019886
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8836513280957725,
+          "ci_low": 0.83394126449682,
+          "ci_high": 0.9279847081930416,
+          "auprc": 0.8477952940461831
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.7103441825664047,
+          "ci_low": 0.6469556677890012,
+          "ci_high": 0.7725899036662925,
+          "auprc": 0.5070936119035178
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6195052375607931,
+          "ci_low": 0.5527497194163861,
+          "ci_high": 0.684577838570894,
+          "auprc": 0.3964317715542859
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6604002992891882,
+          "ci_low": 0.5971433080808081,
+          "ci_high": 0.722947063224841,
+          "auprc": 0.45458085001413834
+        }
+      }
+    },
+    "MLH1": {
+      "role": "reparation MMR",
+      "n": 170,
+      "n_pathogene": 138,
+      "n_benin": 32,
+      "prevalence": 0.8117647058823529,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8668478260869565,
+          "ci_low": 0.7835144927536232,
+          "ci_high": 0.9347882699275362,
+          "auprc": 0.9561860452400603
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8063858695652174,
+          "ci_low": 0.7293931159420289,
+          "ci_high": 0.8752321105072463,
+          "auprc": 0.9503586671282296
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6962182971014492,
+          "ci_low": 0.5871829710144928,
+          "ci_high": 0.8003877943840579,
+          "auprc": 0.8820078089242331
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6642889492753623,
+          "ci_low": 0.5571756114130435,
+          "ci_high": 0.7684556159420289,
+          "auprc": 0.8688937667223178
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6439085144927537,
+          "ci_low": 0.5494791666666666,
+          "ci_high": 0.7364187047101448,
+          "auprc": 0.8908526060140523
+        }
+      }
+    },
+    "MSH2": {
+      "role": "reparation MMR",
+      "n": 175,
+      "n_pathogene": 116,
+      "n_benin": 59,
+      "prevalence": 0.6628571428571428,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9175920514319111,
+          "ci_low": 0.8622114260666277,
+          "ci_high": 0.9633255406195207,
+          "auprc": 0.9401703548146774
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8214494447691408,
+          "ci_low": 0.75,
+          "ci_high": 0.886177673874927,
+          "auprc": 0.8836724077624624
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.853448275862069,
+          "ci_low": 0.7867456896551724,
+          "ci_high": 0.9105073787258913,
+          "auprc": 0.8876135524858505
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.8012127410870836,
+          "ci_low": 0.7269122589129164,
+          "ci_high": 0.8679865575686733,
+          "auprc": 0.8765688504334329
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.7776884862653419,
+          "ci_low": 0.7030976037405027,
+          "ci_high": 0.84468695207481,
+          "auprc": 0.8740962246557977
+        }
+      }
+    },
+    "TP53": {
+      "role": "suppresseur",
+      "n": 280,
+      "n_pathogene": 205,
+      "n_benin": 75,
+      "prevalence": 0.7321428571428571,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9338536585365854,
+          "ci_low": 0.9023056910569106,
+          "ci_high": 0.9604569105691058,
+          "auprc": 0.9746685155470255
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.912,
+          "ci_low": 0.8721943089430895,
+          "ci_high": 0.9465365853658536,
+          "auprc": 0.9634614828756705
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6953821138211382,
+          "ci_low": 0.6217211382113821,
+          "ci_high": 0.7637089430894309,
+          "auprc": 0.8304995039160972
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6832520325203252,
+          "ci_low": 0.6139829268292684,
+          "ci_high": 0.7492365853658536,
+          "auprc": 0.8496229648492846
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6509918699186992,
+          "ci_low": 0.576649593495935,
+          "ci_high": 0.7227,
+          "auprc": 0.81816768754114
+        }
+      }
+    }
+  },
+  "per_gene_weak": {
+    "APC": {
+      "role": "suppresseur",
+      "n": 56,
+      "n_pathogene": 14,
+      "n_benin": 42,
+      "prevalence": 0.25,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.7908163265306123,
+          "ci_low": 0.6122448979591837,
+          "ci_high": 0.9438775510204082,
+          "auprc": 0.768255934891922
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.9472789115646258,
+          "ci_low": 0.8826530612244898,
+          "ci_high": 0.9914965986394558,
+          "auprc": 0.8627529216814932
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.48299319727891155,
+          "ci_low": 0.32142857142857145,
+          "ci_high": 0.6471088435374149,
+          "auprc": 0.25040564763148043
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.5654761904761905,
+          "ci_low": 0.3826530612244898,
+          "ci_high": 0.7482993197278912,
+          "auprc": 0.30888353744171043
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.5085034013605442,
+          "ci_low": 0.3324617346938776,
+          "ci_high": 0.6836734693877551,
+          "auprc": 0.27980792316926767
+        }
+      }
+    },
+    "ATM": {
+      "role": "suppresseur",
+      "n": 106,
+      "n_pathogene": 73,
+      "n_benin": 33,
+      "prevalence": 0.6886792452830188,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8899958488999585,
+          "ci_low": 0.8248235782482358,
+          "ci_high": 0.9435450394354504,
+          "auprc": 0.957430354979868
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8559568285595683,
+          "ci_low": 0.7812370278123703,
+          "ci_high": 0.9190535491905355,
+          "auprc": 0.9432493692291835
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.7401411374014114,
+          "ci_low": 0.6436280614362806,
+          "ci_high": 0.8296025321710253,
+          "auprc": 0.8511745844286223
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.7083852220838522,
+          "ci_low": 0.6062681610626817,
+          "ci_high": 0.8038657119136571,
+          "auprc": 0.8602864351981157
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.7100456621004566,
+          "ci_low": 0.6068908260689082,
+          "ci_high": 0.8048982980489829,
+          "auprc": 0.8605464701693686
+        }
+      }
+    },
+    "BRCA1": {
+      "role": "suppresseur",
+      "n": 343,
+      "n_pathogene": 158,
+      "n_benin": 185,
+      "prevalence": 0.4606413994169096,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9563120082107424,
+          "ci_low": 0.9302762572699281,
+          "ci_high": 0.9778994184057476,
+          "auprc": 0.9666878730020886
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.949298665754362,
+          "ci_low": 0.9202873759835786,
+          "ci_high": 0.9739137872049265,
+          "auprc": 0.9526012408684302
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6907458091002395,
+          "ci_low": 0.6346536093055081,
+          "ci_high": 0.7455212966130688,
+          "auprc": 0.588678363967682
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.7148990762914813,
+          "ci_low": 0.6588265480670544,
+          "ci_high": 0.7680469551830311,
+          "auprc": 0.6903817589434065
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6783270612384537,
+          "ci_low": 0.6200983578515225,
+          "ci_high": 0.7338714505644885,
+          "auprc": 0.5910533604970368
+        }
+      }
+    },
+    "BRCA2": {
+      "role": "suppresseur",
+      "n": 315,
+      "n_pathogene": 99,
+      "n_benin": 216,
+      "prevalence": 0.3142857142857143,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8941264496820053,
+          "ci_low": 0.84240436775159,
+          "ci_high": 0.9402368593340815,
+          "auprc": 0.8818576716019886
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8836513280957725,
+          "ci_low": 0.83394126449682,
+          "ci_high": 0.9279847081930416,
+          "auprc": 0.8477952940461831
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.7103441825664047,
+          "ci_low": 0.6469556677890012,
+          "ci_high": 0.7725899036662925,
+          "auprc": 0.5070936119035178
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6195052375607931,
+          "ci_low": 0.5527497194163861,
+          "ci_high": 0.684577838570894,
+          "auprc": 0.3964317715542859
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6604002992891882,
+          "ci_low": 0.5971433080808081,
+          "ci_high": 0.722947063224841,
+          "auprc": 0.45458085001413834
+        }
+      }
+    },
+    "CDH1": {
+      "role": "suppresseur",
+      "n": 91,
+      "n_pathogene": 15,
+      "n_benin": 76,
+      "prevalence": 0.16483516483516483,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8473684210526315,
+          "ci_low": 0.7183991228070176,
+          "ci_high": 0.9526535087719294,
+          "auprc": 0.5484804224187785
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8070175438596491,
+          "ci_low": 0.6421052631578947,
+          "ci_high": 0.9456140350877194,
+          "auprc": 0.6495013232837394
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.5162280701754386,
+          "ci_low": 0.36798245614035086,
+          "ci_high": 0.6706140350877193,
+          "auprc": 0.17899014684415782
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.512280701754386,
+          "ci_low": 0.34342105263157896,
+          "ci_high": 0.6789473684210526,
+          "auprc": 0.1857479105299776
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6210526315789474,
+          "ci_low": 0.46578947368421053,
+          "ci_high": 0.7684210526315789,
+          "auprc": 0.2379530680432448
+        }
+      }
+    },
+    "MLH1": {
+      "role": "reparation MMR",
+      "n": 170,
+      "n_pathogene": 138,
+      "n_benin": 32,
+      "prevalence": 0.8117647058823529,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8668478260869565,
+          "ci_low": 0.7835144927536232,
+          "ci_high": 0.9347882699275362,
+          "auprc": 0.9561860452400603
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8063858695652174,
+          "ci_low": 0.7293931159420289,
+          "ci_high": 0.8752321105072463,
+          "auprc": 0.9503586671282296
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6962182971014492,
+          "ci_low": 0.5871829710144928,
+          "ci_high": 0.8003877943840579,
+          "auprc": 0.8820078089242331
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6642889492753623,
+          "ci_low": 0.5571756114130435,
+          "ci_high": 0.7684556159420289,
+          "auprc": 0.8688937667223178
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6439085144927537,
+          "ci_low": 0.5494791666666666,
+          "ci_high": 0.7364187047101448,
+          "auprc": 0.8908526060140523
+        }
+      }
+    },
+    "MSH2": {
+      "role": "reparation MMR",
+      "n": 175,
+      "n_pathogene": 116,
+      "n_benin": 59,
+      "prevalence": 0.6628571428571428,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9175920514319111,
+          "ci_low": 0.8622114260666277,
+          "ci_high": 0.9633255406195207,
+          "auprc": 0.9401703548146774
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.8214494447691408,
+          "ci_low": 0.75,
+          "ci_high": 0.886177673874927,
+          "auprc": 0.8836724077624624
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.853448275862069,
+          "ci_low": 0.7867456896551724,
+          "ci_high": 0.9105073787258913,
+          "auprc": 0.8876135524858505
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.8012127410870836,
+          "ci_low": 0.7269122589129164,
+          "ci_high": 0.8679865575686733,
+          "auprc": 0.8765688504334329
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.7776884862653419,
+          "ci_low": 0.7030976037405027,
+          "ci_high": 0.84468695207481,
+          "auprc": 0.8740962246557977
+        }
+      }
+    },
+    "PIK3CA": {
+      "role": "oncogene",
+      "n": 52,
+      "n_pathogene": 49,
+      "n_benin": 3,
+      "prevalence": 0.9423076923076923,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.5034013605442177,
+          "ci_low": 0.16326530612244897,
+          "ci_high": 0.8571428571428571,
+          "auprc": 0.9480973888223887
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.48299319727891155,
+          "ci_low": 0.1836734693877551,
+          "ci_high": 0.7551020408163265,
+          "auprc": 0.9499877069538915
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.8027210884353742,
+          "ci_low": 0.6632653061224489,
+          "ci_high": 0.9489795918367347,
+          "auprc": 0.9787902067537326
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.8571428571428571,
+          "ci_low": 0.6836734693877551,
+          "ci_high": 0.9795918367346939,
+          "auprc": 0.9895837552934189
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.46938775510204084,
+          "ci_low": 0.25510204081632654,
+          "ci_high": 0.7142857142857143,
+          "auprc": 0.9540873444853673
+        }
+      }
+    },
+    "PTEN": {
+      "role": "suppresseur",
+      "n": 193,
+      "n_pathogene": 187,
+      "n_benin": 6,
+      "prevalence": 0.9689119170984456,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "auprc": 1.0
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "auprc": 1.0
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.7482174688057041,
+          "ci_low": 0.6319073083778967,
+          "ci_high": 0.8591800356506238,
+          "auprc": 0.9883073393036734
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6862745098039216,
+          "ci_low": 0.5138034759358289,
+          "ci_high": 0.8155080213903744,
+          "auprc": 0.9865713614425707
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.7482174688057041,
+          "ci_low": 0.5570409982174688,
+          "ci_high": 0.9153297682709447,
+          "auprc": 0.9890672202277826
+        }
+      }
+    },
+    "RB1": {
+      "role": "suppresseur",
+      "n": 51,
+      "n_pathogene": 17,
+      "n_benin": 34,
+      "prevalence": 0.3333333333333333,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.8148788927335641,
+          "ci_low": 0.6643598615916955,
+          "ci_high": 0.9377162629757786,
+          "auprc": 0.7736658457902905
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.7906574394463668,
+          "ci_low": 0.643598615916955,
+          "ci_high": 0.9117647058823529,
+          "auprc": 0.71564343509287
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.4930795847750865,
+          "ci_low": 0.3217993079584775,
+          "ci_high": 0.6617647058823529,
+          "auprc": 0.35223332273947866
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.4939446366782007,
+          "ci_low": 0.31920415224913495,
+          "ci_high": 0.6660899653979239,
+          "auprc": 0.36487541998606143
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.5,
+          "ci_low": 0.33042820069204154,
+          "ci_high": 0.6643598615916955,
+          "auprc": 0.363113138097784
+        }
+      }
+    },
+    "TP53": {
+      "role": "suppresseur",
+      "n": 280,
+      "n_pathogene": 205,
+      "n_benin": 75,
+      "prevalence": 0.7321428571428571,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9338536585365854,
+          "ci_low": 0.9023056910569106,
+          "ci_high": 0.9604569105691058,
+          "auprc": 0.9746685155470255
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.912,
+          "ci_low": 0.8721943089430895,
+          "ci_high": 0.9465365853658536,
+          "auprc": 0.9634614828756705
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.6953821138211382,
+          "ci_low": 0.6217211382113821,
+          "ci_high": 0.7637089430894309,
+          "auprc": 0.8304995039160972
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6832520325203252,
+          "ci_low": 0.6139829268292684,
+          "ci_high": 0.7492365853658536,
+          "auprc": 0.8496229648492846
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.6509918699186992,
+          "ci_low": 0.576649593495935,
+          "ci_high": 0.7227,
+          "auprc": 0.81816768754114
+        }
+      }
+    },
+    "VHL": {
+      "role": "suppresseur",
+      "n": 112,
+      "n_pathogene": 104,
+      "n_benin": 8,
+      "prevalence": 0.9285714285714286,
+      "predicteurs": {
+        "score_esm": {
+          "nom": "ESM-2 (log-odds masque)",
+          "auroc": 0.9447115384615384,
+          "ci_low": 0.8677884615384616,
+          "ci_high": 1.0,
+          "auprc": 0.995354895531573
+        },
+        "score_pos_entropy": {
+          "nom": "entropie de position ESM-2 (ablation)",
+          "auroc": 0.9308894230769231,
+          "ci_low": 0.8521634615384616,
+          "ci_high": 0.9885817307692307,
+          "auprc": 0.9942670717236156
+        },
+        "score_blosum62": {
+          "nom": "BLOSUM62 (naif)",
+          "auroc": 0.5030048076923077,
+          "ci_low": 0.2530048076923077,
+          "ci_high": 0.7626352163461536,
+          "auprc": 0.9230066879486536
+        },
+        "score_grantham": {
+          "nom": "distance de Grantham (naif)",
+          "auroc": 0.6664663461538461,
+          "ci_low": 0.5060096153846154,
+          "ci_high": 0.8299278846153846,
+          "auprc": 0.9657417978083371
+        },
+        "score_hydropathy": {
+          "nom": "variation d'hydrophobicite (naif)",
+          "auroc": 0.5516826923076923,
+          "ci_low": 0.35336538461538464,
+          "ci_high": 0.7451923076923077,
+          "auprc": 0.9420675750750378
+        }
+      }
+    }
+  },
+  "intra_gene": {
+    "score_esm": {
+      "nom": "ESM-2 (log-odds masque)",
+      "n_genes": 6,
+      "mediane": 0.9058592505569583,
+      "moyenne": 0.9097879738080267,
+      "min": 0.8668478260869565,
+      "max": 0.9563120082107424,
+      "etendue": 0.08946418212378582,
+      "par_gene": {
+        "ATM": 0.8899958488999585,
+        "BRCA1": 0.9563120082107424,
+        "BRCA2": 0.8941264496820053,
+        "MLH1": 0.8668478260869565,
+        "MSH2": 0.9175920514319111,
+        "TP53": 0.9338536585365854
+      }
+    },
+    "score_pos_entropy": {
+      "nom": "entropie de position ESM-2 (ablation)",
+      "n_genes": 6,
+      "mediane": 0.8698040783276704,
+      "moyenne": 0.8714570227906768,
+      "min": 0.8063858695652174,
+      "max": 0.949298665754362,
+      "etendue": 0.14291279618914454,
+      "par_gene": {
+        "ATM": 0.8559568285595683,
+        "BRCA1": 0.949298665754362,
+        "BRCA2": 0.8836513280957725,
+        "MLH1": 0.8063858695652174,
+        "MSH2": 0.8214494447691408,
+        "TP53": 0.912
+      }
+    },
+    "score_blosum62": {
+      "nom": "BLOSUM62 (naif)",
+      "n_genes": 6,
+      "mediane": 0.703281239833927,
+      "moyenne": 0.7310466359754519,
+      "min": 0.6907458091002395,
+      "max": 0.853448275862069,
+      "etendue": 0.16270246676182942,
+      "par_gene": {
+        "ATM": 0.7401411374014114,
+        "BRCA1": 0.6907458091002395,
+        "BRCA2": 0.7103441825664047,
+        "MLH1": 0.6962182971014492,
+        "MSH2": 0.853448275862069,
+        "TP53": 0.6953821138211382
+      }
+    },
+    "score_grantham": {
+      "nom": "distance de Grantham (naif)",
+      "n_genes": 6,
+      "mediane": 0.6958186273020888,
+      "moyenne": 0.698590543136483,
+      "min": 0.6195052375607931,
+      "max": 0.8012127410870836,
+      "etendue": 0.1817075035262905,
+      "par_gene": {
+        "ATM": 0.7083852220838522,
+        "BRCA1": 0.7148990762914813,
+        "BRCA2": 0.6195052375607931,
+        "MLH1": 0.6642889492753623,
+        "MSH2": 0.8012127410870836,
+        "TP53": 0.6832520325203252
+      }
+    },
+    "score_hydropathy": {
+      "nom": "variation d'hydrophobicite (naif)",
+      "n_genes": 6,
+      "mediane": 0.669363680263821,
+      "moyenne": 0.6868936488841489,
+      "min": 0.6439085144927537,
+      "max": 0.7776884862653419,
+      "etendue": 0.13377997177258827,
+      "par_gene": {
+        "ATM": 0.7100456621004566,
+        "BRCA1": 0.6783270612384537,
+        "BRCA2": 0.6604002992891882,
+        "MLH1": 0.6439085144927537,
+        "MSH2": 0.7776884862653419,
+        "TP53": 0.6509918699186992
+      }
+    }
+  },
+  "intra_gene_weak": {
+    "score_esm": {
+      "nom": "ESM-2 (log-odds masque)",
+      "n_genes": 12,
+      "mediane": 0.8920611492909819,
+      "moyenne": 0.8633253651808936,
+      "min": 0.5034013605442177,
+      "max": 1.0,
+      "etendue": 0.4965986394557823,
+      "par_gene": {
+        "APC": 0.7908163265306123,
+        "ATM": 0.8899958488999585,
+        "BRCA1": 0.9563120082107424,
+        "BRCA2": 0.8941264496820053,
+        "CDH1": 0.8473684210526315,
+        "MLH1": 0.8668478260869565,
+        "MSH2": 0.9175920514319111,
+        "PIK3CA": 0.5034013605442177,
+        "PTEN": 1.0,
+        "RB1": 0.8148788927335641,
+        "TP53": 0.9338536585365854,
+        "VHL": 0.9447115384615384
+      }
+    },
+    "score_pos_entropy": {
+      "nom": "entropie de position ESM-2 (ablation)",
+      "n_genes": 12,
+      "mediane": 0.8698040783276704,
+      "moyenne": 0.8489648876642115,
+      "min": 0.48299319727891155,
+      "max": 1.0,
+      "etendue": 0.5170068027210885,
+      "par_gene": {
+        "APC": 0.9472789115646258,
+        "ATM": 0.8559568285595683,
+        "BRCA1": 0.949298665754362,
+        "BRCA2": 0.8836513280957725,
+        "CDH1": 0.8070175438596491,
+        "MLH1": 0.8063858695652174,
+        "MSH2": 0.8214494447691408,
+        "PIK3CA": 0.48299319727891155,
+        "PTEN": 1.0,
+        "RB1": 0.7906574394463668,
+        "TP53": 0.912,
+        "VHL": 0.9308894230769231
+      }
+    },
+    "score_blosum62": {
+      "nom": "BLOSUM62 (naif)",
+      "n_genes": 12,
+      "mediane": 0.6958002054612937,
+      "moyenne": 0.6610436694179612,
+      "min": 0.48299319727891155,
+      "max": 0.853448275862069,
+      "etendue": 0.3704550785831574,
+      "par_gene": {
+        "APC": 0.48299319727891155,
+        "ATM": 0.7401411374014114,
+        "BRCA1": 0.6907458091002395,
+        "BRCA2": 0.7103441825664047,
+        "CDH1": 0.5162280701754386,
+        "MLH1": 0.6962182971014492,
+        "MSH2": 0.853448275862069,
+        "PIK3CA": 0.8027210884353742,
+        "PTEN": 0.7482174688057041,
+        "RB1": 0.4930795847750865,
+        "TP53": 0.6953821138211382,
+        "VHL": 0.5030048076923077
+      }
+    },
+    "score_grantham": {
+      "nom": "distance de Grantham (naif)",
+      "n_genes": 12,
+      "mediane": 0.6748591893370857,
+      "moyenne": 0.664427375069025,
+      "min": 0.4939446366782007,
+      "max": 0.8571428571428571,
+      "etendue": 0.3631982204646564,
+      "par_gene": {
+        "APC": 0.5654761904761905,
+        "ATM": 0.7083852220838522,
+        "BRCA1": 0.7148990762914813,
+        "BRCA2": 0.6195052375607931,
+        "CDH1": 0.512280701754386,
+        "MLH1": 0.6642889492753623,
+        "MSH2": 0.8012127410870836,
+        "PIK3CA": 0.8571428571428571,
+        "PTEN": 0.6862745098039216,
+        "RB1": 0.4939446366782007,
+        "TP53": 0.6832520325203252,
+        "VHL": 0.6664663461538461
+      }
+    },
+    "score_hydropathy": {
+      "nom": "variation d'hydrophobicite (naif)",
+      "n_genes": 12,
+      "mediane": 0.6474501922057264,
+      "moyenne": 0.6266838202049851,
+      "min": 0.46938775510204084,
+      "max": 0.7776884862653419,
+      "etendue": 0.3083007311633011,
+      "par_gene": {
+        "APC": 0.5085034013605442,
+        "ATM": 0.7100456621004566,
+        "BRCA1": 0.6783270612384537,
+        "BRCA2": 0.6604002992891882,
+        "CDH1": 0.6210526315789474,
+        "MLH1": 0.6439085144927537,
+        "MSH2": 0.7776884862653419,
+        "PIK3CA": 0.46938775510204084,
+        "PTEN": 0.7482174688057041,
+        "RB1": 0.5,
+        "TP53": 0.6509918699186992,
+        "VHL": 0.5516826923076923
+      }
+    }
+  },
+  "deltas_pooled": {
+    "esm_moins_score_blosum62": {
+      "delta": 0.2313178470995183,
+      "ci_low": 0.20651945894061854,
+      "ci_high": 0.25610641017130953,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "esm_moins_score_grantham": {
+      "delta": 0.2514985233394549,
+      "ci_low": 0.22574120141059803,
+      "ci_high": 0.27652240119860805,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "esm_moins_score_hydropathy": {
+      "delta": 0.2606798433464931,
+      "ci_low": 0.23537641146727267,
+      "ci_high": 0.28609927973945865,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "esm_moins_score_gene_null": {
+      "delta": 0.10989820893666735,
+      "ci_low": 0.08783731921049495,
+      "ci_high": 0.13128305101353804,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    },
+    "esm_moins_score_pos_entropy": {
+      "delta": 0.01977028788295443,
+      "ci_low": 0.010728968782036916,
+      "ci_high": 0.028953385888330053,
+      "p_gt_0": 1.0,
+      "n_boot": 10000
+    }
+  }
+}
