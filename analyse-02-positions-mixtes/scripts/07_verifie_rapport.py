@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths02 import RESULTS  # noqa: E402
 
+SEUIL_AUTOTEST = 0.75   # part minimale de coquilles d'un chiffre que le controle doit rejeter
 RAPPORT = Path(__file__).resolve().parent.parent / "rapport-02-positions-mixtes.md"
 
 # nombres qui ne viennent pas des resultats : seuils pre-enregistres, references,
@@ -58,25 +59,40 @@ def valeurs_json() -> set:
     return {f.lstrip("+") for f in formes}
 
 
-def autotest(formes: set) -> None:
+def autotest(formes: set, bruts: list) -> float:
     """Controle negatif : un verificateur qui accepte tout ne verifie rien.
 
-    On s'assure qu'un nombre absent des resultats est bien rejete. Sans ce test, un
-    ensemble `formes` trop large passerait inapercu et le garde-fou serait decoratif.
+    Plutot que de tester des valeurs inventees - qui peuvent se trouver etre de vrais
+    resultats, et le controle devient alors un faux echec - on perturbe le dernier
+    chiffre de chaque nombre reellement present dans le rapport et on verifie que la
+    version fautive est rejetee. C'est exactement la faute qu'on cherche a attraper :
+    une coquille d'un chiffre. Le taux n'atteint pas 100 % parce qu'un nombre perturbe
+    peut coincider avec un autre resultat reel ; ces collisions sont comptees.
     """
-    faux = ["1 086,9", "0,041", "0,9999", "123 456 789", "7,77"]
-    acceptes = [f for f in faux
-                if f.replace(" ", "").replace(",", ".") in formes]
-    assert not acceptes, (
-        f"le verificateur accepte des nombres qui ne sont dans aucun resultat : "
-        f"{acceptes}")
+    teste = rejete = 0
+    for b in bruts:
+        s = b.replace(" ", "").replace("\u202f", "").replace("\u00a0", "")
+        s = s.replace(",", ".").rstrip(".")
+        if not s or not s[-1].isdigit() or s in AUTORISES:
+            continue
+        faux = s[:-1] + str((int(s[-1]) + 1) % 10)
+        teste += 1
+        if not (faux in AUTORISES or faux in formes
+                or faux.lstrip("0") in formes
+                or faux.rstrip("0").rstrip(".") in formes):
+            rejete += 1
+    taux = rejete / teste if teste else 0.0
+    assert taux >= SEUIL_AUTOTEST, (
+        f"controle negatif insuffisant : seules {taux:.1%} des coquilles d'un chiffre "
+        f"sont rejetees (seuil {SEUIL_AUTOTEST:.0%}). L'ensemble des formes acceptees "
+        f"est trop permissif, la verification ne vaut rien.")
+    return taux
 
 
 texte = RAPPORT.read_text(encoding="utf-8")
 # on ignore les blocs de code (commandes de reproduction)
 texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
 formes = valeurs_json()
-autotest(formes)
 
 # Un nombre colle a des lettres fait partie d'un identifiant (TP53, GRCh37, BRCA1,
 # PM5, BA1, MD5, H1...) et n'est pas un resultat : on ne le controle pas.
@@ -91,6 +107,8 @@ for b in bruts:
         continue
     inconnus.append(b.strip())
 
+taux = autotest(formes, bruts)
+
 if inconnus:
     print(f"ECHEC : {len(inconnus)} nombre(s) du rapport introuvable(s) dans results/*.json")
     for x in sorted(set(inconnus)):
@@ -98,3 +116,4 @@ if inconnus:
     sys.exit(1)
 print(f"OK : les {len(bruts)} nombres du rapport se retrouvent tous dans results/*.json "
       f"(ou dans la liste des seuils pre-enregistres).")
+print(f"Controle negatif : {taux:.1%} des coquilles d'un chiffre sont rejetees.")

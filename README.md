@@ -13,16 +13,19 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 |---|---|---|
 | **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **95 % du signal au-dessus du hasard est positionnel** : l'entropie de la position seule atteint 0,890. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
 | **02** — [rapport](analyse-02-positions-mixtes/rapport-02-positions-mixtes.md) | Pourquoi seulement 12 ? Ces positions « mixtes » sont-elles rares par accident d'echantillonnage ? | **Non.** Sur ClinVar entier, elles sont 6 fois plus rares qu'un placement aleatoire et 20 fois plus rares qu'une permutation a profondeur d'annotation identique. Le regroupement des etiquettes persiste jusqu'a l'echelle du residu |
+| **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable |
 
 L'analyse 02 n'utilise **aucun modele et aucun GPU** : c'est du comptage et des
 permutations sur un fichier tabulaire, donc aucun de ses resultats ne peut etre
 l'artefact d'un predicteur. Elle valide au passage le pipeline de l'analyse 01, qu'elle
 reproduit exactement par un autre chemin (2 002 variants, 1 425 positions, 12 mixtes).
 
-Ce que l'analyse 02 **ne** tranche pas : deux explications predisent le meme motif — le
-critere ACMG PM5, qui pousse a classer pathogene une substitution a un residu deja
-porteur d'un pathogene, et le fait qu'un variant soit classe benin surtout parce qu'il
-est frequent en population. Les separer demande les frequences gnomAD.
+L'analyse 03 a cherche a departager les deux explications laissees ouvertes par la 02, et
+conclut que c'est **structurellement impossible avec ClinVar seul**. Deux choses y
+echappent : le **temps** (PM5 exige que l'autre pathogene soit deja connu, la biologie est
+indifferente a l'ordre d'arrivee) et la **frequence allelique** (la contrainte en predit
+une, PM5 n'en predit aucune). La phase 2 de l'analyse 03 — les frequences — est le seul
+discriminant accessible sans les archives datees de ClinVar ; elle n'est pas engagee.
 
 ## Ce que ce depot contient
 
@@ -34,6 +37,7 @@ est frequent en population. Les separer demande les frequences gnomAD.
 | `scripts/` | Le harnais, rejouable de bout en bout |
 | `results/` | Tous les chiffres, en JSON, produits par les scripts |
 | [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |
+| [`analyse-03-pm5-contre-frequence/`](analyse-03-pm5-contre-frequence/) | L'analyse 03, meme discipline. Elle garde les VUS, que les analyses 01 et 02 ecartaient : 2 277 937 variants faux-sens au lieu de 187 049 |
 
 ## Rejouer
 
@@ -52,7 +56,8 @@ Windows natif fonctionne aussi et donne des resultats **identiques** (`.\run_all
 voir SETUP.md section 5 pour la seule reserve.
 
 Pour l'analyse 02, depuis `analyse-02-positions-mixtes/` : `./run_all.sh` ou
-`.\run_all.ps1`. Environ 20 minutes, aucun GPU.
+`.\run_all.ps1`. Environ 20 minutes, aucun GPU. Pour l'analyse 03, meme commande depuis
+son dossier ; environ une heure, aucun GPU.
 
 `data/` est dans `.gitignore` : aucune donnee n'est commitee, tout est retelecharge par
 `scripts/01_download.py` (ClinVar 460 Mo, sequences UniProt, poids ESM-2 depuis
@@ -63,9 +68,11 @@ Le repertoire de donnees se deplace par `BENCH_DATA_DIR` (voir `scripts/paths.py
 
 - **Seeds fixes** (0 partout), versions figees dans `requirements.txt`.
 - **Aucun chiffre ecrit a la main** : tout ce que le rapport cite sort d'un script et
-  se retrouve dans `results/*.json`. Pour l'analyse 02, un script le **verifie** —
-  `scripts/07_verifie_rapport.py` relit le rapport, en extrait chaque nombre et echoue
-  si l'un d'eux est absent des resultats ; il porte son propre controle negatif.
+  se retrouve dans `results/*.json`. Pour les analyses 02 et 03, un script le
+  **verifie** : il relit le rapport, en extrait chaque nombre et echoue si l'un d'eux est
+  absent des resultats. Son controle negatif perturbe le dernier chiffre de chaque nombre
+  reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui
+  accepte tout ne verifie rien.
 - Le chemin GPU des metriques est valide contre un chemin CPU en float64
   (`python -I scripts/metrics.py`) avant toute production de chiffres.
 - **Reproduction croisee** : le harnais a ete rejoue sous Windows et sous WSL2. Jeu de

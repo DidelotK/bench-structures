@@ -1,0 +1,163 @@
+{
+  "seed": 0,
+  "n_permutations": 10000,
+  "W_local": 25,
+  "tiers": {
+    "tier2_au_moins_2_etoiles": {
+      "observe": {
+        "P": 5432,
+        "B": 54,
+        "VUS_incertain": 2086,
+        "VUS_conflit": 1,
+        "VUS_absent": 1
+      },
+      "nuls": {
+        "nul_B_gene_entier": {
+          "attendu": {
+            "P": 1871.1828,
+            "B": 462.0899,
+            "VUS_incertain": 5813.8071,
+            "VUS_conflit": 0.0549,
+            "VUS_absent": 0.1317
+          },
+          "part_observee": {
+            "P": 0.7171903881700554,
+            "B": 0.007129654079746501,
+            "VUS_incertain": 0.2754158964879852,
+            "VUS_conflit": 0.0001320306311064167,
+            "VUS_absent": 0.0001320306311064167
+          },
+          "part_attendue": {
+            "P": 0.2296700154545088,
+            "B": 0.05671717080467628,
+            "VUS_incertain": 0.7135899103532444,
+            "VUS_conflit": 6.738456471731427e-06,
+            "VUS_absent": 1.6164931098852987e-05
+          },
+          "ratio_part_VUS": 0.3863210733931693,
+          "ratio_part_P": 3.122699263770942,
+          "ratio_part_B": 0.12570539007137266,
+          "ic95_part_VUS_simulee": [
+            0.7051168510240843,
+            0.7217657342606133
+          ],
+          "part_VUS_observee": 0.275679957750198,
+          "p_unilateral_VUS_sup": 1.0,
+          "p_unilateral_P_sup": 9.999000099990002e-05
+        },
+        "nul_C_fenetre_25": {
+          "attendu": {
+            "P": 3165.506,
+            "B": 247.7325,
+            "VUS_incertain": 4948.1378,
+            "VUS_conflit": 0.1743,
+            "VUS_absent": 0.4811
+          },
+          "part_observee": {
+            "P": 0.7171903881700554,
+            "B": 0.007129654079746501,
+            "VUS_incertain": 0.2754158964879852,
+            "VUS_conflit": 0.0001320306311064167,
+            "VUS_absent": 0.0001320306311064167
+          },
+          "part_attendue": {
+            "P": 0.37855704373854493,
+            "B": 0.029625874295597317,
+            "VUS_incertain": 0.5917387038846074,
+            "VUS_conflit": 2.0844216603484053e-05,
+            "VUS_absent": 5.753386464679391e-05
+          },
+          "ratio_part_VUS": 0.46582744519157365,
+          "ratio_part_P": 1.8945371642995812,
+          "ratio_part_B": 0.2406563265815934,
+          "ic95_part_VUS_simulee": [
+            0.5839038833723972,
+            0.5997144428792305
+          ],
+          "part_VUS_observee": 0.275679957750198,
+          "p_unilateral_VUS_sup": 1.0,
+          "p_unilateral_P_sup": 9.999000099990002e-05
+        }
+      },
+      "secondes": 212.6
+    },
+    "tier1_au_moins_1_etoile": {
+      "observe": {
+        "P": 15720,
+        "B": 309,
+        "VUS_incertain": 14739,
+        "VUS_conflit": 5881,
+        "VUS_absent": 1
+      },
+      "nuls": {
+        "nul_B_gene_entier": {
+          "attendu": {
+            "P": 4925.343,
+            "B": 1664.9795,
+            "VUS_incertain": 28687.4899,
+            "VUS_conflit": 5254.68,
+            "VUS_absent": 0.0936
+          },
+          "part_observee": {
+            "P": 0.42892223738062757,
+            "B": 0.008431105047748976,
+            "VUS_incertain": 0.40215552523874487,
+            "VUS_conflit": 0.16046384720327422,
+            "VUS_absent": 2.728512960436562e-05
+          },
+          "part_attendue": {
+            "P": 0.12151563682613292,
+            "B": 0.04107755424240634,
+            "VUS_incertain": 0.7077636225825809,
+            "VUS_conflit": 0.1296408770957767,
+            "VUS_absent": 2.309253103169879e-06
+          },
+          "ratio_part_VUS": 0.671893093365893,
+          "ratio_part_P": 3.529769901089671,
+          "ratio_part_B": 0.20524846727717638,
+          "ic95_part_VUS_simulee": [
+            0.8342899274381215,
+            0.8404701402448826
+          ],
+          "part_VUS_observee": 0.5626466575716235,
+          "p_unilateral_VUS_sup": 1.0,
+          "p_unilateral_P_sup": 9.999000099990002e-05
+        },
+        "nul_C_fenetre_25": {
+          "attendu": {
+            "P": 7866.737,
+            "B": 1071.5292,
+            "VUS_incertain": 26032.9434,
+            "VUS_conflit": 5208.9351,
+            "VUS_absent": 0.4274
+          },
+          "part_observee": {
+            "P": 0.42892223738062757,
+            "B": 0.008431105047748976,
+            "VUS_incertain": 0.40215552523874487,
+            "VUS_conflit": 0.16046384720327422,
+            "VUS_absent": 2.728512960436562e-05
+          },
+          "part_attendue": {
+            "P": 0.1957845941173147,
+            "B": 0.026667843288373683,
+            "VUS_incertain": 0.6478987739450329,
+            "VUS_conflit": 0.12963815166783052,
+            "VUS_absent": 1.0636981448056583e-05
+          },
+          "ratio_part_VUS": 0.7236191373028538,
+          "ratio_part_P": 2.19078645750654,
+          "ratio_part_B": 0.3161524895950122,
+          "ic95_part_VUS_simulee": [
+            0.7743317446247918,
+            0.7807321291531639
+          ],
+          "part_VUS_observee": 0.5626466575716235,
+          "p_unilateral_VUS_sup": 1.0,
+          "p_unilateral_P_sup": 9.999000099990002e-05
+        }
+      },
+      "secondes": 1632.7
+    }
+  }
+}
