@@ -1,0 +1,222 @@
+# Analyse 04 — asymetrie temporelle : les etiquettes se propagent-elles dans le temps a l'interieur d'un residu ?
+
+**Pre-enregistrement. Redige et commite AVANT tout comptage et avant tout telechargement
+d'archive.** Seule une sonde de schema a ete faite (sections 3 et 4) : quelques centaines de
+kilo-octets par archive, par requetes `Range`, pour decider la plage sans la supposer. Son
+resultat brut est dans [`results/sonde_schemas.json`](results/sonde_schemas.json).
+
+---
+
+## 1. Ce qui est en jeu
+
+Les analyses 02 et 03 ont laisse deux explications ouvertes au regroupement des pathogenes
+par residu :
+
+- **Explication 1 — PM5.** Le critere ACMG PM5 (« faux-sens nouveau a un residu ou un
+  *autre* faux-sens pathogene est deja connu ») est une preuve *moderee* offerte par la
+  regle. La curation cree alors la structure qu'on observe.
+- **Explication 2 — la contrainte.** Le residu est reellement critique ; la biologie cree
+  la structure, et la curation ne fait que la constater.
+
+L'analyse 03 a montre que **ces deux explications sont structurellement inseparables par
+toute statistique conditionnee a « la position porte un pathogene »** : ce conditionnement
+est un proxy de « le residu est critique », et les deux explications passent par cette meme
+variable. Sa phase 2 (frequences) a trouve la trace que la contrainte predit, dans le bon
+sens mais sous le seuil fixe a l'aveugle.
+
+**Le temps est la seconde echappatoire, et vraisemblablement la plus propre.** PM5 exige que
+l'autre pathogene soit **deja connu** : il est intrinsequement ordonne. La contrainte
+biologique, elle, est indifferente a l'ordre d'arrivee des soumissions — un residu critique
+l'etait deja avant que quiconque le documente.
+
+---
+
+## 2. La prediction, et une precision sur l'unite de mesure
+
+> **Prediction PM5.** Soit un residu dont le **premier** faux-sens pathogene apparait a la
+> date T. Les etiquettes des *autres* faux-sens de ce meme residu, **apres T**, penchent
+> vers pathogene davantage qu'elles ne le faisaient avant T — et davantage que celles de
+> residus temoins comparables sur la meme periode.
+>
+> **La contrainte ne predit rien de tel.** Elle predit que les autres substitutions de ce
+> residu sont deletes, ce qui est vrai *avant comme apres* T. Elle n'a aucune raison de
+> produire une asymetrie **dirigee par la date d'apparition du premier pathogene**.
+
+### Deux phenomenes distincts, testes separement
+
+Le brief parle des « soumissions au meme residu apres T ». Avec `variant_summary.txt.gz`,
+dont l'unite est le **variant agrege** et non la soumission individuelle, cela recouvre deux
+choses qu'il serait trompeur de confondre :
+
+- **(a) Reclassement** — un variant **deja present** au residu avant T change d'etiquette
+  apres T. C'est la signature PM5 la plus directe : le variant existe des deux cotes, on
+  voit l'etiquette bouger.
+- **(b) Arrivee** — un variant **nouveau** apparait au residu apres T, avec son etiquette.
+
+**(a) est retenu comme test primaire**, parce que la cohorte y est fixe : les memes variants
+sont suivis avant et apres, ce qui elimine toute question de composition d'echantillon. (b)
+est teste en secondaire. C'est un ecart assume au decoupage propose, et il est declare ici
+plutot qu'apres avoir vu les chiffres.
+
+**Unite non disponible, et declaree** : `submission_summary.txt.gz` donnerait la soumission
+individuelle (SCV) avec sa propre date. Il n'est **pas** utilise ici, pour rester sur la
+meme unite que les analyses 01 a 03 et parce que son `DateLastEvaluated` ne porte que le
+*dernier* etat de chaque soumission — donc souffre de la retroactivite decrite en section 7
+plus gravement que le diff d'instantanes.
+
+---
+
+## 3. Plage et pas — justifies avant tout telechargement
+
+La sonde de schema a porte sur `archive/<annee>/variant_summary_<annee>-12.txt.gz` de 2014 a
+2026, par requetes `Range` sur les premiers octets.
+
+| Constat | Consequence |
+|---|---|
+| **2014** : absent sous ce nom (404) | hors plage |
+| **2015** : schema structurellement different (`VariantID`, `HGVS(p.)`, `PhenotypeIDs`, `nsv (dbVar)` au lieu des noms modernes) | **exclu** : demanderait un analyseur special, et les recommandations ACMG/AMP qui codifient PM5 datent de mai 2015, donc l'annee est de toute facon peu informative |
+| **2016 a 2023** : colonnes = **sous-ensembles stricts** du schema moderne | retenues |
+| **2024** : ajoute les colonnes somatique / oncogenicite | retenue, sous reserve du controle de la section 4 |
+| **2025 et 2026** : schema **identique** | retenues |
+| Les 8 colonnes dont depend le pipeline des analyses 01-03 (`GeneSymbol`, `Name`, `ClinicalSignificance`, `ReviewStatus`, `NumberSubmitters`, `Type`, `Assembly`, `LastEvaluated`) sont **presentes de 2015 a 2026** | la plage n'est pas limitee par elles |
+| `VariationID` est **absent avant 2018** | sans effet : la cle d'identite est `(gene, position, acide amine sauvage, acide amine mute)` analysee depuis `Name`, comme dans les analyses 01 a 03 |
+
+**Plage retenue : 2016-12 a 2026-12. Pas : annuel, en decembre.** Onze instantanes, dix
+intervalles, environ 1,8 Go au total. Decembre aligne la serie sur l'instantane du
+2026-12-15 deja utilise par les analyses 01 a 03.
+
+Le pas annuel est grossier : il ne resout T qu'a l'annee pres. Il est retenu parce qu'un pas
+plus fin multiplierait les instantanes sans affiner le temoin apparie, qui est la piece
+critique du dispositif (section 5).
+
+**Ou vivent les donnees.** Sous `BENCH_DATA_DIR`, comme pour les analyses 01 a 03, et ignore
+par git. Le chemin est un parametre precisement pour qu'un rejeu sous WSL2 le pointe vers un
+disque ext4 ; le faire ici placerait les fichiers derriere `\\wsl$`, ou le Python Windows qui
+execute ce depot les lirait beaucoup plus lentement. Le MD5 de chaque instantane est
+enregistre.
+
+---
+
+## 4. Le vocabulaire de `ReviewStatus` change en 2024 — renommage, pas harmonisation
+
+La sonde montre un renommage **date et un pour un**, pas une derive floue :
+
+| 2016 a 2023 | 2024 a 2026 |
+|---|---|
+| `criteria provided, conflicting interpretations` | `criteria provided, conflicting classifications` |
+| `no assertion provided` | `no classification provided` |
+| `no interpretation for the single variant` | `no classification for the single variant` |
+
+Les niveaux **porteurs d'etoiles dont depend le filtre de preuve sont stables sur toute la
+plage** : `criteria provided, single submitter` (1 etoile),
+`criteria provided, multiple submitters, no conflicts` (2 etoiles),
+`reviewed by expert panel` (3), `practice guideline` (4). Le niveau « conflits » est a
+1 etoile des deux cotes du renommage.
+
+**Le filtre >= 1 etoile est donc exprimable a l'identique sur 2016-2026**, par une table de
+correspondance explicite — et non par une normalisation approximative. Le script
+**s'arretera** s'il rencontre une valeur de `ReviewStatus` absente de cette table, plutot que
+de la ranger par defaut.
+
+### Le vrai risque : la scission germinal / somatique de 2024
+
+En 2024, ClinVar a sorti les assertions d'oncogenicite de `ClinicalSignificance` vers des
+colonnes propres. Pour des **genes du cancer** — exactement notre domaine — un variant dont
+la seule assertion etait oncogenique pourrait quitter `ClinicalSignificance` a la frontiere
+2023 -> 2024 et simuler une perte d'etiquette, dans la direction « perd son pathogene ».
+
+**Controle declare, avec sa regle d'arret.** Le script mesure, a la frontiere 2023 -> 2024,
+la part des faux-sens etiquetes pathogenes en 2023 qui n'ont plus aucune etiquette germinale
+de la taxonomie en 2024 **alors que** leur champ `Oncogenicity` est non vide.
+
+- Si cette part est **< 2 %**, la plage complete 2016-2026 est conservee et la part est
+  rapportee.
+- Si elle est **>= 2 %**, la plage primaire est **restreinte a 2016-2023** et le resultat
+  2024-2026 n'est donne qu'en secondaire.
+
+Ce seuil est fixe ici, avant de l'avoir mesure.
+
+---
+
+## 5. Le dispositif — et le temoin, qui est la piece critique
+
+**Le premier confondant peut a lui seul produire tout l'effet.** ClinVar reclasse en
+permanence : le taux de passage VUS -> pathogene evolue dans le temps pour tout le monde,
+independamment de tout voisinage. Sans temoin, on mesure l'histoire de ClinVar, pas PM5.
+
+**Cas.** Residu dont le premier faux-sens pathogene apparait a l'instantane T, portant au
+moins un *autre* faux-sens deja present a T-1.
+
+**Temoin.** Residu qui, a T-1, porte au moins un faux-sens et **n'acquiert pas** de
+pathogene a T (ni avant), apparie au cas sur **la meme transition T-1 -> T** et sur la
+**profondeur d'annotation a T-1** (strates figees : 1, 2, 3, 4, 5-6, 7 et plus).
+
+L'appariement sur T absorbe la derive globale : cas et temoins traversent exactement le meme
+intervalle de calendrier. L'appariement sur la profondeur absorbe l'attention, comme en
+phase 1 de l'analyse 03.
+
+**Statistique primaire (reclassement).** Parmi les faux-sens presents a T-1 et encore
+presents au dernier instantane, part de ceux qui sont pathogenes au dernier instantane sans
+l'etre a T-1. Calculee dans la strate, puis mise en commun ; rapport cas / temoin.
+
+**Statistique secondaire (arrivee).** Parmi les faux-sens apparus apres T, part des
+pathogenes. Meme appariement, meme mise en commun.
+
+**Incertitude.** Bootstrap groupe **par residu**, 10 000 tirages, graine 0 — meme machinerie
+que les analyses 02 et 03.
+
+---
+
+## 6. Hypotheses et seuils, decides a l'aveugle
+
+| # | Mesure | Seuil |
+|---|---|---|
+| **H1** | rapport cas / temoin du taux de reclassement vers pathogene (primaire) | **>= 1,50** |
+| **H2** | borne basse de l'IC 95 % de H1 | **> 1,00** |
+| **H3** | rapport cas / temoin de la part de pathogenes parmi les arrivees (secondaire) | **>= 1,50** |
+| **H4** | **controle de falsification** : meme rapport, mais pour les residus acquerant leur premier **benin**, mesure sur le reclassement vers benin | **<= 1,25** |
+| **H5** | part des pathogenes de 2023 perdant leur etiquette germinale avec `Oncogenicity` non vide (section 4) | **< 0,02**, sinon plage restreinte |
+
+### H4 est le controle qui peut tuer la lecture PM5
+
+Il n'existe pas de « PM5 du benin » : aucun critere BP/BS n'offre une preuve de force
+comparable sur la seule base d'un voisin benin au meme residu. Si les etiquettes benignes
+montraient **la meme** asymetrie temporelle dirigee, l'effet ne serait pas PM5 mais un
+phenomene general de propagation d'etiquettes dans le temps a l'interieur d'un residu — ce
+qui serait un resultat en soi, et **contre** la lecture PM5. C'est l'hypothese la plus
+informative du lot.
+
+### Lecture decidee a l'aveugle
+
+| Issue | Conclusion |
+|---|---|
+| H1, H2 atteintes et H4 atteinte | asymetrie temporelle dirigee, **specifique au pathogene** : le resultat le plus favorable a PM5 que ce dispositif puisse produire |
+| H1, H2 atteintes et H4 **rejetee** | les etiquettes se propagent dans le temps dans un residu, **des deux cotes** : ce n'est pas PM5, c'est general. Resultat publiable et interessant |
+| H1 ou H2 rejetee | pas d'asymetrie temporelle detectable au pas annuel ; PM5 n'est pas pour autant exclu, et la section 7 dit pourquoi |
+| H5 rejetee | plage restreinte a 2016-2023, les autres verdicts etant rendus sur cette plage |
+
+---
+
+## 7. La limite qu'on ne sait pas lever, declaree d'emblee
+
+**La date a laquelle une etiquette apparait dans ClinVar n'est pas la date a laquelle le
+laboratoire a raisonne.** Une reclassification peut etre retroactive, une soumission peut
+etre deposee longtemps apres l'analyse, et un instantane annuel ne voit que l'etat agrege.
+
+**L'asymetrie temporelle est donc une preuve indirecte, pas une observation du geste de
+curation.** Meme net, le resultat n'etablira **pas** que PM5 a ete invoque. Il etablira au
+mieux que **les etiquettes se propagent dans le temps a l'interieur d'un residu**, ce qui est
+compatible avec PM5 et difficile a expliquer par la contrainte seule — puisque la contrainte
+ne connait pas l'ordre d'arrivee.
+
+Ce rapport n'ecrira pas « PM5 est le mecanisme ». Aucune issue de la section 6 ne l'autorise.
+
+---
+
+## 8. Garde-fous
+
+Donnees publiques uniquement (archives FTP du NCBI). Aucun GPU, aucun modele. Tous les
+chiffres du rapport sortent de scripts rejouables presents dans ce dossier ; aucun n'est
+ecrit a la main, et un verificateur le controle avec son propre controle negatif. Aucune
+conclusion clinique, aucune interpretation d'un variant particulier. Rien n'est publie en
+ligne, aucun compte n'est cree.
