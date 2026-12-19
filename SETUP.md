@@ -187,7 +187,12 @@ intra-gene bouge de 4,7e-05. La marge la plus serree entre un resultat et son se
 pre-enregistre etant de 0,0202, la variabilite inter-plateforme est environ **2 000 fois**
 plus petite. Aucun verdict ne bascule.
 
-**A qui veut une reproductibilite au bit pres** : scorer en float32 plutot qu'en fp16
+**En revanche, l'inference est deterministe *a l'interieur* d'un meme systeme** : rejouer
+`03_score_esm.py` sous Windows redonne des metriques strictement identiques au passage
+precedent. La non-reproductibilite est donc **inter-plateforme**, pas aleatoire — un meme
+poste rend les memes chiffres, ce qui suffit a la verification locale.
+
+**A qui veut une reproductibilite au bit pres entre systemes** : scorer en float32 plutot qu'en fp16
 (environ deux fois plus lent et deux fois plus de VRAM, soit ~3,2 Gio pour le 650M), ou
 comparer les resultats a la troisieme decimale plutot qu'a la douzieme. Ce depot a choisi
 le fp16 et documente l'ecart, plutot que de promettre une identite qu'il ne tient pas.

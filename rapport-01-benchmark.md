@@ -703,6 +703,10 @@ log-odds sont strictement identiques, l'ecart median est de 3,9e-03 et l'ecart m
 **8,2e-02**. C'est le comportement attendu : le choix des noyaux cuBLAS et l'ordre des
 reductions different, et le fp16 n'a pas la marge pour absorber cela.
 
+L'inference reste en revanche **deterministe sur un meme systeme** : rejouer le scoring
+sous Windows redonne des metriques strictement identiques. La variabilite est
+inter-plateforme, pas aleatoire.
+
 *Ce que cela change aux conclusions : rien de mesurable.* L'AUROC poolee passe de
 0,909685586676 a 0,909692435262, soit **6,8e-06** d'ecart ; l'ecart maximal sur une AUROC
 par gene est de 6,8e-04 et la mediane intra-gene bouge de 4,7e-05. La marge la plus serree
