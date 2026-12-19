@@ -331,7 +331,7 @@ de soumetteurs, ce qui n'est pas fait ici.
 
 ---
 
-## 9. Verdicts pre-enregistres
+## 9. Verdicts pre-enregistres de la phase 1
 
 ### Tableau 9 — verdicts pre-enregistres (niveau primaire : 1 etoile et plus)
 
