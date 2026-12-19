@@ -259,3 +259,70 @@ portent une part, ce qui **rapproche le rapport de 1**.
 **Le biais joue donc vers l'absence d'effet, et un H1 atteint serait conservateur.** La
 definition pre-enregistree n'est pas modifiee pour autant : la corriger apres coup
 reviendrait a choisir le dispositif en fonction de ce qu'il produit.
+
+---
+
+## 10. Amendement du 2026-12-19 — le temoin apparie sur la contrainte
+
+**Redige et commite avant le calcul qu'il regit.** Il corrige une faiblesse du dispositif de
+la section 5 que je n'avais pas vue en l'ecrivant, et qui est la meme que celle etablie en
+analyse 03 section 10, revenue sous un habit temporel.
+
+### La faiblesse
+
+Le dispositif de la section 5 compare les residus **cas** (qui acquierent un pathogene a T)
+a des temoins qui n'en acquierent pas. Or **« ce residu a acquis un pathogene » reste un
+proxy de « ce residu est critique »**. Les residus cas sont donc enrichis en residus
+contraints, et leurs autres substitutions ont davantage de chances d'etre classees
+pathogenes **pour des raisons purement biologiques**, independamment de toute regle.
+
+Le temoin de la section 5 absorbe la derive globale de reclassement — c'etait son role et il
+le joue. Il **n'absorbe pas** la difference de contrainte entre les deux groupes.
+
+**Consequence : le rapport de la section 5 ne demontre pas a lui seul une asymetrie
+temporelle.** Il est compatible avec l'explication 2 toute entiere.
+
+### Pourquoi la comparaison avant / apres ne sauve pas le dispositif
+
+On pourrait penser comparer, au sein des memes residus cas, les etiquettes avant T a celles
+apres T. **C'est impossible : avant T, il n'y a aucun pathogene au residu, par definition
+meme de T.** Le taux « avant » vaut zero par construction, pas par observation. Cette
+comparaison-la ne peut rien etablir, et ce rapport ne la presentera pas.
+
+### Le temoin qui apparie sur la contrainte
+
+Un residu qui acquiert son premier pathogene **plus tard** dans la fenetre (a T' > T) est,
+autant qu'on puisse en juger, **aussi contraint** qu'un residu qui l'acquiert a T : les deux
+finissent par en acquerir un. Ils ne different que par **la date**.
+
+> **Temoin apparie sur la contrainte** : residu dont le premier faux-sens pathogene apparait
+> a T' > T, apparie au cas sur la profondeur a T-1 et sur la transition T-1 -> T.
+
+Comparer les deux isole ce que la seule contrainte ne peut pas expliquer : **a contrainte
+egale, le residu dont le declencheur est deja arrive se reclasse-t-il davantage que celui
+dont le declencheur n'est pas encore arrive ?** C'est la question que la section 5 croyait
+poser.
+
+Le temoin de la section 5 melangeait deja ces residus-la avec ceux qui n'acquierent jamais
+de pathogene. L'amendement les **separe** et en fait un bras a part entiere.
+
+### Hypotheses, seuils decides a l'aveugle
+
+| # | Mesure | Seuil |
+|---|---|---|
+| **H6** | rapport MH du reclassement, cas contre **temoin apparie sur la contrainte** | **>= 1,50** |
+| **H7** | borne basse de l'IC 95 % de H6 | **> 1,00** |
+
+### Lecture decidee a l'aveugle
+
+| Issue | Conclusion |
+|---|---|
+| H6 et H7 atteintes | a contrainte egale, la date d'arrivee du premier pathogene change la suite : **asymetrie temporelle dirigee**, ce que la contrainte seule n'explique pas |
+| H6 rejetee alors que H1 est atteinte | l'essentiel de H1 etait la contrainte, pas le temps. **Le resultat principal devient negatif**, et il faudra le dire sans le diluer |
+| H6 atteinte mais H7 non | effet present, amplitude incertaine ; rapporte comme tel |
+
+**H6 remplace H1 comme resultat principal de cette analyse.** H1 reste rapporte, mais comme
+ce qu'il est : une mesure confondue par la contrainte, utile seulement pour chiffrer de
+combien le temoin apparie sur la contrainte deplace la reponse.
+
+Ce bras ne leve pas la limite de la section 7 : il ne dit toujours rien du geste de curation.

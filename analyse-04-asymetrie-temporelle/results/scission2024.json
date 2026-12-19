@@ -1,0 +1,13 @@
+{
+  "seuil_H5": 0.02,
+  "n_pathogenes_2023": 38772,
+  "n_absents_du_recensement_2024": 18,
+  "n_presents_2024": 38754,
+  "n_perdent_etiquette_germinale": 3,
+  "n_perdent_avec_oncogenicity_non_vide": 0,
+  "n_perdent_sans_oncogenicity": 3,
+  "part_H5": 0.0,
+  "part_perdent_toute_cause": 7.737542556484061e-05,
+  "H5_atteinte": true,
+  "plage_primaire": "2016-2026"
+}

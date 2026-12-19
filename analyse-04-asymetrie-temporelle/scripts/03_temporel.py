@@ -166,7 +166,9 @@ for etiquette, nom in ((CL["P"], "pathogene"), (CL["B"], "benin")):
         tir = np.empty(N_BOOT)
         bon = np.zeros(N_BOOT, dtype=bool)
         for i in range(N_BOOT):
-            w = rng.multinomial(Reff, np.full(Reff, 1.0 / Reff)).astype(np.float64)
+            # equivalent a multinomial(Reff, uniforme), nettement plus rapide
+            w = np.bincount(rng.integers(0, Reff, Reff),
+                            minlength=Reff).astype(np.float64)
             v = stat(l, d["n_strates"], w)
             if v is not None:
                 tir[i] = v; bon[i] = True
