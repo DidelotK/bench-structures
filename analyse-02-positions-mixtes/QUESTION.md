@@ -168,3 +168,50 @@ d'annotation est donc obligatoire, pas optionnelle.
 - Aucun modele charge, aucun GPU utilise.
 - Rien publie en ligne, aucun compte cree.
 - Aucune conclusion clinique, et aucune interpretation d'un variant particulier.
+
+---
+
+## 8. Amendement du 2026-12-19 — nul C, declare APRES H1-H5, AVANT son calcul
+
+Les verdicts H1 a H5 sont acquis au moment ou cette section est ecrite ; le resultat du
+nul C, lui, n'est pas connu. Cette section est commitee avant de le calculer.
+
+### Le defaut du nul B
+
+Le nul B permute les etiquettes **sur l'ensemble du gene**. Or pathogenes et benins ne
+sont pas repartis de la meme facon le long d'une proteine : les pathogenes se concentrent
+dans les domaines fonctionnels, tandis qu'une grande partie des benins vient de la
+frequence allelique en population (criteres ACMG BA1/BS1) et se repartit ailleurs.
+
+**Consequence** : une segregation purement **regionale** des etiquettes — pathogenes dans
+le domaine de liaison, benins au dehors — produit a elle seule un deficit de positions
+mixtes sous le nul B, **sans aucune contagion au residu pres**. Le nul B ne distingue donc
+pas « les etiquettes se regroupent au residu » de « les etiquettes se regroupent au
+domaine ». Conclure a la contagion PM5 sur le seul nul B serait une surinterpretation.
+
+### Nul C — permutation locale
+
+Meme permutation que B, mais **confinee a des fenetres de W residus** non chevauchantes
+(`bin = (position - 1) // W`), gene par gene. Une position porteuse de plusieurs variants
+tombe toujours entierement dans une seule fenetre : les positions testees sont donc
+exactement les memes qu'en B. Le nul C conditionne sur la composition **locale** en
+etiquettes, a l'echelle W.
+
+W parcourt **5, 10, 25, 50, 100, 200, 500**, et le gene entier (= nul B) ferme la courbe.
+10 000 permutations, seed 0, a chaque W.
+
+**Piege a declarer d'emblee** : quand W diminue, le nul se rapproche mecaniquement de
+l'observe, et le rapport observe/attendu tend vers 1 **par construction**, non par
+evidence. Le resultat n'est donc pas un chiffre mais **la forme de la courbe** : l'echelle
+spatiale a laquelle le deficit cesse d'etre surprenant.
+
+### Lecture decidee a l'aveugle
+
+| Issue | Lecture |
+|---|---|
+| rapport encore **<= 0,50 a W = 25** | le deficit est **local au residu** ; contagion d'etiquette et contrainte biologique restent toutes deux candidates |
+| rapport **> 0,80 des W = 200** | une grande part du deficit est de la **segregation regionale** ; l'affirmation au niveau du residu n'est pas etablie par ces donnees, et le rapport le dira |
+| entre les deux | le deficit a une composante regionale et une composante locale, aucune n'etant negligeable ; c'est l'issue la plus probable et la moins commode |
+
+Aucune de ces issues n'invalide H2 et H3 : elles disent a quelle **echelle** le
+regroupement opere, ce que B seul ne pouvait pas dire.
