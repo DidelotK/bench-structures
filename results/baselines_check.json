@@ -1,0 +1,53 @@
+{
+  "grantham_formule": {
+    "L->I": {
+      "attendu": 5,
+      "obtenu": 5,
+      "ecart": 0
+    },
+    "I->V": {
+      "attendu": 29,
+      "obtenu": 30,
+      "ecart": 1
+    },
+    "S->R": {
+      "attendu": 110,
+      "obtenu": 109,
+      "ecart": 1
+    },
+    "G->W": {
+      "attendu": 184,
+      "obtenu": 184,
+      "ecart": 0
+    },
+    "C->W": {
+      "attendu": 215,
+      "obtenu": 214,
+      "ecart": 1
+    },
+    "A->G": {
+      "attendu": 60,
+      "obtenu": 60,
+      "ecart": 0
+    }
+  },
+  "blosum62": {
+    "n_entrees": 400,
+    "symetrique": true,
+    "valeurs_verifiees": {
+      "WW": 11,
+      "CC": 9,
+      "PP": 7,
+      "HY": 2,
+      "RK": 2,
+      "GW": -2,
+      "IV": 3,
+      "FY": 3,
+      "DE": 2,
+      "AA": 4
+    }
+  },
+  "seed": 0,
+  "blosum_source": "matrice NCBI ecrite en clair dans 04_baselines.py, verifiee par symetrie et valeurs publiees",
+  "convention": "score eleve = plus pathogene"
+}

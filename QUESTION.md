@@ -180,3 +180,45 @@ calcul sur deux machines ajouterait un second environnement a figer et a verifie
 benchmark dont `SETUP.md` promet **une** procedure rejouable sur **une** machine. Le cout
 de reproductibilite depasserait le gain de temps. Les deux modeles tournent donc sur la
 meme carte, l'un apres l'autre.
+
+---
+
+## 9. Amendement du 2026-12-19 (2) — resserrement du perimetre annonce
+
+**Horodatage honnete.** Ecrit apres avoir vu la **composition** du jeu de donnees
+(`results/dataset_composition.json`, des effectifs), mais toujours **avant toute AUROC** :
+aucun script d'evaluation n'a encore tourne. Ce qui suit est une correction de perimetre
+dictee par les effectifs, pas par les resultats.
+
+**Constat.** Le filtre a >= 2 etoiles laisse 2 002 variants etiquetes, mais seuls
+**6 genes sur 14** atteignent 20 variants par classe : ATM, BRCA1, BRCA2, MLH1, MSH2,
+TP53. Ce sont **tous** des suppresseurs de tumeur ou des genes de reparation, c'est-a-dire
+tous des genes a **perte de fonction**. Les oncogenes sortent du sous-ensemble evaluable
+faute de variants benins deposes : KRAS 35 pathogenes / **0 benin**, PIK3CA 49 / 3,
+et cote suppresseurs a forte penetrance PTEN 187 / 6, VHL 104 / 8, STK11 21 / 2.
+
+La diversite de mecanisme etait pourtant une justification explicite du panel en section 5.
+Elle **n'existe plus** dans la partie du panel ou une mesure est possible. Il faut donc
+corriger ce que ce travail annonce, plutot que de laisser la phrase de la section 3
+promettre davantage que ce que les donnees portent.
+
+**Correction de la phrase falsifiable (section 3).** « sur un panel de genes du cancer
+bien annotes » devient : **sur les 6 genes du panel a perte de fonction qui atteignent
+20 variants par classe dans ClinVar a >= 2 etoiles**. Les seuils de H1 a H7 sont
+**inchanges** ; seule la portee annoncee du resultat l'est.
+
+**Promotion d'un resultat.** L'impossibilite d'evaluer un predicteur sur les oncogenes
+devient un resultat a part entiere du rapport, et non une note de bas de page. Il a une
+explication mecanistique testable : un oncogene n'est sequence qu'en contexte tumoral, et
+ses variants activateurs sont peu nombreux et recurrents (KRAS G12, PIK3CA E545/H1047), si
+bien que presque aucun faux-sens benin n'est soumis a ClinVar avec des criteres. Autrement
+dit : **les predicteurs sont utilises en diagnostic sur ces genes alors qu'aucun benchmark
+ClinVar ne peut les y evaluer.** La statistique correspondante sera calculee par script
+(`results/oncogene_gap.json`), par role de gene.
+
+**Tentation ecartee.** Abaisser le seuil a >= 3 variants par classe recupererait 12 genes
+sur 14, mais une AUROC sur 3 benins n'a pas d'intervalle de confiance exploitable : ce
+serait du bruit deguise en couverture. Le seuil de la **metrique primaire reste 20 par
+classe**. Les genes a >= 3 par classe sont rapportes dans un tableau **separe et
+explicitement signale comme non fiable**, jamais melanges a la metrique primaire ni a la
+mediane intra-gene.
