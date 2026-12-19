@@ -277,3 +277,108 @@ suggestive et rien de plus.
 A noter : a >= 2 etoiles, `VUS_conflit` est structurellement **vide** — ClinVar attribue
 1 etoile au statut *conflicting classifications*. Toute lecture de la classe conflit au
 niveau >= 2 etoiles serait un artefact du filtre, et le rapport le signalera.
+
+---
+
+## 9. Amendement du 2026-12-19 — phase 2, les frequences alleliques
+
+**Redige et commite AVANT tout calcul de frequence**, et avant meme le telechargement de
+la source. Aucune distribution n'a ete regardee.
+
+### Pourquoi la frequence echappe au piege de la phase 1
+
+La phase 1 a etabli qu'aucune statistique conditionnee a « la position porte un pathogene »
+ne separe les deux explications : ce conditionnement est un proxy de « le residu est
+critique », et PM5 y passe par la regle quand la contrainte y passe par la biologie.
+
+La frequence allelique echappe parce qu'elle est **mesuree dans la population generale,
+hors du circuit de curation**. C'est une observation sur des gens, pas une etiquette
+produite par la grille ACMG.
+
+**Limite a declarer d'emblee, et elle est reelle** : la frequence n'est pas *par nature*
+exterieure a la grille. Les criteres **BA1 et BS1** la font entrer directement dans le
+classement du **benin** — un variant frequent est classe benin *parce qu'il* est frequent.
+Pour les **VUS** et les **pathogenes**, en revanche, la frequence n'est pas un critere de
+classement. Le test ci-dessous ne porte que sur des **VUS**, ce qui suffit ; mais il serait
+faux de presenter la frequence comme une variable independante par nature, et ce rapport
+ne le fera pas.
+
+### La prediction discriminante
+
+> Sous l'**explication 2** (contrainte), les VUS situes aux residus porteurs d'un pathogene
+> sont **systematiquement plus rares** en population que les VUS de residus non porteurs,
+> a profondeur d'annotation appariee : c'est precisement parce qu'aucune substitution n'y
+> atteint le seuil de frequence qu'elles restent VUS.
+>
+> Sous l'**explication 1** (PM5), la regle reclasse sans jamais regarder la frequence. Il
+> n'y a donc **aucune raison** d'observer ce decalage.
+
+### Perimetre, fige ici
+
+- **Classe testee** : `VUS_incertain` seulement. `VUS_conflit` et `VUS_absent` sont exclus
+  et comptes a part — la categorie VUS reste decomposee, jamais aggregee.
+- **Niveau de preuve** : >= 1 etoile, le niveau primaire de l'analyse 03.
+- **Positions retenues** : celles portant **au moins deux variants annotes**, dans les deux
+  groupes, pour que la comparaison soit possible des deux cotes.
+- **Groupe A** : VUS a une position portant au moins un `P`.
+  **Groupe B** : VUS a une position n'en portant aucun.
+- **Appariement sur la profondeur** : strates figees par nombre de variants annotes a la
+  position — **2, 3, 4, 5-6, 7 et plus**. Toute statistique est calculee **a l'interieur**
+  d'une strate, puis mise en commun.
+
+### Source, et regle d'arret
+
+Par ordre de legerete : d'abord le **VCF de ClinVar** (`clinvar.vcf.gz`) et ses champs
+`AF_ESP`, `AF_EXAC`, `AF_TGP`, joint par `VariationID`. Si la couverture est insuffisante,
+dbNSFP ou l'API GraphQL de gnomAD en requetes ciblees.
+
+**La couverture est mesuree et rapportee avant tout verdict.** Regle d'arret decidee ici :
+si **moins de 10 %** des VUS testables portent une frequence rapportee, la source est
+declaree insuffisante, aucun verdict H8/H9 n'est rendu sur elle, et le rapport le dit au
+lieu de publier un rapport calcule sur une poignee de variants.
+
+### Absence contre rarete
+
+Un variant sans frequence rapportee ne l'est pas forcement parce qu'il est rare : il peut
+manquer par defaut de couverture de sequencage des cohortes. **Les deux sont comptes
+separement et ne sont jamais melanges.** H8 et H9 ne portent que sur les variants ayant une
+frequence rapportee.
+
+**Consequence a declarer d'avance** : si le groupe A est reellement plus rare, ses variants
+les plus rares sont aussi les plus souvent absents, donc les plus souvent ecartes de H8.
+Le biais joue donc **vers l'absence d'effet**, et un H8 atteint serait **conservateur**.
+Le taux d'absence lui-meme est rapporte comme descriptif, et **jamais** utilise comme
+preuve de rarete.
+
+### Hypotheses et seuils, decides a l'aveugle
+
+| # | Mesure | Seuil |
+|---|---|---|
+| **H8** | probabilite, **a l'interieur d'une strate de profondeur**, qu'un VUS du groupe A soit plus rare qu'un VUS du groupe B, mise en commun sur les strates (0,50 = aucune difference) | **>= 0,60** |
+| **H9** | rapport des frequences medianes, groupe A sur groupe B, mis en commun sur les strates | **<= 0,50** |
+| **H10** | part des VUS testables portant une frequence rapportee dans la source retenue | **>= 0,10**, sinon aucun verdict |
+
+**Lecture decidee a l'aveugle :**
+
+| Issue | Conclusion |
+|---|---|
+| H10 non atteinte | la source ne permet pas le test ; on le dit et on s'arrete la pour cette source |
+| H8 et H9 atteintes | la **contrainte** laisse une trace que PM5 ne predit pas : premier element qui departage reellement |
+| H8 atteinte, H9 non (ou l'inverse) | effet present mais d'amplitude discutable ; rapporte comme tel, sans trancher |
+| ni H8 ni H9 | la contrainte ne laisse pas la trace attendue ; **PM5 n'est pas confirme pour autant**, et le rapport dira ce qui reste |
+
+Aucune de ces issues n'autorise a conclure que PM5 est le mecanisme : ce test peut
+etayer l'explication 2, il ne peut pas etayer l'explication 1, qui ne predit rien ici.
+Cette dissymetrie est voulue et declaree.
+
+### Le test temporel — recommande, non entame
+
+C'est vraisemblablement le discriminant le plus propre des deux : si PM5 est le moteur, une
+position qui acquiert un pathogene doit voir les soumissions **ulterieures** au meme residu
+pencher vers pathogene — une **asymetrie temporelle dirigee**. L'explication 2 ne predit
+rien de tel, la frequence d'un variant ne changeant pas d'une version de ClinVar a l'autre.
+Les archives de versions sont publiques sur le FTP du NCBI et quelques instantanes annuels
+suffiraient.
+
+C'est une **extension de perimetre**. Elle est notee comme suite recommandee et **rien n'en
+est entame**.
