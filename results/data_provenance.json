@@ -1,0 +1,66 @@
+{
+  "clinvar": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz",
+    "file": "variant_summary.txt.gz",
+    "size_bytes": 459755069,
+    "md5": "2695614285848a7e59f03cce90280fc3"
+  },
+  "uniprot": {
+    "APC": {
+      "accession": "P25054",
+      "length": 2843
+    },
+    "ATM": {
+      "accession": "Q13315",
+      "length": 3056
+    },
+    "BRCA1": {
+      "accession": "P38398",
+      "length": 1863
+    },
+    "BRCA2": {
+      "accession": "P51587",
+      "length": 3418
+    },
+    "CDH1": {
+      "accession": "P12830",
+      "length": 882
+    },
+    "KRAS": {
+      "accession": "P01116",
+      "length": 189
+    },
+    "MLH1": {
+      "accession": "P40692",
+      "length": 756
+    },
+    "MSH2": {
+      "accession": "P43246",
+      "length": 934
+    },
+    "PIK3CA": {
+      "accession": "P42336",
+      "length": 1068
+    },
+    "PTEN": {
+      "accession": "P60484",
+      "length": 403
+    },
+    "RB1": {
+      "accession": "P06400",
+      "length": 928
+    },
+    "STK11": {
+      "accession": "Q15831",
+      "length": 433
+    },
+    "TP53": {
+      "accession": "P04637",
+      "length": 393
+    },
+    "VHL": {
+      "accession": "P40337",
+      "length": 213
+    }
+  }
+}

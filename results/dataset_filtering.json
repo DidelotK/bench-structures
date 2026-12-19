@@ -1,0 +1,20 @@
+{
+  "00_lignes_brutes": 9364263,
+  "02_hors_panel": 9132656,
+  "03_dans_panel": 231607,
+  "04_assemblage": 116771,
+  "05_type": 23762,
+  "06_pas_faux_sens": 37928,
+  "07_non_sens_synonyme": 4240,
+  "08_faux_sens": 48906,
+  "09_ambigu": 12870,
+  "10_autre_classification": 1204,
+  "11_preuve_insuffisante": 18734,
+  "12_preuve_suffisante": 16098,
+  "14_residu_discordant": 24,
+  "15_retenu_avant_dedup": 16074,
+  "16_doublons_fusionnes": 53,
+  "17_final_etiquetes": 2002,
+  "18_final_vus": 13840,
+  "19_vus_aussi_etiquetes_retires": 6
+}

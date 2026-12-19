@@ -145,3 +145,38 @@ Trois niveaux a distinguer, dont le troisieme est le plus insidieux :
 - Aucune interpretation clinique d'un variant particulier. Ce depot evalue des **modeles**,
   pas des patients, et ne constitue pas un avis medical.
 - Un resultat negatif (ESM-2 ne battant pas les bases naives) est publie tel quel.
+
+---
+
+## 8. Amendement du 2026-12-19 — axe d'echelle (ajoute AVANT toute metrique)
+
+**Horodatage honnete.** Cet amendement est ecrit apres que le scoring d'ESM-2 650M a
+tourne (196 s, 9 651 positions), mais **avant qu'une seule AUROC ait ete calculee** :
+aucun script d'evaluation n'avait encore ete lance, aucun score n'avait ete regarde.
+L'ajout reste donc a l'aveugle vis-a-vis des resultats. C'est la seule raison pour
+laquelle il est legitime ; ajoute apres la premiere AUROC, il aurait ete de la
+flexibilite post-hoc et aurait abime le pre-enregistrement.
+
+**Motif.** H3 demande si ESM-2 bat les lignes de base naives. Si l'ecart est faible, deux
+explications tres differentes se confondent : (a) 650M manque de capacite, (b) l'approche
+« sequence seule » plafonne sur ce panel, quelle que soit la taille. Un second point
+d'echelle separe les deux. La question devient *« l'ecart aux lignes de base depend-il de
+l'echelle du modele ? »*, ce qui n'est pas repondu par les travaux cites en section 2.
+
+**Modele ajoute** : `facebook/esm2_t36_3B_UR50D`, meme protocole exactement (log-odds
+masque, fenetre 1022, fp16, seed 0). 3B en fp16 = ~6 Gio de poids, soit tres large dans
+les 31,8 Gio de la carte (le 650M a culmine a 1,6 Gio).
+
+| # | Hypothese | Metrique | Seuil decide a l'aveugle | Si non atteint |
+|---|---|---|---|---|
+| **H6** | Passer a 3B ameliore la discrimination | AUROC intra-gene mediane, 3B moins 650M | **>= 0,02** | Si < 0,02, l'echelle n'aide pas sur ce panel : le facteur limitant n'est pas la capacite du modele |
+| **H7** | Le verdict de H3 ne depend pas de l'echelle | ecart aux lignes de base naives, pour les deux tailles | **meme verdict H3 (atteint / non atteint) pour 650M et 3B** | Si les verdicts divergent, on rapporte les deux et on ne conclut pas sur « ESM-2 » en general, seulement par taille |
+
+**Execution repartie : envisagee et ecartee, le 2026-12-19.** Un second poste equipe d'une
+RTX 5090 (machine `RIPTIDE`) etait disponible pour scorer un modele en parallele. Ecarte,
+pour une raison de methode et non de puissance : le 650M a pris **196 s** et **1,6 Gio** de
+VRAM sur 31,8 ; le 3B tiendra dans la meme carte en une quinzaine de minutes. Repartir le
+calcul sur deux machines ajouterait un second environnement a figer et a verifier, pour un
+benchmark dont `SETUP.md` promet **une** procedure rejouable sur **une** machine. Le cout
+de reproductibilite depasserait le gain de temps. Les deux modeles tournent donc sur la
+meme carte, l'un apres l'autre.
