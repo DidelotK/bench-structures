@@ -24,7 +24,7 @@
       },
       "nul_B": {
         "n_genes_pouvant_produire_une_mixte": 1587,
-        "n_positions_a_2_variants_ou_plus": 12996,
+        "n_positions_a_2_variants_ou_plus_genes_2_classes": 12996,
         "attendu_mixtes": 3566.2277,
         "ecart_type": 39.64097366853316,
         "ratio_observe_sur_attendu": 0.08468331957603269,
@@ -40,7 +40,7 @@
         "genes_avec_les_deux_classes": 0.2851987412028355,
         "n_genes_avec_les_deux_classes": 3197
       },
-      "secondes": 245.0
+      "secondes": 301.5
     },
     "tier2_au_moins_2_etoiles": {
       "n_genes": 7068,
@@ -63,7 +63,7 @@
       },
       "nul_B": {
         "n_genes_pouvant_produire_une_mixte": 797,
-        "n_positions_a_2_variants_ou_plus": 4105,
+        "n_positions_a_2_variants_ou_plus_genes_2_classes": 4105,
         "attendu_mixtes": 1086.5578,
         "ecart_type": 22.535830260377637,
         "ratio_observe_sur_attendu": 0.047857555299865316,
@@ -79,7 +79,7 @@
         "genes_avec_les_deux_classes": 0.1710137371209389,
         "n_genes_avec_les_deux_classes": 1850
       },
-      "secondes": 81.2
+      "secondes": 91.3
     },
     "tier3_au_moins_3_etoiles": {
       "n_genes": 127,
@@ -102,7 +102,7 @@
       },
       "nul_B": {
         "n_genes_pouvant_produire_une_mixte": 76,
-        "n_positions_a_2_variants_ou_plus": 628,
+        "n_positions_a_2_variants_ou_plus_genes_2_classes": 628,
         "attendu_mixtes": 171.4338,
         "ecart_type": 8.619295028288478,
         "ratio_observe_sur_attendu": 0.0874973313313944,

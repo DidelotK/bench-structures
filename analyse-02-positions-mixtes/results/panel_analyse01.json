@@ -1,0 +1,137 @@
+{
+  "tier": "tier2_au_moins_2_etoiles",
+  "genes": [
+    "APC",
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "CDH1",
+    "KRAS",
+    "MLH1",
+    "MSH2",
+    "PIK3CA",
+    "PTEN",
+    "RB1",
+    "STK11",
+    "TP53",
+    "VHL"
+  ],
+  "total_variants": 2002,
+  "total_positions_etiquetees": 1425,
+  "total_positions_mixtes": 12,
+  "fraction_positions_mixtes": 0.008421052631578947,
+  "par_gene": {
+    "APC": {
+      "longueur_aa": 2843,
+      "n_pathogene": 14,
+      "n_benin": 42,
+      "n_variants": 56,
+      "n_positions_etiquetees": 51,
+      "n_positions_mixtes": 0
+    },
+    "ATM": {
+      "longueur_aa": 3056,
+      "n_pathogene": 73,
+      "n_benin": 33,
+      "n_variants": 106,
+      "n_positions_etiquetees": 94,
+      "n_positions_mixtes": 0
+    },
+    "BRCA1": {
+      "longueur_aa": 1863,
+      "n_pathogene": 158,
+      "n_benin": 185,
+      "n_variants": 343,
+      "n_positions_etiquetees": 246,
+      "n_positions_mixtes": 3
+    },
+    "BRCA2": {
+      "longueur_aa": 3418,
+      "n_pathogene": 99,
+      "n_benin": 216,
+      "n_variants": 315,
+      "n_positions_etiquetees": 273,
+      "n_positions_mixtes": 0
+    },
+    "CDH1": {
+      "longueur_aa": 882,
+      "n_pathogene": 15,
+      "n_benin": 76,
+      "n_variants": 91,
+      "n_positions_etiquetees": 80,
+      "n_positions_mixtes": 0
+    },
+    "KRAS": {
+      "longueur_aa": 189,
+      "n_pathogene": 35,
+      "n_benin": 0,
+      "n_variants": 35,
+      "n_positions_etiquetees": 21,
+      "n_positions_mixtes": 0
+    },
+    "MLH1": {
+      "longueur_aa": 756,
+      "n_pathogene": 138,
+      "n_benin": 32,
+      "n_variants": 170,
+      "n_positions_etiquetees": 113,
+      "n_positions_mixtes": 2
+    },
+    "MSH2": {
+      "longueur_aa": 934,
+      "n_pathogene": 116,
+      "n_benin": 59,
+      "n_variants": 175,
+      "n_positions_etiquetees": 129,
+      "n_positions_mixtes": 0
+    },
+    "PIK3CA": {
+      "longueur_aa": 1068,
+      "n_pathogene": 49,
+      "n_benin": 3,
+      "n_variants": 52,
+      "n_positions_etiquetees": 39,
+      "n_positions_mixtes": 0
+    },
+    "PTEN": {
+      "longueur_aa": 403,
+      "n_pathogene": 187,
+      "n_benin": 6,
+      "n_variants": 193,
+      "n_positions_etiquetees": 102,
+      "n_positions_mixtes": 0
+    },
+    "RB1": {
+      "longueur_aa": 928,
+      "n_pathogene": 17,
+      "n_benin": 34,
+      "n_variants": 51,
+      "n_positions_etiquetees": 48,
+      "n_positions_mixtes": 0
+    },
+    "STK11": {
+      "longueur_aa": 433,
+      "n_pathogene": 21,
+      "n_benin": 2,
+      "n_variants": 23,
+      "n_positions_etiquetees": 17,
+      "n_positions_mixtes": 0
+    },
+    "TP53": {
+      "longueur_aa": 393,
+      "n_pathogene": 205,
+      "n_benin": 75,
+      "n_variants": 280,
+      "n_positions_etiquetees": 150,
+      "n_positions_mixtes": 6
+    },
+    "VHL": {
+      "longueur_aa": 213,
+      "n_pathogene": 104,
+      "n_benin": 8,
+      "n_variants": 112,
+      "n_positions_etiquetees": 62,
+      "n_positions_mixtes": 1
+    }
+  }
+}

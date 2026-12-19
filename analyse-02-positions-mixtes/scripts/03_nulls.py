@@ -187,7 +187,7 @@ for tier in TIERS:
         },
         "nul_B": {
             "n_genes_pouvant_produire_une_mixte": int(genes_utiles.size),
-            "n_positions_a_2_variants_ou_plus": int(n_pos_test),
+            "n_positions_a_2_variants_ou_plus_genes_2_classes": int(n_pos_test),
             "attendu_mixtes": att_b,
             "ecart_type": float(sim_b.std(ddof=1)),
             "ratio_observe_sur_attendu": mixtes_obs / att_b if att_b > 0 else None,
@@ -214,7 +214,8 @@ for tier in TIERS:
     print(f"  nul A ratio obs/att    : {s['nul_A']['ratio_observe_sur_attendu']:.3f}"
           f"   p = {p_a:.4f}")
     print(f"  nul B attendu          : {att_b:10.2f} +/- {sim_b.std(ddof=1):.2f} "
-          f"(sur {genes_utiles.size:,} genes, {n_pos_test:,} positions a >=2 variants)")
+          f"(sur {genes_utiles.size:,} genes a 2 classes, {n_pos_test:,} positions "
+          f"a >=2 variants dans ces genes)")
     print(f"  nul B ratio obs/att    : {s['nul_B']['ratio_observe_sur_attendu']:.3f}"
           f"   p = {p_b:.4f}")
     print(f"  H4 Spearman            : {rho_tous:.4f} (tous genes) / "

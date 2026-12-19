@@ -1,10 +1,28 @@
 # bench-structures — benchmark independant de modeles proteiques ouverts
 
 Evaluation zero-shot de **ESM-2** sur la prediction de l'effet des variants faux-sens
-dans des genes du cancer, a partir de **ClinVar** (donnees publiques uniquement).
+dans des genes du cancer, a partir de **ClinVar** (donnees publiques uniquement), puis
+analyse de la structure meme des etiquettes de ClinVar.
 
 Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm_120),
 32 Go de VRAM, Windows 11, Python 3.12.
+
+## Les deux analyses
+
+| | Question | Resultat principal |
+|---|---|---|
+| **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **95 % du signal au-dessus du hasard est positionnel** : l'entropie de la position seule atteint 0,890. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
+| **02** — [rapport](analyse-02-positions-mixtes/rapport-02-positions-mixtes.md) | Pourquoi seulement 12 ? Ces positions « mixtes » sont-elles rares par accident d'echantillonnage ? | **Non.** Sur ClinVar entier, elles sont 6 fois plus rares qu'un placement aleatoire et 20 fois plus rares qu'une permutation a profondeur d'annotation identique. Le regroupement des etiquettes persiste jusqu'a l'echelle du residu |
+
+L'analyse 02 n'utilise **aucun modele et aucun GPU** : c'est du comptage et des
+permutations sur un fichier tabulaire, donc aucun de ses resultats ne peut etre
+l'artefact d'un predicteur. Elle valide au passage le pipeline de l'analyse 01, qu'elle
+reproduit exactement par un autre chemin (2 002 variants, 1 425 positions, 12 mixtes).
+
+Ce que l'analyse 02 **ne** tranche pas : deux explications predisent le meme motif — le
+critere ACMG PM5, qui pousse a classer pathogene une substitution a un residu deja
+porteur d'un pathogene, et le fait qu'un variant soit classe benin surtout parce qu'il
+est frequent en population. Les separer demande les frequences gnomAD.
 
 ## Ce que ce depot contient
 
@@ -15,6 +33,7 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 | [`rapport-01-benchmark.md`](rapport-01-benchmark.md) | Le rapport : metriques par gene, comparaison aux valeurs publiees, analyse de circularite, limites |
 | `scripts/` | Le harnais, rejouable de bout en bout |
 | `results/` | Tous les chiffres, en JSON, produits par les scripts |
+| [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |
 
 ## Rejouer
 
@@ -32,6 +51,9 @@ cd /mnt/c/.../bench-structures && ./run_all.sh
 Windows natif fonctionne aussi et donne des resultats **identiques** (`.\run_all.ps1`) ;
 voir SETUP.md section 5 pour la seule reserve.
 
+Pour l'analyse 02, depuis `analyse-02-positions-mixtes/` : `./run_all.sh` ou
+`.\run_all.ps1`. Environ 20 minutes, aucun GPU.
+
 `data/` est dans `.gitignore` : aucune donnee n'est commitee, tout est retelecharge par
 `scripts/01_download.py` (ClinVar 460 Mo, sequences UniProt, poids ESM-2 depuis
 Hugging Face). Les MD5 sont enregistres dans `results/data_provenance.json`.
@@ -41,13 +63,19 @@ Le repertoire de donnees se deplace par `BENCH_DATA_DIR` (voir `scripts/paths.py
 
 - **Seeds fixes** (0 partout), versions figees dans `requirements.txt`.
 - **Aucun chiffre ecrit a la main** : tout ce que le rapport cite sort d'un script et
-  se retrouve dans `results/*.json`.
+  se retrouve dans `results/*.json`. Pour l'analyse 02, un script le **verifie** —
+  `scripts/07_verifie_rapport.py` relit le rapport, en extrait chaque nombre et echoue
+  si l'un d'eux est absent des resultats ; il porte son propre controle negatif.
 - Le chemin GPU des metriques est valide contre un chemin CPU en float64
   (`python -I scripts/metrics.py`) avant toute production de chiffres.
 - **Reproduction croisee** : le harnais a ete rejoue sous Windows et sous WSL2. Jeu de
   donnees, metriques et verdicts sont identiques des deux cotes (ecart max 0,00e+00).
-- **Pas de conclusion clinique.** Ce depot evalue des modeles, pas des patients, et ne
-  constitue en aucun cas un avis medical sur un variant particulier.
+- **Hypotheses nulles explicites.** Une fraction n'est jamais rapportee seule : l'analyse
+  02 donne systematiquement l'observe **et** l'attendu, et dit quel « hasard » elle
+  teste.
+- **Pas de conclusion clinique.** Ce depot evalue des modeles et la structure d'une base
+  de donnees, pas des patients, et ne constitue en aucun cas un avis medical sur un
+  variant particulier.
 
 ## Licence
 
