@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "n_variants_preuve_minimale": 1788872,
+  "n_testables": 484844,
+  "avec_autre_P": {
+    "n": 21378,
+    "n_classes_P": 11079,
+    "part_P": 0.5182430536065114
+  },
+  "sans_autre_P": {
+    "n": 463466,
+    "n_classes_P": 6112,
+    "part_P": 0.013187590891241214
+  },
+  "H7_ratio": 39.2977806090961,
+  "H7_ic95": [
+    37.977356795902416,
+    40.64830368724309
+  ],
+  "H7_n_bootstrap_valides": 10000,
+  "H7_n_grappes": 289214,
+  "H7_seuil": 1.5,
+  "H7_atteinte": true
+}

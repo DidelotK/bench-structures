@@ -1,0 +1,34 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "avertissement": "descriptif post-hoc, ne discrimine pas les deux explications",
+  "contrastes": {
+    "P_voisin_P": {
+      "n_testables": 484844,
+      "n_grappes": 289214,
+      "n_avec_voisin": 21378,
+      "n_sans_voisin": 463466,
+      "part_avec_voisin": 0.5182430536065114,
+      "part_sans_voisin": 0.013187590891241214,
+      "ratio": 39.2977806090961,
+      "ic95": [
+        37.977356795902416,
+        40.64830368724309
+      ]
+    },
+    "B_voisin_B": {
+      "n_testables": 492921,
+      "n_grappes": 287170,
+      "n_avec_voisin": 34209,
+      "n_sans_voisin": 458712,
+      "part_avec_voisin": 0.11339121283872665,
+      "part_sans_voisin": 0.04662838556654284,
+      "ratio": 2.4318065371769593,
+      "ic95": [
+        2.328914485987501,
+        2.5366782163034123
+      ]
+    }
+  },
+  "asymetrie_P_sur_B": 16.15991239776672
+}
