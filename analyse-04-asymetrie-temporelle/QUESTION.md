@@ -326,3 +326,49 @@ ce qu'il est : une mesure confondue par la contrainte, utile seulement pour chif
 combien le temoin apparie sur la contrainte deplace la reponse.
 
 Ce bras ne leve pas la limite de la section 7 : il ne dit toujours rien du geste de curation.
+
+---
+
+## 11. Note du 2026-12-19 — correction d'exclusion, et regle d'arret pour H6
+
+**Ecrite avant d'avoir lu le resultat corrige.** Le calcul tourne ; sa sortie n'est pas
+consultee.
+
+### La correction, forcee par la logique et non par le resultat
+
+La section 5 ecarte « les variants de la classe cible a l'instantane T ». Appliquee a la
+lettre au bras de la section 10, cette regle est **dissymetrique** :
+
+- pour un **cas**, son declencheur (le pathogene arrive a T) est ecarte ;
+- pour un **temoin**, dont le declencheur arrive a T' > T, ce declencheur **n'est pas
+  ecarte** et compte comme evenement **par construction**, puisqu'il est pathogene au
+  dernier instantane.
+
+Le temoin se voit donc crediter un evenement garanti que le cas se voit retirer. Un premier
+calcul sous cette regle a produit un rapport **inferieur a 1**, ce qui est la signature de
+l'artefact et non un resultat.
+
+**Regle corrigee, symetrique** : dans chaque residu, on ecarte le ou les variants qui
+constituent **son propre** premier pathogene, quelle qu'en soit la date. Les deux groupes
+sont alors traites identiquement et l'on mesure bien les *autres* substitutions.
+
+Les deux valeurs seront rapportees, la contaminee comme la corrigee, et le garde-fou de code
+verifie que la regle litterale retrouve exactement H1.
+
+### Un biais residuel, qui joue cette fois POUR l'hypothese
+
+Meme corrige, le bras garde une dissymetrie : le cas dispose de (dernier - T) instantanes
+apres son declencheur, le temoin de (dernier - T') avec T' > T, donc **moins de temps apres
+le sien**. S'il existe un effet PM5, le temoin a moins d'occasions de le manifester.
+
+**Ce biais favorise l'hypothese**, a l'inverse de tous ceux declares jusqu'ici.
+
+### Regle d'arret, decidee ici
+
+- **Si H6 est rejetee** malgre un biais qui la favorise, la conclusion negative est
+  **renforcee** et l'analyse s'arrete la.
+- **Si H6 est atteinte**, le biais de fenetre est une explication concurrente vivante. Il
+  faudra alors un bras supplementaire a **fenetre appariee** — cas et temoin observes sur le
+  meme nombre d'instantanes, le temoin n'ayant pas encore recu son declencheur pendant cette
+  fenetre — **avant** d'affirmer quoi que ce soit. Ce rapport ne conclura pas a une asymetrie
+  temporelle sans ce bras.

@@ -11,6 +11,7 @@ prov = json.loads((RESULTS / "archives_provenance.json").read_text())
 cens = json.loads((RESULTS / "census04.json").read_text())
 sci = json.loads((RESULTS / "scission2024.json").read_text())
 tp = json.loads((RESULTS / "temporel.json").read_text())
+ctr = json.loads((RESULTS / "contrainte.json").read_text())
 
 
 def n(x, d=0):
@@ -106,6 +107,28 @@ for nom, lib, hs in (("pathogene", "pathogene", ("H1", "H2", "H3")),
               f"{n(b['n_variants_temoin'])} cote temoin."]
     tab(f"resultat {lib}", L)
 
+# ---- le bras apparie sur la contrainte ----
+bp = ctr["benin_post_hoc"]
+tab("cas contre temoin apparie sur la contrainte",
+    ["| Bras | Taux cas | Taux temoin | Rapport MH | IC 95 % |",
+     "|---|---:|---:|---:|---:|",
+     f"| **pathogene (H6)** | {pc(ctr['taux_cas'], 3)} | {pc(ctr['taux_temoin'], 3)} "
+     f"| **{n(ctr['H6_rapport_mh'], 3)}** "
+     f"| [{n(ctr['H6_ic95'][0], 3)} ; {n(ctr['H6_ic95'][1], 3)}] |",
+     f"| benin (post-hoc descriptif) | {pc(bp['taux_cas'], 3)} "
+     f"| {pc(bp['taux_temoin'], 3)} | {n(bp['rapport_mh'], 3)} "
+     f"| [{n(bp['ic95'][0], 3)} ; {n(bp['ic95'][1], 3)}] |",
+     "",
+     f"Pour memoire, avec le temoin large de la section 5 le bras pathogene valait "
+     f"**{n(ctr['H1_pour_comparaison'], 3)}**. Le temoin apparie sur la contrainte est "
+     f"constitue des residus dont le premier pathogene arrive **plus tard** : "
+     f"{n(ctr['n_variants_temoin'])} variants au denominateur, contre "
+     f"{n(ctr['n_variants_cas'])} cote cas, sur {n(ctr['n_strates'])} strates.",
+     "",
+     f"Garde-fou de code : ce script recalcule le temoin large et retrouve "
+     f"**{n(ctr['garde_fou_temoin_large_recalcule'], 4)}**, identique a H1 — les deux "
+     f"implementations ne divergent pas."])
+
 # ---- 7. verdicts ----
 V = [("H1", "rapport MH du reclassement vers pathogene", ">= 1,50",
       n(tp["pathogene"]["reclassement"]["rapport_mh"], 3), tp["H1_atteinte"]),
@@ -116,7 +139,11 @@ V = [("H1", "rapport MH du reclassement vers pathogene", ">= 1,50",
      ("H4", "meme rapport, controle benin", "<= 1,25",
       n(tp["benin"]["reclassement"]["rapport_mh"], 3), tp["H4_atteinte"]),
      ("H5", "part des pathogenes 2023 perdus par la scission", "< 0,02",
-      n(sci["part_H5"], 4), sci["H5_atteinte"])]
+      n(sci["part_H5"], 4), sci["H5_atteinte"]),
+     ("H6", "**rapport MH, temoin apparie sur la contrainte**", ">= 1,50",
+      n(ctr["H6_rapport_mh"], 3), ctr["H6_atteinte"]),
+     ("H7", "borne basse de l'IC 95 % de H6", "> 1,00",
+      n(ctr["H6_ic95"][0], 3), ctr["H7_atteinte"])]
 tab("verdicts pre-enregistres",
     ["| # | Mesure | Seuil | Valeur | Verdict |", "|---|---|---:|---:|---|"]
     + [f"| **{k}** | {lab} | {se} | **{va}** | "

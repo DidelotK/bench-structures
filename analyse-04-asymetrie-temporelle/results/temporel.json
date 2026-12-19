@@ -1,0 +1,1802 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "ratio_temoins_par_cas": 20,
+  "seuils": {
+    "H1": 1.5,
+    "H2": 1.0,
+    "H3": 1.5,
+    "H4": 1.25,
+    "H5": 0.02
+  },
+  "annees": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "n_variants": 2289420,
+  "n_residus": 1847341,
+  "regle_de_mise_en_commun": "rapport de risques de Mantel-Haenszel sur les strates (profondeur a T-1) x (transition T-1 -> T)",
+  "pathogene": {
+    "n_residus_cas_total": 43172,
+    "n_residus_jamais": 1797425,
+    "n_strates": 46,
+    "strates": [
+      {
+        "profondeur": "1",
+        "transition": "2016->2017",
+        "n_residus_cas": 127,
+        "n_residus_temoin_disponibles": 28434,
+        "n_residus_temoin_retenus": 2540,
+        "reclassement": {
+          "cas_evenement": 13,
+          "cas_total": 82,
+          "temoin_evenement": 23,
+          "temoin_total": 2418
+        },
+        "arrivee": {
+          "cas_evenement": 55,
+          "cas_total": 149,
+          "temoin_evenement": 40,
+          "temoin_total": 2468
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2017->2018",
+        "n_residus_cas": 227,
+        "n_residus_temoin_disponibles": 62756,
+        "n_residus_temoin_retenus": 4540,
+        "reclassement": {
+          "cas_evenement": 19,
+          "cas_total": 106,
+          "temoin_evenement": 31,
+          "temoin_total": 4257
+        },
+        "arrivee": {
+          "cas_evenement": 76,
+          "cas_total": 202,
+          "temoin_evenement": 82,
+          "temoin_total": 3358
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2018->2019",
+        "n_residus_cas": 227,
+        "n_residus_temoin_disponibles": 99800,
+        "n_residus_temoin_retenus": 4540,
+        "reclassement": {
+          "cas_evenement": 29,
+          "cas_total": 115,
+          "temoin_evenement": 51,
+          "temoin_total": 4302
+        },
+        "arrivee": {
+          "cas_evenement": 111,
+          "cas_total": 231,
+          "temoin_evenement": 97,
+          "temoin_total": 3144
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2019->2020",
+        "n_residus_cas": 502,
+        "n_residus_temoin_disponibles": 115261,
+        "n_residus_temoin_retenus": 10040,
+        "reclassement": {
+          "cas_evenement": 64,
+          "cas_total": 257,
+          "temoin_evenement": 126,
+          "temoin_total": 9645
+        },
+        "arrivee": {
+          "cas_evenement": 143,
+          "cas_total": 345,
+          "temoin_evenement": 170,
+          "temoin_total": 5656
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2020->2021",
+        "n_residus_cas": 510,
+        "n_residus_temoin_disponibles": 182969,
+        "n_residus_temoin_retenus": 10200,
+        "reclassement": {
+          "cas_evenement": 53,
+          "cas_total": 291,
+          "temoin_evenement": 86,
+          "temoin_total": 9970
+        },
+        "arrivee": {
+          "cas_evenement": 129,
+          "cas_total": 333,
+          "temoin_evenement": 136,
+          "temoin_total": 4911
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2021->2022",
+        "n_residus_cas": 978,
+        "n_residus_temoin_disponibles": 232050,
+        "n_residus_temoin_retenus": 19560,
+        "reclassement": {
+          "cas_evenement": 89,
+          "cas_total": 552,
+          "temoin_evenement": 135,
+          "temoin_total": 19440
+        },
+        "arrivee": {
+          "cas_evenement": 214,
+          "cas_total": 476,
+          "temoin_evenement": 158,
+          "temoin_total": 6853
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2022->2023",
+        "n_residus_cas": 1154,
+        "n_residus_temoin_disponibles": 339928,
+        "n_residus_temoin_retenus": 23080,
+        "reclassement": {
+          "cas_evenement": 56,
+          "cas_total": 571,
+          "temoin_evenement": 78,
+          "temoin_total": 22996
+        },
+        "arrivee": {
+          "cas_evenement": 164,
+          "cas_total": 398,
+          "temoin_evenement": 137,
+          "temoin_total": 5300
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2023->2024",
+        "n_residus_cas": 1406,
+        "n_residus_temoin_disponibles": 721223,
+        "n_residus_temoin_retenus": 28120,
+        "reclassement": {
+          "cas_evenement": 49,
+          "cas_total": 721,
+          "temoin_evenement": 28,
+          "temoin_total": 28037
+        },
+        "arrivee": {
+          "cas_evenement": 122,
+          "cas_total": 299,
+          "temoin_evenement": 51,
+          "temoin_total": 3583
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2024->2025",
+        "n_residus_cas": 1341,
+        "n_residus_temoin_disponibles": 930285,
+        "n_residus_temoin_retenus": 26820,
+        "reclassement": {
+          "cas_evenement": 17,
+          "cas_total": 735,
+          "temoin_evenement": 15,
+          "temoin_total": 26783
+        },
+        "arrivee": {
+          "cas_evenement": 51,
+          "cas_total": 141,
+          "temoin_evenement": 25,
+          "temoin_total": 1162
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2025->2026",
+        "n_residus_cas": 1335,
+        "n_residus_temoin_disponibles": 1344592,
+        "n_residus_temoin_retenus": 26700,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 869,
+          "temoin_evenement": 0,
+          "temoin_total": 26672
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2016->2017",
+        "n_residus_cas": 7,
+        "n_residus_temoin_disponibles": 2075,
+        "n_residus_temoin_retenus": 140,
+        "reclassement": {
+          "cas_evenement": 3,
+          "cas_total": 8,
+          "temoin_evenement": 3,
+          "temoin_total": 274
+        },
+        "arrivee": {
+          "cas_evenement": 4,
+          "cas_total": 12,
+          "temoin_evenement": 4,
+          "temoin_total": 196
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2017->2018",
+        "n_residus_cas": 28,
+        "n_residus_temoin_disponibles": 4390,
+        "n_residus_temoin_retenus": 560,
+        "reclassement": {
+          "cas_evenement": 7,
+          "cas_total": 33,
+          "temoin_evenement": 10,
+          "temoin_total": 1101
+        },
+        "arrivee": {
+          "cas_evenement": 9,
+          "cas_total": 38,
+          "temoin_evenement": 8,
+          "temoin_total": 617
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2018->2019",
+        "n_residus_cas": 28,
+        "n_residus_temoin_disponibles": 10332,
+        "n_residus_temoin_retenus": 560,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 32,
+          "temoin_evenement": 14,
+          "temoin_total": 1088
+        },
+        "arrivee": {
+          "cas_evenement": 8,
+          "cas_total": 23,
+          "temoin_evenement": 10,
+          "temoin_total": 550
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2019->2020",
+        "n_residus_cas": 63,
+        "n_residus_temoin_disponibles": 13258,
+        "n_residus_temoin_retenus": 1260,
+        "reclassement": {
+          "cas_evenement": 15,
+          "cas_total": 86,
+          "temoin_evenement": 18,
+          "temoin_total": 2469
+        },
+        "arrivee": {
+          "cas_evenement": 19,
+          "cas_total": 49,
+          "temoin_evenement": 12,
+          "temoin_total": 1052
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2020->2021",
+        "n_residus_cas": 75,
+        "n_residus_temoin_disponibles": 23660,
+        "n_residus_temoin_retenus": 1500,
+        "reclassement": {
+          "cas_evenement": 19,
+          "cas_total": 111,
+          "temoin_evenement": 17,
+          "temoin_total": 2957
+        },
+        "arrivee": {
+          "cas_evenement": 18,
+          "cas_total": 51,
+          "temoin_evenement": 19,
+          "temoin_total": 1083
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2021->2022",
+        "n_residus_cas": 186,
+        "n_residus_temoin_disponibles": 32746,
+        "n_residus_temoin_retenus": 3720,
+        "reclassement": {
+          "cas_evenement": 41,
+          "cas_total": 264,
+          "temoin_evenement": 41,
+          "temoin_total": 7402
+        },
+        "arrivee": {
+          "cas_evenement": 33,
+          "cas_total": 78,
+          "temoin_evenement": 49,
+          "temoin_total": 1798
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2022->2023",
+        "n_residus_cas": 287,
+        "n_residus_temoin_disponibles": 58382,
+        "n_residus_temoin_retenus": 5740,
+        "reclassement": {
+          "cas_evenement": 28,
+          "cas_total": 375,
+          "temoin_evenement": 38,
+          "temoin_total": 11453
+        },
+        "arrivee": {
+          "cas_evenement": 32,
+          "cas_total": 104,
+          "temoin_evenement": 32,
+          "temoin_total": 1930
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2023->2024",
+        "n_residus_cas": 366,
+        "n_residus_temoin_disponibles": 97612,
+        "n_residus_temoin_retenus": 7320,
+        "reclassement": {
+          "cas_evenement": 20,
+          "cas_total": 487,
+          "temoin_evenement": 17,
+          "temoin_total": 14612
+        },
+        "arrivee": {
+          "cas_evenement": 31,
+          "cas_total": 77,
+          "temoin_evenement": 8,
+          "temoin_total": 1292
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2024->2025",
+        "n_residus_cas": 353,
+        "n_residus_temoin_disponibles": 130937,
+        "n_residus_temoin_retenus": 7060,
+        "reclassement": {
+          "cas_evenement": 5,
+          "cas_total": 482,
+          "temoin_evenement": 11,
+          "temoin_total": 14102
+        },
+        "arrivee": {
+          "cas_evenement": 17,
+          "cas_total": 51,
+          "temoin_evenement": 4,
+          "temoin_total": 514
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2025->2026",
+        "n_residus_cas": 415,
+        "n_residus_temoin_disponibles": 204791,
+        "n_residus_temoin_retenus": 8300,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 618,
+          "temoin_evenement": 0,
+          "temoin_total": 16577
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2016->2017",
+        "n_residus_cas": 1,
+        "n_residus_temoin_disponibles": 210,
+        "n_residus_temoin_retenus": 20,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 2,
+          "temoin_evenement": 0,
+          "temoin_total": 60
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 2,
+          "temoin_evenement": 0,
+          "temoin_total": 14
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2017->2018",
+        "n_residus_cas": 8,
+        "n_residus_temoin_disponibles": 467,
+        "n_residus_temoin_retenus": 160,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 15,
+          "temoin_evenement": 6,
+          "temoin_total": 474
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 14,
+          "temoin_evenement": 3,
+          "temoin_total": 162
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2018->2019",
+        "n_residus_cas": 8,
+        "n_residus_temoin_disponibles": 1694,
+        "n_residus_temoin_retenus": 160,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 17,
+          "temoin_evenement": 5,
+          "temoin_total": 476
+        },
+        "arrivee": {
+          "cas_evenement": 4,
+          "cas_total": 9,
+          "temoin_evenement": 2,
+          "temoin_total": 171
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2019->2020",
+        "n_residus_cas": 9,
+        "n_residus_temoin_disponibles": 2365,
+        "n_residus_temoin_retenus": 180,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 21,
+          "temoin_evenement": 6,
+          "temoin_total": 536
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 10,
+          "temoin_evenement": 3,
+          "temoin_total": 168
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2020->2021",
+        "n_residus_cas": 21,
+        "n_residus_temoin_disponibles": 4843,
+        "n_residus_temoin_retenus": 420,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 48,
+          "temoin_evenement": 4,
+          "temoin_total": 1250
+        },
+        "arrivee": {
+          "cas_evenement": 4,
+          "cas_total": 13,
+          "temoin_evenement": 2,
+          "temoin_total": 320
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2021->2022",
+        "n_residus_cas": 32,
+        "n_residus_temoin_disponibles": 6844,
+        "n_residus_temoin_retenus": 640,
+        "reclassement": {
+          "cas_evenement": 9,
+          "cas_total": 72,
+          "temoin_evenement": 13,
+          "temoin_total": 1913
+        },
+        "arrivee": {
+          "cas_evenement": 9,
+          "cas_total": 23,
+          "temoin_evenement": 7,
+          "temoin_total": 319
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2022->2023",
+        "n_residus_cas": 77,
+        "n_residus_temoin_disponibles": 13227,
+        "n_residus_temoin_retenus": 1540,
+        "reclassement": {
+          "cas_evenement": 22,
+          "cas_total": 172,
+          "temoin_evenement": 16,
+          "temoin_total": 4612
+        },
+        "arrivee": {
+          "cas_evenement": 7,
+          "cas_total": 30,
+          "temoin_evenement": 15,
+          "temoin_total": 661
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2023->2024",
+        "n_residus_cas": 106,
+        "n_residus_temoin_disponibles": 19798,
+        "n_residus_temoin_retenus": 2120,
+        "reclassement": {
+          "cas_evenement": 14,
+          "cas_total": 250,
+          "temoin_evenement": 10,
+          "temoin_total": 6356
+        },
+        "arrivee": {
+          "cas_evenement": 5,
+          "cas_total": 19,
+          "temoin_evenement": 4,
+          "temoin_total": 459
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2024->2025",
+        "n_residus_cas": 85,
+        "n_residus_temoin_disponibles": 26748,
+        "n_residus_temoin_retenus": 1700,
+        "reclassement": {
+          "cas_evenement": 5,
+          "cas_total": 189,
+          "temoin_evenement": 2,
+          "temoin_total": 5098
+        },
+        "arrivee": {
+          "cas_evenement": 3,
+          "cas_total": 9,
+          "temoin_evenement": 6,
+          "temoin_total": 178
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2025->2026",
+        "n_residus_cas": 116,
+        "n_residus_temoin_disponibles": 38699,
+        "n_residus_temoin_retenus": 2320,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 271,
+          "temoin_evenement": 0,
+          "temoin_total": 6951
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2017->2018",
+        "n_residus_cas": 1,
+        "n_residus_temoin_disponibles": 52,
+        "n_residus_temoin_retenus": 20,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 3,
+          "temoin_evenement": 2,
+          "temoin_total": 79
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 12
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2018->2019",
+        "n_residus_cas": 1,
+        "n_residus_temoin_disponibles": 253,
+        "n_residus_temoin_retenus": 20,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 3,
+          "temoin_evenement": 0,
+          "temoin_total": 79
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 3,
+          "temoin_evenement": 0,
+          "temoin_total": 14
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2019->2020",
+        "n_residus_cas": 2,
+        "n_residus_temoin_disponibles": 400,
+        "n_residus_temoin_retenus": 40,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 6,
+          "temoin_evenement": 3,
+          "temoin_total": 160
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 3,
+          "temoin_evenement": 0,
+          "temoin_total": 26
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2020->2021",
+        "n_residus_cas": 4,
+        "n_residus_temoin_disponibles": 1020,
+        "n_residus_temoin_retenus": 80,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 11,
+          "temoin_evenement": 3,
+          "temoin_total": 319
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 4,
+          "temoin_evenement": 0,
+          "temoin_total": 52
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2021->2022",
+        "n_residus_cas": 11,
+        "n_residus_temoin_disponibles": 1504,
+        "n_residus_temoin_retenus": 220,
+        "reclassement": {
+          "cas_evenement": 2,
+          "cas_total": 37,
+          "temoin_evenement": 5,
+          "temoin_total": 879
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 5,
+          "temoin_evenement": 0,
+          "temoin_total": 96
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2022->2023",
+        "n_residus_cas": 20,
+        "n_residus_temoin_disponibles": 3486,
+        "n_residus_temoin_retenus": 400,
+        "reclassement": {
+          "cas_evenement": 10,
+          "cas_total": 63,
+          "temoin_evenement": 4,
+          "temoin_total": 1599
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 8,
+          "temoin_evenement": 1,
+          "temoin_total": 120
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2023->2024",
+        "n_residus_cas": 25,
+        "n_residus_temoin_disponibles": 5057,
+        "n_residus_temoin_retenus": 500,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 84,
+          "temoin_evenement": 1,
+          "temoin_total": 1998
+        },
+        "arrivee": {
+          "cas_evenement": 3,
+          "cas_total": 5,
+          "temoin_evenement": 2,
+          "temoin_total": 112
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2024->2025",
+        "n_residus_cas": 34,
+        "n_residus_temoin_disponibles": 7317,
+        "n_residus_temoin_retenus": 680,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 97,
+          "temoin_evenement": 1,
+          "temoin_total": 2719
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 3,
+          "temoin_evenement": 0,
+          "temoin_total": 53
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2025->2026",
+        "n_residus_cas": 36,
+        "n_residus_temoin_disponibles": 10241,
+        "n_residus_temoin_retenus": 720,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 112,
+          "temoin_evenement": 0,
+          "temoin_total": 2880
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2020->2021",
+        "n_residus_cas": 1,
+        "n_residus_temoin_disponibles": 157,
+        "n_residus_temoin_retenus": 20,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 5,
+          "temoin_evenement": 0,
+          "temoin_total": 102
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 7
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2021->2022",
+        "n_residus_cas": 2,
+        "n_residus_temoin_disponibles": 253,
+        "n_residus_temoin_retenus": 40,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 8,
+          "temoin_evenement": 2,
+          "temoin_total": 206
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 9
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2022->2023",
+        "n_residus_cas": 6,
+        "n_residus_temoin_disponibles": 810,
+        "n_residus_temoin_retenus": 120,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 25,
+          "temoin_evenement": 1,
+          "temoin_total": 612
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 1,
+          "temoin_total": 28
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2023->2024",
+        "n_residus_cas": 5,
+        "n_residus_temoin_disponibles": 1206,
+        "n_residus_temoin_retenus": 100,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 17,
+          "temoin_evenement": 0,
+          "temoin_total": 515
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 10
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2024->2025",
+        "n_residus_cas": 10,
+        "n_residus_temoin_disponibles": 1943,
+        "n_residus_temoin_retenus": 200,
+        "reclassement": {
+          "cas_evenement": 2,
+          "cas_total": 44,
+          "temoin_evenement": 3,
+          "temoin_total": 1035
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 17
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2025->2026",
+        "n_residus_cas": 14,
+        "n_residus_temoin_disponibles": 3011,
+        "n_residus_temoin_retenus": 280,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 57,
+          "temoin_evenement": 0,
+          "temoin_total": 1438
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "7+",
+        "transition": "2024->2025",
+        "n_residus_cas": 1,
+        "n_residus_temoin_disponibles": 7,
+        "n_residus_temoin_retenus": 7,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 6,
+          "temoin_evenement": 0,
+          "temoin_total": 49
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      }
+    ],
+    "n_residus_reechantillonnes": 186433,
+    "reclassement": {
+      "rapport_mh": 25.63384874552611,
+      "ic95": [
+        23.102878560670582,
+        28.500878847370835
+      ],
+      "taux_cas": 0.07508896797153025,
+      "taux_temoin": 0.0030823573154861498,
+      "n_variants_cas": 8430,
+      "n_variants_temoin": 268950
+    },
+    "arrivee": {
+      "rapport_mh": 17.72592243615492,
+      "ic95": [
+        16.266188536537875,
+        19.35317016249815
+      ],
+      "taux_cas": 0.39912962387317374,
+      "taux_temoin": 0.022444559051057245,
+      "n_variants_cas": 3217,
+      "n_variants_temoin": 48475
+    }
+  },
+  "benin": {
+    "n_residus_cas_total": 139319,
+    "n_residus_jamais": 1698703,
+    "n_strates": 44,
+    "strates": [
+      {
+        "profondeur": "1",
+        "transition": "2016->2017",
+        "n_residus_cas": 199,
+        "n_residus_temoin_disponibles": 25408,
+        "n_residus_temoin_retenus": 3980,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 51,
+          "temoin_evenement": 87,
+          "temoin_total": 3801
+        },
+        "arrivee": {
+          "cas_evenement": 9,
+          "cas_total": 134,
+          "temoin_evenement": 145,
+          "temoin_total": 4302
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2017->2018",
+        "n_residus_cas": 507,
+        "n_residus_temoin_disponibles": 57916,
+        "n_residus_temoin_retenus": 10140,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 99,
+          "temoin_evenement": 310,
+          "temoin_total": 9556
+        },
+        "arrivee": {
+          "cas_evenement": 15,
+          "cas_total": 334,
+          "temoin_evenement": 287,
+          "temoin_total": 7894
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2018->2019",
+        "n_residus_cas": 158,
+        "n_residus_temoin_disponibles": 94385,
+        "n_residus_temoin_retenus": 3160,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 50,
+          "temoin_evenement": 85,
+          "temoin_total": 3001
+        },
+        "arrivee": {
+          "cas_evenement": 7,
+          "cas_total": 113,
+          "temoin_evenement": 77,
+          "temoin_total": 2320
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2019->2020",
+        "n_residus_cas": 2153,
+        "n_residus_temoin_disponibles": 108829,
+        "n_residus_temoin_retenus": 43060,
+        "reclassement": {
+          "cas_evenement": 11,
+          "cas_total": 358,
+          "temoin_evenement": 629,
+          "temoin_total": 41457
+        },
+        "arrivee": {
+          "cas_evenement": 70,
+          "cas_total": 992,
+          "temoin_evenement": 859,
+          "temoin_total": 26726
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2020->2021",
+        "n_residus_cas": 981,
+        "n_residus_temoin_disponibles": 161445,
+        "n_residus_temoin_retenus": 19620,
+        "reclassement": {
+          "cas_evenement": 14,
+          "cas_total": 287,
+          "temoin_evenement": 242,
+          "temoin_total": 19199
+        },
+        "arrivee": {
+          "cas_evenement": 35,
+          "cas_total": 412,
+          "temoin_evenement": 344,
+          "temoin_total": 10370
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2021->2022",
+        "n_residus_cas": 1158,
+        "n_residus_temoin_disponibles": 206875,
+        "n_residus_temoin_retenus": 23160,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 496,
+          "temoin_evenement": 231,
+          "temoin_total": 22975
+        },
+        "arrivee": {
+          "cas_evenement": 53,
+          "cas_total": 463,
+          "temoin_evenement": 313,
+          "temoin_total": 8444
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2022->2023",
+        "n_residus_cas": 4233,
+        "n_residus_temoin_disponibles": 309466,
+        "n_residus_temoin_retenus": 84660,
+        "reclassement": {
+          "cas_evenement": 36,
+          "cas_total": 1228,
+          "temoin_evenement": 578,
+          "temoin_total": 84332
+        },
+        "arrivee": {
+          "cas_evenement": 147,
+          "cas_total": 1098,
+          "temoin_evenement": 746,
+          "temoin_total": 20640
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2023->2024",
+        "n_residus_cas": 3899,
+        "n_residus_temoin_disponibles": 670888,
+        "n_residus_temoin_retenus": 77980,
+        "reclassement": {
+          "cas_evenement": 15,
+          "cas_total": 1898,
+          "temoin_evenement": 154,
+          "temoin_total": 77795
+        },
+        "arrivee": {
+          "cas_evenement": 52,
+          "cas_total": 549,
+          "temoin_evenement": 398,
+          "temoin_total": 10226
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2024->2025",
+        "n_residus_cas": 3863,
+        "n_residus_temoin_disponibles": 869279,
+        "n_residus_temoin_retenus": 77260,
+        "reclassement": {
+          "cas_evenement": 4,
+          "cas_total": 2781,
+          "temoin_evenement": 49,
+          "temoin_total": 77145
+        },
+        "arrivee": {
+          "cas_evenement": 19,
+          "cas_total": 228,
+          "temoin_evenement": 132,
+          "temoin_total": 3463
+        }
+      },
+      {
+        "profondeur": "1",
+        "transition": "2025->2026",
+        "n_residus_cas": 2709,
+        "n_residus_temoin_disponibles": 1271109,
+        "n_residus_temoin_retenus": 54180,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 2091,
+          "temoin_evenement": 0,
+          "temoin_total": 54122
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2016->2017",
+        "n_residus_cas": 12,
+        "n_residus_temoin_disponibles": 2274,
+        "n_residus_temoin_retenus": 240,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 12,
+          "temoin_evenement": 12,
+          "temoin_total": 473
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 6,
+          "temoin_evenement": 4,
+          "temoin_total": 353
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2017->2018",
+        "n_residus_cas": 41,
+        "n_residus_temoin_disponibles": 4691,
+        "n_residus_temoin_retenus": 820,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 43,
+          "temoin_evenement": 29,
+          "temoin_total": 1596
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 41,
+          "temoin_evenement": 29,
+          "temoin_total": 888
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2018->2019",
+        "n_residus_cas": 23,
+        "n_residus_temoin_disponibles": 10891,
+        "n_residus_temoin_retenus": 460,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 35,
+          "temoin_evenement": 10,
+          "temoin_total": 900
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 33,
+          "temoin_evenement": 20,
+          "temoin_total": 521
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2019->2020",
+        "n_residus_cas": 204,
+        "n_residus_temoin_disponibles": 13808,
+        "n_residus_temoin_retenus": 4080,
+        "reclassement": {
+          "cas_evenement": 6,
+          "cas_total": 218,
+          "temoin_evenement": 92,
+          "temoin_total": 7986
+        },
+        "arrivee": {
+          "cas_evenement": 5,
+          "cas_total": 136,
+          "temoin_evenement": 112,
+          "temoin_total": 3554
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2020->2021",
+        "n_residus_cas": 177,
+        "n_residus_temoin_disponibles": 23833,
+        "n_residus_temoin_retenus": 3540,
+        "reclassement": {
+          "cas_evenement": 7,
+          "cas_total": 194,
+          "temoin_evenement": 77,
+          "temoin_total": 6993
+        },
+        "arrivee": {
+          "cas_evenement": 8,
+          "cas_total": 101,
+          "temoin_evenement": 88,
+          "temoin_total": 2738
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2021->2022",
+        "n_residus_cas": 276,
+        "n_residus_temoin_disponibles": 32852,
+        "n_residus_temoin_retenus": 5520,
+        "reclassement": {
+          "cas_evenement": 12,
+          "cas_total": 364,
+          "temoin_evenement": 107,
+          "temoin_total": 10987
+        },
+        "arrivee": {
+          "cas_evenement": 11,
+          "cas_total": 122,
+          "temoin_evenement": 90,
+          "temoin_total": 2686
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2022->2023",
+        "n_residus_cas": 1063,
+        "n_residus_temoin_disponibles": 56800,
+        "n_residus_temoin_retenus": 21260,
+        "reclassement": {
+          "cas_evenement": 33,
+          "cas_total": 1219,
+          "temoin_evenement": 276,
+          "temoin_total": 42404
+        },
+        "arrivee": {
+          "cas_evenement": 31,
+          "cas_total": 275,
+          "temoin_evenement": 244,
+          "temoin_total": 7302
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2023->2024",
+        "n_residus_cas": 958,
+        "n_residus_temoin_disponibles": 91500,
+        "n_residus_temoin_retenus": 19160,
+        "reclassement": {
+          "cas_evenement": 13,
+          "cas_total": 1200,
+          "temoin_evenement": 127,
+          "temoin_total": 38249
+        },
+        "arrivee": {
+          "cas_evenement": 11,
+          "cas_total": 160,
+          "temoin_evenement": 132,
+          "temoin_total": 3631
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2024->2025",
+        "n_residus_cas": 834,
+        "n_residus_temoin_disponibles": 121064,
+        "n_residus_temoin_retenus": 16680,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 1231,
+          "temoin_evenement": 44,
+          "temoin_total": 33313
+        },
+        "arrivee": {
+          "cas_evenement": 10,
+          "cas_total": 71,
+          "temoin_evenement": 49,
+          "temoin_total": 1306
+        }
+      },
+      {
+        "profondeur": "2",
+        "transition": "2025->2026",
+        "n_residus_cas": 891,
+        "n_residus_temoin_disponibles": 187646,
+        "n_residus_temoin_retenus": 17820,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 1390,
+          "temoin_evenement": 0,
+          "temoin_total": 35618
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2017->2018",
+        "n_residus_cas": 6,
+        "n_residus_temoin_disponibles": 637,
+        "n_residus_temoin_retenus": 120,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 13,
+          "temoin_evenement": 7,
+          "temoin_total": 353
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 5,
+          "temoin_evenement": 1,
+          "temoin_total": 133
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2018->2019",
+        "n_residus_cas": 4,
+        "n_residus_temoin_disponibles": 1929,
+        "n_residus_temoin_retenus": 80,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 10,
+          "temoin_evenement": 5,
+          "temoin_total": 240
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 4,
+          "temoin_evenement": 3,
+          "temoin_total": 96
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2019->2020",
+        "n_residus_cas": 28,
+        "n_residus_temoin_disponibles": 2629,
+        "n_residus_temoin_retenus": 560,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 54,
+          "temoin_evenement": 12,
+          "temoin_total": 1664
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 23,
+          "temoin_evenement": 12,
+          "temoin_total": 499
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2020->2021",
+        "n_residus_cas": 26,
+        "n_residus_temoin_disponibles": 5194,
+        "n_residus_temoin_retenus": 520,
+        "reclassement": {
+          "cas_evenement": 3,
+          "cas_total": 54,
+          "temoin_evenement": 12,
+          "temoin_total": 1551
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 24,
+          "temoin_evenement": 9,
+          "temoin_total": 416
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2021->2022",
+        "n_residus_cas": 66,
+        "n_residus_temoin_disponibles": 7317,
+        "n_residus_temoin_retenus": 1320,
+        "reclassement": {
+          "cas_evenement": 5,
+          "cas_total": 155,
+          "temoin_evenement": 18,
+          "temoin_total": 3946
+        },
+        "arrivee": {
+          "cas_evenement": 3,
+          "cas_total": 37,
+          "temoin_evenement": 21,
+          "temoin_total": 680
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2022->2023",
+        "n_residus_cas": 246,
+        "n_residus_temoin_disponibles": 13627,
+        "n_residus_temoin_retenus": 4920,
+        "reclassement": {
+          "cas_evenement": 16,
+          "cas_total": 513,
+          "temoin_evenement": 81,
+          "temoin_total": 14736
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 75,
+          "temoin_evenement": 66,
+          "temoin_total": 1955
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2023->2024",
+        "n_residus_cas": 196,
+        "n_residus_temoin_disponibles": 19799,
+        "n_residus_temoin_retenus": 3920,
+        "reclassement": {
+          "cas_evenement": 7,
+          "cas_total": 428,
+          "temoin_evenement": 36,
+          "temoin_total": 11750
+        },
+        "arrivee": {
+          "cas_evenement": 6,
+          "cas_total": 35,
+          "temoin_evenement": 50,
+          "temoin_total": 937
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2024->2025",
+        "n_residus_cas": 244,
+        "n_residus_temoin_disponibles": 26374,
+        "n_residus_temoin_retenus": 4880,
+        "reclassement": {
+          "cas_evenement": 8,
+          "cas_total": 593,
+          "temoin_evenement": 42,
+          "temoin_total": 14627
+        },
+        "arrivee": {
+          "cas_evenement": 3,
+          "cas_total": 20,
+          "temoin_evenement": 26,
+          "temoin_total": 517
+        }
+      },
+      {
+        "profondeur": "3",
+        "transition": "2025->2026",
+        "n_residus_cas": 375,
+        "n_residus_temoin_disponibles": 37106,
+        "n_residus_temoin_retenus": 7500,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 903,
+          "temoin_evenement": 0,
+          "temoin_total": 22491
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2018->2019",
+        "n_residus_cas": 2,
+        "n_residus_temoin_disponibles": 374,
+        "n_residus_temoin_retenus": 40,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 6,
+          "temoin_evenement": 4,
+          "temoin_total": 156
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 2,
+          "temoin_evenement": 1,
+          "temoin_total": 48
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2019->2020",
+        "n_residus_cas": 5,
+        "n_residus_temoin_disponibles": 502,
+        "n_residus_temoin_retenus": 100,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 17,
+          "temoin_evenement": 2,
+          "temoin_total": 393
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 2,
+          "temoin_evenement": 3,
+          "temoin_total": 77
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2020->2021",
+        "n_residus_cas": 8,
+        "n_residus_temoin_disponibles": 1166,
+        "n_residus_temoin_retenus": 160,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 20,
+          "temoin_evenement": 4,
+          "temoin_total": 630
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 4,
+          "temoin_evenement": 1,
+          "temoin_total": 106
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2021->2022",
+        "n_residus_cas": 23,
+        "n_residus_temoin_disponibles": 1704,
+        "n_residus_temoin_retenus": 460,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 77,
+          "temoin_evenement": 8,
+          "temoin_total": 1839
+        },
+        "arrivee": {
+          "cas_evenement": 2,
+          "cas_total": 7,
+          "temoin_evenement": 7,
+          "temoin_total": 199
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2022->2023",
+        "n_residus_cas": 61,
+        "n_residus_temoin_disponibles": 3711,
+        "n_residus_temoin_retenus": 1220,
+        "reclassement": {
+          "cas_evenement": 3,
+          "cas_total": 194,
+          "temoin_evenement": 32,
+          "temoin_total": 4875
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 16,
+          "temoin_evenement": 16,
+          "temoin_total": 450
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2023->2024",
+        "n_residus_cas": 56,
+        "n_residus_temoin_disponibles": 5314,
+        "n_residus_temoin_retenus": 1120,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 178,
+          "temoin_evenement": 19,
+          "temoin_total": 4476
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 10,
+          "temoin_evenement": 6,
+          "temoin_total": 214
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2024->2025",
+        "n_residus_cas": 71,
+        "n_residus_temoin_disponibles": 7635,
+        "n_residus_temoin_retenus": 1420,
+        "reclassement": {
+          "cas_evenement": 2,
+          "cas_total": 233,
+          "temoin_evenement": 11,
+          "temoin_total": 5673
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 6,
+          "temoin_evenement": 10,
+          "temoin_total": 155
+        }
+      },
+      {
+        "profondeur": "4",
+        "transition": "2025->2026",
+        "n_residus_cas": 148,
+        "n_residus_temoin_disponibles": 10352,
+        "n_residus_temoin_retenus": 2960,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 478,
+          "temoin_evenement": 0,
+          "temoin_total": 11837
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2019->2020",
+        "n_residus_cas": 3,
+        "n_residus_temoin_disponibles": 119,
+        "n_residus_temoin_retenus": 60,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 12,
+          "temoin_evenement": 2,
+          "temoin_total": 304
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 1,
+          "temoin_evenement": 0,
+          "temoin_total": 24
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2020->2021",
+        "n_residus_cas": 3,
+        "n_residus_temoin_disponibles": 246,
+        "n_residus_temoin_retenus": 60,
+        "reclassement": {
+          "cas_evenement": 1,
+          "cas_total": 12,
+          "temoin_evenement": 2,
+          "temoin_total": 309
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 4,
+          "temoin_evenement": 0,
+          "temoin_total": 25
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2021->2022",
+        "n_residus_cas": 3,
+        "n_residus_temoin_disponibles": 377,
+        "n_residus_temoin_retenus": 60,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 12,
+          "temoin_evenement": 0,
+          "temoin_total": 313
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 1,
+          "temoin_evenement": 1,
+          "temoin_total": 16
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2022->2023",
+        "n_residus_cas": 12,
+        "n_residus_temoin_disponibles": 971,
+        "n_residus_temoin_retenus": 240,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 52,
+          "temoin_evenement": 9,
+          "temoin_total": 1229
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 1,
+          "temoin_evenement": 1,
+          "temoin_total": 40
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2023->2024",
+        "n_residus_cas": 16,
+        "n_residus_temoin_disponibles": 1395,
+        "n_residus_temoin_retenus": 320,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 72,
+          "temoin_evenement": 6,
+          "temoin_total": 1651
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 1,
+          "temoin_evenement": 0,
+          "temoin_total": 36
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2024->2025",
+        "n_residus_cas": 26,
+        "n_residus_temoin_disponibles": 2205,
+        "n_residus_temoin_retenus": 520,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 109,
+          "temoin_evenement": 6,
+          "temoin_total": 2695
+        },
+        "arrivee": {
+          "cas_evenement": 1,
+          "cas_total": 2,
+          "temoin_evenement": 1,
+          "temoin_total": 25
+        }
+      },
+      {
+        "profondeur": "5-6",
+        "transition": "2025->2026",
+        "n_residus_cas": 46,
+        "n_residus_temoin_disponibles": 3285,
+        "n_residus_temoin_retenus": 920,
+        "reclassement": {
+          "cas_evenement": 0,
+          "cas_total": 201,
+          "temoin_evenement": 0,
+          "temoin_total": 4751
+        },
+        "arrivee": {
+          "cas_evenement": 0,
+          "cas_total": 0,
+          "temoin_evenement": 0,
+          "temoin_total": 0
+        }
+      }
+    ],
+    "n_residus_reechantillonnes": 400650,
+    "reclassement": {
+      "rapport_mh": 3.3295653416037663,
+      "ic95": [
+        2.8992981040290546,
+        3.7963867980044874
+      ],
+      "taux_cas": 0.011710198055088845,
+      "taux_temoin": 0.00505120610878869,
+      "n_variants_cas": 19641,
+      "n_variants_temoin": 684391
+    },
+    "arrivee": {
+      "rapport_mh": 2.6148483270686143,
+      "ic95": [
+        2.3897526576281303,
+        2.8593797824579417
+      ],
+      "taux_cas": 0.09174477289113193,
+      "taux_temoin": 0.03470631874334742,
+      "n_variants_cas": 5548,
+      "n_variants_temoin": 124012
+    }
+  },
+  "H1_atteinte": true,
+  "H2_atteinte": true,
+  "H3_atteinte": true,
+  "H4_atteinte": false
+}
