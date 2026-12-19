@@ -13,7 +13,8 @@
     "11_residu_sauvage_discordant": 160116,
     "12_retenu_avant_dedup": 2292322,
     "13_doublons_fusionnes": 14385,
-    "14_variants_uniques": 2277937
+    "14_variants_uniques": 2277937,
+    "15_sans_variation_id": 0
   },
   "libelles_rencontres": {
     "uncertain significance": 2148995,

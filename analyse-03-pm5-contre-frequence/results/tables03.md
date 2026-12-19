@@ -1,4 +1,4 @@
-<!-- Genere par scripts/07_tables03.py. Ne pas editer a la main. -->
+<!-- Genere par scripts/09_tables03.py. Ne pas editer a la main. -->
 
 ### Tableau 1 — recensement, VUS inclus
 
@@ -25,6 +25,7 @@
 | **retenus avant deduplication** | 2 292 322 |
 | doublons fusionnes (meme substitution) | 14 385 |
 | **variants faux-sens uniques retenus** | 2 277 937 |
+| 15_sans_variation_id | 0 |
 
 ### Tableau 3 — composition brute des « autres » substitutions (1 etoile et plus)
 
@@ -100,4 +101,40 @@ Asymetrie : le voisinage pathogene est **16,2 fois** plus predictif que le voisi
 | **H5** | PM5 : niveau de preuve plus bas | <= 0,90 | **1,442** | **rejetee** |
 | **H6** | H1 n'est pas un effet regional | >= 1,05 | **0,724** | **rejetee** |
 | **H7** | l'association survit a l'appariement sur l'attention | >= 1,50 | **39,298** | atteinte |
+
+### Tableau 10 — couverture de la source et taux d'absence (phase 2)
+
+| Classe | Variants | Portent une frequence rapportee |
+|---|---:|---:|
+| pathogene | 57 864 | 11,38 % |
+| benin | 128 475 | 53,50 % |
+| VUS incertain | 1 978 822 | 20,36 % |
+| VUS conflit | 112 775 | 59,51 % |
+| VUS sans classement | 1 | 0,00 % |
+| **ensemble** | 2 277 937 | **23,94 %** |
+
+Sur les 630 285 VUS testables, **18,40 %** portent une frequence : H10 est atteinte, la source suffit.
+
+| Taux d'absence, rapporte a part | Groupe A (residu porteur d'un pathogene) | Groupe B |
+|---|---:|---:|
+| sans frequence rapportee | 90,28 % | 81,39 % |
+
+### Tableau 11 — frequences par strate de profondeur (phase 2)
+
+| Profondeur de la position | n groupe A | mediane A | n groupe B | mediane B |
+|---|---:|---:|---:|---:|
+| 2 variants | 737 | 2e-05 | 90 564 | 6e-05 |
+| 3 variants | 452 | 2e-05 | 18 519 | 4e-05 |
+| 4 variants | 169 | 2e-05 | 4 286 | 2e-05 |
+| 5-6 variants | 75 | 2e-05 | 1 181 | 2e-05 |
+
+Strate ecartee : 7+ variants, aucun variant du groupe A n'y porte de frequence. 115 983 variants a frequence sont retenus sur 115 988.
+
+### Tableau 12 — verdicts de la phase 2
+
+| # | Mesure | Seuil | Valeur | IC 95 % | Verdict |
+|---|---|---:|---:|---:|---|
+| **H10** | part des VUS portant une frequence | >= 0,10 | **0,1840** | — | atteinte |
+| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **rejetee** |
+| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | atteinte |
 

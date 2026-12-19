@@ -80,6 +80,7 @@ print(f"Proteome : {len(SEQS):,} genes")
 
 genes_idx: dict[str, int] = {}
 g_l, p_l, wt_l, mut_l, st_l, cl_l, sp_l, ns_l = [], [], [], [], [], [], [], []
+vid_l = []                      # VariationID, pour joindre le VCF de ClinVar (phase 2)
 counts = Counter()
 classes_vues = Counter()
 
@@ -147,6 +148,11 @@ with gzip.open(CLINVAR, "rt", encoding="utf-8", errors="replace") as fh:
             ns = int(f[idx["NumberSubmitters"]])
         except ValueError:
             ns = 0
+        try:
+            vid = int(f[idx["VariationID"]])
+        except ValueError:
+            vid = -1
+        vid_l.append(vid)
         g_l.append(gi); p_l.append(pos)
         wt_l.append(AA_IDX[wt]); mut_l.append(AA_IDX[mut])
         st_l.append(etoiles); cl_l.append(cls)
@@ -159,8 +165,8 @@ print(f"\n  {counts['00_lignes_brutes']:,} lignes lues, "
 g = np.array(g_l, dtype=np.int32); p = np.array(p_l, dtype=np.int32)
 wt = np.array(wt_l, dtype=np.int8); mut = np.array(mut_l, dtype=np.int8)
 st = np.array(st_l, dtype=np.int8); cl = np.array(cl_l, dtype=np.int8)
-sp = np.array(sp_l, dtype=np.int8); ns = np.array(ns_l, dtype=np.int32)
-del g_l, p_l, wt_l, mut_l, st_l, cl_l, sp_l, ns_l
+sp = np.array(sp_l, dtype=np.int8); ns = np.array(ns_l, dtype=np.int32); vid = np.array(vid_l, dtype=np.int64)
+del g_l, p_l, wt_l, mut_l, st_l, cl_l, sp_l, ns_l, vid_l
 
 # --- deduplication : meme (gene, position, wt, mut), on garde le plus haut niveau ---
 L_MAX = max(len(s) for s in SEQS.values())
@@ -172,12 +178,15 @@ premier[0] = True
 np.not_equal(cle_tri[1:], cle_tri[:-1], out=premier[1:])
 garde = ordre[premier]
 counts["13_doublons_fusionnes"] = int(cle.size - garde.size)
-g, p, wt, mut, st, cl, sp, ns = (a[garde] for a in (g, p, wt, mut, st, cl, sp, ns))
+g, p, wt, mut, st, cl, sp, ns, vid = (a[garde] for a in
+                                      (g, p, wt, mut, st, cl, sp, ns, vid))
 counts["14_variants_uniques"] = int(g.size)
+counts["15_sans_variation_id"] = int((vid < 0).sum())
 print(f"  {g.size:,} variants faux-sens uniques.")
 
 np.savez_compressed(PROCESSED / "variants03.npz", gene=g, pos=p, wt=wt, mut=mut,
                     etoiles=st, classe=cl, sous_p=sp, soumetteurs=ns,
+                    variation_id=vid,
                     genes=np.array(sorted(genes_idx, key=genes_idx.get)))
 
 # --- resume par niveau de preuve ----------------------------------------------------

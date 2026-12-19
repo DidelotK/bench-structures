@@ -13,7 +13,7 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 |---|---|---|
 | **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **95 % du signal au-dessus du hasard est positionnel** : l'entropie de la position seule atteint 0,890. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
 | **02** — [rapport](analyse-02-positions-mixtes/rapport-02-positions-mixtes.md) | Pourquoi seulement 12 ? Ces positions « mixtes » sont-elles rares par accident d'echantillonnage ? | **Non.** Sur ClinVar entier, elles sont 6 fois plus rares qu'un placement aleatoire et 20 fois plus rares qu'une permutation a profondeur d'annotation identique. Le regroupement des etiquettes persiste jusqu'a l'echelle du residu |
-| **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable |
+| **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable. Sa phase 2, sur les frequences alleliques, trouve la trace predite par la contrainte dans le bon sens mais sous le seuil fixe a l'aveugle |
 
 L'analyse 02 n'utilise **aucun modele et aucun GPU** : c'est du comptage et des
 permutations sur un fichier tabulaire, donc aucun de ses resultats ne peut etre
@@ -24,8 +24,16 @@ L'analyse 03 a cherche a departager les deux explications laissees ouvertes par 
 conclut que c'est **structurellement impossible avec ClinVar seul**. Deux choses y
 echappent : le **temps** (PM5 exige que l'autre pathogene soit deja connu, la biologie est
 indifferente a l'ordre d'arrivee) et la **frequence allelique** (la contrainte en predit
-une, PM5 n'en predit aucune). La phase 2 de l'analyse 03 — les frequences — est le seul
-discriminant accessible sans les archives datees de ClinVar ; elle n'est pas engagee.
+une, PM5 n'en predit aucune).
+
+Sa **phase 2** teste la seconde, la frequence etant mesuree dans la population generale,
+hors du circuit de curation. Verdict mitige et rapporte comme tel : la trace predite par la
+contrainte **existe et va dans le bon sens** (58,25 % des comparaisons appariees sur la
+profondeur, intervalle de confiance excluant 50 %) mais **n'atteint pas** le seuil de 60 %
+fixe a l'aveugle. L'explication 2 gagne son premier appui reel, d'amplitude modeste ; PM5
+n'est ni confirme ni exclu, puisque cette mesure ne peut pas l'etayer. Le **test temporel**,
+vraisemblablement le discriminant le plus propre, est decrit mais **non entame** : c'est une
+extension de perimetre.
 
 ## Ce que ce depot contient
 
@@ -37,7 +45,7 @@ discriminant accessible sans les archives datees de ClinVar ; elle n'est pas eng
 | `scripts/` | Le harnais, rejouable de bout en bout |
 | `results/` | Tous les chiffres, en JSON, produits par les scripts |
 | [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |
-| [`analyse-03-pm5-contre-frequence/`](analyse-03-pm5-contre-frequence/) | L'analyse 03, meme discipline. Elle garde les VUS, que les analyses 01 et 02 ecartaient : 2 277 937 variants faux-sens au lieu de 187 049 |
+| [`analyse-03-pm5-contre-frequence/`](analyse-03-pm5-contre-frequence/) | L'analyse 03, meme discipline. Elle garde les VUS, que les analyses 01 et 02 ecartaient : 2 277 937 variants faux-sens au lieu de 187 049. Sa phase 2 ajoute une seule source, le VCF de ClinVar **de la meme version** que le fichier tabulaire, pour ses champs de frequence et rien d'autre |
 
 ## Rejouer
 

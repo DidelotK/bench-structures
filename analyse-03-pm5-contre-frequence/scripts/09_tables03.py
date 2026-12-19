@@ -12,6 +12,8 @@ comp = json.loads((RESULTS / "composition.json").read_text())
 pv = json.loads((RESULTS / "pvaleurs.json").read_text())
 h7 = json.loads((RESULTS / "h7_appariement.json").read_text())
 sym = json.loads((RESULTS / "symetrie.json").read_text())
+frq = json.loads((RESULTS / "frequences_provenance.json").read_text())
+tf = json.loads((RESULTS / "test_frequence.json").read_text())
 
 T1, T2 = "tier1_au_moins_1_etoile", "tier2_au_moins_2_etoiles"
 NOMS = {T1: "1 etoile et plus (primaire)", T2: "2 etoiles et plus"}
@@ -181,12 +183,60 @@ tab("verdicts pre-enregistres (niveau primaire : 1 etoile et plus)",
     + [f"| **{k}** | {lab} | {se} | **{va}** | {'atteinte' if ok else '**rejetee**'} |"
        for k, lab, se, va, ok in V])
 
-out = ["<!-- Genere par scripts/07_tables03.py. Ne pas editer a la main. -->\n"]
+# ---- phase 2 ----
+cv = frq["couverture"][T1]
+L = ["| Classe | Variants | Portent une frequence rapportee |", "|---|---:|---:|"]
+for c in CLASSES:
+    if f"n_{c}" in cv:
+        L.append(f"| {LIB_CL[c]} | {n(cv[f'n_{c}'])} "
+                 f"| {pc(cv[f'part_avec_frequence_{c}'])} |")
+L += [f"| **ensemble** | {n(cv['n_variants'])} | **{pc(cv['part_avec_frequence'])}** |",
+      "",
+      f"Sur les {n(tf['n_vus_testables'])} VUS testables, "
+      f"**{pc(tf['H10_part_avec_frequence'])}** portent une frequence : H10 est atteinte, "
+      f"la source suffit.",
+      "",
+      "| Taux d'absence, rapporte a part | Groupe A (residu porteur d'un pathogene) "
+      "| Groupe B |", "|---|---:|---:|",
+      f"| sans frequence rapportee | {pc(tf['absence']['part_sans_frequence_groupe_A'])} "
+      f"| {pc(tf['absence']['part_sans_frequence_groupe_B'])} |"]
+tab("couverture de la source et taux d'absence (phase 2)", L)
+
+L = ["| Profondeur de la position | n groupe A | mediane A | n groupe B | mediane B |",
+     "|---|---:|---:|---:|---:|"]
+for s2 in tf["par_strate"]:
+    L.append(f"| {s2['profondeur']} variants | {n(s2['n_A'])} | {s2['mediane_A']:.0e} "
+             f"| {n(s2['n_B'])} | {s2['mediane_B']:.0e} |")
+L += ["", f"Strate ecartee : {tf['strates_exclues'][0]['profondeur']} variants, "
+          f"{tf['strates_exclues'][0]['raison']}. "
+          f"{n(tf['n_avec_frequence_dans_strates_retenues'])} variants a frequence sont "
+          f"retenus sur {n(tf['n_avec_frequence_total'])}."]
+tab("frequences par strate de profondeur (phase 2)", L)
+
+tab("verdicts de la phase 2",
+    ["| # | Mesure | Seuil | Valeur | IC 95 % | Verdict |",
+     "|---|---|---:|---:|---:|---|",
+     f"| **H10** | part des VUS portant une frequence | >= 0,10 "
+     f"| **{n(tf['H10_part_avec_frequence'], 4)}** | — "
+     f"| {'atteinte' if tf['H10_atteinte'] else '**rejetee**'} |",
+     f"| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate "
+     f"| >= 0,60 | **{n(tf['H8_proba_A_plus_rare'], 4)}** "
+     f"| [{n(tf['H8_ic95'][0], 4)} ; {n(tf['H8_ic95'][1], 4)}] "
+     f"| {'atteinte' if tf['H8_atteinte'] else '**rejetee**'} |",
+     f"| **H9** | rapport des medianes A / B | <= 0,50 "
+     f"| **{n(tf['H9_rapport_medianes'], 4)}** "
+     f"| [{n(tf['H9_ic95'][0], 4)} ; {n(tf['H9_ic95'][1], 4)}] "
+     f"| {'atteinte' if tf['H9_atteinte'] else '**rejetee**'} |"])
+
+out = ["<!-- Genere par scripts/09_tables03.py. Ne pas editer a la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):
     out.append(f"### Tableau {i} — {titre}\n")
     out.extend(lignes)
     out.append("")
 (RESULTS / "tables03.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(f"results/tables03.md ({len(S)} tableaux)")
+for k2, v2 in [("H8", tf["H8_atteinte"]), ("H9", tf["H9_atteinte"]),
+               ("H10", tf["H10_atteinte"])]:
+    print(f"  {k2:4s} {'atteinte' if v2 else 'REJETEE'}")
 for k, lab, se, va, ok in V:
     print(f"  {k} {va:>10s}  seuil {se:>7s}  {'atteinte' if ok else 'REJETEE'}")

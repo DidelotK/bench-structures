@@ -24,7 +24,7 @@ AUTORISES = {
     "10000", "0",                                                # tirages, seed
     "1", "2", "3", "4",                                          # niveaux d'etoiles
     "2026", "12", "19", "01", "02", "03",                        # dates et renvois
-    "5", "6", "7", "8", "9", "11", "13",                         # numeros de section
+    "5", "6", "7", "8", "9", "11", "13", "14",                   # numeros de section
     "0.092", "0.048", "0.167", "0.443", "52", "1425", "1.425",   # rappels analyses 01-02
     "187049", "187 049", "12", "20",
 }
@@ -44,6 +44,10 @@ def valeurs_json() -> set:
         elif isinstance(o, bool):
             pass
         elif isinstance(o, (int, float)):
+            vus.add(float(o))
+        elif isinstance(o, str) and o.isdigit():
+            # une valeur numerique stockee comme chaine reste une valeur sortie d'un
+            # script : la version de ClinVar, par exemple.
             vus.add(float(o))
 
     for f in sorted(RESULTS.glob("*.json")):

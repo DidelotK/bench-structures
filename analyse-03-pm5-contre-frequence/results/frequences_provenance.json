@@ -1,0 +1,49 @@
+{
+  "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/weekly/clinvar_20261215.vcf.gz",
+  "version_clinvar": "20261215",
+  "meme_version_que_variant_summary": true,
+  "md5_publie_ncbi": "829f5cbbca67480d313230ddd2aa627f",
+  "md5_obtenu": "829f5cbbca67480d313230ddd2aa627f",
+  "taille_octets": 202011395,
+  "n_lignes_variants": 4625190,
+  "n_variants_avec_frequence_dans_le_vcf": 1151620,
+  "champs": [
+    "AF_ESP",
+    "AF_EXAC",
+    "AF_TGP"
+  ],
+  "regle_de_combinaison": "maximum des trois cohortes",
+  "usage": "frequences uniquement ; aucune classification relue du VCF",
+  "couverture": {
+    "tier1_au_moins_1_etoile": {
+      "n_variants": 2277937,
+      "n_avec_frequence": 545247,
+      "part_avec_frequence": 0.23935999985952203,
+      "part_avec_frequence_P": 0.1138186091524955,
+      "n_P": 57864,
+      "part_avec_frequence_B": 0.5350301615100214,
+      "n_B": 128475,
+      "part_avec_frequence_VUS_incertain": 0.20355999680618064,
+      "n_VUS_incertain": 1978822,
+      "part_avec_frequence_VUS_conflit": 0.5951141653735313,
+      "n_VUS_conflit": 112775,
+      "part_avec_frequence_VUS_absent": 0.0,
+      "n_VUS_absent": 1
+    },
+    "tier2_au_moins_2_etoiles": {
+      "n_variants": 348830,
+      "n_avec_frequence": 154536,
+      "part_avec_frequence": 0.4430123555886822,
+      "part_avec_frequence_P": 0.21872841763152548,
+      "n_P": 24615,
+      "part_avec_frequence_B": 0.9413498223917905,
+      "n_B": 38005,
+      "part_avec_frequence_VUS_incertain": 0.39613286886763777,
+      "n_VUS_incertain": 286207,
+      "part_avec_frequence_VUS_conflit": 0.0,
+      "n_VUS_conflit": 2,
+      "part_avec_frequence_VUS_absent": 0.0,
+      "n_VUS_absent": 1
+    }
+  }
+}

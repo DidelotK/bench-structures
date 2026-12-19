@@ -2,8 +2,9 @@
 
 **Date : 2026-12-19.** Pre-enregistrement : [`QUESTION.md`](QUESTION.md), commite avant
 tout calcul resolu par position, amende (section 8) avant le calcul de H7.
-Phase 1 : aucun modele, aucun GPU, aucune donnee nouvelle. Le fichier est celui des
-analyses 01 et 02, MD5 verifie par script.
+Phase 1 : aucun modele, aucun GPU, aucune donnee nouvelle. Phase 2 (section 11) : une
+seule source ajoutee, le VCF de ClinVar **de la meme version** que le fichier tabulaire.
+Aucun GPU nulle part. Tous les MD5 sont verifies par script.
 
 ---
 
@@ -30,11 +31,22 @@ dit precisement pourquoi — avec des chiffres plutot qu'avec un argument.
 4. **Les conflits de classement sont enrichis** aux positions porteuses d'un pathogene,
    y compris contre l'attendu, et sans aucune composante regionale.
 
-**La conclusion est structurelle et c'est le resultat du rapport** : aucune statistique
-conditionnee a « la position porte un pathogene » ne peut separer les deux explications,
-parce que ce conditionnement est un proxy de « le residu est critique » et que les deux
-explications passent par cette meme variable. Deux choses seulement y echappent — le temps
-et la frequence allelique. Ni l'une ni l'autre n'est dans cette phase.
+**La conclusion de la phase 1 est structurelle, et c'est le resultat principal du
+rapport** : aucune statistique conditionnee a « la position porte un pathogene » ne peut
+separer les deux explications, parce que ce conditionnement est un proxy de « le residu est
+critique » et que les deux explications passent par cette meme variable. Deux choses
+seulement y echappent — le temps et la frequence allelique.
+
+**La phase 2 teste la seconde**, la frequence etant mesuree dans la population generale,
+hors du circuit de curation. Son verdict est mitige et rapporte comme tel : la trace que
+l'explication 2 predit **existe et va dans le bon sens** — un VUS d'un residu porteur d'un
+pathogene est plus rare qu'un autre dans **58,25 %** des comparaisons appariees sur la
+profondeur, et l'intervalle de confiance exclut 50 % — mais elle **n'atteint pas** le seuil
+de 60 % fixe a l'aveugle. L'explication 2 gagne donc son premier appui reel, d'amplitude
+modeste ; PM5 n'est ni confirme ni exclu, puisque cette mesure ne peut pas l'etayer.
+
+Le **test temporel**, vraisemblablement le discriminant le plus propre, est decrit en
+section 14 et **n'est pas entame** : c'est une extension de perimetre.
 
 ---
 
@@ -105,6 +117,7 @@ etiquetes, celle-ci sur **2 277 937**, parce qu'elle ne jette plus les VUS.
 | **retenus avant deduplication** | 2 292 322 |
 | doublons fusionnes (meme substitution) | 14 385 |
 | **variants faux-sens uniques retenus** | 2 277 937 |
+| 15_sans_variation_id | 0 |
 
 Un detail qui a son importance plus loin : la classe « VUS sans classement » est **vide en
 pratique** — un seul variant. Un variant sans classement n'a, en regle generale, aucun
@@ -186,8 +199,6 @@ benins (0,205 puis 0,316).
 **Les conflits font exception et c'est notable** : leur rapport vaut 1,238 sous le nul B
 **et** 1,238 sous le nul C. Le desaccord entre soumetteurs n'a donc aucune structure
 regionale, alors que les etiquettes pathogene et benin en ont une.
-
-![observe contre attendu, par classe](results/fig1_observe_vs_attendu03.png)
 
 ### Tableau 5 — controle a 2 etoiles et plus
 
@@ -381,10 +392,145 @@ conclure.
 
 ---
 
-## 11. Limites
+## 11. Phase 2 — les frequences alleliques
 
-- **Phase 1 seule.** Les frequences alleliques ne sont pas mesurees ici. La prediction
-  centrale de l'explication 2 reste **non testee**.
+### Pourquoi celle-ci echappe au piege
+
+La frequence allelique est **mesuree dans la population generale, hors du circuit de
+curation** : c'est une observation sur des gens, pas une etiquette produite par la grille
+ACMG. C'est ce qui la sauve du confondant de la section 10.
+
+**Nuance a poser tout de suite**, parce qu'elle est reelle : la frequence n'est pas *par
+nature* exterieure a la grille. Les criteres **BA1 et BS1** l'y font entrer directement
+pour le **benin** — un variant frequent est classe benin *parce qu'il* est frequent. Elle
+reste exterieure pour les **VUS** et les **pathogenes**, qui ne sont pas classes par
+frequence, et le test ci-dessous ne porte que sur des VUS. Mais il serait faux de
+presenter la frequence comme une variable independante par nature.
+
+**La prediction, figee avant tout calcul** ([`QUESTION.md`](QUESTION.md) section 9) : sous
+l'explication 2, les VUS des residus porteurs d'un pathogene sont **systematiquement plus
+rares** que les VUS des autres residus, a profondeur d'annotation appariee. Sous
+l'explication 1, PM5 reclasse sans jamais regarder la frequence et ne predit **rien** ici.
+La dissymetrie est voulue : ce test peut etayer l'explication 2, jamais l'explication 1.
+
+### La source
+
+Le VCF de ClinVar, `clinvar_20261215.vcf.gz`, **de la meme version** que le
+`variant_summary.txt.gz` des analyses 01 a 03 — la date est celle de l'en-tete gzip du
+fichier tabulaire. Il n'y a donc aucun decalage de version et les `VariationID` se
+correspondent exactement. Le MD5 est verifie contre celui publie par le NCBI. **Le VCF ne
+sert qu'aux champs de frequence** : aucune classification n'en est relue.
+
+### Tableau 10 — couverture de la source et taux d'absence (phase 2)
+
+| Classe | Variants | Portent une frequence rapportee |
+|---|---:|---:|
+| pathogene | 57 864 | 11,38 % |
+| benin | 128 475 | 53,50 % |
+| VUS incertain | 1 978 822 | 20,36 % |
+| VUS conflit | 112 775 | 59,51 % |
+| VUS sans classement | 1 | 0,00 % |
+| **ensemble** | 2 277 937 | **23,94 %** |
+
+Sur les 630 285 VUS testables, **18,40 %** portent une frequence : H10 est atteinte, la source suffit.
+
+| Taux d'absence, rapporte a part | Groupe A (residu porteur d'un pathogene) | Groupe B |
+|---|---:|---:|
+| sans frequence rapportee | 90,28 % | 81,39 % |
+
+**H10 est atteinte** : 18,40 % des VUS testables portent une frequence, au-dessus du
+plancher de 10 % sous lequel la source aurait ete declaree insuffisante. Pas besoin de
+dbNSFP ni de gnomAD pour cette question.
+
+Le tableau contient au passage une confirmation directe de la nuance ci-dessus : les
+benins portent une frequence dans **53,50 %** des cas contre **11,38 %** pour les
+pathogenes. C'est le mecanisme BA1/BS1 rendu visible — on classe benin ce dont on connait
+la frequence.
+
+### Absence et rarete, comptees separement
+
+Les VUS du groupe A sont plus souvent **absents** des cohortes (90,28 % contre 81,39 %).
+Conformement au pre-enregistrement, cette absence est rapportee a part et **n'est jamais
+utilisee comme preuve de rarete** : un variant peut manquer par defaut de couverture de
+sequencage.
+
+Elle a en revanche une consequence qu'il faut enoncer, et qui avait ete declaree d'avance :
+si le groupe A est reellement plus rare, ses variants les plus rares sont aussi les plus
+souvent absents, donc les plus souvent **ecartes du test**. Le biais joue vers l'absence
+d'effet, et la mesure qui suit est donc **conservatrice**.
+
+### Tableau 11 — frequences par strate de profondeur (phase 2)
+
+| Profondeur de la position | n groupe A | mediane A | n groupe B | mediane B |
+|---|---:|---:|---:|---:|
+| 2 variants | 737 | 2e-05 | 90 564 | 6e-05 |
+| 3 variants | 452 | 2e-05 | 18 519 | 4e-05 |
+| 4 variants | 169 | 2e-05 | 4 286 | 2e-05 |
+| 5-6 variants | 75 | 2e-05 | 1 181 | 2e-05 |
+
+Strate ecartee : 7+ variants, aucun variant du groupe A n'y porte de frequence. 115 983 variants a frequence sont retenus sur 115 988.
+
+### Tableau 12 — verdicts de la phase 2
+
+| # | Mesure | Seuil | Valeur | IC 95 % | Verdict |
+|---|---|---:|---:|---:|---|
+| **H10** | part des VUS portant une frequence | >= 0,10 | **0,1840** | — | atteinte |
+| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **rejetee** |
+| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | atteinte |
+
+---
+
+## 12. Ce que la phase 2 etablit, et ce qu'elle laisse ouvert
+
+**H8 est rejetee, mais pas dans le sens d'une absence d'effet.** La probabilite qu'un VUS
+du groupe A soit plus rare qu'un VUS du groupe B vaut **0,5825**, avec un intervalle de
+confiance de [0,5650 ; 0,6003] qui **exclut nettement 0,50**. L'effet predit par
+l'explication 2 est donc **bien present et dans le bon sens** ; il n'atteint simplement pas
+le seuil de 0,60 fixe a l'aveugle comme amplitude digne d'interet.
+
+**H9 est atteinte** — les medianes du groupe A valent 0,3760 fois celles du groupe B —
+**mais il faut la lire avec mefiance**, et pour une raison mesurable. Les trois cohortes
+(ESP, ExAC, 1000 Genomes) rapportent leurs frequences sur tres peu de valeurs distinctes :
+242 valeurs pour 91 301 variants dans la strate de profondeur 2, dont 23,20 % concentres
+sur la seule valeur 1e-05. Avec autant d'ex aequo, une mediane est un instrument grossier,
+et le tableau 11 le montre : les medianes des deux groupes sont **egales** des la
+profondeur 4.
+
+**H8 traite les ex aequo explicitement**, en leur attribuant un demi-point ; H9 non. **La
+statistique la plus robuste est donc celle qui n'atteint pas son seuil**, et c'est elle
+qu'il faut croire.
+
+Le pre-enregistrement avait prevu ce cas et sa lecture :
+
+> « H8 atteinte, H9 non (ou l'inverse) : effet present mais d'amplitude discutable ;
+> rapporte comme tel, sans trancher »
+
+**Ce que la phase 2 apporte malgre tout.** C'est la premiere mesure de tout ce travail qui
+**pouvait** departager les deux explications, et elle penche — faiblement, mais dans une
+direction que PM5 ne predit pas. L'explication 2 obtient son premier appui reel. Compte
+tenu du biais conservateur etabli plus haut, l'effet vrai est vraisemblablement plus grand
+que 0,5825 ; de combien, ces donnees ne le disent pas, et ce rapport ne l'estimera pas.
+
+**Ce qu'elle n'apporte pas.** Elle ne dit rien de PM5, qui ne predit rien ici : PM5 n'est
+ni confirme ni exclu. Les deux mecanismes restent non separes, et aucune des deux
+explications n'est eliminee.
+
+---
+
+## 13. Limites
+
+- **Les cohortes de frequence sont anciennes et petites.** ESP, ExAC et 1000 Genomes
+  rapportent sur peu de valeurs distinctes, d'ou les ex aequo massifs decrits en section 12.
+  gnomAD donnerait une bien meilleure resolution et plus de puissance sur exactement la
+  meme question.
+- **81,60 % des VUS testables n'ont aucune frequence rapportee** et ne sont donc pas
+  testes. Le resultat de la phase 2 porte sur une minorite, et une minorite non tiree au
+  hasard.
+- **Deux regles de calcul ont ete fixees a l'ecriture des scripts**, avant d'avoir regarde
+  la moindre distribution, mais apres le pre-enregistrement qui ne les precisait pas : la
+  frequence retenue est le **maximum** des trois cohortes, et les rapports de medianes sont
+  mis en commun par **moyenne geometrique ponderee** par la taille des strates. Les trois
+  cohortes sont conservees separement dans `results/` pour qui voudrait verifier.
 - **Une seule version de ClinVar**, la meme que les analyses 01 et 02. Aucune tendance
   temporelle n'est mesurable et aucune n'est suggeree.
 - **Le texte des criteres ACMG n'a pas ete relu.** Que PM5, critere *modere*, produise plus
@@ -403,19 +549,26 @@ conclure.
 
 ---
 
-## 12. Suite
+## 14. Suite
 
-**Phase 2, decidee mais non engagee.** Mesurer les frequences alleliques, par la source la
-plus legere qui suffise : d'abord le VCF de ClinVar lui-meme et ses champs `AF_ESP`,
-`AF_EXAC`, `AF_TGP` ; si la couverture est insuffisante, dbNSFP ou l'API GraphQL de gnomAD
-en requetes ciblees. Les seuils seront ajoutes en amendement date **avant** le calcul.
+**Le test temporel — recommande, et rien n'en est entame.** C'est vraisemblablement le
+discriminant le plus propre des deux. Si PM5 est le moteur, une position qui acquiert un
+pathogene doit voir les soumissions **ulterieures** au meme residu pencher vers pathogene :
+une **asymetrie temporelle dirigee**. L'explication 2 ne predit rien de tel, la frequence
+d'un variant ne changeant pas d'une version de ClinVar a l'autre. Les archives de versions
+sont publiques sur le FTP du NCBI — le repertoire `vcf_GRCh38/archive_2.0/` a ete
+consulte pour choisir la version de la phase 2 — et quelques instantanes annuels
+suffiraient.
 
-Deux pieges y sont deja declares : **absence n'est pas rarete** — un variant sans frequence
-rapportee peut l'etre par defaut de couverture de sequencage, et les deux cas seront
-comptes separement — et la categorie VUS restera **decomposee**, jamais aggregee.
+C'est une **extension de perimetre**, donc un arbitrage qui revient a Kevin. Rien n'en est
+entame.
 
-**Au-dela**, le test temporel sur les archives datees de ClinVar reste le discriminant le
-plus propre, et le plus lourd.
+**Reprendre la phase 2 sur gnomAD.** Meme question, meme prediction, mais avec une
+resolution de frequence qui rendrait H9 interpretable et donnerait a H8 la puissance qui
+lui manque. C'est la suite la moins couteuse.
+
+**Reprendre l'observation sur les conflits** (section 8) avec un appariement sur le nombre
+de soumetteurs, qui est le confondant non controle.
 
 ---
 
@@ -431,12 +584,15 @@ Depuis `analyse-03-pm5-contre-frequence/`, avec l'environnement de l'analyse 01 
 ./run_all.sh
 ```
 
-Environ une heure, dont quarante minutes de permutations sur 2,3 millions de variants.
-Aucun GPU. Le script reutilise le ClinVar des analyses 01 et 02 et **s'arrete** si son MD5
-a change. Seeds fixes a 0.
+Environ une heure et demie, dont quarante minutes de permutations sur 2,3 millions de
+variants. Aucun GPU. Le script reutilise le ClinVar des analyses 01 et 02 et **s'arrete**
+si son MD5 a change ; la phase 2 telecharge le VCF de la **meme** version et **s'arrete**
+si son MD5 ne correspond pas a celui publie par le NCBI. Seeds fixes a 0.
 
-`scripts/08_verifie_rapport03.py` reverifie que chaque nombre de ce rapport se retrouve
-dans `results/*.json`, et embarque son propre controle negatif.
+`scripts/10_verifie_rapport03.py` reverifie que chaque nombre de ce rapport se retrouve
+dans `results/*.json`. Son controle negatif perturbe le dernier chiffre de chaque nombre
+reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui accepte
+tout ne verifie rien.
 
 | Fichier | Contenu |
 |---|---|
@@ -447,5 +603,7 @@ dans `results/*.json`, et embarque son propre controle negatif.
 | `results/pvaleurs.json` | p-valeurs des deux cotes, par classe |
 | `results/h7_appariement.json` | H7 |
 | `results/symetrie.json` | symetrie du regroupement |
+| `results/frequences_provenance.json` | URL, MD5 et couverture du VCF de ClinVar |
+| `results/test_frequence.json` | H8, H9, H10, strates et ex aequo |
 | `results/sims_*.npy` | les 10 000 tirages bruts de chaque nul |
 | `results/tables03.md` | les tableaux de ce rapport, generes |

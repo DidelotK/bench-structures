@@ -1,0 +1,107 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "seuils": {
+    "H8": 0.6,
+    "H9": 0.5,
+    "H10": 0.1
+  },
+  "n_vus_testables": 630285,
+  "n_groupe_A": 14739,
+  "n_groupe_B": 615546,
+  "H10_part_avec_frequence": 0.18402468724465917,
+  "H10_atteinte": true,
+  "part_sans_frequence_donc_non_testee": 0.8159753127553409,
+  "absence": {
+    "part_sans_frequence_groupe_A": 0.9027749508107742,
+    "part_sans_frequence_groupe_B": 0.8138969305299685,
+    "lecture": "descriptif ; une absence peut venir d'un defaut de couverture de sequencage et n'est jamais utilisee comme preuve de rarete"
+  },
+  "ex_aequo": [
+    {
+      "profondeur": "2",
+      "n": 91301,
+      "n_valeurs_distinctes": 242,
+      "part_dans_une_valeur_repetee": 0.9990690134828754,
+      "valeur_la_plus_frequente": 1e-05,
+      "part_a_la_valeur_la_plus_frequente": 0.23219899015344847
+    },
+    {
+      "profondeur": "3",
+      "n": 18971,
+      "n_valeurs_distinctes": 123,
+      "part_dans_une_valeur_repetee": 0.9973643982921301,
+      "valeur_la_plus_frequente": 1e-05,
+      "part_a_la_valeur_la_plus_frequente": 0.2901270360023193
+    },
+    {
+      "profondeur": "4",
+      "n": 4455,
+      "n_valeurs_distinctes": 70,
+      "part_dans_une_valeur_repetee": 0.9939393939393939,
+      "valeur_la_plus_frequente": 1e-05,
+      "part_a_la_valeur_la_plus_frequente": 0.378675645342312
+    },
+    {
+      "profondeur": "5-6",
+      "n": 1256,
+      "n_valeurs_distinctes": 39,
+      "part_dans_une_valeur_repetee": 0.9880573248407644,
+      "valeur_la_plus_frequente": 1e-05,
+      "part_a_la_valeur_la_plus_frequente": 0.43710191082802546
+    }
+  ],
+  "H8_proba_A_plus_rare": 0.5824836740928206,
+  "H9_rapport_medianes": 0.37598880660841066,
+  "strates_exclues": [
+    {
+      "profondeur": "7+",
+      "n_avec_frequence": 5,
+      "n_A": 0,
+      "n_B": 5,
+      "raison": "aucun variant du groupe A n'y porte de frequence"
+    }
+  ],
+  "n_avec_frequence_dans_strates_retenues": 115983,
+  "n_avec_frequence_total": 115988,
+  "par_strate": [
+    {
+      "profondeur": "2",
+      "n_A": 737,
+      "n_B": 90564,
+      "mediane_A": 2e-05,
+      "mediane_B": 6e-05
+    },
+    {
+      "profondeur": "3",
+      "n_A": 452,
+      "n_B": 18519,
+      "mediane_A": 2e-05,
+      "mediane_B": 4e-05
+    },
+    {
+      "profondeur": "4",
+      "n_A": 169,
+      "n_B": 4286,
+      "mediane_A": 2e-05,
+      "mediane_B": 2e-05
+    },
+    {
+      "profondeur": "5-6",
+      "n_A": 75,
+      "n_B": 1181,
+      "mediane_A": 2e-05,
+      "mediane_B": 2e-05
+    }
+  ],
+  "H8_ic95": [
+    0.5649773739769497,
+    0.6003477865951407
+  ],
+  "H9_ic95": [
+    0.3304898134021444,
+    0.5526566946709593
+  ],
+  "H8_atteinte": false,
+  "H9_atteinte": true
+}
