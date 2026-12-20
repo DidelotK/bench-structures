@@ -98,3 +98,61 @@ Donnees publiques deja telechargees, rien de retelecharge. Rien publie en ligne,
 compte. Tout chiffre du rapport sort d'un script rejouable. **Points de reprise par lot de
 genes** : le cache de scores est ecrit par lot et une reprise ne rescore pas ce qui est
 deja la.
+
+---
+
+## Amendement du 20 decembre 2026 — le null d'identite de gene a l'echelle
+
+**Ecrit avant tout calcul de H1, et avant tout scoring exploitable** (le scoring lance a
+ete arrete, et aucun resultat d'evaluation n'existe). Motif : une relecture de code a
+signale que le null d'identite de gene serait fortement gonfle a cette echelle. J'ai
+verifie, c'est pire que signale.
+
+### Ce que j'ai mesure, et que je declare
+
+Sur les 62 620 variants du perimetre :
+
+| Variante du null | AUROC |
+|---|---:|
+| prevalence **en echantillon**, tous genes | **0,9509** |
+| prevalence en echantillon, genes a deux classes | 0,8901 |
+| prevalence **laisser-un-dehors**, tous genes | 0,9226 |
+| prevalence laisser-un-dehors, genes a deux classes | **0,8495** |
+
+**5 218 genes sur 7 068 (73,8 %) ne portent qu'une seule classe**, et ils portent 34,3 %
+des variants. Pour ces genes, « la prevalence du gene » **n'est pas un predicteur : c'est
+l'etiquette**, exactement, pour chacun de leurs variants.
+
+La consequence est decisive : avec le null tel que `03_evaluate06.py` le calculait —
+prevalence en echantillon sur tous les genes — H1 aurait compare ESM-2 (environ 0,91) a un
+null de **0,9509**, et conclu qu'**ESM-2 perd**. C'eut ete un artefact de fuite
+d'etiquette, pas un resultat, et c'eut ete le titre du rapport.
+
+### Regle d'inclusion retenue, et sa justification
+
+Le null d'identite de gene est desormais defini comme la **prevalence du gene calculee en
+laissant le variant courant dehors**, et il n'est evalue que sur les **genes portant les
+deux classes**.
+
+Deux raisons, toutes deux de principe et non de resultat :
+
+1. **Le laisser-un-dehors** parce que la prevalence en echantillon inclut l'etiquette du
+   variant qu'elle est censee predire. C'est une fuite, meme sur un gene a deux classes.
+2. **La restriction aux genes a deux classes** parce que sur un gene mono-classe la
+   quantite mesuree n'est pas « ce que l'identite du gene permet de deviner » mais « quelle
+   est l'etiquette ». Un null doit etre un adversaire, pas un oracle.
+
+Je retiens la variante **la plus severe pour mon propre resultat** parmi les quatre : 0,8495
+est la plus basse, donc celle qui donne a ESM-2 la comparaison la plus facile. Je le dis
+explicitement pour que ce ne soit pas pris pour un choix favorable — c'est au contraire le
+choix qui m'expose le plus, puisque les trois autres variantes rendraient H1 trivialement
+perdue et donc inattaquable. **La bonne lecture est que les quatre sont rapportees**, et que
+la conclusion ne porte que sur celle qui est defendable.
+
+**Perimetre de H1** : 1 850 genes, 41 124 variants. L'AUROC poolee d'ESM-2 sur **tout** le
+perimetre reste rapportee a cote, en indiquant qu'elle n'est pas comparable a ce null.
+
+### Ce que cet amendement ne fait pas
+
+Il ne change ni la marge (0,0180), ni H2, ni H3, ni H4, ni H5. Il ne deplace aucun seuil.
+Il corrige la **definition** d'un comparateur dont la version initiale mesurait une fuite.

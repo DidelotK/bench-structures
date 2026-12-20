@@ -50,6 +50,23 @@ def auroc(s, y):
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
 
 
+# Un modele absent ne doit pas faire perdre le travail de l'autre : si le 3B n'a pas
+# tourne (OOM, coupure, poids non telecharges), on traite ce qui est la et on le DIT,
+# au lieu de planter et de jeter les 650M deja scores.
+def modeles_disponibles():
+    dispo, manquants = {}, []
+    for m, court in MODELES.items():
+        if (PROCESSED / f"final_{m}_labeled.csv").exists():
+            dispo[m] = court
+        else:
+            manquants.append(court)
+    if manquants:
+        print(f"ATTENTION : modele(s) absent(s), ignore(s) : {', '.join(manquants)}")
+    if not dispo:
+        raise SystemExit("aucun modele score : lancer d'abord 03_score_esm.py")
+    return dispo
+
+
 def charge(modele):
     f = PROCESSED / f"final_{modele}_labeled.csv"
     lignes = list(csv.DictReader(open(f, encoding="utf-8")))
@@ -64,7 +81,7 @@ res = {"seed": SEED, "n_simulations": N_SIM, "n_bootstrap": N_BOOT,
        "statut": "correction post-hoc ; aucun seuil pre-enregistre n'est deplace",
        "modeles": {}}
 
-for modele, court in MODELES.items():
+for modele, court in modeles_disponibles().items():
     genes, y, sc = charge(modele)
     evaluables = sorted({g for g in set(genes)
                          if (y[genes == g] == 1).sum() >= MIN_PAR_CLASSE
@@ -91,10 +108,33 @@ for modele, court in MODELES.items():
         etendue = float(th.max() - th.min())
 
         # --- Q de Cochran et I2, p par Monte-Carlo ---
+        # Un gene parfaitement separe a une AUROC de 1,0 dans TOUS les tirages, donc une
+        # variance bootstrap exactement nulle, donc un poids infini. Sans ce garde-fou :
+        # theta_bar = NaN, Q = NaN, et comme « if Q > 0 » est FAUX pour NaN on tombe dans
+        # le else et I2 = 0,0 ; pire, (NaN >= x).mean() vaut 0, donc les deux p-valeurs
+        # ressortent a 0,0000. Le tableau publierait « heterogeneite nulle, p maximalement
+        # significatif », les deux fabriques, avec un simple RuntimeWarning. A 6 genes ce
+        # cas ne s'est jamais presente ; a plusieurs centaines il est quasi certain.
+        degeneres = [eff[i]["gene"] for i in np.flatnonzero(~(var > 0))]
+        garde = var > 0
+        if degeneres:
+            print(f"    {len(degeneres)} gene(s) a variance nulle ecarte(s) : "
+                  f"{', '.join(degeneres)}")
+        th, var = th[garde], var[garde]
+        if th.size < 2:
+            raise SystemExit(
+                f"{modele}/{p} : moins de 2 genes a variance non nulle, le test "
+                f"d'heterogeneite n'a pas de sens ({len(degeneres)} ecarte(s))")
         w = 1.0 / var
         theta_bar = float((w * th).sum() / w.sum())
         Q = float((w * (th - theta_bar) ** 2).sum())
         k = th.size
+        # Exigence explicite : si un NaN ou un inf apparait malgre tout, on plante.
+        if not (np.isfinite(theta_bar) and np.isfinite(Q) and np.all(np.isfinite(w))):
+            raise AssertionError(
+                f"{modele}/{p} : valeur non finie dans le test d'heterogeneite "
+                f"(theta_bar={theta_bar}, Q={Q}). Refus de publier un I2 ou une p-valeur "
+                f"fabriques.")
         I2 = float(max(0.0, (Q - (k - 1)) / Q)) if Q > 0 else 0.0
 
         # --- distribution nulle de l'etendue ET de Q, sous homogeneite ---
@@ -104,8 +144,15 @@ for modele, court in MODELES.items():
         etendues_nulles = sim.max(axis=1) - sim.min(axis=1)
         Q_nuls = (w[None, :] * (sim - (w[None, :] * sim).sum(axis=1, keepdims=True)
                                 / w.sum()) ** 2).sum(axis=1)
+        if not np.all(np.isfinite(etendues_nulles)) or not np.all(np.isfinite(Q_nuls)):
+            raise AssertionError(
+                f"{modele}/{p} : distribution nulle non finie. Refus de publier une "
+                f"p-valeur fabriquee.")
         bloc["predicteurs"][p] = {
             "etendue_observee": etendue,
+            "n_genes_variance_nulle_ecartes": len(degeneres),
+            "genes_variance_nulle_ecartes": degeneres,
+            "n_genes_retenus_pour_Q": int(k),
             "franchit_le_seuil_pre_enregistre": bool(etendue > SEUIL_H2),
             "etendue_nulle_mediane": float(np.median(etendues_nulles)),
             "etendue_nulle_ic95": [float(np.percentile(etendues_nulles, 2.5)),

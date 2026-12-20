@@ -25,6 +25,7 @@ Usage :
 """
 import argparse
 import json
+import os
 import math
 import sys
 import time
@@ -36,6 +37,7 @@ from transformers import AutoTokenizer, EsmForMaskedLM
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import PROCESSED, RESULTS, ROOT, UNIPROT  # noqa: E402
+from sequences import charge, sequence_de, verifie_residu
 
 RESULTS.mkdir(exist_ok=True)
 
@@ -68,7 +70,7 @@ def main() -> None:
         sys.exit("CUDA indisponible : lancer d'abord scripts/00_check_gpu.py")
     device = "cuda"
 
-    seqs = json.loads((UNIPROT / "sequences.json").read_text())
+    seqs = charge(UNIPROT / "sequences.json")
     labeled = pd.read_csv(PROCESSED / "variants.csv")
     vus = pd.read_csv(PROCESSED / "vus.csv")
     allv = pd.concat([labeled, vus], ignore_index=True)
@@ -89,16 +91,57 @@ def main() -> None:
     aa_ids = {a: tok.convert_tokens_to_ids(a) for a in AA20}
     mask_id = tok.mask_token_id
 
+    # Residu sauvage attendu a chaque position, pour revalider la concordance DANS la
+    # boucle de scoring. 02_build_dataset.py la verifiait deja, mais ce script ne la
+    # revalidait jamais : sa garantie reposait uniquement sur le fait que 02 avait utilise
+    # la meme source de sequences, ce qui cesse d'etre vrai des qu'on en change.
+    wt_attendu: dict[tuple[str, int], str] = {}
+    for r in allv.itertuples():
+        wt_attendu[(r.gene, int(r.pos))] = r.wt
+
     # table position -> {aa: logprob}, plus l'entropie de la distribution
     logprobs: dict[tuple[str, int], dict] = {}
     t0 = time.perf_counter()
 
+    # --- points de reprise ---
+    # Avant : rien n'etait ecrit avant les toutes dernieres lignes. Une coupure, un OOM ou
+    # un reset de pilote a la 50 000e position perdait tout le run. Les shards sont ecrits
+    # regulierement et une reprise ne rescore pas ce qui est deja la.
+    shards = PROCESSED / f"shards_{short}"
+    shards.mkdir(parents=True, exist_ok=True)
+    TAILLE_SHARD = 2000
+
+    def ecris_json_atomique(chemin, obj):
+        # tmp + os.replace : un kill pendant l'ecriture ne laisse jamais un fichier
+        # tronque qu'un lecteur relirait sans broncher.
+        tmp = chemin.with_suffix(chemin.suffix + ".tmp")
+        tmp.write_text(json.dumps(obj), encoding="utf-8")
+        os.replace(tmp, chemin)
+
+    for f in sorted(shards.glob("shard_*.json")):
+        for cle, v in json.loads(f.read_text(encoding="utf-8")).items():
+            g, pp = cle.rsplit(":", 1)
+            logprobs[(g, int(pp))] = v
+    if logprobs:
+        print(f"  reprise : {len(logprobs):,} positions deja scorees")
+    restantes = [x for x in positions if x not in logprobs]
+    print(f"  a scorer : {len(restantes):,} positions")
+
+    en_cours: dict[str, dict] = {}
+    n_shard = len(list(shards.glob("shard_*.json")))
+
     with torch.inference_mode():
-        for bstart in range(0, len(positions), args.batch_size):
-            batch = positions[bstart:bstart + args.batch_size]
+        for bstart in range(0, len(restantes), args.batch_size):
+            batch = restantes[bstart:bstart + args.batch_size]
             texts, mask_idx = [], []
             for gene, pos in batch:
-                sub, subpos = window_for(seqs[gene]["sequence"], pos)
+                seq = sequence_de(seqs, gene)
+                if seq is None:
+                    raise AssertionError(f"{gene} absent du fichier de sequences")
+                attendu = wt_attendu.get((gene, pos))
+                if attendu is not None:
+                    verifie_residu(seqs, gene, pos, attendu)
+                sub, subpos = window_for(seq, pos)
                 texts.append(" ".join(sub))
                 mask_idx.append(subpos)  # +1 pour <cls> -> index token = subpos
             enc = tok(texts, return_tensors="pt", padding=True).to(device)
@@ -117,6 +160,11 @@ def main() -> None:
                     "lp": {a: float(lp[aa_ids[a]]) for a in AA20},
                     "entropy": ent,
                 }
+                en_cours[f"{gene}:{pos}"] = logprobs[(gene, pos)]
+            if len(en_cours) >= TAILLE_SHARD:
+                ecris_json_atomique(shards / f"shard_{n_shard:05d}.json", en_cours)
+                n_shard += 1
+                en_cours = {}
             done = bstart + len(batch)
             if done % 200 < args.batch_size:
                 el = time.perf_counter() - t0
@@ -124,6 +172,10 @@ def main() -> None:
                       f"({done/el:.1f} pos/s, VRAM pic "
                       f"{torch.cuda.max_memory_allocated()/1024**3:.1f} Gio)",
                       end="", flush=True)
+
+    if en_cours:
+        ecris_json_atomique(shards / f"shard_{n_shard:05d}.json", en_cours)
+        en_cours = {}
 
     elapsed = time.perf_counter() - t0
     print(f"\n  termine en {elapsed:.0f} s "
@@ -147,8 +199,13 @@ def main() -> None:
 
     sl = score_frame(labeled)
     sv = score_frame(vus)
-    sl.to_csv(PROCESSED / f"scores_{short}_labeled.csv", index=False)
-    sv.to_csv(PROCESSED / f"scores_{short}_vus.csv", index=False)
+    def ecris_csv_atomique(df, chemin):
+        tmp = chemin.with_suffix(".csv.tmp")
+        df.to_csv(tmp, index=False)
+        os.replace(tmp, chemin)
+
+    ecris_csv_atomique(sl, PROCESSED / f"scores_{short}_labeled.csv")
+    ecris_csv_atomique(sv, PROCESSED / f"scores_{short}_vus.csv")
 
     meta = {
         "model": args.model,

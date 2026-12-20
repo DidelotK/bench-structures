@@ -17,6 +17,9 @@
       "predicteurs": {
         "score_esm": {
           "etendue_observee": 0.08946418212378582,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": false,
           "etendue_nulle_mediane": 0.06330888619122915,
           "etendue_nulle_ic95": [
@@ -76,6 +79,9 @@
         },
         "score_pos_entropy": {
           "etendue_observee": 0.14291279618914454,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": false,
           "etendue_nulle_mediane": 0.0698631036652757,
           "etendue_nulle_ic95": [
@@ -135,6 +141,9 @@
         },
         "score_blosum62": {
           "etendue_observee": 0.16270246676182942,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": true,
           "etendue_nulle_mediane": 0.09610665518478351,
           "etendue_nulle_ic95": [
@@ -194,6 +203,9 @@
         },
         "score_grantham": {
           "etendue_observee": 0.1817075035262905,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": true,
           "etendue_nulle_mediane": 0.09908993872057958,
           "etendue_nulle_ic95": [
@@ -253,6 +265,9 @@
         },
         "score_hydropathy": {
           "etendue_observee": 0.13377997177258827,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": false,
           "etendue_nulle_mediane": 0.0985677096538255,
           "etendue_nulle_ic95": [
@@ -324,6 +339,9 @@
       "predicteurs": {
         "score_esm": {
           "etendue_observee": 0.12384201758169844,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": false,
           "etendue_nulle_mediane": 0.0641504349665023,
           "etendue_nulle_ic95": [
@@ -383,6 +401,9 @@
         },
         "score_pos_entropy": {
           "etendue_observee": 0.23628969331191396,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": true,
           "etendue_nulle_mediane": 0.08327549165167641,
           "etendue_nulle_ic95": [
@@ -442,6 +463,9 @@
         },
         "score_blosum62": {
           "etendue_observee": 0.16270246676182942,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": true,
           "etendue_nulle_mediane": 0.09610665518478351,
           "etendue_nulle_ic95": [
@@ -501,6 +525,9 @@
         },
         "score_grantham": {
           "etendue_observee": 0.1817075035262905,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": true,
           "etendue_nulle_mediane": 0.09908993872057958,
           "etendue_nulle_ic95": [
@@ -560,6 +587,9 @@
         },
         "score_hydropathy": {
           "etendue_observee": 0.13377997177258827,
+          "n_genes_variance_nulle_ecartes": 0,
+          "genes_variance_nulle_ecartes": [],
+          "n_genes_retenus_pour_Q": 6,
           "franchit_le_seuil_pre_enregistre": false,
           "etendue_nulle_mediane": 0.0985677096538255,
           "etendue_nulle_ic95": [

@@ -17,7 +17,10 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results"          # toujours dans le depot : versionne
+# Normalement dans le depot, car versionne. Surchargeable par BENCH_RESULTS_DIR pour
+# qu'un test puisse faire tourner les vrais scripts sans ecraser les resultats publies :
+# sans cela, tout test de bout en bout clobbere results/.
+RESULTS = Path(os.environ.get("BENCH_RESULTS_DIR", ROOT / "results")).expanduser()
 DATA = Path(os.environ.get("BENCH_DATA_DIR", ROOT / "data")).expanduser().resolve()
 
 RAW = DATA / "raw"
@@ -32,4 +35,5 @@ def describe() -> dict:
         "data": str(DATA),
         "data_depuis_env": "BENCH_DATA_DIR" in os.environ,
         "results": str(RESULTS),
+        "results_depuis_env": "BENCH_RESULTS_DIR" in os.environ,
     }

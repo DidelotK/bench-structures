@@ -8,7 +8,16 @@ from paths import RESULTS  # noqa: E402
 
 het = json.loads((RESULTS / "heterogeneite.json").read_text())
 gra = json.loads((RESULTS / "bootstrap_grappe.json").read_text())
-m650 = json.loads((RESULTS / "metrics_esm2_t33_650M_UR50D.json").read_text())
+def _metrics(nom, court):
+    f = RESULTS / f"metrics_{nom}.json"
+    if not f.exists():
+        raise SystemExit(
+            f"{f.name} absent : le modele {court} n'a pas ete evalue. "
+            f"Lancer 05_evaluate.py, ou retirer ce modele de la table.")
+    return json.loads(f.read_text())
+
+
+m650 = _metrics("esm2_t33_650M_UR50D", "650M")
 
 LIB = {"score_esm": "ESM-2 (log-odds masque)",
        "score_pos_entropy": "entropie de position (ablation)",

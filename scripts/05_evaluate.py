@@ -15,7 +15,8 @@ import torch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from genes import GENES, PANEL  # noqa: E402
+from genes import GENES, PANEL  # noqa: E402  # noqa: F401
+from genes import role_de
 from metrics import (auprc_cpu, auroc_cpu, bootstrap_auroc,  # noqa: E402
                      paired_delta, test_concordance)
 
@@ -62,7 +63,10 @@ def evaluate_model(short: str) -> dict:
     # --- par gene ---
     def gene_table(min_n: int) -> dict:
         tab = {}
-        for gene in GENES:
+        # Iterer sur les genes PRESENTS dans les donnees, pas sur le panel : sinon un
+        # perimetre elargi donnerait des tableaux par gene a 14 entrees pendant que les
+        # chiffres pooles porteraient sur tout le jeu, sans erreur visible.
+        for gene in sorted(df["gene"].unique()):
             g = df[df.gene == gene]
             yy = g["label"].to_numpy(dtype=float)
             npos, nneg = int(yy.sum()), int((yy == 0).sum())
@@ -131,9 +135,9 @@ def oncogene_gap() -> dict:
     comp = json.loads((RESULTS / "dataset_composition.json").read_text(encoding="utf-8"))
     per_role: dict[str, dict] = {}
     rows = []
-    for gene in GENES:
+    for gene in sorted(comp["par_gene"]):
         c = comp["par_gene"][gene]
-        role = c["role"]
+        role = c.get("role") or role_de(gene)
         per_role.setdefault(role, {"genes": [], "n_pathogene": 0, "n_benin": 0,
                                    "n_evaluables_20": 0})
         per_role[role]["genes"].append(gene)

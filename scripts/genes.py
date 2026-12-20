@@ -50,3 +50,19 @@ AA3_TO_1 = {
     "Leu": "L", "Lys": "K", "Met": "M", "Phe": "F", "Pro": "P",
     "Ser": "S", "Thr": "T", "Trp": "W", "Tyr": "Y", "Val": "V",
 }
+
+
+def role_de(gene: str) -> str:
+    """Role du gene, ou 'hors panel' s'il n'y est pas.
+
+    Les scripts indexaient PANEL directement, ce qui leve KeyError des qu'un gene du jeu
+    n'appartient pas au panel de 14 — exactement ce qui arrive quand le perimetre
+    s'elargit.
+    """
+    e = PANEL.get(gene)
+    return e[1] if e else "hors panel"
+
+
+def mecanisme_de(gene: str) -> str:
+    e = PANEL.get(gene)
+    return e[2] if e else "non declare"

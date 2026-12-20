@@ -83,7 +83,7 @@ for path in sorted(PROCESSED.glob("final_*_labeled.csv")):
         "intra_position": {},
         "poolee_sur_sous_ensemble": {},
     }
-    for gene in GENES:
+    for gene in sorted(g.index.get_level_values(0).unique()):
         gg = g[g.index.get_level_values(0) == gene]
         bb = [i for i in both if i[0] == gene]
         if len(gg):

@@ -37,7 +37,7 @@ for path in sorted(PROCESSED.glob("final_*_labeled.csv")):
     frac_au_dessus_med_benin = float((u >= np.median(b)).mean())
 
     per_gene = {}
-    for g in GENES:
+    for g in sorted(set(vus["gene"].unique()) | set(lab["gene"].unique())):
         gu = vus[vus.gene == g]["esm_logodds"].to_numpy()
         gl = lab[lab.gene == g]
         if len(gu) < 20 or len(gl) == 0:

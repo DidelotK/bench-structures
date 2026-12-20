@@ -1,0 +1,16 @@
+{
+  "source": "recensement de l'analyse 03, variants03.npz ; rien de retelecharge",
+  "etoiles_minimum": 2,
+  "n_variants_1etoile_source": 2277937,
+  "n_variants_apres_filtre": 62620,
+  "exclusions": {
+    "gene_absent_du_proteome": 0,
+    "position_hors_sequence": 0,
+    "residu_sauvage_discordant": 0
+  },
+  "n_variants_retenus": 62620,
+  "n_pathogene": 24615,
+  "n_benin": 38005,
+  "n_genes": 7068,
+  "n_positions_distinctes": 56584
+}

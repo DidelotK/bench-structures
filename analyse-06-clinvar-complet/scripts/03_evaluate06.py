@@ -1,0 +1,303 @@
+"""Evalue ESM-2 sur tout ClinVar >= 2 etoiles. H1 a H5 de QUESTION-06.md.
+
+IC par bootstrap GROUPE PAR GENE, 10 000 tirages, seed 0. A 7 068 grappes les
+intervalles sont serres, contrairement aux 14 du rapport 01 : c'est ce qui donne a cette
+analyse la resolution qui manquait.
+
+Tout seuil portant sur une statistique sans loi connue (H2, H5) vient avec son nul.
+"""
+import argparse
+import gzip
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths06 import AA, MIN_PAR_CLASSE, PROCESSED, RESULTS, SCORES  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--model", default="facebook/esm2_t33_650M_UR50D")
+a = ap.parse_args()
+court = a.model.split("/")[-1]
+
+SEED, N_BOOT, N_SIM = 0, 10_000, 10_000
+MARGE = 0.0180          # QUESTION-06.md paragraphe 4, reprise de l'analyse 05
+SEUIL_P_Q = 0.01        # H2
+H5_SUIT, H5_NON = 0.50, 0.20
+
+
+def rangs(x):
+    o = np.argsort(x, kind="stable")
+    sv = x[o]
+    gid = np.cumsum(np.r_[True, sv[1:] != sv[:-1]]) - 1
+    cnt = np.bincount(gid)
+    moy = np.cumsum(np.r_[0, cnt[:-1]]) + (cnt - 1) / 2.0 + 1.0
+    r = np.empty(x.size, dtype=np.float64)
+    r[o] = moy[gid]
+    return r
+
+
+def auroc(s, y):
+    n1 = float(y.sum()); n0 = float(y.size - n1)
+    if n1 == 0 or n0 == 0:
+        return np.nan
+    r = rangs(s)
+    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+def spearman(x, yv):
+    rx, ry = rangs(x), rangs(yv)
+    rx = rx - rx.mean(); ry = ry - ry.mean()
+    d = np.sqrt((rx ** 2).sum() * (ry ** 2).sum())
+    return float((rx * ry).sum() / d) if d > 0 else np.nan
+
+
+class AurocPondere:
+    def __init__(self, s, y):
+        o = np.argsort(s, kind="stable")
+        self.o = o
+        sv = s[o]
+        self.gid = np.cumsum(np.r_[True, sv[1:] != sv[:-1]]) - 1
+        self.ng = int(self.gid[-1]) + 1
+        self.pos = (y[o] == 1)
+
+    def __call__(self, w):
+        wo = w[self.o]
+        wp, wn = wo * self.pos, wo * ~self.pos
+        Wp, Wn = wp.sum(), wn.sum()
+        if Wp <= 0 or Wn <= 0:
+            return np.nan
+        egal = np.bincount(self.gid, weights=wn, minlength=self.ng)
+        dessous = np.cumsum(egal) - egal
+        return float(wp @ (dessous[self.gid] + 0.5 * egal[self.gid]) / (Wp * Wn))
+
+
+# --- jeu et scores ---
+d = np.load(PROCESSED / "dataset06.npz", allow_pickle=True)
+gene, pos, wt, mut, label = d["gene"], d["pos"], d["wt"], d["mut"], d["label"]
+lp = {}
+for f in sorted((SCORES / court).glob("lot_*.json.gz")):
+    lp.update(json.loads(gzip.open(f, "rt", encoding="utf-8").read()))
+print(f"{len(lp)} positions chargees depuis le cache")
+
+n = gene.size
+score_esm = np.full(n, np.nan)
+score_pos_entropy = np.full(n, np.nan)
+for i in range(n):
+    e = lp.get(f"{gene[i]}:{int(pos[i])}")
+    if e is None:
+        continue
+    v = np.asarray(e["lp"], dtype=np.float64)
+    score_esm[i] = v[mut[i]] - v[wt[i]]
+    p = np.exp(v - v.max()); p /= p.sum()
+    nz = p > 0
+    score_pos_entropy[i] = -float(-(p[nz] * np.log2(p[nz])).sum())
+ok = ~np.isnan(score_esm)
+print(f"{int(ok.sum())} variants scores sur {n}")
+gene, label = gene[ok], label[ok]
+score_esm, score_pos_entropy = score_esm[ok], score_pos_entropy[ok]
+
+# --- null d'identite de gene (amendement du 20 decembre 2026) ---
+# La prevalence EN ECHANTILLON inclut l'etiquette du variant qu'elle pretend predire :
+# c'est une fuite. Et 73,8 % des genes ne portent qu'une seule classe, pour lesquels
+# « la prevalence du gene » EST l'etiquette. Le null en echantillon sur tous les genes
+# atteint 0,9509 et BATTRAIT ESM-2 : ce serait un artefact, pas un resultat.
+# Le null defendable est donc : laisser-un-dehors, sur les genes a deux classes.
+noms = sorted(set(gene.tolist()))
+gi = np.searchsorted(noms, gene)
+K = len(noms)
+somme = np.bincount(gi, weights=label.astype(float), minlength=K)
+total = np.bincount(gi, minlength=K)
+prev_gene = somme / np.maximum(total, 1)
+
+null_en_echantillon = prev_gene[gi]
+# laisser-un-dehors : la prevalence du gene SANS le variant courant
+null_loo = (somme[gi] - label) / np.maximum(total[gi] - 1, 1)
+mono = (prev_gene == 0.0) | (prev_gene == 1.0)
+deux_classes = ~mono[gi]
+
+score_gene_null = null_loo          # le null retenu
+print(f"\nnull d'identite de gene : {int(mono.sum())} gene(s) mono-classe sur {K} "
+      f"({100 * mono.mean():.1f} %), ecartes de H1 ; "
+      f"{int(deux_classes.sum())} variants retenus sur {label.size}")
+
+champs = {"score_esm": score_esm, "score_pos_entropy": score_pos_entropy,
+          "score_gene_null": score_gene_null}
+calc = {c: AurocPondere(v, label) for c, v in champs.items()}
+un = np.ones(label.size)
+point = {c: calc[c](un) for c in champs}
+print("\nAUROC poolee : " + "  ".join(f"{c}={point[c]:.4f}" for c in champs))
+
+rng = np.random.default_rng(SEED)
+tir = {c: np.empty(N_BOOT) for c in champs}
+for b in range(N_BOOT):
+    w = np.bincount(rng.integers(0, K, K), minlength=K).astype(np.float64)[gi]
+    for c in champs:
+        tir[c][b] = calc[c](w)
+
+def ic(x):
+    x = x[~np.isnan(x)]
+    return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
+
+def lecture_eq(lo, hi):
+    if lo > MARGE:
+        return "atteinte"
+    if lo >= -MARGE and hi <= MARGE:
+        return "equivalence : ESM-2 ne fait que reconnaitre le gene"
+    return "indetermine"
+
+res = {"modele": a.model, "seed": SEED, "n_bootstrap": N_BOOT, "marge": MARGE,
+       "n_variants": int(label.size), "n_pathogene": int(label.sum()),
+       "n_benin": int(label.size - label.sum()), "n_genes": K,
+       "auroc_poolee": point, "ic95_grappe_gene": {c: ic(tir[c]) for c in champs}}
+
+# --- H1 : ESM-2 contre le null d'identite, sur les genes a DEUX classes ---
+# Les quatre variantes du null sont rapportees pour que le lecteur juge lui-meme le
+# choix ; la conclusion ne porte que sur celle qui est defendable.
+res["null_variantes"] = {
+    "en_echantillon_tous_genes": auroc(null_en_echantillon, label),
+    "en_echantillon_deux_classes": auroc(null_en_echantillon[deux_classes],
+                                         label[deux_classes]),
+    "loo_tous_genes": auroc(null_loo, label),
+    "loo_deux_classes": auroc(null_loo[deux_classes], label[deux_classes]),
+    "retenu": "loo_deux_classes",
+    "n_genes_mono_classe": int(mono.sum()),
+    "n_variants_deux_classes": int(deux_classes.sum()),
+}
+print("\nnull, quatre variantes : " + "  ".join(
+    f"{k}={v:.4f}" for k, v in res["null_variantes"].items()
+    if isinstance(v, float)))
+
+g2 = gene[deux_classes]
+y2 = label[deux_classes]
+noms2 = sorted(set(g2.tolist()))
+gi2 = np.searchsorted(noms2, g2)
+K2 = len(noms2)
+ch2 = {"score_esm": score_esm[deux_classes], "score_gene_null": null_loo[deux_classes]}
+calc2 = {c: AurocPondere(v, y2) for c, v in ch2.items()}
+pt2 = {c: calc2[c](np.ones(y2.size)) for c in ch2}
+rng2 = np.random.default_rng(SEED)
+t2 = {c: np.empty(N_BOOT) for c in ch2}
+for b in range(N_BOOT):
+    w = np.bincount(rng2.integers(0, K2, K2), minlength=K2).astype(np.float64)[gi2]
+    for c in ch2:
+        t2[c][b] = calc2[c](w)
+dd = t2["score_esm"] - t2["score_gene_null"]
+lo, hi = ic(dd)
+res["H1"] = {"perimetre": "genes portant les deux classes, null laisser-un-dehors",
+             "n_genes": K2, "n_variants": int(y2.size),
+             "auroc_esm": pt2["score_esm"], "auroc_null": pt2["score_gene_null"],
+             "delta": pt2["score_esm"] - pt2["score_gene_null"],
+             "ic95_grappe_gene": [lo, hi], "marge": MARGE,
+             "verdict": lecture_eq(lo, hi)}
+print(f"\nH1  sur {K2} genes a deux classes ({y2.size} variants)")
+print(f"    ESM-2 {pt2['score_esm']:.4f} - null LOO {pt2['score_gene_null']:.4f} "
+      f"= {res['H1']['delta']:+.4f}  IC [{lo:+.4f} ; {hi:+.4f}]  "
+      f"-> {res['H1']['verdict'].upper()}")
+
+# H4 : ablation emboitee, declaree comme telle
+dd = tir["score_pos_entropy"] - tir["score_esm"]
+lo4, hi4 = ic(dd)
+res["H4"] = {"delta": point["score_pos_entropy"] - point["score_esm"],
+             "ic95_grappe_gene": [lo4, hi4],
+             "nature": "ablation emboitee : ne peut pas trancher seule ; "
+                       "version non emboitee dans l'analyse 05"}
+print(f"H4  entropie - log-odds     = {res['H4']['delta']:+.4f}  "
+      f"IC [{lo4:+.4f} ; {hi4:+.4f}]  (emboitee)")
+
+# H2 : heterogeneite intra-gene sur les genes evaluables
+res["H2"] = {}
+for mini in MIN_PAR_CLASSE:
+    ev = [g for g in noms
+          if (label[gene == g] == 1).sum() >= mini
+          and (label[gene == g] == 0).sum() >= mini]
+    th, var = [], []
+    for g in ev:
+        m = gene == g
+        s_g, y_g = score_esm[m], label[m]
+        th.append(auroc(s_g, y_g))
+        ip, ineg = np.flatnonzero(y_g == 1), np.flatnonzero(y_g == 0)
+        bb = np.array([auroc(s_g[np.concatenate([rng.choice(ip, ip.size, True),
+                                                 rng.choice(ineg, ineg.size, True)])],
+                             y_g[np.concatenate([rng.choice(ip, ip.size, True),
+                                                 rng.choice(ineg, ineg.size, True)])])
+                       for _ in range(200)])
+        var.append(float(np.nanvar(bb, ddof=1)))
+    th, var = np.array(th), np.array(var)
+    # Meme defaut que 08_heterogeneite.py : un gene parfaitement separe a une variance
+    # bootstrap exactement nulle, donc un poids infini, donc theta_bar et Q a NaN - et
+    # « if Q > 0 » etant faux pour NaN, I2 et les p-valeurs ressortent FABRIQUES a 0.
+    # Ici on ecarte ces genes en les comptant, puis on exige la finitude.
+    degeneres = [g for g, v in zip(ev, var) if not v > 0]
+    garde = var > 0
+    th, var = th[garde], var[garde]
+    ev = [g for g, k in zip(ev, garde) if k]
+    if degeneres:
+        print(f"      {len(degeneres)} gene(s) a variance nulle ecarte(s)")
+    if th.size < 2:
+        raise SystemExit(f"n>={mini} : moins de 2 genes a variance non nulle")
+    w = 1.0 / var
+    commun = float((w * th).sum() / w.sum())
+    Q = float((w * (th - commun) ** 2).sum())
+    k = th.size
+    I2 = float(max(0.0, (Q - (k - 1)) / Q)) if Q > 0 else 0.0
+    sim = rng.normal(commun, np.sqrt(var)[None, :], size=(N_SIM, k))
+    Qn = (w[None, :] * (sim - (w[None, :] * sim).sum(axis=1, keepdims=True)
+                        / w.sum()) ** 2).sum(axis=1)
+    nul = sim.max(axis=1) - sim.min(axis=1)
+    etendue = float(th.max() - th.min())
+    if not (np.isfinite(commun) and np.isfinite(Q) and np.all(np.isfinite(nul))
+            and np.all(np.isfinite(Qn))):
+        raise AssertionError(
+            f"n>={mini} : valeur non finie dans le test d'heterogeneite "
+            f"(commun={commun}, Q={Q}). Refus de publier un I2 ou une p-valeur fabriques.")
+    p_q = float((Qn >= Q).mean())
+    res["H2"][str(mini)] = {
+        "n_genes_evaluables": k,
+        "n_genes_variance_nulle_ecartes": len(degeneres),
+        "genes_variance_nulle_ecartes": degeneres, "mediane": float(np.median(th)),
+        "min": float(th.min()), "max": float(th.max()), "etendue": etendue,
+        "etendue_nulle_mediane": float(np.median(nul)),
+        "p_etendue": float((nul >= etendue).mean()),
+        "Q_cochran": Q, "ddl": k - 1, "I2": I2, "p_Q_monte_carlo": p_q,
+        "auroc_commune_ponderee": commun,
+        "verdict": "heterogeneite etablie" if p_q < SEUIL_P_Q else "non concluant",
+        "par_gene": {g: float(t) for g, t in zip(ev, th)},
+    }
+    print(f"H2  n>={mini:2d} : {k:3d} genes  mediane {np.median(th):.4f}  "
+          f"etendue {etendue:.4f} (nul {np.median(nul):.4f})  I2={I2:.3f}  "
+          f"p_Q={p_q:.4f}  -> {res['H2'][str(mini)]['verdict']}")
+
+# H3 : le panel du rapport 01 se generalise-t-il ?
+PANEL = ["ATM", "BRCA1", "BRCA2", "MLH1", "MSH2", "TP53"]
+h2p = res["H2"]["20"]["par_gene"]
+med_panel = float(np.median([h2p[g] for g in PANEL if g in h2p]))
+med_tous = res["H2"]["20"]["mediane"]
+res["H3"] = {"genes_panel_retrouves": [g for g in PANEL if g in h2p],
+             "mediane_panel": med_panel, "mediane_tous_evaluables": med_tous,
+             "ecart": med_tous - med_panel, "marge": MARGE,
+             "verdict": ("se generalise" if abs(med_tous - med_panel) <= MARGE
+                         else "le panel n'etait pas representatif")}
+print(f"H3  mediane panel {med_panel:.4f} vs tous {med_tous:.4f}  "
+      f"ecart {med_tous - med_panel:+.4f}  -> {res['H3']['verdict'].upper()}")
+
+# H5 : la prevalence explique-t-elle l'AUROC intra-gene ?
+ev20 = list(h2p)
+prev = np.array([float((label[gene == g] == 1).mean()) for g in ev20])
+aur = np.array([h2p[g] for g in ev20])
+rho = spearman(prev, aur)
+nul_rho = np.array([spearman(prev, rng.permutation(aur)) for _ in range(N_SIM)])
+res["H5"] = {"n_genes": len(ev20), "spearman": rho,
+             "p_permutation": float((np.abs(nul_rho) >= abs(rho)).mean()),
+             "seuils": {"suit_la_composition": H5_SUIT, "n_explique_pas": H5_NON},
+             "verdict": ("l'AUROC suit surtout la composition" if rho >= H5_SUIT
+                         else "la prevalence n'explique pas" if rho <= H5_NON
+                         else "partiel")}
+print(f"H5  Spearman prevalence/AUROC = {rho:+.4f}  "
+      f"p = {res['H5']['p_permutation']:.4f}  -> {res['H5']['verdict'].upper()}")
+
+(RESULTS / f"evaluation06_{court}.json").write_text(
+    json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+print(f"\nresults/evaluation06_{court}.json")

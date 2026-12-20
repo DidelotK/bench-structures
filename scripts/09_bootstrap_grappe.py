@@ -56,6 +56,23 @@ class AurocPondere:
         return float(wp @ contrib / (Wp * Wn))
 
 
+# Un modele absent ne doit pas faire perdre le travail de l'autre : si le 3B n'a pas
+# tourne (OOM, coupure, poids non telecharges), on traite ce qui est la et on le DIT,
+# au lieu de planter et de jeter les 650M deja scores.
+def modeles_disponibles():
+    dispo, manquants = {}, []
+    for m, court in MODELES.items():
+        if (PROCESSED / f"final_{m}_labeled.csv").exists():
+            dispo[m] = court
+        else:
+            manquants.append(court)
+    if manquants:
+        print(f"ATTENTION : modele(s) absent(s), ignore(s) : {', '.join(manquants)}")
+    if not dispo:
+        raise SystemExit("aucun modele score : lancer d'abord 03_score_esm.py")
+    return dispo
+
+
 def charge(modele):
     lignes = list(csv.DictReader(
         open(PROCESSED / f"final_{modele}_labeled.csv", encoding="utf-8")))
@@ -71,7 +88,7 @@ res = {"seed": SEED, "n_bootstrap": N_BOOT,
                  "par etiquette",
        "modeles": {}}
 
-for modele, court in MODELES.items():
+for modele, court in modeles_disponibles().items():
     genes, y, sc = charge(modele)
     noms = sorted(set(genes))
     gi = np.searchsorted(noms, genes)

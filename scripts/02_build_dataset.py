@@ -20,8 +20,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from genes import AA3_TO_1, GENES, PANEL, REVIEW_STARS, REVIEW_STATUS_OK  # noqa: E402
+from genes import mecanisme_de, role_de
 
 from paths import PROCESSED as OUT  # noqa: E402
+from sequences import charge, sequence_de
 from paths import RAW as RAW_DIR  # noqa: E402
 from paths import RESULTS, UNIPROT  # noqa: E402
 
@@ -29,7 +31,7 @@ RAW = RAW_DIR / "variant_summary.txt.gz"
 OUT.mkdir(parents=True, exist_ok=True)
 RESULTS.mkdir(exist_ok=True)
 
-SEQS = json.loads((UNIPROT / "sequences.json").read_text())
+SEQS = charge(UNIPROT / "sequences.json")
 
 # p.Arg273His — on exige les trois lettres et on refuse Ter (non-sens) et '=' (synonyme).
 MISSENSE_RE = re.compile(r"\(p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})\)")
@@ -121,7 +123,7 @@ with gzip.open(RAW, "rt", encoding="utf-8", errors="replace") as fh:
         counts["12_preuve_suffisante"] += 1
 
         # --- concordance avec la sequence UniProt canonique ---
-        seq = SEQS[gene]["sequence"]
+        seq = sequence_de(SEQS, gene)
         if pos < 1 or pos > len(seq):
             per_gene_reject[gene]["position_hors_sequence"] += 1
             counts["13_position_hors_sequence"] += 1
@@ -191,7 +193,10 @@ vdf.to_csv(OUT / "vus.csv", index=False)
 
 # --- composition, desequilibre des classes ---
 composition = {}
-for gene in GENES:
+# Les genes PRESENTS dans les donnees, panel ou non : construire composition sur GENES
+# seulement rendait panel-bound tout ce qui la lit en aval (05, 06, 07), meme apres
+# correction de leurs propres boucles.
+for gene in sorted(set(df.gene.unique()) | set(GENES)):
     g = df[df.gene == gene]
     npos, nneg = int((g.label == 1).sum()), int((g.label == 0).sum())
     n = npos + nneg
@@ -219,9 +224,9 @@ summary = {
     "ratio_desequilibre": round(max(total_pos, total_neg) / max(1, min(total_pos, total_neg)), 2),
     "n_vus": len(vdf),
     "n_genes": int(df.gene.nunique()),
-    "genes_evaluables_20_par_classe": [g for g in GENES
+    "genes_evaluables_20_par_classe": [g for g in sorted(composition)
                                        if composition[g]["evaluable_20_par_classe"]],
-    "genes_evaluables_3_par_classe": [g for g in GENES
+    "genes_evaluables_3_par_classe": [g for g in sorted(composition)
                                       if composition[g]["evaluable_3_par_classe"]],
     "par_gene": composition,
 }
@@ -234,7 +239,7 @@ for k, v in sorted(counts.items()):
 
 print("\n=== Composition par gene ===")
 print(f"{'gene':8s} {'role':14s} {'n':>6s} {'patho':>6s} {'benin':>6s} {'prev':>6s} {'VUS':>6s} {'eval20':>7s}")
-for gene in GENES:
+for gene in sorted(composition):
     c = composition[gene]
     prev = f"{c['prevalence_pathogene']:.2f}" if c["prevalence_pathogene"] is not None else "   -"
     print(f"{gene:8s} {c['role']:14s} {c['n_total']:>6d} {c['n_pathogene']:>6d} "
