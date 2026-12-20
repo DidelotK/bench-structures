@@ -1,0 +1,137 @@
+{
+  "source": "Ensembl Compara, /homology/symbol/human/{gene}",
+  "type": "orthologues",
+  "ensembl_releases": [
+    116
+  ],
+  "ensembl_rest_version": 116,
+  "regle": "aucune selection d'especes ; tous les orthologues rendus sont retenus (QUESTION-05.md paragraphe 3)",
+  "genes": {
+    "APC": {
+      "n_homologies": 216,
+      "n_especes": 192,
+      "proteines_source": [
+        "ENSP00000257430"
+      ],
+      "horodatage_utc": "2026-12-20T00:09:40+00:00",
+      "duree_s": 3.75
+    },
+    "ATM": {
+      "n_homologies": 223,
+      "n_especes": 193,
+      "proteines_source": [
+        "ENSP00000501606"
+      ],
+      "horodatage_utc": "2026-12-20T00:09:44+00:00",
+      "duree_s": 3.31
+    },
+    "BRCA1": {
+      "n_homologies": 199,
+      "n_especes": 183,
+      "proteines_source": [
+        "ENSP00000350283"
+      ],
+      "horodatage_utc": "2026-12-20T00:09:47+00:00",
+      "duree_s": 2.83
+    },
+    "BRCA2": {
+      "n_homologies": 174,
+      "n_especes": 171,
+      "proteines_source": [
+        "ENSP00000369497"
+      ],
+      "horodatage_utc": "2026-12-20T00:09:57+00:00",
+      "duree_s": 9.69
+    },
+    "CDH1": {
+      "n_homologies": 138,
+      "n_especes": 134,
+      "proteines_source": [
+        "ENSP00000261769"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:03+00:00",
+      "duree_s": 6.1
+    },
+    "KRAS": {
+      "n_homologies": 216,
+      "n_especes": 188,
+      "proteines_source": [
+        "ENSP00000308495"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:06+00:00",
+      "duree_s": 2.35
+    },
+    "MLH1": {
+      "n_homologies": 204,
+      "n_especes": 197,
+      "proteines_source": [
+        "ENSP00000231790"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:09+00:00",
+      "duree_s": 2.94
+    },
+    "MSH2": {
+      "n_homologies": 219,
+      "n_especes": 198,
+      "proteines_source": [
+        "ENSP00000233146"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:12+00:00",
+      "duree_s": 3.18
+    },
+    "PIK3CA": {
+      "n_homologies": 221,
+      "n_especes": 196,
+      "proteines_source": [
+        "ENSP00000263967"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:15+00:00",
+      "duree_s": 2.38
+    },
+    "PTEN": {
+      "n_homologies": 138,
+      "n_especes": 124,
+      "proteines_source": [
+        "ENSP00000361021"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:17+00:00",
+      "duree_s": 1.51
+    },
+    "RB1": {
+      "n_homologies": 204,
+      "n_especes": 195,
+      "proteines_source": [
+        "ENSP00000267163"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:19+00:00",
+      "duree_s": 2.18
+    },
+    "STK11": {
+      "n_homologies": 218,
+      "n_especes": 189,
+      "proteines_source": [
+        "ENSP00000324856"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:22+00:00",
+      "duree_s": 2.71
+    },
+    "TP53": {
+      "n_homologies": 255,
+      "n_especes": 183,
+      "proteines_source": [
+        "ENSP00000269305"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:28+00:00",
+      "duree_s": 6.01
+    },
+    "VHL": {
+      "n_homologies": 140,
+      "n_especes": 134,
+      "proteines_source": [
+        "ENSP00000256474"
+      ],
+      "horodatage_utc": "2026-12-20T00:10:30+00:00",
+      "duree_s": 1.98
+    }
+  }
+}

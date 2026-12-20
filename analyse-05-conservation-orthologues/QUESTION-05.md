@@ -46,6 +46,20 @@ Le point 3 est un fait de disponibilite des donnees, du meme ordre que les effec
 gene lus avant le resserrement de perimetre de l'analyse 01. Je le declare ici plutot que
 de laisser croire que la regle d'exclusion du paragraphe 3 a ete ecrite a l'aveugle.
 
+> **Correction du point 3, meme jour, apres le telechargement.** La sonde se trompait sur
+> **CDH1**. Le telechargement consigne (`results/provenance05.json`) et **trois appels
+> supplementaires** donnent tous la meme proteine source `ENSP00000261769`, longue de
+> 882 aa, **strictement egale a la sequence UniProt**. CDH1 **concorde** et n'est pas
+> exclu. La sonde avait lu 493 aa : une reponse transitoire ou mal formee, non
+> reproductible. **Seul KRAS est exclu** (188 aa contre 189). Cette correction ne deplace
+> aucun seuil et ne change aucune hypothese ; elle ajoute un gene au perimetre au lieu
+> d'en retirer un, et c'est precisement pour cela qu'il faut l'ecrire plutot que de
+> laisser le chiffre faux dans le pre-enregistrement.
+>
+> Ce que cet episode etablit au passage : **un relevé unique de l'API ne suffit pas**. Le
+> cache sur disque et la provenance horodatee du paragraphe 8 ne sont pas une commodite de
+> reprise, ils sont la seule trace verifiable de ce qui a ete reellement telecharge.
+
 ## 3. L'ensemble d'orthologues — regle ecrite avant de le constituer
 
 - **Source** : Ensembl Compara, point d'entree

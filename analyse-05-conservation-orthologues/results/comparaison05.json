@@ -1,0 +1,297 @@
+{
+  "seed": 0,
+  "n_bootstrap": 10000,
+  "marge_equivalence": 0.01796195383978494,
+  "seuil_profondeur_primaire": 20,
+  "n_comparaisons": 5,
+  "seuils": {
+    "10": {
+      "n_variants": 1967,
+      "n_pathogene": 1196,
+      "n_benin": 771,
+      "n_genes": 13,
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "MLH1",
+        "MSH2",
+        "PIK3CA",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "auroc": {
+        "score_esm": 0.9084708431477168,
+        "score_pos_entropy": 0.888081868224822,
+        "score_gene_null": 0.7939283127068612,
+        "cons_jsd": 0.8972103292861202,
+        "cons_entropie": 0.9000011929084843,
+        "cons_freq_mutant": 0.8148698211504843
+      },
+      "comparaisons": {
+        "H1": {
+          "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+          "premier": "score_esm",
+          "second": "cons_jsd",
+          "delta": 0.011260513861596544,
+          "ic95_grappe_gene": [
+            -0.03687339201847334,
+            0.058818365651219374
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.7347
+        },
+        "H2": {
+          "libelle": "entropie de position ESM-2 contre entropie de colonne",
+          "premier": "score_pos_entropy",
+          "second": "cons_entropie",
+          "delta": -0.011919324683662302,
+          "ic95_grappe_gene": [
+            -0.06974638524126245,
+            0.0290392795791101
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.3023
+        },
+        "H3": {
+          "libelle": "substitution contre position, sur comparateur NON emboite",
+          "premier": "cons_freq_mutant",
+          "second": "cons_jsd",
+          "delta": -0.08234050813563587,
+          "ic95_grappe_gene": [
+            -0.106507681885122,
+            -0.051039931827859784
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le second apporte",
+          "part_tirages_positifs": 0.0
+        },
+        "H4a": {
+          "libelle": "ESM-2 contre null d'identite de gene",
+          "premier": "score_esm",
+          "second": "score_gene_null",
+          "delta": 0.1145425304408556,
+          "ic95_grappe_gene": [
+            0.030171032308961985,
+            0.22526280558385905
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le premier apporte",
+          "part_tirages_positifs": 0.9923
+        },
+        "H4b": {
+          "libelle": "conservation contre null d'identite de gene",
+          "premier": "cons_jsd",
+          "second": "score_gene_null",
+          "delta": 0.10328201657925906,
+          "ic95_grappe_gene": [
+            0.014260316056472426,
+            0.2131570003625443
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.9854
+        }
+      }
+    },
+    "20": {
+      "n_variants": 1967,
+      "n_pathogene": 1196,
+      "n_benin": 771,
+      "n_genes": 13,
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "MLH1",
+        "MSH2",
+        "PIK3CA",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "auroc": {
+        "score_esm": 0.9084708431477168,
+        "score_pos_entropy": 0.888081868224822,
+        "score_gene_null": 0.7939283127068612,
+        "cons_jsd": 0.8972103292861202,
+        "cons_entropie": 0.9000011929084843,
+        "cons_freq_mutant": 0.8148698211504843
+      },
+      "comparaisons": {
+        "H1": {
+          "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+          "premier": "score_esm",
+          "second": "cons_jsd",
+          "delta": 0.011260513861596544,
+          "ic95_grappe_gene": [
+            -0.03687339201847334,
+            0.058818365651219374
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.7347
+        },
+        "H2": {
+          "libelle": "entropie de position ESM-2 contre entropie de colonne",
+          "premier": "score_pos_entropy",
+          "second": "cons_entropie",
+          "delta": -0.011919324683662302,
+          "ic95_grappe_gene": [
+            -0.06974638524126245,
+            0.0290392795791101
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.3023
+        },
+        "H3": {
+          "libelle": "substitution contre position, sur comparateur NON emboite",
+          "premier": "cons_freq_mutant",
+          "second": "cons_jsd",
+          "delta": -0.08234050813563587,
+          "ic95_grappe_gene": [
+            -0.106507681885122,
+            -0.051039931827859784
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le second apporte",
+          "part_tirages_positifs": 0.0
+        },
+        "H4a": {
+          "libelle": "ESM-2 contre null d'identite de gene",
+          "premier": "score_esm",
+          "second": "score_gene_null",
+          "delta": 0.1145425304408556,
+          "ic95_grappe_gene": [
+            0.030171032308961985,
+            0.22526280558385905
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le premier apporte",
+          "part_tirages_positifs": 0.9923
+        },
+        "H4b": {
+          "libelle": "conservation contre null d'identite de gene",
+          "premier": "cons_jsd",
+          "second": "score_gene_null",
+          "delta": 0.10328201657925906,
+          "ic95_grappe_gene": [
+            0.014260316056472426,
+            0.2131570003625443
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.9854
+        }
+      }
+    },
+    "40": {
+      "n_variants": 1963,
+      "n_pathogene": 1196,
+      "n_benin": 767,
+      "n_genes": 13,
+      "genes": [
+        "APC",
+        "ATM",
+        "BRCA1",
+        "BRCA2",
+        "CDH1",
+        "MLH1",
+        "MSH2",
+        "PIK3CA",
+        "PTEN",
+        "RB1",
+        "STK11",
+        "TP53",
+        "VHL"
+      ],
+      "auroc": {
+        "score_esm": 0.9085233045396869,
+        "score_pos_entropy": 0.8882907169923212,
+        "score_gene_null": 0.796119616452931,
+        "cons_jsd": 0.8978810288968443,
+        "cons_entropie": 0.9001228562832213,
+        "cons_freq_mutant": 0.8169784767129022
+      },
+      "comparaisons": {
+        "H1": {
+          "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+          "premier": "score_esm",
+          "second": "cons_jsd",
+          "delta": 0.010642275642842591,
+          "ic95_grappe_gene": [
+            -0.03712400101115331,
+            0.05779556384650575
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.7278
+        },
+        "H2": {
+          "libelle": "entropie de position ESM-2 contre entropie de colonne",
+          "premier": "score_pos_entropy",
+          "second": "cons_entropie",
+          "delta": -0.011832139290900101,
+          "ic95_grappe_gene": [
+            -0.06972913257833437,
+            0.02929833122213173
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.3035
+        },
+        "H3": {
+          "libelle": "substitution contre position, sur comparateur NON emboite",
+          "premier": "cons_freq_mutant",
+          "second": "cons_jsd",
+          "delta": -0.08090255218394204,
+          "ic95_grappe_gene": [
+            -0.10510115760120237,
+            -0.04776545808766674
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le second apporte",
+          "part_tirages_positifs": 0.0
+        },
+        "H4a": {
+          "libelle": "ESM-2 contre null d'identite de gene",
+          "premier": "score_esm",
+          "second": "score_gene_null",
+          "delta": 0.11240368808675594,
+          "ic95_grappe_gene": [
+            0.02675891127038618,
+            0.224086150844641
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "le premier apporte",
+          "part_tirages_positifs": 0.9914
+        },
+        "H4b": {
+          "libelle": "conservation contre null d'identite de gene",
+          "premier": "cons_jsd",
+          "second": "score_gene_null",
+          "delta": 0.10176141244391335,
+          "ic95_grappe_gene": [
+            0.010072199652745225,
+            0.21283616749159467
+          ],
+          "marge": 0.01796195383978494,
+          "verdict": "indetermine",
+          "part_tirages_positifs": 0.9824
+        }
+      }
+    }
+  }
+}

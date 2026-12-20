@@ -1,0 +1,52 @@
+{
+  "genes_panel": [
+    "APC",
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "CDH1",
+    "KRAS",
+    "MLH1",
+    "MSH2",
+    "PIK3CA",
+    "PTEN",
+    "RB1",
+    "STK11",
+    "TP53",
+    "VHL"
+  ],
+  "n_genes_panel": 14,
+  "genes_retenus": [
+    "APC",
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "CDH1",
+    "MLH1",
+    "MSH2",
+    "PIK3CA",
+    "PTEN",
+    "RB1",
+    "STK11",
+    "TP53",
+    "VHL"
+  ],
+  "n_genes_retenus": 13,
+  "n_genes_exclus": 1,
+  "genes_exclus": {
+    "KRAS": "sequence Ensembl != UniProt (188 vs 189 aa) : les colonnes ne correspondraient pas aux positions ClinVar"
+  },
+  "min_orthologues": 50,
+  "seuils_profondeur_colonne": [
+    10,
+    20,
+    40
+  ],
+  "n_variants_par_seuil": {
+    "10": 1967,
+    "20": 1967,
+    "40": 1963
+  },
+  "fond": "BLOSUM62 (Robinson & Robinson), constante publiee",
+  "jsd": "Capra & Singh 2007, sans le terme de fenetre"
+}
