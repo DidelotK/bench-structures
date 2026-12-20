@@ -3,9 +3,11 @@
 MOTIF. Le compteur `residu_sauvage_discordant` de `01_dataset06.py` vaut 0 sur les 62 620
 variants — mais c'est **tautologique** : le recensement de l'analyse 03 avait deja filtre
 sur ce meme proteome (`01_census03.py:142`), donc 06 reteste une condition garantie vraie.
-Le vrai chiffre est en amont : **160 116 variants faux-sens ecartes sur 2 575 714**, soit
-6,2 %. C'est au-dela du « quelques pour cent » qui separe le bruit d'un mauvais choix de
-transcrit.
+Le vrai chiffre est en amont, et c'est CE SCRIPT qui le produit : il est dans
+`results/diagnostic_isoforme.json`, nulle part ailleurs. Aucun chiffre n'est repete ici,
+parce qu'une docstring ne se rejoue pas : la premiere version de ce fichier annoncait
+« 160 116 sur 2 575 714, soit 6,2 % », trois valeurs fausses, dans le fichier meme cense
+fournir les bonnes.
 
 CE QUE CE SCRIPT TRANCHE. ClinVar exprime ses changements proteiques sur un transcrit
 RefSeq precis ; le depot a retenu l'isoforme SwissProt canonique. Deux mondes possibles :

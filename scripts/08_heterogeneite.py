@@ -125,6 +125,16 @@ for modele, court in modeles_disponibles().items():
             raise SystemExit(
                 f"{modele}/{p} : moins de 2 genes a variance non nulle, le test "
                 f"d'heterogeneite n'a pas de sens ({len(degeneres)} ecarte(s))")
+        # Ecarter les variances EXACTEMENT nulles ne suffit pas : un gene presque
+        # parfaitement separe garde une variance minuscule (1e-8), survit au
+        # garde-fou, et son poids 1/var ecrase tous les autres : theta_bar
+        # s'effondre sur son AUROC et le verdict bascule. Le garde-fou precedent
+        # DEPLACAIT le defaut au lieu de le fermer.
+        plancher = float(np.median(var)) * 1e-3
+        n_bornes = int((var < plancher).sum())
+        if n_bornes:
+            print(f'    {n_bornes} gene(s) a variance sous le plancher, bornee(s)')
+        var = np.maximum(var, plancher)
         w = 1.0 / var
         theta_bar = float((w * th).sum() / w.sum())
         Q = float((w * (th - theta_bar) ** 2).sum())

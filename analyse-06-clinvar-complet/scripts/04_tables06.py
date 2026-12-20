@@ -23,6 +23,21 @@ def n(x, d=4):
     return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
 
 
+LIBELLES_EXCLUSION = {
+    "gene_absent_du_proteome": "Gene absent du proteome",
+    "position_hors_sequence": "Position hors sequence",
+    "residu_sauvage_discordant": "**Residu sauvage discordant** (tautologique, voir plus bas)",
+    "gene_a_isoforme_douteuse": "**Gene a isoforme douteuse** (2e amendement)",
+}
+
+DIAG = json.loads((RESULTS / "diagnostic_isoforme.json").read_text(encoding="utf-8"))
+
+
+def mil(v):
+    """Separateur de milliers par espace insecable fine, comme le reste du depot."""
+    return f"{v:,}".replace(",", " ")
+
+
 S = []
 
 # T1 : perimetre
@@ -32,9 +47,11 @@ S.append(("perimetre, et ce qui en a ete retire", [
     f"| Source | recensement de l'analyse 03 ; **rien de retelecharge** |",
     f"| Variants a >= {ds['etoiles_minimum']} etoiles, classe P ou B | "
     f"{ds['n_variants_apres_filtre']} |",
-    f"| Gene absent du proteome | {x['gene_absent_du_proteome']} |",
-    f"| Position hors sequence | {x['position_hors_sequence']} |",
-    f"| **Residu sauvage discordant** | **{x['residu_sauvage_discordant']}** |",
+    # Boucle sur TOUTES les exclusions. Trois clefs etaient listees en dur, et la
+    # quatrieme - 684 variants ecartes par le 2e amendement, la seule exclusion qu'une
+    # section entiere du pre-enregistrement justifie - etait invisible : le tableau ne
+    # bouclait meme pas arithmetiquement (62 620 - 0 - 0 - 0 != 61 936).
+    *[f"| {LIBELLES_EXCLUSION.get(k, k)} | {v} |" for k, v in x.items()],
     f"| Variants retenus | **{ds['n_variants_retenus']}** "
     f"({ds['n_pathogene']} pathogenes, {ds['n_benin']} benins) |",
     f"| Genes | **{ds['n_genes']}** |",
@@ -43,15 +60,25 @@ S.append(("perimetre, et ce qui en a ete retire", [
         "tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme "
         "proteome (`01_census03.py:142`), donc ce controle reteste une condition "
         "garantie vraie. Il ne demontre rien sur le choix d'isoforme.",
-    "", "Le vrai chiffre est en amont, mesure par `00_diagnostic_isoforme.py` : "
-        "**160 117 faux-sens ecartes sur 2 452 580, soit 6,53 %**. Cette discordance "
-        "est **concentree, pas systematique** : 15 644 genes (n >= 10) sont "
-        "parfaitement concordants, tandis que 908 genes en portent 85,1 %. Les "
-        "variants discordants sont **ecartes, pas mal scores**. Le risque residuel "
-        "est ailleurs : chez les variants RETENUS vivant dans un gene casse, dont le "
-        "residu sauvage peut correspondre par hasard a la mauvaise position "
-        "(28 957 variants, soit 1,26 % des retenus a l'echelle de ClinVar entier ; "
-        "voir le rapport pour la part dans ce jeu-ci).",
+    # Tous ces chiffres sont LUS dans diagnostic_isoforme.json. Ils y etaient ecrits en
+    # dur, ce que 05_verifie_rapport06.py ne peut pas attraper : il verifie qu'un nombre
+    # present a une source, jamais qu'il vient vraiment de la.
+    "", f"Le vrai chiffre est en amont, mesure par `00_diagnostic_isoforme.py` : "
+        f"**{mil(DIAG['n_discordants'])} faux-sens ecartes sur "
+        f"{mil(DIAG['n_faux_sens_mappables'])}, soit "
+        f"{100 * DIAG['part_discordante']:.2f} %**. Cette discordance est "
+        f"**concentree, pas systematique** : "
+        f"{mil(DIAG['n_genes_totalement_concordants_n10'])} genes (n >= 10) sont "
+        f"parfaitement concordants, tandis que "
+        f"{mil(DIAG['concentration']['0.5']['n_genes'])} genes en portent "
+        f"{100 * DIAG['concentration']['0.5']['part_de_toute_la_discordance']:.1f} %. "
+        f"Les variants discordants sont **ecartes, pas mal scores**. Le risque "
+        f"residuel est ailleurs : chez les variants RETENUS vivant dans un gene casse, "
+        f"dont le residu sauvage peut correspondre par hasard a la mauvaise position "
+        f"({mil(DIAG['exposition_scoring_silencieux']['n_variants_retenus_exposes'])} "
+        f"variants, soit "
+        f"{100 * DIAG['exposition_scoring_silencieux']['part_des_retenus']:.2f} % des "
+        f"retenus a l'echelle de ClinVar entier).",
 ]))
 
 # T2 : AUROC poolees et H1

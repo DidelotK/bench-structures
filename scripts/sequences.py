@@ -72,3 +72,19 @@ def verifie_residu(seqs: dict, gene: str, pos: int, wt: str) -> None:
         raise AssertionError(
             f"{gene}:{pos} residu sauvage attendu {wt}, sequence porte {s[pos - 1]}. "
             f"Choix d'isoforme ou source de sequences incoherent avec le jeu de variants.")
+
+
+def accession_de(seqs: dict, gene: str):
+    """Accession UniProt si le schema la porte, sinon None.
+
+    Le fichier genome-wide ne porte que des chaines nues : il n'a pas d'accession. Un
+    appelant qui en a besoin doit traiter None, pas lever TypeError.
+    """
+    v = seqs.get(gene)
+    return v.get("accession") if isinstance(v, dict) else None
+
+
+def longueur_de(seqs: dict, gene: str):
+    """Longueur de la sequence, mesuree et non lue : vraie pour les deux schemas."""
+    sq = sequence_de(seqs, gene)
+    return None if sq is None else len(sq)

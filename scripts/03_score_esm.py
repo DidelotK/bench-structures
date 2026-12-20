@@ -224,7 +224,7 @@ def main() -> None:
         "torch": torch.__version__,
         "device": torch.cuda.get_device_name(0),
         "windowed_genes": sorted({g for g, _ in positions
-                                  if len(seqs[g]["sequence"]) > MAX_RESIDUES}),
+                                  if len(sequence_de(seqs, g)) > MAX_RESIDUES}),
     }
     (RESULTS / f"scoring_{short}.json").write_text(json.dumps(meta, indent=2))
     print(f"\nVRAM pic : {meta['peak_vram_GiB']} Gio")

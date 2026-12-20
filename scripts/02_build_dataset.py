@@ -24,6 +24,7 @@ from genes import mecanisme_de, role_de
 
 from paths import PROCESSED as OUT  # noqa: E402
 from sequences import charge, sequence_de
+from sequences import accession_de, longueur_de
 from paths import RAW as RAW_DIR  # noqa: E402
 from paths import RESULTS, UNIPROT  # noqa: E402
 
@@ -136,7 +137,7 @@ with gzip.open(RAW, "rt", encoding="utf-8", errors="replace") as fh:
 
         rec = {
             "gene": gene,
-            "accession": SEQS[gene]["accession"],
+            "accession": accession_de(SEQS, gene),
             "pos": pos,
             "wt": wt,
             "mut": mut,
@@ -201,10 +202,13 @@ for gene in sorted(set(df.gene.unique()) | set(GENES)):
     npos, nneg = int((g.label == 1).sum()), int((g.label == 0).sum())
     n = npos + nneg
     composition[gene] = {
-        "role": PANEL[gene][1],
-        "mecanisme": PANEL[gene][2],
-        "accession": PANEL[gene][0],
-        "longueur_aa": SEQS[gene]["length"],
+        # La boucle couvre desormais les genes PRESENTS, panel ou non : indexer PANEL
+        # directement y leve KeyError. C'etait une regression introduite en elargissant
+        # la boucle sans toucher son corps - le correctif creait le defaut qu'il visait.
+        "role": role_de(gene),
+        "mecanisme": mecanisme_de(gene),
+        "accession": accession_de(SEQS, gene),
+        "longueur_aa": longueur_de(SEQS, gene),
         "n_total": n,
         "n_pathogene": npos,
         "n_benin": nneg,

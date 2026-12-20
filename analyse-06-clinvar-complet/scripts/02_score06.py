@@ -7,6 +7,7 @@ Fenetre de 1022 residus centree sur la position mutee (convention ProteinGym), c
 scripts/03_score_esm.py du rapport 01. La fenetre reelle est enregistree.
 """
 import argparse
+import hashlib
 import gzip
 import json
 import sys
@@ -44,8 +45,36 @@ def fenetre(seq, pos):
 
 
 lots = [paires[i:i + a.lot] for i in range(0, len(paires), a.lot)]
+
+
+def empreinte(lot):
+    """Empreinte du CONTENU d'un lot, pas de sa place dans la liste.
+
+    Nommer les lots par index rend le cache faux des que le jeu change de taille : les
+    frontieres glissent, les fichiers existent toujours, et les positions qui ont change
+    de lot ne sont jamais scorees. Avec une empreinte de contenu, un lot perime ne
+    correspond simplement a rien et est rescore.
+    """
+    h = hashlib.sha256()
+    h.update(f"{a.model}|{MAX_RESIDUES}|".encode())
+    for g, q in lot:
+        h.update(f"{g}:{q}|".encode())
+    return h.hexdigest()[:12]
+
+
+noms = [f"lot_{k:04d}_{empreinte(l)}.json.gz" for k, l in enumerate(lots)]
 restants = [(k, l) for k, l in enumerate(lots)
-            if not (dossier / f"lot_{k:04d}.json.gz").exists()]
+            if not (dossier / noms[k]).exists()]
+
+# Un fichier qui ne correspond a aucune empreinte attendue est perime : on le DIT.
+attendus = set(noms)
+perimes = [f.name for f in dossier.glob("lot_*.json.gz") if f.name not in attendus]
+if perimes:
+    print(f"ATTENTION : {len(perimes)} fichier(s) de cache perime(s), ignore(s) "
+          f"(jeu de positions, modele ou fenetre differents de ceux d'aujourd'hui) : "
+          f"{', '.join(perimes[:4])}{' ...' if len(perimes) > 4 else ''}")
+    print("           ils ne sont PAS relus ; les positions concernees sont rescorees.")
+
 print(f"{len(lots)} lots, {len(lots) - len(restants)} deja en cache, "
       f"{len(restants)} a faire")
 
@@ -76,7 +105,7 @@ if restants:
                     "decalage_fenetre": dec,
                 }
             faits += len(tranche)
-        with gzip.open(dossier / f"lot_{k:04d}.json.gz", "wt", encoding="utf-8") as fh:
+        with gzip.open(dossier / noms[k], "wt", encoding="utf-8") as fh:
             json.dump(out, fh)
         dt = time.perf_counter() - t0
         reste = (len(restants) * a.lot - faits) / max(faits / dt, 1e-9)

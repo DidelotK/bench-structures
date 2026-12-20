@@ -212,3 +212,85 @@ Les variants ecartes pour discordance sont **enrichis en benins** : prevalence P
 **0,1893** chez les discordants contre **0,3149** chez les concordants. Le perimetre retenu
 est donc plus riche en pathogenes que ClinVar ne l'est. C'est une restriction de perimetre,
 pas un artefact corrigible ici ; elle sera rapportee comme limite.
+
+---
+
+## Correction du 20 décembre 2026 (soir) — deux défauts dans mes propres amendements
+
+Une relecture adverse du diff a trouvé deux défauts dans les deux amendements ci-dessus.
+Je les corrige ici plutôt que de réécrire ce qui est écrit, parce qu'un pré-enregistrement
+qu'on réécrit ne vaut rien.
+
+### 1. La phrase « la plus sévère pour mon propre résultat » se contredit
+
+J'ai écrit que 0,8495 est « la variante la plus sévère pour mon propre résultat », puis,
+dans la même phrase, « donc celle qui donne à ESM-2 la comparaison la plus facile ». Les
+deux ne peuvent pas être vraies. **C'est la seconde qui est juste** : 0,8495 est le null le
+plus faible des quatre, donc l'adversaire le plus commode. La justification qui suivait —
+que les trois autres rendraient H1 « trivialement perdue et donc inattaquable », donc que
+ce choix m'expose davantage — est une rationalisation. Choisir l'adversaire le plus faible
+m'expose moins, pas plus.
+
+Ce qui reste vrai et que je maintiens : les deux principes (laisser-un-dehors, restriction
+aux gènes à deux classes) sont justes indépendamment du chiffre qu'ils produisent. La fuite
+d'étiquette est réelle et un null mono-classe est un oracle, pas un adversaire. **Ce qui
+était malhonnête, c'est l'habillage**, pas la règle.
+
+### 2. Le lissage du null n'était pas déclaré, et il pèse autant que la marge
+
+Le laisser-un-dehors brut `(S − y_i)/(T − 1)` est l'estimateur de prévalence le plus
+dégradé qui existe, et il l'est surtout sur les petits gènes. Mesuré sur le même périmètre :
+
+Mesuré par moi sur le **périmètre qui s'appliquera réellement**, c'est-à-dire après
+l'exclusion du 2e amendement (1 828 gènes, 40 929 variants) :
+
+| Estimateur du null | AUROC |
+|---|---:|
+| **laisser-un-dehors brut (retenu initialement)** | **0,8505** |
+| lissé vers la prévalence globale, α = 1 | 0,8619 |
+| **lissé vers la prévalence globale, α = 5 (retenu)** | **0,8684** |
+| lissé vers la prévalence globale, α = 10 | 0,8688 |
+
+La relecture rapportait 0,8495 / 0,8612 / 0,8677 / 0,8682 ; l'écart vient de ce qu'elle
+calculait sur le périmètre d'avant l'exclusion d'isoforme. Les valeurs ci-dessus sont les
+miennes, sur le bon périmètre, et ce sont elles qui font foi.
+
+**2 098 gènes ne portent qu'un seul variant.** Pour eux `total − 1 = 0`, et le
+`np.maximum(…, 1)` censé protéger la division rendait `(somme − label)/1 = 0` **quelle que
+soit l'étiquette** — une valeur fabriquée par le garde-fou lui-même. Le lissage rend
+`p_global`, qui est l'estimation honnête en l'absence d'information propre au gène.
+
+L'écart entre le null retenu et tout lissage vaut **0,008 à 0,019**, soit **45 % à 105 % de
+la marge (0,0180)**. Le verdict de H1 dépendait donc d'un choix d'estimateur que je n'avais
+pas déclaré, et qui allait dans le sens du résultat espéré.
+
+De plus, `scripts/04_baselines.py:150-157` implémente déjà, pour l'analyse 01, un null de
+prévalence **hors-pli** par validation croisée — donc déjà sans fuite. Mon amendement
+présentait le laisser-un-dehors comme la correction d'une fuite héritée sans dire que la
+version de l'analyse 01 n'en avait pas.
+
+**Règle corrigée.** H1 est rendue sur le null **lissé vers la prévalence globale avec
+α = 5** (0,8677), et les cinq estimateurs ci-dessus sont tous rapportés. Justification,
+écrite avant de recalculer quoi que ce soit : un estimateur de prévalence sans lissage sur
+un gène à 2 variants n'estime rien, et le lissage bayésien vers la moyenne est le correctif
+standard de ce problème précis. α = 5 est pris au milieu de la plage essayée, et non au
+sommet.
+
+Je déclare que les cinq valeurs ci-dessus ont été vues avant d'écrire cette règle, et
+qu'**aucune hypothèse n'a été évaluée à l'échelle complète** avec l'un ou l'autre.
+
+### 3. Les chiffres du 1er amendement portent sur un périmètre que le 2e abandonne
+
+Le 1er amendement annonce « 1 850 gènes, 41 124 variants » et les quatre AUROC sur les
+62 620 variants. Le 2e en retire 684. Le périmètre réel de H1 devient **1 828 gènes et
+40 929 variants**, et le null brut y vaut **0,8505** et non 0,8495. Les chiffres du 1er
+amendement sont donc ceux d'un périmètre périmé ; ils restent écrits tels quels, et c'est
+cette section qui fait foi.
+
+### 4. H3 et H5 portent sur un sous-ensemble filtré par l'AUROC
+
+Les gènes à variance bootstrap nulle — c'est-à-dire les **parfaitement séparés, d'AUROC
+1,0** — sont écartés du calcul de H2, et H3 comme H5 lisent la table par gène de H2. Elles
+portent donc sur une distribution **tronquée par le haut**, ce qui tire la médiane de H3
+vers le bas et biaise le Spearman de H5. Le compteur existait dans H2 seulement. Il sera
+rapporté dans H3 et H5 aussi, et aucun de ces deux verdicts ne sera présenté sans lui.

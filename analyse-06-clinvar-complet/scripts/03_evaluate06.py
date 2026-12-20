@@ -101,6 +101,15 @@ for i in range(n):
     score_pos_entropy[i] = -float(-(p[nz] * np.log2(p[nz])).sum())
 ok = ~np.isnan(score_esm)
 print(f"{int(ok.sum())} variants scores sur {n}")
+# Un variant non score disparait du perimetre, du denominateur, du null et de H1, sans
+# erreur. C'est precisement ce qu'un cache perime produisait. On exige la couverture.
+if int(ok.sum()) != n:
+    manquants = sorted({f"{gene[i]}:{int(pos[i])}"
+                        for i in np.flatnonzero(~ok)})[:10]
+    raise AssertionError(
+        f"{n - int(ok.sum())} variant(s) sans score sur {n}. Le cache de scoring est "
+        f"incomplet ou perime pour ces positions : {', '.join(manquants)}. "
+        f"Refus de publier un perimetre ampute en silence.")
 gene, label = gene[ok], label[ok]
 score_esm, score_pos_entropy = score_esm[ok], score_pos_entropy[ok]
 
@@ -120,10 +129,27 @@ prev_gene = somme / np.maximum(total, 1)
 null_en_echantillon = prev_gene[gi]
 # laisser-un-dehors : la prevalence du gene SANS le variant courant
 null_loo = (somme[gi] - label) / np.maximum(total[gi] - 1, 1)
+
+# LISSAGE (correction du 20 decembre au soir). Le laisser-un-dehors BRUT est
+# l'estimateur de prevalence le plus degrade qui existe, et il l'est surtout sur les
+# petits genes : sur un gene a 2 variants il n'estime rien. L'ecart entre lui et tout
+# lissage vaut 45 a 105 % de la marge, donc le verdict de H1 dependait d'un choix
+# d'estimateur non declare, favorable au resultat espere. On lisse vers la prevalence
+# globale, correctif standard de ce probleme precis.
+ALPHA = 5.0
+p_global = float(label.mean())
+null_lisse = ((somme[gi] - label + ALPHA * p_global)
+              / (total[gi] - 1 + ALPHA))
+
+# Pour un gene SINGLETON, total-1 = 0 : le laisser-un-dehors brut donnait
+# (somme - label)/1 = 0 quelle que soit l'etiquette, une valeur FABRIQUEE par le
+# np.maximum(..., 1) cense proteger la division. Le lisse rend p_global, qui est
+# l'estimation honnete en l'absence de toute information propre au gene.
+n_singletons = int((total[gi] == 1).sum())
 mono = (prev_gene == 0.0) | (prev_gene == 1.0)
 deux_classes = ~mono[gi]
 
-score_gene_null = null_loo          # le null retenu
+score_gene_null = null_lisse        # le null retenu (lisse, alpha = 5)
 print(f"\nnull d'identite de gene : {int(mono.sum())} gene(s) mono-classe sur {K} "
       f"({100 * mono.mean():.1f} %), ecartes de H1 ; "
       f"{int(deux_classes.sum())} variants retenus sur {label.size}")
@@ -143,7 +169,23 @@ for b in range(N_BOOT):
         tir[c][b] = calc[c](w)
 
 def ic(x):
-    x = x[~np.isnan(x)]
+    """IC a 95 % par percentiles, qui REFUSE de mentir sur le nombre de tirages.
+
+    La version precedente jetait les NaN en silence : un IC calcule sur 60 % des
+    repliques aurait ete publie comme un IC a 10 000 tirages, et 100 % de NaN levait un
+    IndexError opaque.
+    """
+    n0 = x.size
+    x = x[np.isfinite(x)]
+    if x.size == 0:
+        raise AssertionError(
+            f"IC impossible : les {n0} tirages du bootstrap sont tous non finis.")
+    if x.size < 0.9 * n0:
+        raise AssertionError(
+            f"IC refuse : seuls {x.size} tirages sur {n0} sont finis ({100 * x.size / n0:.1f} %). "
+            f"Un intervalle bati sur une fraction des repliques n'est pas un IC a 95 %.")
+    if x.size != n0:
+        print(f"      IC : {n0 - x.size} tirage(s) non fini(s) sur {n0}, ecarte(s)")
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 def lecture_eq(lo, hi):
@@ -167,11 +209,22 @@ res["null_variantes"] = {
                                          label[deux_classes]),
     "loo_tous_genes": auroc(null_loo, label),
     "loo_deux_classes": auroc(null_loo[deux_classes], label[deux_classes]),
-    "retenu": "loo_deux_classes",
+    "loo_lisse_alpha5_deux_classes": auroc(null_lisse[deux_classes],
+                                           label[deux_classes]),
+    "loo_lisse_alpha1_deux_classes": auroc(
+        ((somme[gi] - label + 1.0 * p_global) / (total[gi] - 1 + 1.0))[deux_classes],
+        label[deux_classes]),
+    "loo_lisse_alpha10_deux_classes": auroc(
+        ((somme[gi] - label + 10.0 * p_global) / (total[gi] - 1 + 10.0))[deux_classes],
+        label[deux_classes]),
+    "n_genes_singletons": n_singletons,
+    "alpha": ALPHA,
+    "prevalence_globale": p_global,
+    "retenu": "loo_lisse_alpha5_deux_classes",
     "n_genes_mono_classe": int(mono.sum()),
     "n_variants_deux_classes": int(deux_classes.sum()),
 }
-print("\nnull, quatre variantes : " + "  ".join(
+print("\nnull, variantes : " + "  ".join(
     f"{k}={v:.4f}" for k, v in res["null_variantes"].items()
     if isinstance(v, float)))
 
@@ -180,7 +233,8 @@ y2 = label[deux_classes]
 noms2 = sorted(set(g2.tolist()))
 gi2 = np.searchsorted(noms2, g2)
 K2 = len(noms2)
-ch2 = {"score_esm": score_esm[deux_classes], "score_gene_null": null_loo[deux_classes]}
+ch2 = {"score_esm": score_esm[deux_classes],
+       "score_gene_null": null_lisse[deux_classes]}
 calc2 = {c: AurocPondere(v, y2) for c, v in ch2.items()}
 pt2 = {c: calc2[c](np.ones(y2.size)) for c in ch2}
 rng2 = np.random.default_rng(SEED)
@@ -191,14 +245,16 @@ for b in range(N_BOOT):
         t2[c][b] = calc2[c](w)
 dd = t2["score_esm"] - t2["score_gene_null"]
 lo, hi = ic(dd)
-res["H1"] = {"perimetre": "genes portant les deux classes, null laisser-un-dehors",
+res["H1"] = {"perimetre": "genes portant les deux classes, null laisser-un-dehors "
+                          "lisse vers la prevalence globale (alpha = 5)",
              "n_genes": K2, "n_variants": int(y2.size),
              "auroc_esm": pt2["score_esm"], "auroc_null": pt2["score_gene_null"],
              "delta": pt2["score_esm"] - pt2["score_gene_null"],
              "ic95_grappe_gene": [lo, hi], "marge": MARGE,
              "verdict": lecture_eq(lo, hi)}
 print(f"\nH1  sur {K2} genes a deux classes ({y2.size} variants)")
-print(f"    ESM-2 {pt2['score_esm']:.4f} - null LOO {pt2['score_gene_null']:.4f} "
+print(f"    ESM-2 {pt2['score_esm']:.4f} - null lisse a={ALPHA:g} "
+      f"{pt2['score_gene_null']:.4f} "
       f"= {res['H1']['delta']:+.4f}  IC [{lo:+.4f} ; {hi:+.4f}]  "
       f"-> {res['H1']['verdict'].upper()}")
 
@@ -252,6 +308,16 @@ for mini in MIN_PAR_CLASSE:
             "motif": "moins de 2 genes a variance bootstrap non nulle",
         }
         continue
+    # Ecarter les variances EXACTEMENT nulles ne suffit pas : un gene presque
+    # parfaitement separe garde une variance minuscule (1e-8), survit au garde-fou, et
+    # son poids 1/var ecrase tous les autres - theta_bar s'effondre sur son AUROC et le
+    # verdict de H2 bascule. Le garde-fou precedent DEPLACAIT le defaut au lieu de le
+    # fermer. On borne la variance par un plancher relatif a la mediane observee.
+    plancher = float(np.median(var)) * 1e-3
+    n_bornes = int((var < plancher).sum())
+    if n_bornes:
+        print(f"      {n_bornes} gene(s) a variance sous le plancher, bornee(s)")
+    var = np.maximum(var, plancher)
     w = 1.0 / var
     commun = float((w * th).sum() / w.sum())
     Q = float((w * (th - commun) ** 2).sum())
@@ -296,30 +362,61 @@ else:
     # H3 : le panel du rapport 01 se generalise-t-il ?
     PANEL = ["ATM", "BRCA1", "BRCA2", "MLH1", "MSH2", "TP53"]
     h2p = res["H2"]["20"]["par_gene"]
-    med_panel = float(np.median([h2p[g] for g in PANEL if g in h2p]))
-    med_tous = res["H2"]["20"]["mediane"]
-    res["H3"] = {"genes_panel_retrouves": [g for g in PANEL if g in h2p],
-                 "mediane_panel": med_panel, "mediane_tous_evaluables": med_tous,
-                 "ecart": med_tous - med_panel, "marge": MARGE,
-                 "verdict": ("se generalise" if abs(med_tous - med_panel) <= MARGE
-                             else "le panel n'etait pas representatif")}
-    print(f"H3  mediane panel {med_panel:.4f} vs tous {med_tous:.4f}  "
-          f"ecart {med_tous - med_panel:+.4f}  -> {res['H3']['verdict'].upper()}")
+    retrouves = [g for g in PANEL if g in h2p]
+    # np.median([]) rend NaN, et « abs(NaN) <= MARGE » etant FAUX on tombait dans le
+    # else, qui AFFIRME que le panel n'etait pas representatif. C'est le defaut
+    # historique a l'identique : une comparaison fausse pour NaN qui atterrit dans une
+    # branche affirmative, et du mauvais cote.
+    if len(retrouves) < 3:
+        print(f"H3 : seulement {len(retrouves)} gene(s) du panel retrouve(s), "
+              f"aucun verdict rendu")
+        res["H3"] = {"evaluable": False, "genes_panel_retrouves": retrouves,
+                     "motif": "moins de 3 genes du panel parmi les evaluables"}
+        res["H5"] = {"evaluable": False,
+                     "motif": "non calculee : H3 non evaluable"}
+    else:
+        med_panel = float(np.median([h2p[g] for g in retrouves]))
+        med_tous = res["H2"]["20"]["mediane"]
+        # A10 : h2p exclut les genes a variance nulle, c'est-a-dire les PARFAITEMENT
+        # SEPARES (AUROC 1,0). H3 et H5 portent donc sur une distribution tronquee par le
+        # haut. Le compteur n'existait que dans H2 ; il est desormais porte ici aussi.
+        res["H3"] = {"genes_panel_retrouves": [g for g in PANEL if g in h2p],
+                     "n_genes_variance_nulle_ecartes_de_la_table":
+                         res["H2"]["20"].get("n_genes_variance_nulle_ecartes", 0),
+                     "_troncature": "les genes parfaitement separes (AUROC 1,0) sont "
+                                    "absents de la table par gene",
+                     "mediane_panel": med_panel, "mediane_tous_evaluables": med_tous,
+                     "ecart": med_tous - med_panel, "marge": MARGE,
+                     "verdict": ("se generalise" if abs(med_tous - med_panel) <= MARGE
+                                 else "le panel n'etait pas representatif")}
+        print(f"H3  mediane panel {med_panel:.4f} vs tous {med_tous:.4f}  "
+              f"ecart {med_tous - med_panel:+.4f}  -> {res['H3']['verdict'].upper()}")
 
-    # H5 : la prevalence explique-t-elle l'AUROC intra-gene ?
-    ev20 = list(h2p)
-    prev = np.array([float((label[gene == g] == 1).mean()) for g in ev20])
-    aur = np.array([h2p[g] for g in ev20])
-    rho = spearman(prev, aur)
-    nul_rho = np.array([spearman(prev, rng.permutation(aur)) for _ in range(N_SIM)])
-    res["H5"] = {"n_genes": len(ev20), "spearman": rho,
-                 "p_permutation": float((np.abs(nul_rho) >= abs(rho)).mean()),
-                 "seuils": {"suit_la_composition": H5_SUIT, "n_explique_pas": H5_NON},
-                 "verdict": ("l'AUROC suit surtout la composition" if rho >= H5_SUIT
-                             else "la prevalence n'explique pas" if rho <= H5_NON
-                             else "partiel")}
-    print(f"H5  Spearman prevalence/AUROC = {rho:+.4f}  "
-          f"p = {res['H5']['p_permutation']:.4f}  -> {res['H5']['verdict'].upper()}")
+        # H5 : la prevalence explique-t-elle l'AUROC intra-gene ?
+        ev20 = list(h2p)
+        prev = np.array([float((label[gene == g] == 1).mean()) for g in ev20])
+        aur = np.array([h2p[g] for g in ev20])
+        rho = spearman(prev, aur)
+        # spearman rend NaN si un denominateur est nul ; toutes les comparaisons a NaN
+        # etant fausses, la p-valeur sortait a 0,0000 - maximalement significative, et
+        # fabriquee. On refuse de publier ca.
+        if not np.isfinite(rho):
+            raise AssertionError(
+                "H5 : Spearman non fini (variance nulle d'une des deux series). "
+                "Refus de publier une p-valeur fabriquee.")
+        nul_rho = np.array([spearman(prev, rng.permutation(aur)) for _ in range(N_SIM)])
+        res["H5"] = {"n_genes": len(ev20), "spearman": rho,
+                     "n_genes_variance_nulle_ecartes_de_la_table":
+                         res["H2"]["20"].get("n_genes_variance_nulle_ecartes", 0),
+                     "_troncature": "les genes parfaitement separes (AUROC 1,0) sont "
+                                    "absents de la table par gene",
+                     "p_permutation": float((np.abs(nul_rho) >= abs(rho)).mean()),
+                     "seuils": {"suit_la_composition": H5_SUIT, "n_explique_pas": H5_NON},
+                     "verdict": ("l'AUROC suit surtout la composition" if rho >= H5_SUIT
+                                 else "la prevalence n'explique pas" if rho <= H5_NON
+                                 else "partiel")}
+        print(f"H5  Spearman prevalence/AUROC = {rho:+.4f}  "
+              f"p = {res['H5']['p_permutation']:.4f}  -> {res['H5']['verdict'].upper()}")
 
 (RESULTS / f"evaluation06_{court}.json").write_text(
     json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
