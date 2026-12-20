@@ -78,6 +78,16 @@ if perimes:
 print(f"{len(lots)} lots, {len(lots) - len(restants)} deja en cache, "
       f"{len(restants)} a faire")
 
+# Manifeste : la liste des lots qui FONT FOI. Sans lui, un lecteur en aval qui fait
+# glob("lot_*.json.gz") relit les perimes que l'on vient d'ecarter.
+(dossier / "manifeste.json").write_text(json.dumps({
+    "modele": a.model,
+    "fenetre_max_residus": MAX_RESIDUES,
+    "n_positions": len(paires),
+    "taille_lot": a.lot,
+    "lots": noms,
+}, indent=2), encoding="utf-8")
+
 if restants:
     tok = AutoTokenizer.from_pretrained(a.model)
     mod = EsmForMaskedLM.from_pretrained(a.model, dtype=torch.float16).cuda().eval()

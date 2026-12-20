@@ -13,8 +13,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+from metrics import auroc_gpu  # noqa: E402
 from paths06 import AA, MIN_PAR_CLASSE, PROCESSED, RESULTS, SCORES  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -23,6 +26,10 @@ a = ap.parse_args()
 court = a.model.split("/")[-1]
 
 SEED, N_BOOT, N_SIM = 0, 10_000, 10_000
+# Tirages du bootstrap PAR GENE. Ils alimentent les poids 1/var du Q de Cochran : a 200
+# l'erreur relative sur la variance est d'environ 10 %, donc les poids etaient pilotes par
+# le bruit Monte-Carlo du bootstrap et non par l'incertitude reelle.
+N_BOOT_GENE = 10_000
 MARGE = 0.0180          # QUESTION-06.md paragraphe 4, reprise de l'analyse 05
 SEUIL_P_Q = 0.01        # H2
 H5_SUIT, H5_NON = 0.50, 0.20
@@ -78,7 +85,28 @@ class AurocPondere:
 d = np.load(PROCESSED / "dataset06.npz", allow_pickle=True)
 gene, pos, wt, mut, label = d["gene"], d["pos"], d["wt"], d["mut"], d["label"]
 lp = {}
-for f in sorted((SCORES / court).glob("lot_*.json.gz")):
+# Ne lire QUE les lots que le manifeste declare. Un glob relirait les lots perimes que
+# 02_score06.py vient d'ecarter, et un score obsolete (autre fenetre, autre modele)
+# entrerait dans l'evaluation sans rien signaler.
+_dossier_lots = SCORES / court
+_manifeste = _dossier_lots / "manifeste.json"
+if not _manifeste.exists():
+    raise SystemExit(
+        f"{_manifeste} absent : relancer 02_score06.py. Sans manifeste on ne peut pas "
+        f"distinguer un lot a jour d'un lot perime.")
+_m = json.loads(_manifeste.read_text(encoding="utf-8"))
+_attendus = [_dossier_lots / n for n in _m["lots"]]
+_absents = [f.name for f in _attendus if not f.exists()]
+if _absents:
+    raise SystemExit(
+        f"{len(_absents)} lot(s) annonce(s) par le manifeste sont absents "
+        f"({', '.join(_absents[:4])}) : le scoring est incomplet.")
+_ignores = [f.name for f in _dossier_lots.glob("lot_*.json.gz")
+            if f.name not in set(_m["lots"])]
+if _ignores:
+    print(f"  {len(_ignores)} fichier(s) de lot hors manifeste, ignore(s) : "
+          f"{', '.join(_ignores[:4])}")
+for f in _attendus:
     lp.update(json.loads(gzip.open(f, "rt", encoding="utf-8").read()))
 print(f"{len(lp)} positions chargees depuis le cache")
 
@@ -195,7 +223,8 @@ def lecture_eq(lo, hi):
         return "equivalence : ESM-2 ne fait que reconnaitre le gene"
     return "indetermine"
 
-res = {"modele": a.model, "seed": SEED, "n_bootstrap": N_BOOT, "marge": MARGE,
+res = {"modele": a.model, "seed": SEED, "n_bootstrap": N_BOOT,
+       "n_bootstrap_par_gene": N_BOOT_GENE, "marge": MARGE,
        "n_variants": int(label.size), "n_pathogene": int(label.sum()),
        "n_benin": int(label.size - label.sum()), "n_genes": K,
        "auroc_poolee": point, "ic95_grappe_gene": {c: ic(tir[c]) for c in champs}}
@@ -269,6 +298,54 @@ print(f"H4  entropie - log-odds     = {res['H4']['delta']:+.4f}  "
       f"IC [{lo4:+.4f} ; {hi4:+.4f}]  (emboitee)")
 
 # H2 : heterogeneite intra-gene sur les genes evaluables
+# --- variance bootstrap par gene, vectorisee ---
+# Elle alimente les poids 1/var du Q de Cochran. A 200 tirages l'erreur relative sur la
+# variance est d'environ 10 %, donc les poids etaient pilotes par le bruit Monte-Carlo du
+# bootstrap et non par l'incertitude reelle. Le chemin vectorise rend 10 000 tirages moins
+# couteux que ne l'etaient 200 en boucle Python.
+_DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+_GEN = torch.Generator(device=_DEVICE).manual_seed(SEED)
+
+
+def variance_bootstrap(s_g, y_g, n_boot=N_BOOT_GENE):
+    """Variance de l'AUROC d'un gene, par bootstrap stratifie sur ses propres classes.
+
+    Un seul tirage d'indices par replique : la version precedente en faisait deux (un pour
+    le score, un pour l'etiquette), ce qui n'etait pas faux - tirer dans ip rend toujours
+    l'etiquette 1 - mais consommait quatre tirages par iteration et couplait le flux rng de
+    H2 a celui de H5.
+    """
+    ip = np.flatnonzero(y_g == 1)
+    ineg = np.flatnonzero(y_g == 0)
+    if ip.size == 0 or ineg.size == 0:
+        return 0.0
+    sc = torch.as_tensor(s_g, dtype=torch.float64, device=_DEVICE)
+    tip = torch.as_tensor(ip, device=_DEVICE)
+    tin = torch.as_tensor(ineg, device=_DEVICE)
+    n = ip.size + ineg.size
+    # par morceaux, pour ne pas depasser la memoire sur un gene tres fourni
+    morceau = max(1, min(n_boot, 4_000_000 // max(1, n)))
+    bl = None
+    tirages = []
+    for debut in range(0, n_boot, morceau):
+        b = min(morceau, n_boot - debut)
+        pi = tip[torch.randint(ip.size, (b, ip.size), generator=_GEN, device=_DEVICE)]
+        ni = tin[torch.randint(ineg.size, (b, ineg.size), generator=_GEN,
+                               device=_DEVICE)]
+        idx = torch.cat([pi, ni], dim=1)
+        if bl is None or bl.shape[0] != b:
+            bl = torch.cat([torch.ones(b, ip.size, device=_DEVICE, dtype=torch.float64),
+                            torch.zeros(b, ineg.size, device=_DEVICE,
+                                        dtype=torch.float64)], dim=1)
+        tirages.append(auroc_gpu(sc[idx], bl).cpu())
+    d = torch.cat(tirages).numpy()
+    d = d[np.isfinite(d)]
+    if d.size < 2:
+        return 0.0
+    return float(np.var(d, ddof=1))
+
+
+
 res["H2"] = {}
 for mini in MIN_PAR_CLASSE:
     ev = [g for g in noms
@@ -279,13 +356,7 @@ for mini in MIN_PAR_CLASSE:
         m = gene == g
         s_g, y_g = score_esm[m], label[m]
         th.append(auroc(s_g, y_g))
-        ip, ineg = np.flatnonzero(y_g == 1), np.flatnonzero(y_g == 0)
-        bb = np.array([auroc(s_g[np.concatenate([rng.choice(ip, ip.size, True),
-                                                 rng.choice(ineg, ineg.size, True)])],
-                             y_g[np.concatenate([rng.choice(ip, ip.size, True),
-                                                 rng.choice(ineg, ineg.size, True)])])
-                       for _ in range(200)])
-        var.append(float(np.nanvar(bb, ddof=1)))
+        var.append(variance_bootstrap(s_g, y_g, N_BOOT_GENE))
     th, var = np.array(th), np.array(var)
     # Meme defaut que 08_heterogeneite.py : un gene parfaitement separe a une variance
     # bootstrap exactement nulle, donc un poids infini, donc theta_bar et Q a NaN - et

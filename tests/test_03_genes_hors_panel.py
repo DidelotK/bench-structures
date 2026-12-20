@@ -1,13 +1,25 @@
-"""Defaut 4 : les boucles `for gene in GENES` figeaient tout sur le panel de 14.
+"""Defaut 4 : les boucles `for gene in GENES` figeaient des sorties sur le panel de 14.
 
-Les tableaux par gene, l'etendue de H2 et les medianes intra-gene auraient ete calcules
-sur 14 genes pendant que les chiffres pooles portaient sur tout le jeu, **sans aucune
-erreur a l'ecran**.
+CE QUE CE TEST COUVRE VRAIMENT, et ce qu'il ne couvre pas. A lire avant de s'y fier.
 
-Ce test ECHOUE sur le code d'avant et PASSE sur celui d'apres : il soumet a
-`08_heterogeneite.py` un jeu dont les genes ne sont PAS dans le panel, et exige qu'ils
-figurent tous dans la sortie par gene. Il verifie aussi qu'un gene sans role declare ne
-fait pas lever de KeyError.
+Une relecture adverse a montre par EXECUTION que la partie comportementale de ce test
+passait DEJA sur le code d'avant : `08_heterogeneite.py` n'a jamais ete fige sur le panel,
+il construisait deja sa liste de genes depuis les donnees. L'assertion « les 4 genes hors
+panel figurent dans la sortie par gene » ne prouve donc rien sur le correctif. Si ce test
+echoue sur le code d'avant, c'est seulement parce que `from genes import role_de` leve
+ImportError, la fonction n'existant pas encore.
+
+Ce qu'il couvre reellement :
+  * que `role_de` / `mecanisme_de` tolerent un gene hors panel, la ou indexer PANEL
+    directement leve KeyError (test unitaire, utile mais etroit) ;
+  * que `08_heterogeneite.py` traite les genes presents dans les donnees (non-regression,
+    pas une preuve de correctif).
+
+Ce qu'il NE couvre PAS : les scripts qui portaient reellement le defaut -
+`05_evaluate.py`, `06_vus_descriptive.py`, `07_substitution_signal.py` - ne sont que
+GREPES, jamais executes. Et `02_build_dataset.py`, qui etait la vraie racine et qui est
+reste casse jusqu'a la phase C, n'etait meme pas dans la liste du grep. C'est
+`test_06_composition_hors_panel.py` qui couvre celui-la.
 """
 import csv
 import json

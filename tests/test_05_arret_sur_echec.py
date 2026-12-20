@@ -1,8 +1,18 @@
 """Defaut : run_all.ps1 ne testait $LASTEXITCODE qu'apres l'etape 0.
 
 $ErrorActionPreference = "Stop" n'arrete PAS sur le code de retour d'un executable natif.
-Si le scoring du 650M mourait, la chaine enchainait et produisait tranquillement un
-benchmark a un seul modele, sans rien signaler.
+Si le scoring du 650M mourait, la chaine enchainait et produisait un benchmark a un seul
+modele, sans rien signaler.
+
+CE QUE CE TEST COUVRE VRAIMENT, et c'est peu. Les blocs AVANT et APRES ci-dessous sont
+deux extraits PowerShell ECRITS ICI, ni l'un ni l'autre tire de `run_all.ps1`. Ils
+demontrent une semantique PowerShell qui n'etait pas en doute. Le seul contact avec le
+vrai fichier, ce sont deux regex : aucun `^& $py ` nu, et au moins 11 `^Invoke-Etape`. Un
+appel indente, un `& $PY`, ou un `Start-Process` passerait au travers. `run_all.ps1` n'est
+jamais execute.
+
+A noter aussi : le defaut ne concernait que Windows. `run_all.sh` avait deja
+`set -euo pipefail`, donc la version Linux etait protegee depuis le debut.
 """
 import re
 import subprocess

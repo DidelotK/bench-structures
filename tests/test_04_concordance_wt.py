@@ -6,8 +6,16 @@ de fichier (et le seul fichier couvrant tout le genome est l'autre), un decalage
 ferait scorer la mauvaise position **sans rien signaler** : le modele rendrait un log-odds
 parfaitement plausible pour un variant qui n'existe pas.
 
-Ce test verifie que le garde-fou leve bien sur un wt faux, et qu'il est appele DANS la
-boucle de scoring. La couverture de bout en bout (sur GPU) est faite en phase B.
+CE QUE CE TEST COUVRE VRAIMENT. Sa partie solide est un test unitaire de
+`verifie_residu` : un residu faux, une position hors sequence, un gene absent, et surtout
+un decalage d'isoforme de 1 residu detecte sur 180 des 198 positions essayees.
+
+Sa partie faible, qu'il faut connaitre : la verification que le garde-fou est bien CABLE
+dans la boucle de scoring n'est qu'une REGEX SUR LE SOURCE. Elle passerait si l'appel
+etait commente ou place sous un `if False:`. Il n'y a aucune couverture de bout en bout.
+
+Ce qu'il NE couvre PAS DU TOUT : `analyse-06/scripts/02_score06.py`, le scorer qui tourne
+sur 62 000 variants, n'appelle pas `verifie_residu` et n'est pas teste ici.
 """
 import re
 import sys
