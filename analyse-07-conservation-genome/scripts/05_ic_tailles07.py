@@ -68,12 +68,10 @@ def main():
     cons = json.loads(gzip.open(PROCESSED / "conservation_genome.json.gz",
                                 "rt", encoding="utf-8").read())
     lignes = cons[PROFONDEUR]
-    d = np.load(EV.DEPOT / "data" / "analyse06" / "processed" / "dataset06.npz",
-                allow_pickle=True)
-    iwt = {f"{g}:{int(p)}": (int(w), int(m))
-           for g, p, w, m in zip(d["gene"], d["pos"], d["wt"], d["mut"])}
-    for x in lignes:
-        x["iwt"], x["imut"] = iwt[f"{x['gene']}:{x['pos']}"]
+    # Meme appariement que 04_evaluate07.py, et repris de lui : ce script portait le
+    # MEME defaut de clef « gene:pos », donc le meme log-odds attribue a la mauvaise
+    # substitution pour 5 741 variants.
+    EV.apparie_variants(lignes)
 
     gene = np.array([x["gene"] for x in lignes])
     label = np.array([x["label"] for x in lignes], dtype=np.int64)
@@ -168,12 +166,72 @@ def main():
                 # La question qui a fait retirer H3 en analyse 06 : l'IC de CHAQUE
                 # taille enjambe-t-il la bande d'equivalence ? Si oui, le verdict de
                 # cette taille n'est pas etabli, independamment de l'autre.
-                bloc[f"ic_{t}_enjambe_la_bande"] = bool(
-                    (ic[0] < -MARGE < ic[1]) or (ic[0] < MARGE < ic[1]))
+                # Drapeau a TROIS etats, et non un booleen. La version booleenne
+                # rendait False aussi bien pour un IC entierement DANS la bande
+                # (equivalence etablie) que pour un IC entierement DEHORS (difference
+                # etablie) : deux situations opposees sous la meme valeur. Defaut
+                # latent releve par une relecture adverse ; aucun chiffre publie n'en
+                # dependait, mais un garde-fou ambigu ne garde rien.
+                enjambe = (ic[0] < -MARGE < ic[1]) or (ic[0] < MARGE < ic[1])
+                bloc[f"etat_{t}"] = (
+                    "non etabli : l'IC enjambe une borne de la bande" if enjambe else
+                    "equivalence etablie : l'IC tient dans la bande"
+                    if -MARGE <= ic[0] and ic[1] <= MARGE else
+                    "difference etablie : l'IC est entierement hors de la bande")
+                bloc[f"ic_{t}_enjambe_la_bande"] = bool(enjambe)
         sortie["comparaisons"][cle] = bloc
         print(f"  {cle:4s} 650M {point['650M']:+.4f}  3B {point['3B']:+.4f}  "
               f"diff {point['3B'] - point['650M']:+.4f}  "
               f"{bloc.get('ic95_difference')}  {bloc['verdict_difference']}", flush=True)
+
+    # --- H4a MOINS H4b : l'asymetrie, testee au lieu d'etre deduite -----------------
+    # DEFAUT CORRIGE ICI, trouve par une relecture adverse. H4a est « atteinte » et H4b
+    # « indeterminee » ; en conclure que le null « separe les deux predicteurs » est le
+    # raisonnement « un test significatif contre un test non significatif donc les deux
+    # different », qui est faux et que ce depot a deja du retirer une fois (H3 de
+    # l'analyse 06). Ce qu'il faut est l'IC de leur DIFFERENCE, appariee.
+    #
+    # Cette difference se simplifie : (ESM - null) - (conservation - null) = ESM -
+    # conservation, sur le sous-ensemble a deux classes. C'est donc H1 restreint a ce
+    # sous-ensemble, et la comparaison est parfaitement appariee - memes variants,
+    # memes grappes, meme tirage.
+    m = deux_classes
+    y, ga = label[m], gi[m]
+    gum = np.unique(ga)
+    carte = {g: i for i, g in enumerate(gum)}
+    gl = np.array([carte[g] for g in ga])
+    un = np.ones(int(m.sum()))
+    f_cons = EV.AurocPondere(fixes["cons_jsd"][m], y)
+    sortie["H4a_moins_H4b"] = {
+        "libelle": "(ESM-2 - null) - (conservation - null), soit ESM-2 - conservation "
+                   "sur les genes a deux classes",
+        "n_variants": int(m.sum()), "n_genes": int(len(gum)),
+        "note": "H4a et H4b partagent le meme null : leur difference ne depend plus de "
+                "lui. Un IC qui contient zero signifie que l'asymetrie entre les deux "
+                "verdicts n'est PAS etablie.",
+        "modeles": {},
+    }
+    for t in EV.MODELES:
+        f_esm = EV.AurocPondere(par_modele[t]["score_esm"][m], y)
+        point = f_esm(un) - f_cons(un)
+        rng = np.random.default_rng(SEED)
+        tir = np.empty(N_BOOT)
+        for i in range(N_BOOT):
+            w = np.bincount(rng.integers(0, len(gum), len(gum)),
+                            minlength=len(gum)).astype(np.float64)[gl]
+            tir[i] = f_esm(w) - f_cons(w)
+        fin = np.isfinite(tir)
+        lo, hi = (float(np.percentile(tir[fin], 2.5)),
+                  float(np.percentile(tir[fin], 97.5)))
+        sortie["H4a_moins_H4b"]["modeles"][t] = {
+            "difference": point, "ic95": [lo, hi],
+            "part_tirages_finis": float(fin.mean()),
+            "ic_contient_zero": bool(lo <= 0 <= hi),
+            "verdict": EV.verdict(lo, hi, MARGE),
+        }
+        print(f"  H4a-H4b {t:4s} {point:+.4f}  [{lo:+.4f} ; {hi:+.4f}]  "
+              f"zero dans l'IC : {bool(lo <= 0 <= hi)}  -> {EV.verdict(lo, hi, MARGE)}",
+              flush=True)
 
     # Les comparaisons sans ESM-2 : leur ecart DOIT etre identique aux deux tailles.
     # On le verifie au lieu de l'affirmer - un garde-fou qui ne peut pas verifier doit

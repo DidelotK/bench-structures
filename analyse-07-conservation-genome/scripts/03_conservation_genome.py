@@ -148,6 +148,7 @@ else:
 
 # --------------------------------- C. colonnes et scores, gene par gene, sans les garder
 exclus = {}
+rejets_variant = defaultdict(int)   # variants ecartes DANS un gene score, comptes
 sorties = {s: [] for s in SEUILS_COLONNE}
 faits = set()
 stats_gene = {}
@@ -209,15 +210,28 @@ def traite_bloc(seqs, data):
         for i_v in par_gene.get(g, ()):
             pos = int(v_pos[i_v]) - 1
             if pos < 0 or pos >= L:
+                # Rejets COMPTES, pas silencieux : la regle « exclu et compte, jamais
+                # impute » (QUESTION-07 section 6) vaut aussi pour les variants, et
+                # ces deux `continue` n'incrementaient rien. Une relecture adverse a
+                # releve que le bilan du rapport ne bouclait qu'au niveau du gene.
+                rejets_variant["position hors sequence"] += 1
                 continue
             c = comptes[pos].astype(np.float64)
             tot = c.sum()
             if tot == 0:
+                rejets_variant["colonne vide"] += 1
                 continue
             pp = c / tot
             mut = AA[int(v_mut[i_v])]
             fm = c[IDX[mut]] / tot if mut in IDX else 0.0
+            # i_variant : l'indice du variant dans dataset06.npz. SANS LUI, deux
+            # variants de la meme position sont indiscernables dans ce fichier, et
+            # 04_evaluate07.py - qui les reappariait par la clef « gene:pos » - donnait
+            # a tous le meme residu mutant. Defaut trouve par une relecture adverse :
+            # 5 741 variants sur 58 160 recevaient un log-odds qui n'etait pas le leur.
             ligne = {"gene": g, "pos": int(v_pos[i_v]), "label": int(v_label[i_v]),
+                     "i_variant": int(i_v),
+                     "iwt": int(v_wt[i_v]), "imut": int(v_mut[i_v]),
                      "profondeur_colonne": int(prof[pos]),
                      "cons_jsd": jsd(pp), "cons_entropie": -entropie(pp),
                      "cons_freq_mutant": -float(fm)}
@@ -275,6 +289,12 @@ with gzip.open(PROCESSED / "conservation_genome.json.gz", "wt", encoding="utf-8"
     "min_orthologues": MIN_ORTHOLOGUES,
     "seuils_profondeur_colonne": list(SEUILS_COLONNE),
     "n_variants_par_seuil": {str(k): len(v) for k, v in sorties.items()},
+    # Bilan au niveau VARIANT, pour que la chaine perimetre -> evalue boucle, et pas
+    # seulement le bilan par gene.
+    "n_variants_perimetre": int(len(v_gene)),
+    "n_variants_sur_genes_exclus": int(sum(
+        len(par_gene.get(g, ())) for g in exclus)),
+    "rejets_variant_dans_genes_scores": dict(rejets_variant),
     "n_genes_par_seuil": {str(k): len({x["gene"] for x in v}) for k, v in sorties.items()},
     "stats_par_gene": stats_gene,
     "fond": "BLOSUM62 (Robinson & Robinson), constante publiee",

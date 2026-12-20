@@ -14,9 +14,15 @@ f3 = RESULTS / "evaluation06_esm2_t36_3B_UR50D.json"
 if f3.exists():
     ev3 = json.loads(f3.read_text(encoding="utf-8"))
 
+# Le libelle de score_gene_null disait « prevalence du gene seule ». C'etait FAUX :
+# 03_evaluate06.py:180 y met null_lisse, le laisser-un-dehors lisse a alpha = 5. La
+# prevalence en echantillon, elle, vaut 0,9506 et n'est nulle part dans ce tableau.
+# Une relecture adverse a trouve ce libelle ; c'est exactement le defaut que le
+# verificateur ne peut pas attraper, puisque la VALEUR, elle, existe bien.
 LIB = {"score_esm": "ESM-2 650M, log-odds masque",
        "score_pos_entropy": "ESM-2, entropie de position (ablation **emboitee**)",
-       "score_gene_null": "null d'identite de gene (prevalence du gene seule)"}
+       "score_gene_null": "null d'identite de gene, **laisser-un-dehors lisse "
+                          "(α = 5), tous genes**"}
 
 
 def n(x, d=4):
@@ -39,6 +45,10 @@ def mil(v):
 
 
 S = []
+# Quantites derivees affichees par les tableaux (sommes, ecarts, conversions). Elles
+# n'existent dans aucun JSON d'evaluation : ce script les ecrit lui-meme, pour que la
+# regle « tout chiffre du rapport sort d'un fichier » reste vraie.
+DERIVES = {}
 
 # T1 : perimetre
 x = ds["exclusions"]
@@ -94,9 +104,16 @@ L += ["", f"**Ces trois lignes portent sur le perimetre entier** : "
           f"{mil(ev['n_variants'])} variants, {mil(ev['n_genes'])} genes. "
           f"**La troisieme n'est pas l'adversaire de H1 et ne doit pas etre lue comme "
           f"telle** : sur ce perimetre, {mil(nv['n_genes_mono_classe'])} genes ne "
-          f"portent qu'une seule classe, et pour leurs variants la prevalence du gene "
-          f"**est** l'etiquette. C'est un oracle, pas un null. H1 est rendue plus bas, "
-          f"sur un perimetre restreint et un estimateur sans fuite."]
+          f"portent qu'une seule classe, et sur un gene mono-classe le "
+          f"laisser-un-dehors rend la classe du gene pour chacun de ses variants — "
+          f"l'etiquette, a l'arrondi du lissage pres. C'est un oracle, pas un null. "
+          f"H1 est rendue plus bas, sur les seuls genes a deux classes.",
+      "", f"Pour fixer les ordres de grandeur sur ce meme perimetre entier : la "
+          f"prevalence **en echantillon** y vaut "
+          f"{n(nv['en_echantillon_tous_genes'])} — celle-la inclut l'etiquette du "
+          f"variant qu'elle predit, et c'est la fuite que le 1er amendement a retiree — "
+          f"et le laisser-un-dehors **brut** "
+          f"{n(nv['loo_tous_genes'])}. Le tableau suivant les rapporte toutes."]
 S.append(("AUROC poolee sur le perimetre entier, et pourquoi le null y est un oracle", L))
 
 # T3 : les cinq estimateurs du null, et celui que H1 retient
@@ -111,12 +128,31 @@ LIB_NULL = [
     ("loo_lisse_alpha5_deux_classes", "laisser-un-dehors lisse, **α = 5 (retenu)**", DEUX),
     ("loo_lisse_alpha10_deux_classes", "laisser-un-dehors lisse, α = 10", DEUX),
 ]
+h1 = ev["H1"]
+# Dire QUEL estimateur ferait basculer H1, au lieu de laisser le lecteur le calculer.
+# Une relecture adverse a fait le calcul : sous la prevalence en echantillon restreinte
+# aux genes a deux classes, l'ecart ponctuel passe SOUS la marge. Le taire tout en
+# ecrivant « le verdict depend du choix » etait la pire des deux options.
+L[0] = ("| Estimateur du null d'identite de gene | Perimetre | AUROC "
+        "| Ecart ponctuel d'ESM-2 | Au-dessus de la marge ? |")
+L[1] = "|---|---|---:|---:|---|"
+bascule = []
 for k, lib, per in LIB_NULL:
     if k not in nv:
         continue
     gras = "**" if k == nv.get("retenu") else ""
-    L.append(f"| {lib} | {per} | {gras}{n(nv[k])}{gras} |")
-h1 = ev["H1"]
+    if per == DEUX:
+        d = h1["auroc_esm"] - nv[k]
+        au_dessus = d > h1["marge"]
+        if not au_dessus:
+            bascule.append((lib, d))
+        DERIVES[f"ecart_esm_moins_{k}"] = d
+        col = f"{n(d)} | {'oui' if au_dessus else '**NON**'}"
+    else:
+        # Un estimateur « tous genes » n'est pas comparable a l'AUROC d'ESM-2 sur le
+        # perimetre restreint de H1 : l'ecart n'aurait pas de sens, on ne l'ecrit pas.
+        col = "— | perimetre non comparable"
+    L.append(f"| {lib} | {per} | {gras}{n(nv[k])}{gras} | {col} |")
 L += ["", f"Les sept sont rapportees parce que le verdict de H1 depend du choix : entre "
           f"le plus bas et le plus haut des estimateurs a deux classes, l'ecart vaut "
           f"{n(max(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv) - min(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv))}, "
@@ -125,6 +161,16 @@ L += ["", f"Les sept sont rapportees parce que le verdict de H1 depend du choix 
           f"eux le laisser-un-dehors brut ne divise plus rien et rend une valeur "
           f"fabriquee par son propre garde-fou, d'ou le lissage vers la prevalence "
           f"globale ({n(nv['prevalence_globale'])}).",
+      "", (f"**Et il faut nommer lequel fait basculer le verdict** : sous "
+           f"{', '.join(lib for lib, _ in bascule)}, l'ecart ponctuel d'ESM-2 "
+           f"({', '.join(n(d) for _, d in bascule)}) tombe **sous la marge**, et H1 ne "
+           f"serait pas atteinte. Les AUROC de ce tableau sont des estimations "
+           f"ponctuelles, sans IC : seul l'ecart au null retenu en recoit un. Comparer "
+           f"ces ecarts a la marge sans leur incertitude est exactement ce que ce "
+           f"rapport reproche a H3 ; la difference est que le null retenu, lui, a ete "
+           f"fixe avant le calcul, dans la correction du pre-enregistrement."
+           if bascule else
+           "Aucun des estimateurs a deux classes ne fait tomber l'ecart sous la marge."),
       "", f"**H1 : {h1['verdict']}.** Sur **{mil(h1['n_genes'])} genes et "
           f"{mil(h1['n_variants'])} variants** (ceux qui portent les deux classes), "
           f"ESM-2 atteint {n(h1['auroc_esm'])} contre {n(h1['auroc_null'])} pour le "
@@ -134,16 +180,32 @@ L += ["", f"Les sept sont rapportees parce que le verdict de H1 depend du choix 
 S.append(("H1 : le null d'identite de gene, ses sept estimateurs, et le verdict", L))
 
 # T3 : H2 heterogeneite
-L = ["| Minimum par classe | Genes evaluables | Mediane | Etendue | Etendue nulle | I² "
-     "| p du Q | Verdict |", "|---:|---:|---:|---:|---:|---:|---:|---|"]
+# TROIS COLONNES AJOUTEES, apres une relecture adverse :
+# - « Genes evaluables » affichait k, le nombre de genes RETENUS pour Q, apres retrait
+#   des genes parfaitement separes (AUROC 1,0, variance bootstrap nulle). A >= 10 et
+#   >= 5 ce n'est pas le nombre d'evaluables : il manquait 13 et 84 genes.
+# - La p-valeur de l'etendue etait CALCULEE et stockee (03_evaluate06.py:414) et ce
+#   tableau ne l'imprimait pas, alors que la distribution nulle de l'etendue est
+#   precisement l'instrument que ce rapport presente comme la reparation du rapport 01.
+# - Le compteur de genes ecartes etait promis par la correction du pre-enregistrement
+#   (QUESTION-06.md:290-296) « dans H3 et H5 aussi ».
+L = ["| Minimum par classe | Genes evaluables | dont ecartes (AUROC 1,0) "
+     "| Retenus pour Q | Mediane | Etendue | Etendue nulle (mediane) | p de l'etendue "
+     "| I² | p du Q | Verdict |",
+     "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
 for k, v in ev["H2"].items():
     if not v.get("evaluable", True):
         # une profondeur non evaluable est DITE, pas omise en silence
-        L.append(f"| >= {k} | {v.get('n_genes_a_variance_non_nulle', 0)} | - | - | - "
+        L.append(f"| >= {k} | - | {v.get('n_genes_variance_nulle_ecartes', 0)} "
+                 f"| {v.get('n_genes_a_variance_non_nulle', 0)} | - | - | - | - "
                  f"| - | - | non evaluable : {v.get('motif', '')} |")
         continue
-    L.append(f"| >= {k} | **{v['n_genes_evaluables']}** | {n(v['mediane'])} "
+    ecartes = v.get("n_genes_variance_nulle_ecartes", 0)
+    DERIVES[f"n_genes_evaluables_avant_retrait_min{k}"] = v['n_genes_evaluables'] + ecartes
+    L.append(f"| >= {k} | **{v['n_genes_evaluables'] + ecartes}** | {ecartes} "
+             f"| {v['n_genes_evaluables']} | {n(v['mediane'])} "
              f"| {n(v['etendue'])} | {n(v['etendue_nulle_mediane'])} "
+             f"| {n(v['p_etendue'])} "
              f"| {n(v['I2'], 3)} | {n(v['p_Q_monte_carlo'])} "
              f"| **{v['verdict']}** |")
 p20 = ev["H2"]["20"]
@@ -157,10 +219,38 @@ if not p20.get("evaluable", True):
         encoding="utf-8")
     print("tables06.md ecrit (profondeur principale non evaluable)")
     raise SystemExit(0)
+pires = {k: v["p_etendue"] for k, v in ev["H2"].items() if v.get("evaluable", True)}
 L += ["", f"Le rapport 01 ne disposait que de **6** genes evaluables ; il y en a "
-          f"**{p20['n_genes_evaluables']}** ici. Son H2 comparait une etendue a un seuil "
-          "de 0,15 que rien ne calibrait ; cette version-ci donne le Q de Cochran, son I² "
-          "et la distribution nulle de l'etendue."]
+          f"**{p20['n_genes_evaluables'] + p20.get('n_genes_variance_nulle_ecartes', 0)}** "
+          f"ici. Son H2 comparait une etendue a un seuil de 0,15 que rien ne calibrait ; "
+          f"cette version-ci donne le Q de Cochran, son I² et la distribution nulle de "
+          f"l'etendue.",
+      "", f"**Et cette distribution nulle ne soutient le verdict a aucune profondeur.** "
+          f"La p-valeur de l'etendue vaut "
+          f"{', '.join(f'{n(x)} a >= {k}' for k, x in pires.items())} : aucune n'atteint "
+          f"le seuil de 0,01 que le pre-enregistrement pose pour H2. **Le verdict "
+          f"« heterogeneite etablie » repose donc entierement sur le Q de Cochran**, dont "
+          f"la p-valeur par Monte-Carlo est, elle, sous le seuil aux trois profondeurs. "
+          f"Il faut le lire ainsi, et non comme deux instruments concordants. La colonne "
+          f"« etendue nulle » est une **mediane** : lire « {n(p20['etendue'])} contre "
+          f"{n(p20['etendue_nulle_mediane'])} » comme un ecart massif serait se passer du "
+          f"test qui chiffre cet ecart, et qui rend {n(p20['p_etendue'])}.",
+      "", f"Les genes ecartes sont les **parfaitement separes** (AUROC 1,0, donc variance "
+          f"bootstrap nulle et poids infini dans Q). La troncature est par le HAUT : les "
+          f"medianes des deux profondeurs de sensibilite sont tirees vers le bas. A la "
+          f"profondeur principale le compteur vaut "
+          f"{p20.get('n_genes_variance_nulle_ecartes', 0)}, donc H3 et H5, qui lisent "
+          f"cette meme table, n'en sont pas affectees numeriquement.",
+      "", f"**Un parametre de ce test n'est declare ni dans le pre-enregistrement ni "
+          f"ailleurs dans ce rapport** : les variances par gene sont bornees par un "
+          f"plancher relatif a leur mediane (`03_evaluate06.py`, facteur `1e-3`), sans "
+          f"quoi un gene presque parfaitement separe ecrase tous les autres par son "
+          f"poids. Ce plancher fixe a la fois les poids de Q et l'echelle du nul simule, "
+          f"donc il influence les deux p-valeurs. Aucune analyse de sensibilite a ce "
+          f"choix n'est rendue, et les variances par gene ne sont pas persistees : Q, I² "
+          f"et les p-valeurs ne sont pas recalculables depuis `results/` seuls. C'est la "
+          f"meme famille de defaut que le lissage non declare que la correction du "
+          f"pre-enregistrement reproche a sa propre version anterieure."]
 S.append(("H2, l'heterogeneite entre genes, correctement outillee", L))
 
 # T4 : H3 generalisation
@@ -207,7 +297,27 @@ if fic.exists():
               f"de la comparaison entre tailles, c'est un defaut de H3 : "
               f"{ich['n_genes_panel']} genes de panel ne permettent pas de trancher un "
               f"ecart de medianes contre un seuil de {n(ich['marge'])}.",
-          "", f"**Multiplicite : {ich['multiplicite']['note']}**"]
+          "", f"Trois choses que cet IC **n'inclut pas**, et qu'il faut savoir avant "
+              f"de s'en servir. **(1)** Il reechantillonne les genes en traitant chaque "
+              f"AUROC intra-gene comme fixe : l'erreur d'estimation de ces AUROC n'y est "
+              f"pas, donc c'est un **plancher** d'incertitude, pas son compte complet. "
+              f"**(2)** la part de tirages finis vaut "
+              f"{n(ich['650M']['part_tirages_finis'])} : les autres sont non finis - ceux ou aucun des {ich['n_genes_panel']} genes "
+              f"du panel n'est retenu - et sont jetes ; ils ne sont pas aleatoires, "
+              f"puisque ce sont ceux ou le panel est le moins represente. **(3)** Les "
+              f"genes du panel sont un **sous-ensemble** des genes evaluables : les deux "
+              f"medianes partagent leurs donnees, ce qui retrecit mecaniquement l'ecart "
+              f"ponctuel, dans le sens du verdict « se generalise ». L'appariement par "
+              f"rechantillon commun en tient compte pour la variance, pas pour ce biais.",
+          "", f"**Multiplicite : {ich['multiplicite']['note']}**",
+          "", f"Le decompte « dix » de cette note melange deux familles : "
+              f"{ich['multiplicite']['n_hypotheses_analyse06']} hypotheses de l'analyse "
+              f"06 et autant de l'analyse 07 font dix comparaisons **a une taille**, et "
+              f"les rendre aux {ich['multiplicite']['n_tailles']} tailles en fait le "
+              f"double. S'y ajoutent les IC post hoc de ce tableau. La note est juste "
+              f"dans son principe - aucune correction n'est appliquee et le lecteur doit "
+              f"le savoir - mais son arithmetique ne doit pas etre prise pour la taille "
+              f"exacte de la famille."]
     S.append(("H3 n'est pas etablie, a aucune des deux tailles", L))
 
 # T5 : H4 et H5
@@ -250,4 +360,6 @@ for i, (t, lignes) in enumerate(S, 1):
     out.extend(lignes)
     out.append("")
 (RESULTS / "tables06.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+(RESULTS / "derives_tables06.json").write_text(
+    json.dumps(DERIVES, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"results/tables06.md ({len(S)} tableaux)")

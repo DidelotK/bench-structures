@@ -1,0 +1,30 @@
+{
+  "defaut": "clef de reappariement `gene:pos`, non unique : le dernier variant d'une position imposait son residu mutant a tous les autres",
+  "corrige_par": "apparie_variants() dans 04_evaluate07.py, appariement par ordre avec verification des comptes, et `imut` ecrit par 03_conservation_genome.py",
+  "profondeurs": {
+    "10": {
+      "n_variants": 58243,
+      "n_positions_a_plusieurs_variants": 4283,
+      "n_variants_sur_ces_positions": 10026,
+      "n_variants_mal_apparies": 5743,
+      "part_mal_apparies": 0.0986041241007503,
+      "n_positions_dont_le_compte_diverge_du_dataset": 0
+    },
+    "20": {
+      "n_variants": 58160,
+      "n_positions_a_plusieurs_variants": 4281,
+      "n_variants_sur_ces_positions": 10022,
+      "n_variants_mal_apparies": 5741,
+      "part_mal_apparies": 0.09871045392022008,
+      "n_positions_dont_le_compte_diverge_du_dataset": 0
+    },
+    "40": {
+      "n_variants": 57939,
+      "n_positions_a_plusieurs_variants": 4276,
+      "n_variants_sur_ces_positions": 10012,
+      "n_variants_mal_apparies": 5736,
+      "part_mal_apparies": 0.09900067312173147,
+      "n_positions_dont_le_compte_diverge_du_dataset": 0
+    }
+  }
+}

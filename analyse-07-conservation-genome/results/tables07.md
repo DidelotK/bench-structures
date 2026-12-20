@@ -19,11 +19,13 @@ Le client s'annonce `bench-structures/1.0 (research benchmark; automated client)
 | conservation, divergence de Jensen-Shannon de la colonne | 0,8972 | 0,8979 | 0,0007 | **oui** |
 | conservation, frequence du residu mutant | 0,8149 | 0,8165 | 0,0016 | **oui** |
 
-Critere pre-enregistre : les trois ecarts absolus <= marge pre-enregistree, marge 0,0180. Recalcul sur **exactement** les 1 967 memes variants et les 14 memes genes du panel, a la profondeur de colonne 10 de l'analyse 05.
+Critere pre-enregistre : les trois ecarts absolus <= marge pre-enregistree, marge 0,0180. Recalcul sur **exactement** les 1 967 memes variants que l'analyse 05, aucun laisse de cote (1 967 recalcules), a la profondeur de colonne 10. Les 14 genes du panel ont tous un arbre proteique dans le dump (14 sur 14) ; le jeu de variants publie, lui, ne couvre pas KRAS, que l'analyse 05 avait exclu pour sequence discordante.
 
 **La voie en masse est jugee equivalente a la methode publiee au perimetre du panel**, et l'extension l'utilise. Les trois ecarts sont d'un ordre de grandeur sous la marge.
 
 Le repli etait le defaut ecrit d'avance, non parce que la voie REST serait meilleure — rien ne le dit — mais parce qu'on ne remplace pas un instrument valide par un instrument non valide au milieu d'une extension de perimetre.
+
+**Trois limites de cette validation, qu'il faut lire avec elle.** **(1)** Le critere porte sur des estimations **ponctuelles** : aucun intervalle n'accompagne les trois ecarts. Un test d'equivalence en bonne et due forme exigerait que l'IC de l'ecart tienne dans la bande ; tel quel, le dispositif conclut des que le point y tombe, donc il peut declarer une equivalence alors que la vraie difference est a la marge. La comparaison etant parfaitement appariee, ce calcul aurait ete bon marche. **(2)** L'AUROC est un critere d'accord **faible** : deux instruments peuvent classer les variants differemment et rendre la meme AUROC. Aucune concordance de rangs variant par variant n'est calculee, alors que les scores publies de l'analyse 05 sont sur disque. Le pre-enregistrement annoncait que « les scores differeront d'un montant que je ne connais pas » : ce montant n'a jamais ete mesure, seulement son effet agrege. **(3)** Le domaine de validation ne couvre pas celui de l'extension, sur un axe quantifiable : voir le tableau suivant.
 
 ### Tableau 3 — ce que la conservation couvre, et ce qu'elle laisse dehors
 
@@ -37,7 +39,10 @@ Le repli etait le defaut ecrit d'avance, non parce que la voie REST serait meill
 | &nbsp;&nbsp;dont « aucun arbre proteique dans le dump » | 2 |
 | Variants evalues a la profondeur 20 | **58 160** |
 | Genes correspondants | 6 417 |
-| Variants sur genes a deux classes (perimetre du null) | 38 762 |
+| Variants sur genes a deux classes (perimetre de H4a et H4b) | 38 762 |
+| **Genes** a deux classes (grappes de H4a et H4b) | **1 738** |
+
+**Le panel sur lequel la voie a ete validee n'echantillonne pas le domaine ou elle est appliquee.** Ses 14 genes ont entre 138 et 255 orthologues retenus. Le perimetre etendu descend jusqu'au plancher de 50 fixe par le script, et **1 057 genes (16,5 %) sont sous le minimum du panel** (mediane du perimetre : 202). La validation n'a donc teste l'instrument sur aucun gene proche de ce plancher. C'est un axe de generalisation distinct de celui que le pre-enregistrement declarait (« genes longs, bien annotes et tres etudies »), et il est mesurable, donc il est mesure ici.
 
 Un gene sans arbre proteique, sans assez d'orthologues, ou dont la sequence Ensembl contredit le proteome est **exclu et compte, jamais impute**. L'exclusion pour sequence discordante est la meme regle qui avait attrape KRAS en analyse 05 : si la proteine d'Ensembl et celle scoree par ESM-2 different, les colonnes de l'alignement ne correspondent pas aux positions de ClinVar, et le score serait faux sans rien signaler.
 
@@ -45,7 +50,7 @@ Un gene sans arbre proteique, sans assez d'orthologues, ou dont la sequence Ense
 
 | Predicteur | AUROC poolee |
 |---|---:|
-| ESM-2, log-odds masque | 0,9022 |
+| ESM-2, log-odds masque | 0,9032 |
 | ESM-2, entropie de position | 0,8686 |
 | conservation, divergence de Jensen-Shannon de la colonne | 0,8783 |
 | conservation, entropie de colonne | 0,8921 |
@@ -60,10 +65,10 @@ Comme en analyse 06, l'AUROC poolee du null d'identite de gene est calculee ici 
 
 | # | Comparaison | Ecart | IC 95 % groupe par gene | Verdict |
 |---|---|---:|---:|---|
-| **H1** | ESM-2 log-odds contre conservation positionnelle (JSD) | 0,0239 | [0,0133 ; 0,0347] | **indetermine** |
+| **H1** | ESM-2 log-odds contre conservation positionnelle (JSD) | 0,0249 | [0,0144 ; 0,0355] | **indetermine** |
 | **H2** | entropie de position ESM-2 contre entropie de colonne | -0,0235 | [-0,0358 ; -0,0114] | **indetermine** |
 | **H3** | substitution contre position, comparateur NON emboite | -0,0603 | [-0,0663 ; -0,0544] | **le second apporte** |
-| **H4a** | ESM-2 contre null d'identite de gene | 0,0371 | [0,0215 ; 0,0547] | **le premier apporte** |
+| **H4a** | ESM-2 contre null d'identite de gene | 0,0383 | [0,0231 ; 0,0558] | **le premier apporte** |
 | **H4b** | conservation contre null d'identite de gene | 0,0038 | [-0,0112 ; 0,0216] | **indetermine** |
 
 Regle de decision pre-enregistree (amendement du 20 decembre) : **atteinte** si l'IC exclut entierement la bande [−marge ; +marge] par le haut, **rejetee** s'il l'exclut par le bas, **indeterminee** sinon. Marge 0,0180, 10 000 tirages, graine 0. La grappe est le **gene**, pas le variant.
@@ -74,10 +79,10 @@ Aucune hypothese nouvelle : ce sont les cinq comparaisons de l'analyse 05, trans
 
 | # | profondeur 10 | profondeur 40 | profondeur 20 (primaire) |
 |---|---:|---:|---:|
-| **H1** | 0,0240 | 0,0240 | 0,0239 |
+| **H1** | 0,0250 | 0,0250 | 0,0249 |
 | **H2** | -0,0238 | -0,0229 | -0,0235 |
 | **H3** | -0,0605 | -0,0599 | -0,0603 |
-| **H4a** | 0,0368 | 0,0381 | 0,0371 |
+| **H4a** | 0,0381 | 0,0393 | 0,0383 |
 | **H4b** | 0,0034 | 0,0047 | 0,0038 |
 
 Estimations **ponctuelles**, sans IC : l'amendement prevoit le bootstrap complet a la seule profondeur primaire. Elles servent a voir si un verdict tiendrait a un autre seuil de profondeur de colonne, pas a le trancher.
@@ -92,9 +97,9 @@ Estimations **ponctuelles**, sans IC : l'amendement prevoit le bootstrap complet
 
 | # | Ecart 650M | Ecart 3B | Difference 3B − 650M | IC 95 % de la difference | Etablie ? |
 |---|---:|---:|---:|---:|---|
-| **H1** | 0,0239 | 0,0256 | 0,0017 | [-0,0018 ; 0,0054] | non |
+| **H1** | 0,0249 | 0,0261 | 0,0012 | [-0,0023 ; 0,0049] | non |
 | **H2** | -0,0235 | -0,0319 | -0,0083 | [-0,0133 ; -0,0032] | **oui** |
-| **H4a** | 0,0371 | 0,0394 | 0,0023 | [-0,0019 ; 0,0065] | non |
+| **H4a** | 0,0383 | 0,0401 | 0,0017 | [-0,0024 ; 0,0059] | non |
 
 **IC calcule APRES avoir vu les estimations ponctuelles de 04_evaluate07.py. Ne change aucun verdict pre-enregistre ; repond a la seule question : la difference entre tailles est-elle etablie ?**
 
@@ -102,9 +107,20 @@ Les genes sont reechantillonnes **une seule fois par tirage** et les deux modele
 
 | # | IC 95 % a 650M | enjambe la bande ? | IC 95 % a 3B | enjambe la bande ? |
 |---|---:|---|---:|---|
-| **H1** | [0,0133 ; 0,0347] | **oui** | [0,0150 ; 0,0363] | **oui** |
+| **H1** | [0,0144 ; 0,0355] | **oui** | [0,0156 ; 0,0368] | **oui** |
 | **H2** | [-0,0358 ; -0,0114] | **oui** | [-0,0450 ; -0,0190] | non |
-| **H4a** | [0,0215 ; 0,0547] | non | [0,0231 ; 0,0574] | non |
+| **H4a** | [0,0231 ; 0,0558] | non | [0,0241 ; 0,0581] | non |
 
 Un IC qui enjambe la bande d'equivalence signale un verdict **non etabli a cette taille**, quel que soit le mot que la regle de decision y attache. C'est le controle qui manquait a H3 de l'analyse 06, et il est fait ici avant la redaction, non apres.
+
+### Tableau 8 — H4a moins H4b : l'asymetrie, testee
+
+| Taille | Difference | IC 95 % | Zero dans l'IC ? | Verdict |
+|---|---:|---:|---|---|
+| 650M | 0,0346 | [0,0230 ; 0,0460] | **non** | **le premier apporte** |
+| 3B | 0,0363 | [0,0247 ; 0,0480] | **non** | **le premier apporte** |
+
+(ESM-2 - null) - (conservation - null), soit ESM-2 - conservation sur les genes a deux classes, sur 38 762 variants et 1 738 genes. **H4a et H4b partagent le meme null : leur difference ne depend plus de lui. Un IC qui contient zero signifie que l'asymetrie entre les deux verdicts n'est PAS etablie.**
+
+**Resultat : l'asymetrie est etablie, et plus nettement que H1.** Sur ce sous-ensemble, l'intervalle est entierement au-dessus de la marge (0,0180), alors que celui de H1 sur le perimetre entier l'enjambe. Les deux ne se contredisent pas : ils portent sur des perimetres differents, et celui-ci est **selectionne sur les etiquettes** — il faut au moins un pathogene et un benin par gene. C'est une raison de plus de ne pas transporter ce verdict au perimetre entier.
 

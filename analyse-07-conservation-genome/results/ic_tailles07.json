@@ -9,25 +9,27 @@
   "comparaisons": {
     "H1": {
       "libelle": "score_esm contre cons_jsd",
-      "ecart_650M": 0.023901617611792658,
-      "ecart_3B": 0.025574650712488323,
-      "difference_3B_moins_650M": 0.0016730331006956645,
+      "ecart_650M": 0.02493998061635594,
+      "ecart_3B": 0.026124301867970656,
+      "difference_3B_moins_650M": 0.0011843212516147172,
       "part_tirages_finis": 1.0,
       "ic95_difference": [
-        -0.0018181785704246777,
-        0.0054085643421856065
+        -0.0022632727192056085,
+        0.004863954990879984
       ],
       "ic_contient_zero": true,
       "verdict_difference": "difference NON etablie : l'IC contient zero",
       "ic95_650M": [
-        0.013260674293220295,
-        0.03467940716702324
+        0.014386824640102417,
+        0.035516771223167994
       ],
+      "etat_650M": "non etabli : l'IC enjambe une borne de la bande",
       "ic_650M_enjambe_la_bande": true,
       "ic95_3B": [
-        0.01500958330542099,
-        0.03627124423460165
+        0.015562600072602979,
+        0.03679297011297918
       ],
+      "etat_3B": "non etabli : l'IC enjambe une borne de la bande",
       "ic_3B_enjambe_la_bande": true
     },
     "H2": {
@@ -46,35 +48,67 @@
         -0.03578819738676959,
         -0.01139789380723899
       ],
+      "etat_650M": "non etabli : l'IC enjambe une borne de la bande",
       "ic_650M_enjambe_la_bande": true,
       "ic95_3B": [
         -0.044955353692362365,
         -0.01899384702003891
       ],
+      "etat_3B": "difference etablie : l'IC est entierement hors de la bande",
       "ic_3B_enjambe_la_bande": false
     },
     "H4a": {
       "libelle": "score_esm contre score_gene_null",
-      "ecart_650M": 0.03712490735874219,
-      "ecart_3B": 0.03940102934229617,
-      "difference_3B_moins_650M": 0.0022761219835539803,
+      "ecart_650M": 0.03834769808288474,
+      "ecart_3B": 0.04006863499322699,
+      "difference_3B_moins_650M": 0.0017209369103422523,
       "part_tirages_finis": 1.0,
       "ic95_difference": [
-        -0.0018758473453016314,
-        0.006514174855210921
+        -0.00236663489274459,
+        0.005884575498245316
       ],
       "ic_contient_zero": true,
       "verdict_difference": "difference NON etablie : l'IC contient zero",
       "ic95_650M": [
-        0.02152740429228738,
-        0.054652049008180784
+        0.023054745954506524,
+        0.0558087342980925
       ],
+      "etat_650M": "difference etablie : l'IC est entierement hors de la bande",
       "ic_650M_enjambe_la_bande": false,
       "ic95_3B": [
-        0.023124859399063013,
-        0.05742375990607264
+        0.024061788884347724,
+        0.05809424495397844
       ],
+      "etat_3B": "difference etablie : l'IC est entierement hors de la bande",
       "ic_3B_enjambe_la_bande": false
+    }
+  },
+  "H4a_moins_H4b": {
+    "libelle": "(ESM-2 - null) - (conservation - null), soit ESM-2 - conservation sur les genes a deux classes",
+    "n_variants": 38762,
+    "n_genes": 1738,
+    "note": "H4a et H4b partagent le meme null : leur difference ne depend plus de lui. Un IC qui contient zero signifie que l'asymetrie entre les deux verdicts n'est PAS etablie.",
+    "modeles": {
+      "650M": {
+        "difference": 0.034551732599817586,
+        "ic95": [
+          0.023008816381382947,
+          0.0460213845330516
+        ],
+        "part_tirages_finis": 1.0,
+        "ic_contient_zero": false,
+        "verdict": "le premier apporte"
+      },
+      "3B": {
+        "difference": 0.03627266951015984,
+        "ic95": [
+          0.02469511012462877,
+          0.047966324147908294
+        ],
+        "part_tirages_finis": 1.0,
+        "ic_contient_zero": false,
+        "verdict": "le premier apporte"
+      }
     }
   },
   "sans_esm2_ecart_nul_verifie": [

@@ -128,23 +128,70 @@ def construis(lignes, lp):
     return out
 
 
+def apparie_variants(lignes):
+    """Rend a chaque ligne de conservation SON residu sauvage et SON residu mutant.
+
+    DEFAUT CORRIGE ICI, trouve par une relecture adverse. La version precedente
+    construisait un dictionnaire `{f"{gene}:{pos}": (wt, mut)}` depuis dataset06.npz.
+    Cette clef n'est PAS unique : 4 281 positions du perimetre portent plusieurs
+    variants, avec des mutants differents. Le dictionnaire ne gardait que la DERNIERE
+    occurrence, et tous les variants d'une meme position recevaient donc le meme
+    log-odds - celui d'une substitution qui n'etait pas la leur. Mesure sur le
+    perimetre : 5 741 variants sur 58 160, soit 9,9 %.
+
+    Deux chemins, dans cet ordre :
+
+    1. Si la ligne porte `imut` (fichiers produits apres la correction de
+       03_conservation_genome.py), on l'utilise : plus aucune ambiguite.
+    2. Sinon, appariement par ORDRE a l'interieur de chaque position. Il est exact, et
+       ce n'est pas une supposition : 03_conservation_genome.py:209 parcourt
+       `par_gene[g]`, qui est la liste des indices du dataset en ordre CROISSANT, et
+       ajoute une ligne par variant dans cet ordre. Le filtre de profondeur est par
+       POSITION, donc tous les variants d'une position passent ou echouent ensemble :
+       l'ordre relatif est conserve.
+
+    Le garde-fou du chemin 2 exige que le nombre de lignes d'une position soit
+    EXACTEMENT le nombre de variants du dataset a cette position. Si un seul ecart
+    existe, l'appariement par ordre n'est plus demontrable et le script s'arrete : un
+    garde-fou qui ne peut pas verifier doit echouer, pas passer.
+    """
+    d = np.load(DEPOT / "data" / "analyse06" / "processed" / "dataset06.npz",
+                allow_pickle=True)
+    if all("imut" in x for x in lignes):
+        print("    appariement : indices portes par le fichier de conservation")
+        return
+    par_pos = {}
+    for g, p, w, m in zip(d["gene"], d["pos"], d["wt"], d["mut"]):
+        par_pos.setdefault((str(g), int(p)), []).append((int(w), int(m)))
+    compte = {}
+    for x in lignes:
+        compte[(x["gene"], x["pos"])] = compte.get((x["gene"], x["pos"]), 0) + 1
+    ecarts = [k for k, n in compte.items() if len(par_pos.get(k, ())) != n]
+    if ecarts:
+        sys.exit(f"ARRET : {len(ecarts)} position(s) dont le nombre de lignes de "
+                 f"conservation differe du nombre de variants du dataset "
+                 f"(ex. {ecarts[:3]}). L'appariement par ordre n'est pas demontrable.")
+    curseur = {}
+    for x in lignes:
+        k = (x["gene"], x["pos"])
+        i = curseur.get(k, 0)
+        x["iwt"], x["imut"] = par_pos[k][i]
+        curseur[k] = i + 1
+    multi = sum(1 for n in compte.values() if n > 1)
+    print(f"    appariement par ordre : {multi} position(s) a plusieurs variants, "
+          f"comptes verifies un a un")
+
+
 def main():
     cons = json.loads(gzip.open(PROCESSED / "conservation_genome.json.gz",
                                 "rt", encoding="utf-8").read())
-    # le dataset porte wt/mut en indices, la conservation ne les a pas gardes
-    d = np.load(DEPOT / "data" / "analyse06" / "processed" / "dataset06.npz",
-                allow_pickle=True)
-    iwt = {f"{g}:{int(p)}": (int(w), int(m))
-           for g, p, w, m in zip(d["gene"], d["pos"], d["wt"], d["mut"])}
 
     resultats = {"marge": MARGE, "profondeur_primaire": int(PROFONDEUR_PRIMAIRE),
                  "n_bootstrap": N_BOOT, "seed": SEED, "alpha_lissage": ALPHA,
                  "modele_primaire": PRIMAIRE, "profondeurs": {}}
 
     for prof, lignes in sorted(cons.items(), key=lambda x: int(x[0])):
-        for x in lignes:
-            k = f"{x['gene']}:{x['pos']}"
-            x["iwt"], x["imut"] = iwt[k]
+        apparie_variants(lignes)
         gene = np.array([x["gene"] for x in lignes])
         label = np.array([x["label"] for x in lignes], dtype=np.int64)
         gu, gi = np.unique(gene, return_inverse=True)

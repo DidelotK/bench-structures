@@ -1,16 +1,22 @@
 # Analyse 06 — ESM-2 sur tout ClinVar : le perimetre tient-il hors des six genes ?
 
 **Reponse courte : oui pour l'essentiel, mais la question que le rapport 01 posait sur son
-propre panel reste sans reponse.** Sur 61 936 variants et 6 877 genes — contre 14 genes
-dans le rapport 01 — ESM-2 bat l'adversaire qui comptait, celui qui ne connait que
-l'identite du gene, et l'heterogeneite entre genes est cette fois etablie avec l'outillage
-qui manquait. En revanche **H3, qui demandait si le panel de six genes se generalise, ne
+propre panel reste sans reponse.** Le perimetre constitue compte 61 936 variants sur
+6 877 genes, contre 14 genes dans le rapport 01. **Aucun resultat ne porte toutefois sur ce
+perimetre entier**, et il faut le dire avant le reste : H1 est rendue sur les 1 828 genes
+qui portent les deux classes, H2 sur les 49 genes assez pourvus pour une AUROC intra-gene.
+Sur ces perimetres-la, ESM-2 bat l'adversaire qui comptait — celui qui ne connait que
+l'identite du gene — et l'heterogeneite entre genes est etablie, mais par un seul des deux
+instruments prevus. En revanche **H3, qui demandait si le panel de six genes se generalise, ne
 decide rien** : son intervalle de confiance enjambe son propre seuil, aux deux tailles de
 modele.
 
-Pre-enregistrement : [`QUESTION-06.md`](QUESTION-06.md), commite avant la premiere ligne de
-scoring, avec trois amendements et une correction, tous horodates avant le calcul qu'ils
-concernent.
+Pre-enregistrement : [`QUESTION-06.md`](QUESTION-06.md), avec **deux amendements et une
+correction**, tous commites avant tout calcul **a l'echelle complete** — c'est le
+qualificatif exact, et le pre-enregistrement l'emploie lui-meme. Un essai a echelle reduite,
+sur 300 genes, avait tourne avant les amendements, et c'est lui qui a attrape une inversion
+de signe d'ESM-2 puis montre que H1 basculait selon l'adversaire retenu. Ecrire « avant la
+premiere ligne de scoring » serait donc faux.
 
 > **C'est un elargissement, pas une reparation.** Cette analyse ne corrige ni le bootstrap
 > stratifie par etiquette, ni les seuils non calibres du rapport 01 : c'est la section 8bis
@@ -64,9 +70,11 @@ designe le null d'identite de gene comme le vrai adversaire, et non le hasard.
 |---|---:|---:|
 | ESM-2 650M, log-odds masque | 0,9035 | [0,8942 ; 0,9127] |
 | ESM-2, entropie de position (ablation **emboitee**) | 0,8665 | [0,8547 ; 0,8781] |
-| null d'identite de gene (prevalence du gene seule) | 0,9184 | [0,9094 ; 0,9258] |
+| null d'identite de gene, **laisser-un-dehors lisse (α = 5), tous genes** | 0,9184 | [0,9094 ; 0,9258] |
 
-**Ces trois lignes portent sur le perimetre entier** : 61 936 variants, 6 877 genes. **La troisieme n'est pas l'adversaire de H1 et ne doit pas etre lue comme telle** : sur ce perimetre, 5 049 genes ne portent qu'une seule classe, et pour leurs variants la prevalence du gene **est** l'etiquette. C'est un oracle, pas un null. H1 est rendue plus bas, sur un perimetre restreint et un estimateur sans fuite.
+**Ces trois lignes portent sur le perimetre entier** : 61 936 variants, 6 877 genes. **La troisieme n'est pas l'adversaire de H1 et ne doit pas etre lue comme telle** : sur ce perimetre, 5 049 genes ne portent qu'une seule classe, et sur un gene mono-classe le laisser-un-dehors rend la classe du gene pour chacun de ses variants — l'etiquette, a l'arrondi du lissage pres. C'est un oracle, pas un null. H1 est rendue plus bas, sur les seuls genes a deux classes.
+
+Pour fixer les ordres de grandeur sur ce meme perimetre entier : la prevalence **en echantillon** y vaut 0,9506 — celle-la inclut l'etiquette du variant qu'elle predit, et c'est la fuite que le 1er amendement a retiree — et le laisser-un-dehors **brut** 0,9229. Le tableau suivant les rapporte toutes.
 
 ## 3. H1 — ESM-2 contre le null d'identite de gene
 
@@ -84,17 +92,19 @@ verdict dependait d'un choix qui n'avait pas ete declare.
 
 ### Tableau 3 — H1 : le null d'identite de gene, ses sept estimateurs, et le verdict
 
-| Estimateur du null d'identite de gene | Perimetre | AUROC |
-|---|---|---:|
-| prevalence en echantillon | tous genes | 0,9506 |
-| prevalence en echantillon | genes a deux classes | 0,8905 |
-| laisser-un-dehors brut | tous genes | 0,9229 |
-| laisser-un-dehors brut | genes a deux classes | 0,8505 |
-| laisser-un-dehors lisse, α = 1 | genes a deux classes | 0,8619 |
-| laisser-un-dehors lisse, **α = 5 (retenu)** | genes a deux classes | **0,8684** |
-| laisser-un-dehors lisse, α = 10 | genes a deux classes | 0,8688 |
+| Estimateur du null d'identite de gene | Perimetre | AUROC | Ecart ponctuel d'ESM-2 | Au-dessus de la marge ? |
+|---|---|---:|---:|---|
+| prevalence en echantillon | tous genes | 0,9506 | — | perimetre non comparable |
+| prevalence en echantillon | genes a deux classes | 0,8905 | 0,0163 | **NON** |
+| laisser-un-dehors brut | tous genes | 0,9229 | — | perimetre non comparable |
+| laisser-un-dehors brut | genes a deux classes | 0,8505 | 0,0564 | oui |
+| laisser-un-dehors lisse, α = 1 | genes a deux classes | 0,8619 | 0,0449 | oui |
+| laisser-un-dehors lisse, **α = 5 (retenu)** | genes a deux classes | **0,8684** | 0,0385 | oui |
+| laisser-un-dehors lisse, α = 10 | genes a deux classes | 0,8688 | 0,0380 | oui |
 
 Les sept sont rapportees parce que le verdict de H1 depend du choix : entre le plus bas et le plus haut des estimateurs a deux classes, l'ecart vaut 0,0400, soit l'ordre de grandeur de la marge (0,0180). 2 098 genes ne portent qu'un seul variant : pour eux le laisser-un-dehors brut ne divise plus rien et rend une valeur fabriquee par son propre garde-fou, d'ou le lissage vers la prevalence globale (0,3948).
+
+**Et il faut nommer lequel fait basculer le verdict** : sous prevalence en echantillon, l'ecart ponctuel d'ESM-2 (0,0163) tombe **sous la marge**, et H1 ne serait pas atteinte. Les AUROC de ce tableau sont des estimations ponctuelles, sans IC : seul l'ecart au null retenu en recoit un. Comparer ces ecarts a la marge sans leur incertitude est exactement ce que ce rapport reproche a H3 ; la difference est que le null retenu, lui, a ete fixe avant le calcul, dans la correction du pre-enregistrement.
 
 **H1 : atteinte.** Sur **1 828 genes et 40 929 variants** (ceux qui portent les deux classes), ESM-2 atteint 0,9068 contre 0,8684 pour le null retenu, soit **0,0385**, IC [0,0229 ; 0,0549], marge ±0,0180. L'IC entier est au-dessus de la marge.
 
@@ -116,17 +126,29 @@ Cochran avec son I² repond a la question sous une forme qui a une loi.
 
 ### Tableau 4 — H2, l'heterogeneite entre genes, correctement outillee
 
-| Minimum par classe | Genes evaluables | Mediane | Etendue | Etendue nulle | I² | p du Q | Verdict |
-|---:|---:|---:|---:|---:|---:|---:|---|
-| >= 20 | **49** | 0,9206 | 0,3082 | 0,1815 | 0,884 | 0,0000 | **heterogeneite etablie** |
-| >= 10 | **146** | 0,9237 | 0,4887 | 0,3687 | 0,817 | 0,0000 | **heterogeneite etablie** |
-| >= 5 | **351** | 0,9232 | 0,8481 | 0,6102 | 0,742 | 0,0000 | **heterogeneite etablie** |
+| Minimum par classe | Genes evaluables | dont ecartes (AUROC 1,0) | Retenus pour Q | Mediane | Etendue | Etendue nulle (mediane) | p de l'etendue | I² | p du Q | Verdict |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| >= 20 | **49** | 0 | 49 | 0,9206 | 0,3082 | 0,1815 | 0,0127 | 0,884 | 0,0000 | **heterogeneite etablie** |
+| >= 10 | **159** | 13 | 146 | 0,9237 | 0,4887 | 0,3687 | 0,0853 | 0,817 | 0,0000 | **heterogeneite etablie** |
+| >= 5 | **435** | 84 | 351 | 0,9232 | 0,8481 | 0,6102 | 0,0209 | 0,742 | 0,0000 | **heterogeneite etablie** |
 
 Le rapport 01 ne disposait que de **6** genes evaluables ; il y en a **49** ici. Son H2 comparait une etendue a un seuil de 0,15 que rien ne calibrait ; cette version-ci donne le Q de Cochran, son I² et la distribution nulle de l'etendue.
 
-La conclusion tient aux trois profondeurs, et elle tient dans le bon sens : **la performance
-d'ESM-2 varie reellement d'un gene a l'autre**, de 0,6914 a 0,9996 chez les 49 genes les
-mieux pourvus. Une AUROC globale resume donc mal ce que le modele fait sur un gene donne.
+**Et cette distribution nulle ne soutient le verdict a aucune profondeur.** La p-valeur de l'etendue vaut 0,0127 a >= 20, 0,0853 a >= 10, 0,0209 a >= 5 : aucune n'atteint le seuil de 0,01 que le pre-enregistrement pose pour H2. **Le verdict « heterogeneite etablie » repose donc entierement sur le Q de Cochran**, dont la p-valeur par Monte-Carlo est, elle, sous le seuil aux trois profondeurs. Il faut le lire ainsi, et non comme deux instruments concordants. La colonne « etendue nulle » est une **mediane** : lire « 0,3082 contre 0,1815 » comme un ecart massif serait se passer du test qui chiffre cet ecart, et qui rend 0,0127.
+
+Les genes ecartes sont les **parfaitement separes** (AUROC 1,0, donc variance bootstrap nulle et poids infini dans Q). La troncature est par le HAUT : les medianes des deux profondeurs de sensibilite sont tirees vers le bas. A la profondeur principale le compteur vaut 0, donc H3 et H5, qui lisent cette meme table, n'en sont pas affectees numeriquement.
+
+**Un parametre de ce test n'est declare ni dans le pre-enregistrement ni ailleurs dans ce rapport** : les variances par gene sont bornees par un plancher relatif a leur mediane (`03_evaluate06.py`, facteur `1e-3`), sans quoi un gene presque parfaitement separe ecrase tous les autres par son poids. Ce plancher fixe a la fois les poids de Q et l'echelle du nul simule, donc il influence les deux p-valeurs. Aucune analyse de sensibilite a ce choix n'est rendue, et les variances par gene ne sont pas persistees : Q, I² et les p-valeurs ne sont pas recalculables depuis `results/` seuls. C'est la meme famille de defaut que le lissage non declare que la correction du pre-enregistrement reproche a sa propre version anterieure.
+
+La conclusion tient aux trois profondeurs : **la performance d'ESM-2 varie reellement d'un
+gene a l'autre**, de 0,6914 a 0,9996 chez les 49 genes les mieux pourvus. Une AUROC globale
+resume donc mal ce que le modele fait sur un gene donne.
+
+**Mais elle tient par un seul des deux instruments.** La distribution nulle de l'etendue —
+celle que ce rapport presente comme la reparation du rapport 01 — n'atteint le seuil
+pre-enregistre a aucune des trois profondeurs. C'est le Q de Cochran qui porte le verdict,
+seul. Le tableau ci-dessus le dit ligne par ligne ; je l'avais d'abord omis, alors que le
+script le calculait depuis le debut.
 
 ## 5. H3 — et la question du panel reste ouverte
 
@@ -156,7 +178,11 @@ Les genes sont reechantillonnes **une seule fois par tirage** et les deux modele
 
 Deux lectures, et la seconde est plus grave que la question posee. **(1)** La difference entre tailles n'est pas etablie : son IC contient zero. Il n'y a pas d'inversion, il y a deux estimations de part et d'autre d'une ligne. **(2)** Les deux IC contiennent la marge, donc le verdict de H3 n'est etabli **ni a 650M ni a 3B**. Ce n'est pas un defaut de la comparaison entre tailles, c'est un defaut de H3 : 6 genes de panel ne permettent pas de trancher un ecart de medianes contre un seuil de 0,0180.
 
+Trois choses que cet IC **n'inclut pas**, et qu'il faut savoir avant de s'en servir. **(1)** Il reechantillonne les genes en traitant chaque AUROC intra-gene comme fixe : l'erreur d'estimation de ces AUROC n'y est pas, donc c'est un **plancher** d'incertitude, pas son compte complet. **(2)** la part de tirages finis vaut 0,9987 : les autres sont non finis - ceux ou aucun des 6 genes du panel n'est retenu - et sont jetes ; ils ne sont pas aleatoires, puisque ce sont ceux ou le panel est le moins represente. **(3)** Les genes du panel sont un **sous-ensemble** des genes evaluables : les deux medianes partagent leurs donnees, ce qui retrecit mecaniquement l'ecart ponctuel, dans le sens du verdict « se generalise ». L'appariement par rechantillon commun en tient compte pour la variance, pas pour ce biais.
+
 **Multiplicite : Aucune correction pour multiplicite n'est appliquee : elle n'etait pas pre-enregistree et l'ajouter apres coup serait un choix post hoc. Le fait est rapporte pour que le lecteur en tienne compte : sur dix comparaisons rendues a deux tailles, observer au moins un franchissement de seuil n'est pas un evenement rare.**
+
+Le decompte « dix » de cette note melange deux familles : 5 hypotheses de l'analyse 06 et autant de l'analyse 07 font dix comparaisons **a une taille**, et les rendre aux 2 tailles en fait le double. S'y ajoutent les IC post hoc de ce tableau. La note est juste dans son principe - aucune correction n'est appliquee et le lecteur doit le savoir - mais son arithmetique ne doit pas etre prise pour la taille exacte de la famille.
 
 Il faut dire ce qui s'est passe sans l'adoucir. **J'avais d'abord annonce que ce verdict
 s'inversait avec la taille du modele.** C'etait faux, et la facon dont c'etait faux est
@@ -188,10 +214,13 @@ La version non emboitee est dans l'[analyse 05](../analyse-05-conservation-ortho
 avec un comparateur exterieur a ESM-2, et c'est elle qui fait foi sur « position contre
 substitution ».
 
-**H5 est partielle** : le Spearman tombe entre les deux seuils pre-enregistres, et sa
-p-value par permutation ne rejette pas l'absence de lien. La prevalence du gene n'explique
-donc pas l'AUROC intra-gene, mais on ne peut pas non plus affirmer qu'elle n'y est pour
-rien.
+**H5 est partielle, et il faut voir a quel point** : le Spearman vaut 0,2002 pour un seuil
+« n'explique pas » fixe a 0,20. Deux dix-millemes separent le verdict rendu de son voisin,
+et aucun intervalle de confiance n'accompagne ce coefficient. La regle de decision ne
+discrimine donc rien ici — c'est le constat fait pour H3, et il vaut ici aussi. Sa p-value
+par permutation ne rejette pas l'absence de lien. Ce qu'on peut dire : ces donnees ne
+montrent pas que l'AUROC intra-gene suit la composition du gene, et elles ne permettent pas
+davantage d'affirmer qu'elle en est independante.
 
 ## 7. Le controle de taille, et ce qu'il a servi a trouver
 
@@ -210,26 +239,33 @@ Le 3B etait pre-enregistre comme simple controle de taille. **La ligne H3 ne doi
 
 1. **ESM-2 apporte un signal au-dela de l'identite du gene**, sur un perimetre de 1 828
    genes, avec un intervalle de confiance groupe par gene entierement au-dessus de la marge.
-2. **Sa performance est heterogene entre genes**, etabli cette fois avec une statistique qui
-   a une loi et une distribution nulle, aux trois profondeurs testees.
-3. **Le perimetre du rapport 01 n'etait pas une limitation fatale** pour H1 et H2 : les deux
-   resultats tiennent sur 6 877 genes au lieu de 14.
+2. **Sa performance est heterogene entre genes**, etabli par le Q de Cochran aux trois
+   profondeurs — et par lui seul : la distribution nulle de l'etendue, l'autre instrument
+   prevu, n'atteint le seuil pre-enregistre a aucune d'elles.
+3. **Le perimetre du rapport 01 n'etait pas une limitation fatale** pour H1 et H2. Mais
+   leurs perimetres sont de 1 828 et 49 genes, pas les 6 877 du jeu : la seule quantite
+   calculee sur 6 877 genes est l'AUROC poolee, dont la section 2 explique qu'elle ne peut
+   pas etre le resultat principal.
 
 ## 9. Ce qu'elle n'etablit pas
 
 1. **H3 ne decide rien.** Le panel de six genes ne permet pas de trancher un ecart de
    medianes contre ce seuil, a aucune des deux tailles de modele. Le verdict pre-enregistre
    est conserve mais ne doit pas etre cite comme un fait.
-2. **Aucune comparaison a la conservation evolutive** a cette echelle : le cout en appels
+2. **L'etendue de l'AUROC intra-gene n'est pas etablie au-dela de son nul**, a aucune
+   profondeur : H2 ne tient que par le Q de Cochran. Et un parametre non declare, le
+   plancher de variance, pilote a la fois les poids de ce Q et l'echelle de son nul.
+3. **H5 ne discrimine pas** : son coefficient est a deux dix-millemes de son seuil.
+4. **Aucune comparaison a la conservation evolutive** a cette echelle : le cout en appels
    Ensembl la met hors perimetre, et l'analyse 05 ne porte que sur 13 genes. L'analyse 07
    s'y attaque par une autre voie.
-3. **Aucune correction pour multiplicite**, puisqu'elle n'etait pas pre-enregistree.
-4. **Le biais de verification de ClinVar demeure** : les genes sequences en routine portent
+5. **Aucune correction pour multiplicite**, puisqu'elle n'etait pas pre-enregistree.
+6. **Le biais de verification de ClinVar demeure** : les genes sequences en routine portent
    plus de benins que ceux sequences sur suspicion. Un perimetre plus large change l'ampleur
    du biais, pas sa nature.
-5. **Le perimetre retenu est plus riche en pathogenes que ClinVar**, consequence declaree de
+7. **Le perimetre retenu est plus riche en pathogenes que ClinVar**, consequence declaree de
    l'exclusion d'isoforme : les variants ecartes pour discordance sont enrichis en benins.
-6. **Aucune conclusion clinique.** C'est un banc d'essai de modeles.
+8. **Aucune conclusion clinique.** C'est un banc d'essai de modeles.
 
 ## 10. Reproduction
 

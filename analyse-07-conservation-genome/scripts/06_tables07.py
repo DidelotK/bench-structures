@@ -40,6 +40,9 @@ def gio(octets):
 
 
 S = []
+# Quantites derivees affichees par les tableaux : ecrites sur disque, pour que la regle
+# « tout chiffre du rapport sort d'un fichier » reste vraie.
+DERIVES = {}
 
 # T1 : provenance des dumps
 L = ["| Fichier | Taille annoncee | Taille obtenue | Somme de controle | Release |",
@@ -64,10 +67,19 @@ for cle, s in VAL["scores"].items():
     L.append(f"| {LIB.get(cle, cle)} | {n(s['auroc_publiee'])} | {n(s['auroc_en_masse'])} "
              f"| {n(s['ecart_absolu'])} | {'**oui**' if s['dans_la_marge'] else '**NON**'} |")
 tous = all(s["dans_la_marge"] for s in VAL["scores"].values())
+# « les 14 memes genes » etait faux : 14 est la taille du panel, pas le nombre de genes
+# du jeu recalcule - KRAS avait ete exclu en analyse 05 pour sequence discordante, donc
+# aucun de ses variants n'est dans les 1 967. Chiffre juste, grandeur fausse : la classe
+# d'erreur que le verificateur ne peut pas attraper.
 L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. "
           f"Recalcul sur **exactement** les {mil(VAL['n_variants_publies'])} memes "
-          f"variants et les {VAL['n_genes_panel']} memes genes du panel, a la profondeur "
-          f"de colonne {VAL['seuil_profondeur_colonne']} de l'analyse 05.",
+          f"variants que l'analyse 05, aucun laisse de cote "
+          f"({mil(VAL['n_variants_recalcules'])} recalcules), a la profondeur de colonne "
+          f"{VAL['seuil_profondeur_colonne']}. Les {VAL['n_genes_panel']} genes du panel "
+          f"ont tous un arbre proteique dans le dump "
+          f"({VAL['n_genes_avec_colonnes']} sur {VAL['n_genes_panel']}) ; le jeu de "
+          f"variants publie, lui, ne couvre pas KRAS, que l'analyse 05 avait exclu pour "
+          f"sequence discordante.",
       "", ("**La voie en masse est jugee equivalente a la methode publiee au perimetre du "
            "panel**, et l'extension l'utilise. Les trois ecarts sont d'un ordre de "
            "grandeur sous la marge." if tous else
@@ -76,7 +88,22 @@ L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. 
            "pre-enregistrement l'exigeait."),
       "", "Le repli etait le defaut ecrit d'avance, non parce que la voie REST serait "
           "meilleure — rien ne le dit — mais parce qu'on ne remplace pas un instrument "
-          "valide par un instrument non valide au milieu d'une extension de perimetre."]
+          "valide par un instrument non valide au milieu d'une extension de perimetre.",
+      "", "**Trois limites de cette validation, qu'il faut lire avec elle.** "
+          "**(1)** Le critere porte sur des estimations **ponctuelles** : aucun "
+          "intervalle n'accompagne les trois ecarts. Un test d'equivalence en bonne et "
+          "due forme exigerait que l'IC de l'ecart tienne dans la bande ; tel quel, le "
+          "dispositif conclut des que le point y tombe, donc il peut declarer une "
+          "equivalence alors que la vraie difference est a la marge. La comparaison "
+          "etant parfaitement appariee, ce calcul aurait ete bon marche. "
+          "**(2)** L'AUROC est un critere d'accord **faible** : deux instruments "
+          "peuvent classer les variants differemment et rendre la meme AUROC. Aucune "
+          "concordance de rangs variant par variant n'est calculee, alors que les "
+          "scores publies de l'analyse 05 sont sur disque. Le pre-enregistrement "
+          "annoncait que « les scores differeront d'un montant que je ne connais pas » : "
+          "ce montant n'a jamais ete mesure, seulement son effet agrege. "
+          "**(3)** Le domaine de validation ne couvre pas celui de l'extension, sur un "
+          "axe quantifiable : voir le tableau suivant."]
 S.append(("la voie en masse contre la methode publiee, sur le panel", L))
 
 # T3 : perimetre couvert et exclusions
@@ -88,9 +115,30 @@ for motif, k in sorted(CONS["motifs_exclusion"].items(), key=lambda x: -x[1]):
     L.append(f"| &nbsp;&nbsp;dont « {motif} » | {mil(k)} |")
 L.append(f"| Variants evalues a la profondeur {PROF} | **{mil(BLOC['n_variants'])}** |")
 L.append(f"| Genes correspondants | {mil(BLOC['n_genes'])} |")
-L.append(f"| Variants sur genes a deux classes (perimetre du null) "
+L.append(f"| Variants sur genes a deux classes (perimetre de H4a et H4b) "
          f"| {mil(BLOC['n_variants_deux_classes'])} |")
-L += ["", "Un gene sans arbre proteique, sans assez d'orthologues, ou dont la sequence "
+# n_genes_deux_classes existait dans le JSON et n'etait pas imprime : H4a et H4b sont
+# bootstrapees sur CES grappes-la, pas sur les 6 417.
+L.append(f"| **Genes** a deux classes (grappes de H4a et H4b) "
+         f"| **{mil(BLOC['n_genes_deux_classes'])}** |")
+ortho = sorted(g["n_orthologues_retenus"] for g in CONS["stats_par_gene"].values())
+DERIVES["n_genes_sous_le_minimum_du_panel"] = sum(
+    1 for x in ortho if x < min(a["n_orthologues_retenus"] for a in VAL["arbres"].values()))
+DERIVES["mediane_orthologues_perimetre"] = ortho[len(ortho) // 2]
+mini_panel = min(a["n_orthologues_retenus"] for a in VAL["arbres"].values())
+sous_panel = sum(1 for x in ortho if x < mini_panel)
+L += ["", f"**Le panel sur lequel la voie a ete validee n'echantillonne pas le domaine "
+          f"ou elle est appliquee.** Ses {VAL['n_genes_panel']} genes ont entre "
+          f"{mini_panel} et {max(a['n_orthologues_retenus'] for a in VAL['arbres'].values())} "
+          f"orthologues retenus. Le perimetre etendu descend jusqu'au plancher de "
+          f"{CONS['min_orthologues']} fixe par le script, et "
+          f"**{mil(sous_panel)} genes ({n(DERIVES.setdefault('part_genes_sous_le_minimum_du_panel', 100 * sous_panel / len(ortho)), 1)} %) sont "
+          f"sous le minimum du panel** (mediane du perimetre : {mil(ortho[len(ortho) // 2])}). "
+          f"La validation n'a donc teste l'instrument sur aucun gene proche de ce "
+          f"plancher. C'est un axe de generalisation distinct de celui que le "
+          f"pre-enregistrement declarait (« genes longs, bien annotes et tres etudies »), "
+          f"et il est mesurable, donc il est mesure ici.",
+      "", "Un gene sans arbre proteique, sans assez d'orthologues, ou dont la sequence "
           "Ensembl contredit le proteome est **exclu et compte, jamais impute**. "
           "L'exclusion pour sequence discordante est la meme regle qui avait attrape "
           "KRAS en analyse 05 : si la proteine d'Ensembl et celle scoree par ESM-2 "
@@ -182,10 +230,33 @@ if IC:
               "avant la redaction, non apres."]
     S.append(("l'effet de la taille du modele, et s'il est etabli", L))
 
+# T8 : H4a - H4b, l'asymetrie TESTEE et non deduite
+if IC and "H4a_moins_H4b" in IC:
+    h = IC["H4a_moins_H4b"]
+    L = ["| Taille | Difference | IC 95 % | Zero dans l'IC ? | Verdict |",
+         "|---|---:|---:|---|---|"]
+    for t, b in h["modeles"].items():
+        L.append(f"| {t} | {n(b['difference'])} "
+                 f"| [{n(b['ic95'][0])} ; {n(b['ic95'][1])}] "
+                 f"| {'oui' if b['ic_contient_zero'] else '**non**'} "
+                 f"| **{b['verdict']}** |")
+    L += ["", f"{h['libelle']}, sur {mil(h['n_variants'])} variants et "
+              f"{mil(h['n_genes'])} genes. **{h['note']}**",
+          "", f"**Resultat : l'asymetrie est etablie, et plus nettement que H1.** Sur ce "
+              f"sous-ensemble, l'intervalle est entierement au-dessus de la marge "
+              f"({n(IC['marge'])}), alors que celui de H1 sur le perimetre entier "
+              f"l'enjambe. Les deux ne se contredisent pas : ils portent sur des "
+              f"perimetres differents, et celui-ci est **selectionne sur les etiquettes** "
+              f"— il faut au moins un pathogene et un benin par gene. C'est une raison de "
+              f"plus de ne pas transporter ce verdict au perimetre entier."]
+    S.append(("H4a moins H4b : l'asymetrie, testee", L))
+
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):
     out.append(f"### Tableau {i} — {t}\n")
     out.extend(lignes)
     out.append("")
 (RESULTS / "tables07.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+(RESULTS / "derives_tables07.json").write_text(
+    json.dumps(DERIVES, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"results/tables07.md ({len(S)} tableaux)")
