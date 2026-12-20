@@ -149,3 +149,70 @@ Pour chaque fichier telecharge : URL, taille annoncee, taille obtenue, somme de 
 publiee, somme de controle calculee, horodatage UTC, et la release. Pour chaque gene :
 identifiant de l'arbre, nombre de membres, nombre retenus apres filtrage aux orthologues,
 nombre d'especes, et nombre de colonnes.
+
+---
+
+## 10. Amendement du 20 decembre (nuit) — les hypotheses de l'extension
+
+**Ecrit et commite avant la premiere comparaison du perimetre etendu.** Les scores de
+conservation existent deja sur disque (`conservation_genome.json.gz`, 58 243 variants sur
+6 418 genes), et les scores ESM-2 aussi, mais **aucune AUROC ni aucune comparaison n'a
+ete calculee sur ce perimetre**. C'est ce que ce paragraphe fixe avant de le faire.
+
+### Pourquoi cet amendement est necessaire
+
+Les sections 1 a 9 pre-enregistrent la **validation de la voie** — comment decider si le
+MSA en masse remplace les alignements par paires. Elles ne disent rien de ce qu'on teste
+une fois la voie validee. Sans ce paragraphe, je choisirais quelles comparaisons
+rapporter apres les avoir vues, ce qui viderait de son sens tout le reste du document.
+
+### Les comparaisons, identiques a celles de l'analyse 05
+
+Aucune hypothese nouvelle. Exactement les cinq comparaisons deja pre-enregistrees en
+analyse 05, transportees au perimetre etendu :
+
+| | comparaison | premier | second |
+|---|---|---|---|
+| H1 | ESM-2 log-odds contre conservation positionnelle | `score_esm` | `cons_jsd` |
+| H2 | entropie de position ESM-2 contre entropie de colonne | `score_pos_entropy` | `cons_entropie` |
+| H3 | substitution contre position, comparateur NON emboite | `cons_freq_mutant` | `cons_jsd` |
+| H4a | ESM-2 contre null d'identite de gene | `score_esm` | `score_gene_null` |
+| H4b | conservation contre null d'identite de gene | `cons_jsd` | `score_gene_null` |
+
+### Parametres, tous repris sans rechoix
+
+- **Marge d'equivalence** : 0,01796195383978494, celle de l'analyse 05. Non rechoisie.
+- **Seuil de profondeur primaire** : 20, celui de l'analyse 05. Les seuils 10 et 40 sont
+  rapportes en sensibilite.
+- **Intervalle** : bootstrap de grappe **par gene**, 10 000 tirages, graine 0. La grappe
+  est le gene, pas le variant : deux variants du meme gene ne sont pas independants.
+- **Null d'identite de gene** : la variante retenue au 1er amendement de l'analyse 06,
+  laisser-un-dehors lisse a alpha = 5 sur les genes a deux classes, et **elle seule** pour
+  le verdict. Les autres variantes sont rapportees mais ne decident rien.
+- **Orientation** : tous les scores orientes « eleve = pathogene », verifiee avant
+  comparaison.
+
+### Regle de decision, fixee maintenant
+
+Pour chaque comparaison, l'ecart est `AUROC(premier) - AUROC(second)` :
+
+- **atteinte** si l'IC a 95 % exclut entierement l'intervalle [-marge, +marge] par le haut ;
+- **rejetee** s'il l'exclut par le bas ;
+- **indeterminee** sinon.
+
+Une comparaison dont l'IC repose sur moins de 90 % de tirages finis est declaree **non
+evaluable**, pas indeterminee.
+
+### Effet de la taille du modele
+
+Deja pre-enregistre en section « Modele primaire » de `QUESTION-06.md` : le 3B sert
+**uniquement** a verifier que les verdicts ne dependent pas de la taille. Il ne remplace
+pas le 650M comme modele primaire, et un desaccord entre les deux est rapporte comme tel
+sans qu'on choisisse apres coup celui qui arrange.
+
+### Ce que l'extension ne peut toujours pas etablir
+
+En plus de la section 7 : les 456 genes exclus et les 3 596 variants qu'ils portent
+(5,81 %) ne sont pas manquants au hasard. Les 285 exclus pour sequence Ensembl
+discordante sont enrichis en genes a annotation instable, et rien ne garantit qu'ESM-2 et
+la conservation s'y comportent comme sur les 6 421 retenus.
