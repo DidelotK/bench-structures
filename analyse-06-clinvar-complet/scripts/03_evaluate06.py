@@ -90,7 +90,12 @@ for i in range(n):
     if e is None:
         continue
     v = np.asarray(e["lp"], dtype=np.float64)
-    score_esm[i] = v[mut[i]] - v[wt[i]]
+    # ORIENTATION : « eleve = pathogene », comme scripts/04_baselines.py:167.
+    # Le log-odds brut log p(mut) - log p(wt) est NEGATIF pour un variant deleterie,
+    # donc l'utiliser tel quel inverse le predicteur : l'essai a echelle reduite de la
+    # phase B a sorti une AUROC de 0,1046 au lieu de 0,8954. Sans cette ligne, le
+    # rapport aurait titre qu'ESM-2 fait pire que le hasard.
+    score_esm[i] = -(v[mut[i]] - v[wt[i]])
     p = np.exp(v - v.max()); p /= p.sum()
     nz = p > 0
     score_pos_entropy[i] = -float(-(p[nz] * np.log2(p[nz])).sum())
@@ -237,7 +242,16 @@ for mini in MIN_PAR_CLASSE:
     if degeneres:
         print(f"      {len(degeneres)} gene(s) a variance nulle ecarte(s)")
     if th.size < 2:
-        raise SystemExit(f"n>={mini} : moins de 2 genes a variance non nulle")
+        # Condition de petit echantillon, pas un defaut : on la consigne et on continue,
+        # au lieu d'arreter toute la chaine avant les tables.
+        print(f"      n>={mini} : moins de 2 genes a variance non nulle, non evaluable")
+        res["H2"][str(mini)] = {
+            "n_genes_a_variance_non_nulle": int(th.size),
+            "n_genes_variance_nulle_ecartes": len(degeneres),
+            "evaluable": False,
+            "motif": "moins de 2 genes a variance bootstrap non nulle",
+        }
+        continue
     w = 1.0 / var
     commun = float((w * th).sum() / w.sum())
     Q = float((w * (th - commun) ** 2).sum())
@@ -270,33 +284,42 @@ for mini in MIN_PAR_CLASSE:
           f"etendue {etendue:.4f} (nul {np.median(nul):.4f})  I2={I2:.3f}  "
           f"p_Q={p_q:.4f}  -> {res['H2'][str(mini)]['verdict']}")
 
-# H3 : le panel du rapport 01 se generalise-t-il ?
-PANEL = ["ATM", "BRCA1", "BRCA2", "MLH1", "MSH2", "TP53"]
-h2p = res["H2"]["20"]["par_gene"]
-med_panel = float(np.median([h2p[g] for g in PANEL if g in h2p]))
-med_tous = res["H2"]["20"]["mediane"]
-res["H3"] = {"genes_panel_retrouves": [g for g in PANEL if g in h2p],
-             "mediane_panel": med_panel, "mediane_tous_evaluables": med_tous,
-             "ecart": med_tous - med_panel, "marge": MARGE,
-             "verdict": ("se generalise" if abs(med_tous - med_panel) <= MARGE
-                         else "le panel n'etait pas representatif")}
-print(f"H3  mediane panel {med_panel:.4f} vs tous {med_tous:.4f}  "
-      f"ecart {med_tous - med_panel:+.4f}  -> {res['H3']['verdict'].upper()}")
+# H3 et H5 n'ont de sens que si la profondeur principale est evaluable. Sans cette
+# garde, une profondeur non evaluable levait KeyError AVANT l'ecriture des resultats :
+# tout le scoring etait perdu pour rien.
+if not res["H2"].get("20", {}).get("evaluable", True):
+    motif = res["H2"]["20"].get("motif", "profondeur principale non evaluable")
+    print(f"H3 et H5 : non evaluables ({motif})")
+    res["H3"] = {"evaluable": False, "motif": motif}
+    res["H5"] = {"evaluable": False, "motif": motif}
+else:
+    # H3 : le panel du rapport 01 se generalise-t-il ?
+    PANEL = ["ATM", "BRCA1", "BRCA2", "MLH1", "MSH2", "TP53"]
+    h2p = res["H2"]["20"]["par_gene"]
+    med_panel = float(np.median([h2p[g] for g in PANEL if g in h2p]))
+    med_tous = res["H2"]["20"]["mediane"]
+    res["H3"] = {"genes_panel_retrouves": [g for g in PANEL if g in h2p],
+                 "mediane_panel": med_panel, "mediane_tous_evaluables": med_tous,
+                 "ecart": med_tous - med_panel, "marge": MARGE,
+                 "verdict": ("se generalise" if abs(med_tous - med_panel) <= MARGE
+                             else "le panel n'etait pas representatif")}
+    print(f"H3  mediane panel {med_panel:.4f} vs tous {med_tous:.4f}  "
+          f"ecart {med_tous - med_panel:+.4f}  -> {res['H3']['verdict'].upper()}")
 
-# H5 : la prevalence explique-t-elle l'AUROC intra-gene ?
-ev20 = list(h2p)
-prev = np.array([float((label[gene == g] == 1).mean()) for g in ev20])
-aur = np.array([h2p[g] for g in ev20])
-rho = spearman(prev, aur)
-nul_rho = np.array([spearman(prev, rng.permutation(aur)) for _ in range(N_SIM)])
-res["H5"] = {"n_genes": len(ev20), "spearman": rho,
-             "p_permutation": float((np.abs(nul_rho) >= abs(rho)).mean()),
-             "seuils": {"suit_la_composition": H5_SUIT, "n_explique_pas": H5_NON},
-             "verdict": ("l'AUROC suit surtout la composition" if rho >= H5_SUIT
-                         else "la prevalence n'explique pas" if rho <= H5_NON
-                         else "partiel")}
-print(f"H5  Spearman prevalence/AUROC = {rho:+.4f}  "
-      f"p = {res['H5']['p_permutation']:.4f}  -> {res['H5']['verdict'].upper()}")
+    # H5 : la prevalence explique-t-elle l'AUROC intra-gene ?
+    ev20 = list(h2p)
+    prev = np.array([float((label[gene == g] == 1).mean()) for g in ev20])
+    aur = np.array([h2p[g] for g in ev20])
+    rho = spearman(prev, aur)
+    nul_rho = np.array([spearman(prev, rng.permutation(aur)) for _ in range(N_SIM)])
+    res["H5"] = {"n_genes": len(ev20), "spearman": rho,
+                 "p_permutation": float((np.abs(nul_rho) >= abs(rho)).mean()),
+                 "seuils": {"suit_la_composition": H5_SUIT, "n_explique_pas": H5_NON},
+                 "verdict": ("l'AUROC suit surtout la composition" if rho >= H5_SUIT
+                             else "la prevalence n'explique pas" if rho <= H5_NON
+                             else "partiel")}
+    print(f"H5  Spearman prevalence/AUROC = {rho:+.4f}  "
+          f"p = {res['H5']['p_permutation']:.4f}  -> {res['H5']['verdict'].upper()}")
 
 (RESULTS / f"evaluation06_{court}.json").write_text(
     json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")

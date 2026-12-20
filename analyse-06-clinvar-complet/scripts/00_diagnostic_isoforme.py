@@ -65,6 +65,7 @@ def main():
     # biais de classe : (concordant?, classe) -> n
     par_classe = defaultdict(Counter)
     decalages = Counter()     # decalage apparent, pour les discordants
+    dec_par_gene = defaultdict(Counter)
 
     print("lecture de ClinVar...")
     with gzip.open(CLINVAR, "rt", encoding="utf-8", errors="replace") as fh:
@@ -105,15 +106,25 @@ def main():
             if seq[pos - 1] != wt:
                 disc[gene] += 1
                 par_classe["discordant"][cl] += 1
-                # un mauvais transcrit donne souvent un DECALAGE constant : on cherche
-                # le decalage d qui ferait correspondre le residu, dans +/- 60
-                for d in range(-60, 61):
-                    q = pos - 1 + d
-                    if d and 0 <= q < len(seq) and seq[q] == wt:
-                        decalages[d] += 1
+                # Un mauvais transcrit donne souvent un DECALAGE CONSTANT (extension ou
+                # troncature N-terminale). On cherche le PLUS PETIT |d| qui ferait
+                # correspondre le residu. ATTENTION : parcourir range(-60, 61) et
+                # retenir le premier match biaise vers les d les plus negatifs et
+                # produit un « top » qui n'est que la borne de recherche.
+                trouve = None
+                for ad in range(1, 61):
+                    for d in (-ad, ad):
+                        q = pos - 1 + d
+                        if 0 <= q < len(seq) and seq[q] == wt:
+                            trouve = d
+                            break
+                    if trouve is not None:
                         break
-                else:
+                if trouve is None:
                     decalages["aucun_dans_60"] += 1
+                else:
+                    decalages[trouve] += 1
+                    dec_par_gene[gene][trouve] += 1
             else:
                 conc[gene] += 1
                 par_classe["concordant"][cl] += 1
@@ -144,6 +155,28 @@ def main():
     propres = [g for g in genes if (conc[g] + disc[g]) >= 10 and disc[g] == 0]
     print(f"  genes totalement concordants (n>=10)        : {len(propres):5d}")
 
+    # --- exposition au mauvais scoring SILENCIEUX ---
+    # Un variant discordant est ECARTE : il n'est jamais score, donc jamais faux.
+    # Le vrai danger est ailleurs : dans un gene dont l'isoforme est fausse, un variant
+    # dont le residu sauvage correspond PAR HASARD a la mauvaise position (environ 1
+    # chance sur 20) est RETENU et score a la mauvaise position, sans rien signaler.
+    casses = [g for g in genes if (conc[g] + disc[g]) >= 10
+              and disc[g] / (conc[g] + disc[g]) >= 0.5]
+    exposes = sum(conc[g] for g in casses)
+    print(f"\nexposition au mauvais scoring silencieux :")
+    print(f"  variants RETENUS vivant dans un gene a >=50 % de discordance : "
+          f"{exposes:,} ({100 * exposes / max(tot_c, 1):.2f} % des retenus)")
+
+    # decalage constant par gene : un gene dont la discordance s'explique par UN seul
+    # decalage est remappable ; un gene sans decalage dominant est du bruit
+    constants = 0
+    for g in casses:
+        c = dec_par_gene.get(g)
+        if c and c.most_common(1)[0][1] >= 0.8 * max(disc[g], 1):
+            constants += 1
+    print(f"  genes casses dont >=80 % de la discordance s'explique par UN decalage "
+          f"constant : {constants}/{len(casses)}")
+
     # --- biais de classe ---
     print("\nbiais de classe :")
     for etat in ("concordant", "discordant"):
@@ -171,9 +204,20 @@ def main():
         "prevalence_P_parmi_PB": {
             k: (v["P"] / max(v["P"] + v["B"], 1)) for k, v in par_classe.items()},
         "decalages_apparents": {str(k): v for k, v in decalages.most_common(20)},
+        "exposition_scoring_silencieux": {
+            "_quoi": "variants retenus vivant dans un gene a >=50 % de discordance : "
+                     "leur residu sauvage peut correspondre par hasard a la mauvaise "
+                     "position, ils seraient scores faux sans rien signaler",
+            "n_variants_retenus_exposes": exposes,
+            "part_des_retenus": exposes / max(tot_c, 1),
+            "n_genes_casses": len(casses),
+            "n_genes_casses_a_decalage_constant": constants,
+        },
+        # liste COMPLETE : un plafond ici ferait sous-estimer l'impact en aval
         "genes_casses_80pct": sorted(
             [g for g in genes if (conc[g] + disc[g]) >= 10
-             and disc[g] / (conc[g] + disc[g]) >= 0.8])[:500],
+             and disc[g] / (conc[g] + disc[g]) >= 0.8]),
+        "genes_casses_50pct": sorted(casses),
     }
     (RESULTS / "diagnostic_isoforme.json").write_text(
         json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")

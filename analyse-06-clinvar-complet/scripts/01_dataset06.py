@@ -7,6 +7,7 @@ Controle systematique du paragraphe 5 de QUESTION-06.md : une position dont le r
 sauvage ClinVar contredit la sequence UniProt est exclue et comptee. C'est la panne
 silencieuse que l'analyse 05 a attrapee sur KRAS.
 """
+import argparse
 import gzip
 import json
 import sys
@@ -17,6 +18,16 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths06 import (AA, CENSUS03, CLASSE_B, CLASSE_P, ETOILES_MIN, PROCESSED,  # noqa
                      PROTEOME, RESULTS)
+
+# --- essai a echelle reduite (phase B) ---
+# Permet de rejouer la VRAIE chaine de bout en bout sur quelques centaines de genes avant
+# d'engager une nuit de GPU. Echantillon seede, donc reproductible. N'affecte en rien le
+# run complet, qui ne passe pas ce drapeau.
+ap = argparse.ArgumentParser()
+ap.add_argument("--genes", type=int, default=0,
+                help="ne garder qu'un echantillon de N genes (0 = tous)")
+ap.add_argument("--seed", type=int, default=0)
+args = ap.parse_args()
 
 d = np.load(CENSUS03, allow_pickle=True)
 genes_noms = d["genes"]
@@ -31,12 +42,41 @@ gi, pos, wt, mut, classe = gi[m], pos[m], wt[m], mut[m], classe[m]
 label = (classe == CLASSE_P).astype(np.int8)
 gene = genes_noms[gi]
 
+if args.genes:
+    rng = np.random.default_rng(args.seed)
+    uniques = np.unique(gene)
+    choisis = set(rng.choice(uniques, size=min(args.genes, uniques.size),
+                             replace=False).tolist())
+    k = np.array([g in choisis for g in gene])
+    print(f"ECHELLE REDUITE : {len(choisis)} genes sur {uniques.size}, "
+          f"{int(k.sum())} variants sur {gene.size}")
+    gi, pos, wt, mut, classe, label, gene = (gi[k], pos[k], wt[k], mut[k], classe[k],
+                                             label[k], gene[k])
+
 seqs = json.load(gzip.open(PROTEOME / "sequences.json.gz", "rt", encoding="utf-8"))
 get = lambda g: (seqs[g]["sequence"] if isinstance(seqs.get(g), dict) else seqs.get(g))
 
+# --- exclusion des genes dont l'isoforme est douteuse (2e amendement) ---
+# Un variant discordant est ecarte, donc jamais mal score. Le danger est le variant
+# RETENU dans un gene dont l'isoforme est fausse : son residu sauvage peut correspondre
+# par hasard (1 chance sur 20) a la mauvaise position, et il serait score faux en silence.
+diag = RESULTS / "diagnostic_isoforme.json"
+if not diag.exists():
+    sys.exit(f"ARRET : {diag.name} absent. Lancer d'abord 00_diagnostic_isoforme.py : "
+             f"la regle d'inclusion du 2e amendement en depend.")
+casses = set(json.loads(diag.read_text(encoding="utf-8"))["genes_casses_50pct"])
+avant = gene.size
+k = np.array([g not in casses for g in gene])
+n_exclus = int((~k).sum())
+gi, pos, wt, mut, classe, label, gene = (gi[k], pos[k], wt[k], mut[k], classe[k],
+                                         label[k], gene[k])
+print(f"isoforme douteuse (>= 50 % de discordance) : {len(casses)} genes de la liste, "
+      f"{n_exclus} variants exclus sur {avant} ({100 * n_exclus / avant:.2f} %)")
+
 garde = np.zeros(gi.size, dtype=bool)
 motifs = {"gene_absent_du_proteome": 0, "position_hors_sequence": 0,
-          "residu_sauvage_discordant": 0}
+          "residu_sauvage_discordant": 0,
+          "gene_a_isoforme_douteuse": n_exclus}
 cache = {}
 for i in range(gi.size):
     g = gene[i]

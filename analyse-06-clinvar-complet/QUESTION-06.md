@@ -156,3 +156,59 @@ perimetre reste rapportee a cote, en indiquant qu'elle n'est pas comparable a ce
 
 Il ne change ni la marge (0,0180), ni H2, ni H3, ni H4, ni H5. Il ne deplace aucun seuil.
 Il corrige la **definition** d'un comparateur dont la version initiale mesurait une fuite.
+
+---
+
+## Second amendement du 20 decembre 2026 — les genes dont l'isoforme est douteuse
+
+**Ecrit avant tout calcul de H1 a l'echelle complete.** Motif : la relecture demandait de
+comparer le compteur de discordance du residu sauvage au compteur de preuve suffisante, et
+de regler le choix d'isoforme avant d'engager la nuit si la discordance depassait quelques
+pour cent.
+
+### Ce que la mesure a montre
+
+Le compteur de `01_dataset06.py` vaut 0 sur 62 620 variants, mais **ce zero est
+tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme proteome
+(`01_census03.py:142`). Le vrai chiffre, mesure par `00_diagnostic_isoforme.py` :
+
+| | |
+|---|---:|
+| faux-sens mappables | 2 452 580 |
+| ecartes pour residu sauvage discordant | **160 117 (6,53 %)** |
+| genes (n >= 10) parfaitement concordants | **15 644** |
+| genes a >= 50 % de discordance | 908, portant **85,1 %** de toute la discordance |
+| genes casses dont la discordance s'explique par UN decalage constant | 58 / 908 |
+
+**La discordance est concentree, pas systematique.** Le choix « isoforme SwissProt
+canonique » est juste pour l'immense majorite des genes et faux pour environ 900. Les
+variants discordants etant **ecartes et non mal scores**, le cas catastrophique — scorer
+silencieusement la mauvaise position — ne les concerne pas.
+
+Le risque residuel est ailleurs, et c'est lui qui motive ce second amendement : dans un
+gene dont l'isoforme est fausse, un variant dont le residu sauvage correspond **par
+hasard** a la mauvaise position (environ 1 chance sur 20) est **retenu** et score a la
+mauvaise position, sans rien signaler.
+
+### Regle d'inclusion retenue
+
+Les genes dont la discordance atteint **50 % ou plus** (avec au moins 10 faux-sens
+mappables) sont **exclus du perimetre**. Pour eux l'isoforme retenue n'est
+vraisemblablement pas celle que la clinique utilise, et leurs variants retenus sont
+suspects d'etre des correspondances fortuites.
+
+Cout de la regle, mesure avant de la figer : **684 variants sur 62 620, soit 1,09 %**,
+repartis sur 191 genes (161 pathogenes, 523 benins). Au seuil plus permissif de 80 % le
+cout serait de 288 variants (0,46 %). Je retiens **50 %**, le plus severe des deux, parce
+que le but est d'ecarter un doute et non de preserver des effectifs.
+
+Je declare que ces chiffres de cout ont ete vus avant d'ecrire la regle. Ce qui n'a pas ete
+vu, et ne pouvait pas l'etre, c'est l'effet de la regle sur une quelconque AUROC : aucune
+hypothese n'a ete evaluee a l'echelle complete.
+
+### Biais declare, que cette regle ne corrige pas
+
+Les variants ecartes pour discordance sont **enrichis en benins** : prevalence P/(P+B) de
+**0,1893** chez les discordants contre **0,3149** chez les concordants. Le perimetre retenu
+est donc plus riche en pathogenes que ClinVar ne l'est. C'est une restriction de perimetre,
+pas un artefact corrigible ici ; elle sera rapportee comme limite.

@@ -39,10 +39,19 @@ S.append(("perimetre, et ce qui en a ete retire", [
     f"({ds['n_pathogene']} pathogenes, {ds['n_benin']} benins) |",
     f"| Genes | **{ds['n_genes']}** |",
     f"| Positions distinctes scorees | {ds['n_positions_distinctes']} |",
-    "", "Le controle du residu sauvage est systematique : chaque position ClinVar est "
-        "confrontee au residu de la sequence UniProt qui a servi au scoring. **Aucune "
-        "discordance** sur l'ensemble du perimetre — la correspondance est verifiee, pas "
-        "supposee.",
+    "", "Le controle du residu sauvage vaut 0 sur tout le perimetre, mais **ce zero est "
+        "tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme "
+        "proteome (`01_census03.py:142`), donc ce controle reteste une condition "
+        "garantie vraie. Il ne demontre rien sur le choix d'isoforme.",
+    "", "Le vrai chiffre est en amont, mesure par `00_diagnostic_isoforme.py` : "
+        "**160 117 faux-sens ecartes sur 2 452 580, soit 6,53 %**. Cette discordance "
+        "est **concentree, pas systematique** : 15 644 genes (n >= 10) sont "
+        "parfaitement concordants, tandis que 908 genes en portent 85,1 %. Les "
+        "variants discordants sont **ecartes, pas mal scores**. Le risque residuel "
+        "est ailleurs : chez les variants RETENUS vivant dans un gene casse, dont le "
+        "residu sauvage peut correspondre par hasard a la mauvaise position "
+        "(28 957 variants, soit 1,26 % des retenus a l'echelle de ClinVar entier ; "
+        "voir le rapport pour la part dans ce jeu-ci).",
 ]))
 
 # T2 : AUROC poolees et H1
@@ -61,11 +70,26 @@ S.append(("AUROC poolee et H1, la comparaison au vrai adversaire", L))
 L = ["| Minimum par classe | Genes evaluables | Mediane | Etendue | Etendue nulle | I² "
      "| p du Q | Verdict |", "|---:|---:|---:|---:|---:|---:|---:|---|"]
 for k, v in ev["H2"].items():
+    if not v.get("evaluable", True):
+        # une profondeur non evaluable est DITE, pas omise en silence
+        L.append(f"| >= {k} | {v.get('n_genes_a_variance_non_nulle', 0)} | - | - | - "
+                 f"| - | - | non evaluable : {v.get('motif', '')} |")
+        continue
     L.append(f"| >= {k} | **{v['n_genes_evaluables']}** | {n(v['mediane'])} "
              f"| {n(v['etendue'])} | {n(v['etendue_nulle_mediane'])} "
              f"| {n(v['I2'], 3)} | {n(v['p_Q_monte_carlo'])} "
              f"| **{v['verdict']}** |")
 p20 = ev["H2"]["20"]
+if not p20.get("evaluable", True):
+    L += ["", f"La profondeur principale (>= 20 par classe) est **non evaluable** sur ce "
+              f"jeu : {p20.get('motif', '')}. H3 et H5 en dependent et ne sont donc pas "
+              f"rendues."]
+    S.append(("H2 heterogeneite", L))
+    (RESULTS / "tables06.md").write_text(
+        "\n".join(f"## {t}\n\n" + "\n".join(c) + "\n" for t, c in S),
+        encoding="utf-8")
+    print("tables06.md ecrit (profondeur principale non evaluable)")
+    raise SystemExit(0)
 L += ["", f"Le rapport 01 ne disposait que de **6** genes evaluables ; il y en a "
           f"**{p20['n_genes_evaluables']}** ici. Son H2 comparait une etendue a un seuil "
           "de 0,15 que rien ne calibrait ; cette version-ci donne le Q de Cochran, son I² "
