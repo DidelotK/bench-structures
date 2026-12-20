@@ -1,0 +1,52 @@
+{
+  "avertissement": "IC calcule APRES avoir vu les estimations ponctuelles. Ne change aucun verdict pre-enregistre ; sert a dire si la difference entre tailles de modele est etablie.",
+  "n_bootstrap": 10000,
+  "seed": 0,
+  "profondeur": 20,
+  "n_genes_evaluables": 49,
+  "n_genes_panel": 6,
+  "genes_panel": [
+    "ATM",
+    "BRCA1",
+    "BRCA2",
+    "MLH1",
+    "MSH2",
+    "TP53"
+  ],
+  "marge": 0.018,
+  "appariement": "un seul rechantillon de genes par tirage, applique aux deux modeles",
+  "650M": {
+    "ecart": 0.014735586704545778,
+    "ic95": [
+      -0.022729180530395004,
+      0.061563169180904764
+    ],
+    "part_tirages_finis": 0.9987,
+    "ic_contient_la_marge": true
+  },
+  "3B": {
+    "ecart": 0.046136276164895906,
+    "ic95": [
+      -0.01288506973147193,
+      0.08201986471467403
+    ],
+    "part_tirages_finis": 0.9987,
+    "ic_contient_la_marge": true
+  },
+  "difference_3B_moins_650M": {
+    "point": 0.03140068946035013,
+    "ic95": [
+      -0.010064884793233596,
+      0.05317104844247651
+    ],
+    "part_tirages_finis": 0.9987,
+    "ic_contient_zero": true,
+    "conclusion": "difference NON etablie : l'IC de la difference contient zero"
+  },
+  "multiplicite": {
+    "n_hypotheses_analyse06": 5,
+    "n_hypotheses_analyse07": 5,
+    "n_tailles": 2,
+    "note": "Aucune correction pour multiplicite n'est appliquee : elle n'etait pas pre-enregistree et l'ajouter apres coup serait un choix post hoc. Le fait est rapporte pour que le lecteur en tienne compte : sur dix comparaisons rendues a deux tailles, observer au moins un franchissement de seuil n'est pas un evenement rare."
+  }
+}
