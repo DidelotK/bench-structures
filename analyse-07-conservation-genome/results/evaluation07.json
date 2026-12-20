@@ -1,0 +1,535 @@
+{
+  "marge": 0.01796195383978494,
+  "profondeur_primaire": 20,
+  "n_bootstrap": 10000,
+  "seed": 0,
+  "alpha_lissage": 5.0,
+  "modele_primaire": "650M",
+  "profondeurs": {
+    "10": {
+      "n_variants": 58243,
+      "n_genes": 6418,
+      "n_variants_deux_classes": 38802,
+      "n_genes_deux_classes": 1738,
+      "prevalence_globale": 0.400614666140137,
+      "modeles": {
+        "650M": {
+          "auroc": {
+            "score_esm": 0.9021860505851889,
+            "score_pos_entropy": 0.8682205841881548,
+            "cons_jsd": 0.8781813930975296,
+            "cons_entropie": 0.8919867869455057,
+            "cons_freq_mutant": 0.8177072210824111,
+            "score_gene_null": 0.9171985194174052
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": 0.02400465748765923
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": -0.023766202757350863
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": -0.06047417201511851
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38802,
+              "delta": 0.03684563272771524
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38802,
+              "delta": 0.0033716026877086414
+            }
+          }
+        },
+        "3B": {
+          "auroc": {
+            "score_esm": 0.9039337882426434,
+            "score_pos_entropy": 0.8600637786252453,
+            "cons_jsd": 0.8781813930975296,
+            "cons_entropie": 0.8919867869455057,
+            "cons_freq_mutant": 0.8177072210824111,
+            "score_gene_null": 0.9171985194174052
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": 0.025752395145113738
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": -0.031923008320260404
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58243,
+              "delta": -0.06047417201511851
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38802,
+              "delta": 0.039198488451686275
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38802,
+              "delta": 0.0033716026877086414
+            }
+          }
+        }
+      },
+      "accord_tailles": {
+        "H1": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.02400465748765923,
+          "delta_3B": 0.025752395145113738,
+          "ecart_des_deltas": 0.0017477376574545067
+        },
+        "H2": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": -0.023766202757350863,
+          "delta_3B": -0.031923008320260404,
+          "ecart_des_deltas": -0.008156805562909542
+        },
+        "H3": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": -0.06047417201511851,
+          "delta_3B": -0.06047417201511851,
+          "ecart_des_deltas": 0.0
+        },
+        "H4a": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.03684563272771524,
+          "delta_3B": 0.039198488451686275,
+          "ecart_des_deltas": 0.002352855723971037
+        },
+        "H4b": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.0033716026877086414,
+          "delta_3B": 0.0033716026877086414,
+          "ecart_des_deltas": 0.0
+        }
+      }
+    },
+    "20": {
+      "n_variants": 58160,
+      "n_genes": 6417,
+      "n_variants_deux_classes": 38762,
+      "n_genes_deux_classes": 1738,
+      "prevalence_globale": 0.4011519944979367,
+      "modeles": {
+        "650M": {
+          "auroc": {
+            "score_esm": 0.9021996086886532,
+            "score_pos_entropy": 0.8685711596060859,
+            "cons_jsd": 0.8782979910768606,
+            "cons_entropie": 0.8921114867154201,
+            "cons_freq_mutant": 0.8179697778475854,
+            "score_gene_null": 0.9170960313301011
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": 0.023901617611792658,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                0.013260674293220295,
+                0.03467940716702324
+              ],
+              "verdict": "indetermine"
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": -0.02354032710933418,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.03578819738676959,
+                -0.01139789380723899
+              ],
+              "verdict": "indetermine"
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": -0.060328213229275174,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.06634279134616491,
+                -0.05438506156140183
+              ],
+              "verdict": "le second apporte"
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38762,
+              "delta": 0.03712490735874219,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                0.02152740429228738,
+                0.054652049008180784
+              ],
+              "verdict": "le premier apporte"
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38762,
+              "delta": 0.003795965483067154,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.011152686079779598,
+                0.02158747818924836
+              ],
+              "verdict": "indetermine"
+            }
+          }
+        },
+        "3B": {
+          "auroc": {
+            "score_esm": 0.9038726417893489,
+            "score_pos_entropy": 0.8602429706841104,
+            "cons_jsd": 0.8782979910768606,
+            "cons_entropie": 0.8921114867154201,
+            "cons_freq_mutant": 0.8179697778475854,
+            "score_gene_null": 0.9170960313301011
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": 0.025574650712488323,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                0.01500958330542099,
+                0.03627124423460165
+              ],
+              "verdict": "indetermine"
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": -0.03186851603130969,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.044955353692362365,
+                -0.01899384702003891
+              ],
+              "verdict": "le second apporte"
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 58160,
+              "delta": -0.060328213229275174,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.06634279134616491,
+                -0.05438506156140183
+              ],
+              "verdict": "le second apporte"
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38762,
+              "delta": 0.03940102934229617,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                0.023124859399063013,
+                0.05742375990607264
+              ],
+              "verdict": "le premier apporte"
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38762,
+              "delta": 0.003795965483067154,
+              "part_tirages_finis": 1.0,
+              "ic95_grappe_gene": [
+                -0.011152686079779598,
+                0.02158747818924836
+              ],
+              "verdict": "indetermine"
+            }
+          }
+        }
+      },
+      "accord_tailles": {
+        "H1": {
+          "verdict_650M": "indetermine",
+          "verdict_3B": "indetermine",
+          "identiques": true,
+          "delta_650M": 0.023901617611792658,
+          "delta_3B": 0.025574650712488323,
+          "ecart_des_deltas": 0.0016730331006956645
+        },
+        "H2": {
+          "verdict_650M": "indetermine",
+          "verdict_3B": "le second apporte",
+          "identiques": false,
+          "delta_650M": -0.02354032710933418,
+          "delta_3B": -0.03186851603130969,
+          "ecart_des_deltas": -0.00832818892197551
+        },
+        "H3": {
+          "verdict_650M": "le second apporte",
+          "verdict_3B": "le second apporte",
+          "identiques": true,
+          "delta_650M": -0.060328213229275174,
+          "delta_3B": -0.060328213229275174,
+          "ecart_des_deltas": 0.0
+        },
+        "H4a": {
+          "verdict_650M": "le premier apporte",
+          "verdict_3B": "le premier apporte",
+          "identiques": true,
+          "delta_650M": 0.03712490735874219,
+          "delta_3B": 0.03940102934229617,
+          "ecart_des_deltas": 0.0022761219835539803
+        },
+        "H4b": {
+          "verdict_650M": "indetermine",
+          "verdict_3B": "indetermine",
+          "identiques": true,
+          "delta_650M": 0.003795965483067154,
+          "delta_3B": 0.003795965483067154,
+          "ecart_des_deltas": 0.0
+        }
+      }
+    },
+    "40": {
+      "n_variants": 57939,
+      "n_genes": 6405,
+      "n_variants_deux_classes": 38615,
+      "n_genes_deux_classes": 1736,
+      "prevalence_globale": 0.40259583354907746,
+      "modeles": {
+        "650M": {
+          "auroc": {
+            "score_esm": 0.9022117404729874,
+            "score_pos_entropy": 0.8691006669626534,
+            "cons_jsd": 0.878212644767661,
+            "cons_entropie": 0.8919927692344632,
+            "cons_freq_mutant": 0.8183125685909117,
+            "score_gene_null": 0.916883199219055
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": 0.023999095705326323
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": -0.022892102271809822
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": -0.059900076176749306
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38615,
+              "delta": 0.038102033040955274
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38615,
+              "delta": 0.00468765044949726
+            }
+          }
+        },
+        "3B": {
+          "auroc": {
+            "score_esm": 0.9037013021076874,
+            "score_pos_entropy": 0.8603933280533763,
+            "cons_jsd": 0.878212644767661,
+            "cons_entropie": 0.8919927692344632,
+            "cons_freq_mutant": 0.8183125685909117,
+            "score_gene_null": 0.916883199219055
+          },
+          "comparaisons": {
+            "H1": {
+              "libelle": "ESM-2 log-odds contre conservation positionnelle (JSD)",
+              "premier": "score_esm",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": 0.025488657340026366
+            },
+            "H2": {
+              "libelle": "entropie de position ESM-2 contre entropie de colonne",
+              "premier": "score_pos_entropy",
+              "second": "cons_entropie",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": -0.03159944118108693
+            },
+            "H3": {
+              "libelle": "substitution contre position, comparateur NON emboite",
+              "premier": "cons_freq_mutant",
+              "second": "cons_jsd",
+              "restreint_deux_classes": false,
+              "n_variants": 57939,
+              "delta": -0.059900076176749306
+            },
+            "H4a": {
+              "libelle": "ESM-2 contre null d'identite de gene",
+              "premier": "score_esm",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38615,
+              "delta": 0.04007924610502289
+            },
+            "H4b": {
+              "libelle": "conservation contre null d'identite de gene",
+              "premier": "cons_jsd",
+              "second": "score_gene_null",
+              "restreint_deux_classes": true,
+              "n_variants": 38615,
+              "delta": 0.00468765044949726
+            }
+          }
+        }
+      },
+      "accord_tailles": {
+        "H1": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.023999095705326323,
+          "delta_3B": 0.025488657340026366,
+          "ecart_des_deltas": 0.0014895616347000429
+        },
+        "H2": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": -0.022892102271809822,
+          "delta_3B": -0.03159944118108693,
+          "ecart_des_deltas": -0.008707338909277107
+        },
+        "H3": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": -0.059900076176749306,
+          "delta_3B": -0.059900076176749306,
+          "ecart_des_deltas": 0.0
+        },
+        "H4a": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.038102033040955274,
+          "delta_3B": 0.04007924610502289,
+          "ecart_des_deltas": 0.0019772130640676178
+        },
+        "H4b": {
+          "verdict_650M": null,
+          "verdict_3B": null,
+          "identiques": true,
+          "delta_650M": 0.00468765044949726,
+          "delta_3B": 0.00468765044949726,
+          "ecart_des_deltas": 0.0
+        }
+      }
+    }
+  }
+}
