@@ -1,0 +1,191 @@
+"""Tableaux du rapport 07, tous depuis results/*.json."""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths07 import RESULTS  # noqa: E402
+
+PROV = json.loads((RESULTS / "provenance07_dumps.json").read_text(encoding="utf-8"))
+VAL = json.loads((RESULTS / "validation_panel07.json").read_text(encoding="utf-8"))
+CONS = json.loads((RESULTS / "construction_conservation07.json").read_text(encoding="utf-8"))
+EV = json.loads((RESULTS / "evaluation07.json").read_text(encoding="utf-8"))
+FIC = RESULTS / "ic_tailles07.json"
+IC = json.loads(FIC.read_text(encoding="utf-8")) if FIC.exists() else None
+
+PRIM = EV["modele_primaire"]
+PROF = str(EV["profondeur_primaire"])
+BLOC = EV["profondeurs"][PROF]
+
+LIB = {
+    "score_esm": "ESM-2, log-odds masque",
+    "score_pos_entropy": "ESM-2, entropie de position",
+    "cons_jsd": "conservation, divergence de Jensen-Shannon de la colonne",
+    "cons_entropie": "conservation, entropie de colonne",
+    "cons_freq_mutant": "conservation, frequence du residu mutant",
+    "score_gene_null": "null d'identite de gene (laisser-un-dehors lisse)",
+}
+
+
+def n(x, d=4):
+    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+def mil(v):
+    return f"{v:,}".replace(",", " ")
+
+
+def gio(octets):
+    return f"{octets / 2**30:.2f}".replace(".", ",")
+
+
+S = []
+
+# T1 : provenance des dumps
+L = ["| Fichier | Taille annoncee | Taille obtenue | Somme de controle | Release |",
+     "|---|---:|---:|---|---:|"]
+for nom, f in PROV["fichiers"].items():
+    ok = "**concorde**" if f["md5_publie"] == f["md5_calcule"] else "**DISCORDANTE**"
+    L.append(f"| `{nom}` | {gio(f['taille_annoncee'])} Gio "
+             f"| {gio(f['taille_obtenue'])} Gio | {ok} | {PROV['release']} |")
+L += ["", "Les deux dumps sont telecharges vers un fichier temporaire, verifies sur la "
+          "taille annoncee **et** sur la somme de controle publiee par Ensembl, puis "
+          "renommes atomiquement. Un fichier sans sa marque de validation est "
+          "retelecharge : un dump de plusieurs Gio interrompu ne doit jamais etre relu "
+          "comme valide.",
+      "", f"Le client s'annonce `{PROV['agent']}` — identifiant **generique**, sans nom "
+          f"ni adresse. La voie en masse n'emet aucune requete a l'API REST."]
+S.append(("provenance des dumps Compara, et leur validation", L))
+
+# T2 : la validation sur le panel, critere ecrit avant la mesure
+L = ["| Score | AUROC publiee (analyse 05) | AUROC en masse | Ecart absolu | Dans la marge ? |",
+     "|---|---:|---:|---:|---|"]
+for cle, s in VAL["scores"].items():
+    L.append(f"| {LIB.get(cle, cle)} | {n(s['auroc_publiee'])} | {n(s['auroc_en_masse'])} "
+             f"| {n(s['ecart_absolu'])} | {'**oui**' if s['dans_la_marge'] else '**NON**'} |")
+tous = all(s["dans_la_marge"] for s in VAL["scores"].values())
+L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. "
+          f"Recalcul sur **exactement** les {mil(VAL['n_variants_publies'])} memes "
+          f"variants et les {VAL['n_genes_panel']} memes genes du panel, a la profondeur "
+          f"de colonne {VAL['seuil_profondeur_colonne']} de l'analyse 05.",
+      "", ("**La voie en masse est jugee equivalente a la methode publiee au perimetre du "
+           "panel**, et l'extension l'utilise. Les trois ecarts sont d'un ordre de "
+           "grandeur sous la marge." if tous else
+           "**Un ecart au moins depasse la marge : la voie en masse n'est pas "
+           "equivalente.** L'extension repart sur la voie REST, comme le "
+           "pre-enregistrement l'exigeait."),
+      "", "Le repli etait le defaut ecrit d'avance, non parce que la voie REST serait "
+          "meilleure — rien ne le dit — mais parce qu'on ne remplace pas un instrument "
+          "valide par un instrument non valide au milieu d'une extension de perimetre."]
+S.append(("la voie en masse contre la methode publiee, sur le panel", L))
+
+# T3 : perimetre couvert et exclusions
+L = ["| | |", "|---|---:|"]
+L.append(f"| Genes du perimetre de l'analyse 06 | {mil(CONS['n_genes_perimetre'])} |")
+L.append(f"| Genes scores | **{mil(CONS['n_genes_scores'])}** |")
+L.append(f"| Genes exclus | {mil(CONS['n_genes_exclus'])} |")
+for motif, k in sorted(CONS["motifs_exclusion"].items(), key=lambda x: -x[1]):
+    L.append(f"| &nbsp;&nbsp;dont « {motif} » | {mil(k)} |")
+L.append(f"| Variants evalues a la profondeur {PROF} | **{mil(BLOC['n_variants'])}** |")
+L.append(f"| Genes correspondants | {mil(BLOC['n_genes'])} |")
+L.append(f"| Variants sur genes a deux classes (perimetre du null) "
+         f"| {mil(BLOC['n_variants_deux_classes'])} |")
+L += ["", "Un gene sans arbre proteique, sans assez d'orthologues, ou dont la sequence "
+          "Ensembl contredit le proteome est **exclu et compte, jamais impute**. "
+          "L'exclusion pour sequence discordante est la meme regle qui avait attrape "
+          "KRAS en analyse 05 : si la proteine d'Ensembl et celle scoree par ESM-2 "
+          "different, les colonnes de l'alignement ne correspondent pas aux positions "
+          "de ClinVar, et le score serait faux sans rien signaler."]
+S.append(("ce que la conservation couvre, et ce qu'elle laisse dehors", L))
+
+# T4 : AUROC poolees des six predicteurs
+L = ["| Predicteur | AUROC poolee |", "|---|---:|"]
+for cle, v in BLOC["modeles"][PRIM]["auroc"].items():
+    L.append(f"| {LIB.get(cle, cle)} | {n(v)} |")
+L += ["", f"Modele primaire **{PRIM}**, profondeur de colonne {PROF}, "
+          f"{mil(BLOC['n_variants'])} variants. Les trois scores de conservation sont "
+          f"**exterieurs a ESM-2** : construits depuis les arbres Compara, jamais derives "
+          f"d'une distribution du modele. C'est ce qui donne sa valeur a la comparaison.",
+      "", f"Comme en analyse 06, l'AUROC poolee du null d'identite de gene est calculee "
+          f"ici sur le perimetre entier et **n'est pas l'adversaire de H4a** : celle-ci "
+          f"est rendue sur les seuls genes a deux classes."]
+S.append(("AUROC poolee de chaque predicteur", L))
+
+# T5 : les cinq comparaisons
+comps = BLOC["modeles"][PRIM]["comparaisons"]
+L = ["| # | Comparaison | Ecart | IC 95 % groupe par gene | Verdict |",
+     "|---|---|---:|---:|---|"]
+for cle, c in comps.items():
+    ic = c.get("ic95_grappe_gene")
+    L.append(f"| **{cle}** | {c['libelle']} | {n(c['delta'])} "
+             f"| {f'[{n(ic[0])} ; {n(ic[1])}]' if ic else '—'} "
+             f"| **{c['verdict']}** |")
+L += ["", f"Regle de decision pre-enregistree (amendement du 20 decembre) : **atteinte** "
+          f"si l'IC exclut entierement la bande [−marge ; +marge] par le haut, "
+          f"**rejetee** s'il l'exclut par le bas, **indeterminee** sinon. "
+          f"Marge {n(EV['marge'])}, {mil(EV['n_bootstrap'])} tirages, graine "
+          f"{EV['seed']}. La grappe est le **gene**, pas le variant.",
+      "", "Aucune hypothese nouvelle : ce sont les cinq comparaisons de l'analyse 05, "
+          "transportees telles quelles au perimetre etendu."]
+S.append(("les cinq comparaisons au perimetre etendu", L))
+
+# T6 : sensibilite a la profondeur de colonne
+autres = [p for p in EV["profondeurs"] if p != PROF]
+if autres:
+    L = ["| # | " + " | ".join(f"profondeur {p}" for p in sorted(autres, key=int))
+         + f" | profondeur {PROF} (primaire) |",
+         "|---|" + "---:|" * (len(autres) + 1)]
+    for cle in comps:
+        vals = [n(EV["profondeurs"][p]["modeles"][PRIM]["comparaisons"][cle]["delta"])
+                for p in sorted(autres, key=int)]
+        L.append(f"| **{cle}** | " + " | ".join(vals) + f" | {n(comps[cle]['delta'])} |")
+    L += ["", "Estimations **ponctuelles**, sans IC : l'amendement prevoit le bootstrap "
+              "complet a la seule profondeur primaire. Elles servent a voir si un verdict "
+              "tiendrait a un autre seuil de profondeur de colonne, pas a le trancher.",
+          "", "| Profondeur | Variants | Genes |", "|---:|---:|---:|"]
+    for p in sorted(EV["profondeurs"], key=int):
+        b = EV["profondeurs"][p]
+        L.append(f"| {p} | {mil(b['n_variants'])} | {mil(b['n_genes'])} |")
+    S.append(("sensibilite au seuil de profondeur de colonne", L))
+
+# T7 : l'effet de la taille du modele, avec IC sur la difference
+if IC:
+    L = ["| # | Ecart 650M | Ecart 3B | Difference 3B − 650M | IC 95 % de la difference "
+         "| Etablie ? |", "|---|---:|---:|---:|---:|---|"]
+    for cle, c in IC["comparaisons"].items():
+        ic = c.get("ic95_difference")
+        etablie = "**oui**" if ic and not c.get("ic_contient_zero") else "non"
+        L.append(f"| **{cle}** | {n(c['ecart_650M'])} | {n(c['ecart_3B'])} "
+                 f"| {n(c['difference_3B_moins_650M'])} "
+                 f"| {f'[{n(ic[0])} ; {n(ic[1])}]' if ic else '—'} | {etablie} |")
+    L += ["", f"**{IC['avertissement']}**",
+          "", f"Les genes sont reechantillonnes **une seule fois par tirage** et les deux "
+              f"modeles recalcules sur le meme rechantillon : les deux ecarts sont "
+              f"apparies par gene. Les traiter comme independants surestimerait la "
+              f"variance de leur difference. "
+              f"{', '.join(sorted(IC['sans_esm2_ecart_nul_verifie']))} ne font pas "
+              f"intervenir ESM-2 ; leur ecart est identique aux deux tailles, et le "
+              f"script le **verifie** au lieu de le supposer.",
+          "", "| # | IC 95 % a 650M | enjambe la bande ? | IC 95 % a 3B | enjambe la bande ? |",
+          "|---|---:|---|---:|---|"]
+    for cle, c in IC["comparaisons"].items():
+        if "ic95_650M" not in c:
+            continue
+        a, b = c["ic95_650M"], c["ic95_3B"]
+        L.append(f"| **{cle}** | [{n(a[0])} ; {n(a[1])}] "
+                 f"| {'**oui**' if c['ic_650M_enjambe_la_bande'] else 'non'} "
+                 f"| [{n(b[0])} ; {n(b[1])}] "
+                 f"| {'**oui**' if c['ic_3B_enjambe_la_bande'] else 'non'} |")
+    L += ["", "Un IC qui enjambe la bande d'equivalence signale un verdict **non etabli "
+              "a cette taille**, quel que soit le mot que la regle de decision y attache. "
+              "C'est le controle qui manquait a H3 de l'analyse 06, et il est fait ici "
+              "avant la redaction, non apres."]
+    S.append(("l'effet de la taille du modele, et s'il est etabli", L))
+
+out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
+for i, (t, lignes) in enumerate(S, 1):
+    out.append(f"### Tableau {i} — {t}\n")
+    out.extend(lignes)
+    out.append("")
+(RESULTS / "tables07.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+print(f"results/tables07.md ({len(S)} tableaux)")

@@ -7,7 +7,7 @@ analyse de la structure meme des etiquettes de ClinVar.
 Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm_120),
 32 Go de VRAM, Windows 11, Python 3.12.
 
-## Les deux analyses
+## Les analyses
 
 | | Question | Resultat principal |
 |---|---|---|
@@ -16,6 +16,8 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 | **04** — [rapport](analyse-04-asymetrie-temporelle/rapport-04-asymetrie-temporelle.md) | Les etiquettes se propagent-elles dans le temps a l'interieur d'un residu, comme PM5 le predit et comme la contrainte ne le predit pas ? | **Non etabli, et le rapport demontre pourquoi** : le dispositif qui l'aurait etabli est structurellement impossible. Mais le controle de falsification tranche : a contrainte appariee, le benin depasse le pathogene, alors qu'il n'existe aucun PM5 du benin |
 | **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable. Sa phase 2, sur les frequences alleliques, trouve la trace predite par la contrainte dans le bon sens mais sous le seuil fixe a l'aveugle |
 | **05** — [rapport](analyse-05-conservation-orthologues/rapport-05-conservation-orthologues.md) | ESM-2 apporte-t-il quelque chose au-dela de la conservation evolutive classique, mesuree par alignement d'orthologues et entierement exterieure au modele ? | La conservation atteint **0,897** d'AUROC contre 0,909 pour ESM-2, et l'entropie de colonne (0,900) bat l'entropie de position du modele. Test d'equivalence : **indetermine**, l'intervalle deborde la marge des deux cotes. Un seul test tranche, et il corrobore le rapport 01 : la substitution n'apporte rien, sur un comparateur **non emboite** |
+| **06** — [rapport](analyse-06-clinvar-complet/rapport-06-clinvar-complet.md) | Les resultats du panel de 14 genes tiennent-ils sur **tout** ClinVar a >= 2 etoiles ? | Sur **61 936 variants et 6 877 genes** : ESM-2 depasse de **0,0385** le null d'identite de gene, IC [0,0229 ; 0,0549] groupe par gene — H1 **atteinte**. L'heterogeneite entre genes est **etablie** (I² = 0,884 sur 49 genes evaluables), avec le Q de Cochran et une distribution nulle de l'etendue, l'outillage qui manquait au rapport 01. En revanche **H3 ne decide rien** : l'IC de l'ecart entre le panel et l'ensemble enjambe son propre seuil, aux deux tailles de modele |
+| **07** — [rapport](analyse-07-conservation-genome/rapport-07-conservation-genome.md) | La conservation evolutive, comparateur exterieur a ESM-2, etendue du panel a tout le perimetre | Sur **58 160 variants et 6 417 genes** : ESM-2 et la conservation positionnelle **ne se departagent pas**, et avec cette taille d'echantillon ce n'est plus un manque de puissance. Deux resultats tranchent : la **position l'emporte sur la substitution** sur un dispositif non emboite (−0,0603), et **ESM-2 bat le null d'identite de gene quand la conservation ne le bat pas** |
 
 L'analyse 02 n'utilise **aucun modele et aucun GPU** : c'est du comptage et des
 permutations sur un fichier tabulaire, donc aucun de ses resultats ne peut etre
@@ -60,6 +62,9 @@ phenomene general, pas une signature de la regle.
 | [`analyse-02-positions-mixtes/`](analyse-02-positions-mixtes/) | L'analyse 02, avec son propre pre-enregistrement, ses scripts et ses resultats. Elle reutilise le `variant_summary.txt.gz` de l'analyse 01 et **s'arrete** si son MD5 a change |
 | [`analyse-04-asymetrie-temporelle/`](analyse-04-asymetrie-temporelle/) | L'analyse 04, le test temporel. Onze instantanes annuels de ClinVar, 2016 a 2026, 1,79 Go telecharges par script et jamais commites |
 | [`analyse-03-pm5-contre-frequence/`](analyse-03-pm5-contre-frequence/) | L'analyse 03, meme discipline. Elle garde les VUS, que les analyses 01 et 02 ecartaient : 2 277 937 variants faux-sens au lieu de 187 049. Sa phase 2 ajoute une seule source, le VCF de ClinVar **de la meme version** que le fichier tabulaire, pour ses champs de frequence et rien d'autre |
+| [`analyse-05-conservation-orthologues/`](analyse-05-conservation-orthologues/) | L'analyse 05 : la conservation par orthologues d'Ensembl Compara, construite par alignements par paires via l'API REST, comme comparateur **exterieur** a ESM-2 |
+| [`analyse-06-clinvar-complet/`](analyse-06-clinvar-complet/) | L'analyse 06 : le perimetre ClinVar entier. Son pre-enregistrement porte trois amendements et une correction, tous horodates avant le calcul qu'ils concernent — dont celui qui retire une **fuite d'etiquette** du null d'identite de gene |
+| [`analyse-07-conservation-genome/`](analyse-07-conservation-genome/) | L'analyse 07 : la conservation etendue a tout le perimetre par les **dumps en masse** de Compara. La voie en masse est une autre methode que celle de l'analyse 05, declaree comme telle, et **validee sur le panel avant d'etre utilisee** |
 
 ## Rejouer
 

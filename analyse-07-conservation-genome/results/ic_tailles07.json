@@ -1,0 +1,84 @@
+{
+  "avertissement": "IC calcule APRES avoir vu les estimations ponctuelles de 04_evaluate07.py. Ne change aucun verdict pre-enregistre ; repond a la seule question : la difference entre tailles est-elle etablie ?",
+  "profondeur": 20,
+  "n_bootstrap": 10000,
+  "seed": 0,
+  "marge": 0.01796195383978494,
+  "n_genes": 6417,
+  "appariement": "un seul rechantillon de genes par tirage, applique aux deux modeles",
+  "comparaisons": {
+    "H1": {
+      "libelle": "score_esm contre cons_jsd",
+      "ecart_650M": 0.023901617611792658,
+      "ecart_3B": 0.025574650712488323,
+      "difference_3B_moins_650M": 0.0016730331006956645,
+      "part_tirages_finis": 1.0,
+      "ic95_difference": [
+        -0.0018181785704246777,
+        0.0054085643421856065
+      ],
+      "ic_contient_zero": true,
+      "verdict_difference": "difference NON etablie : l'IC contient zero",
+      "ic95_650M": [
+        0.013260674293220295,
+        0.03467940716702324
+      ],
+      "ic_650M_enjambe_la_bande": true,
+      "ic95_3B": [
+        0.01500958330542099,
+        0.03627124423460165
+      ],
+      "ic_3B_enjambe_la_bande": true
+    },
+    "H2": {
+      "libelle": "score_pos_entropy contre cons_entropie",
+      "ecart_650M": -0.02354032710933418,
+      "ecart_3B": -0.03186851603130969,
+      "difference_3B_moins_650M": -0.00832818892197551,
+      "part_tirages_finis": 1.0,
+      "ic95_difference": [
+        -0.013267301604123188,
+        -0.003157474079376641
+      ],
+      "ic_contient_zero": false,
+      "verdict_difference": "difference etablie : l'IC exclut zero",
+      "ic95_650M": [
+        -0.03578819738676959,
+        -0.01139789380723899
+      ],
+      "ic_650M_enjambe_la_bande": true,
+      "ic95_3B": [
+        -0.044955353692362365,
+        -0.01899384702003891
+      ],
+      "ic_3B_enjambe_la_bande": false
+    },
+    "H4a": {
+      "libelle": "score_esm contre score_gene_null",
+      "ecart_650M": 0.03712490735874219,
+      "ecart_3B": 0.03940102934229617,
+      "difference_3B_moins_650M": 0.0022761219835539803,
+      "part_tirages_finis": 1.0,
+      "ic95_difference": [
+        -0.0018758473453016314,
+        0.006514174855210921
+      ],
+      "ic_contient_zero": true,
+      "verdict_difference": "difference NON etablie : l'IC contient zero",
+      "ic95_650M": [
+        0.02152740429228738,
+        0.054652049008180784
+      ],
+      "ic_650M_enjambe_la_bande": false,
+      "ic95_3B": [
+        0.023124859399063013,
+        0.05742375990607264
+      ],
+      "ic_3B_enjambe_la_bande": false
+    }
+  },
+  "sans_esm2_ecart_nul_verifie": [
+    "H3",
+    "H4b"
+  ]
+}
