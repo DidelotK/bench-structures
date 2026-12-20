@@ -1,0 +1,274 @@
+"""Valide la voie en masse contre la methode publiee, sur les 13 genes du panel.
+
+QUESTION-07.md section 4. Le critere d'echec a ete fixe et commite AVANT ce calcul
+(026f5b5) : les trois AUROC de conservation recalculees depuis le MSA en masse sont
+comparees aux valeurs publiees de l'analyse 05, sur exactement les memes variants. Si
+les trois ecarts tiennent dans la marge pre-enregistree, la voie en masse est retenue ;
+si un seul la depasse, l'extension repart sur REST.
+
+Les trois scores sont calcules par les MEMES formules que l'analyse 05 : JSD de Capra &
+Singh sans terme de fenetre contre le fond BLOSUM62 de Robinson & Robinson, entropie de
+Shannon en log2, frequence du residu mutant. Seule la SOURCE de l'alignement change,
+c'est tout l'objet de la validation.
+
+Difference de methode, declaree en section 3 du pre-enregistrement : l'analyse 05 empile
+des alignements par paires ancres sur la proteine humaine ; ici une colonne est lue
+directement dans le MSA de l'arbre, restreint aux membres que le TSV declare orthologues
+de la proteine humaine. Les paralogues de l'arbre sont ECARTES : sans ce filtrage on ne
+mesurerait pas la meme chose du tout.
+
+Rejouer :
+    .venv\\Scripts\\python.exe -I -u analyse-07-conservation-genome/scripts/02_valide_panel.py
+"""
+import gzip
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+from paths07 import DUMPS, PROCESSED, RELEASE, RESULTS  # noqa: E402
+
+A05 = Path(__file__).resolve().parent.parent.parent / "analyse-05-conservation-orthologues"
+
+AA = "ACDEFGHIKLMNPQRSTVWY"
+IDX = {a: i for i, a in enumerate(AA)}
+FOND = np.array([0.0780, 0.0190, 0.0536, 0.0629, 0.0386, 0.0738, 0.0227, 0.0534,
+                 0.0586, 0.0936, 0.0234, 0.0416, 0.0492, 0.0391, 0.0512, 0.0722,
+                 0.0573, 0.0640, 0.0130, 0.0318])
+FOND = FOND / FOND.sum()
+SEUIL_PUBLIE = "10"          # la profondeur de colonne des valeurs publiees comparees
+
+
+def jsd(p, q=FOND):
+    m = 0.5 * (p + q)
+    def kl(a, b):
+        nz = a > 0
+        return float((a[nz] * np.log2(a[nz] / b[nz])).sum())
+    return 0.5 * kl(p, m) + 0.5 * kl(q, m)
+
+
+def entropie(p):
+    nz = p > 0
+    return float(-(p[nz] * np.log2(p[nz])).sum())
+
+
+def auroc(scores, labels):
+    """AUROC par rangs, egalites traitees par rang moyen. Identique a l'analyse 05."""
+    s = np.asarray(scores, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.int64)
+    n1, n0 = int((y == 1).sum()), int((y == 0).sum())
+    if n1 == 0 or n0 == 0:
+        return float("nan")
+    o = np.argsort(s, kind="mergesort")
+    sv = s[o]
+    rangs = np.empty(len(s), dtype=np.float64)
+    i = 0
+    while i < len(sv):
+        j = i
+        while j + 1 < len(sv) and sv[j + 1] == sv[i]:
+            j += 1
+        rangs[o[i:j + 1]] = 0.5 * (i + j) + 1.0
+        i = j + 1
+    return float((rangs[y == 1].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+# ---------------------------------------------------------------- 1. cibles du panel
+prov = json.loads((A05 / "results" / "provenance05.json").read_text(encoding="utf-8"))
+panel = prov["genes"]
+prot_de_gene, gene_de_prot = {}, {}
+for g, v in panel.items():
+    for p in v["proteines_source"]:
+        prot_de_gene.setdefault(g, set()).add(p)
+        gene_de_prot[p] = g
+print(f"panel : {len(panel)} genes, {len(gene_de_prot)} proteines source")
+
+# ------------------------------------------------- 2. relation d'orthologie, par le TSV
+cache_ortho = PROCESSED / "orthologues_panel.json.gz"
+if cache_ortho.exists():
+    ortho = {g: set(v) for g, v in json.loads(
+        gzip.open(cache_ortho, "rt", encoding="utf-8").read()).items()}
+    print(f"orthologues du panel : relus du cache ({cache_ortho.name})")
+else:
+    tsv = DUMPS / f"Compara.{RELEASE}.protein_default.homologies.tsv.gz"
+    marque = DUMPS / f"{tsv.name}.valide"
+    if not marque.exists():
+        sys.exit(f"ARRET : {tsv.name} sans marque de validation. Lancer d'abord "
+                 f"01_telecharge_dumps.py. On ne lit pas un dump non verifie.")
+    print(f"lecture de {tsv.name} ({tsv.stat().st_size / 2**30:.2f} Gio) ...", flush=True)
+    ortho = {g: set() for g in panel}
+    n = 0
+    with gzip.open(tsv, "rt", encoding="utf-8") as fh:
+        head = fh.readline().rstrip("\n").split("\t")
+        ix = {c: i for i, c in enumerate(head)}
+        ia, ib = ix["protein_stable_id"], ix["homology_protein_stable_id"]
+        it = ix["homology_type"]
+        for ligne in fh:
+            n += 1
+            if n % 20_000_000 == 0:
+                print(f"    {n / 1e6:.0f} M lignes", flush=True)
+            f = ligne.split("\t")
+            if len(f) <= it or "ortholog" not in f[it]:
+                continue
+            a, b = f[ia], f[ib]
+            if a in gene_de_prot:
+                ortho[gene_de_prot[a]].add(b)
+            elif b in gene_de_prot:
+                ortho[gene_de_prot[b]].add(a)
+    print(f"  {n} lignes lues")
+    with gzip.open(cache_ortho, "wt", encoding="utf-8") as fh:
+        json.dump({g: sorted(v) for g, v in ortho.items()}, fh)
+for g in sorted(ortho):
+    print(f"  {g:8s} {len(ortho[g]):4d} orthologues")
+
+# --------------------------------------------------------- 3. MSA, lu dans le dump EMF
+emf = DUMPS / f"Compara.{RELEASE}.protein_default.aln.emf.gz"
+if not (DUMPS / f"{emf.name}.valide").exists():
+    sys.exit(f"ARRET : {emf.name} sans marque de validation. Lancer d'abord "
+             f"01_telecharge_dumps.py.")
+
+cibles = set(gene_de_prot)
+colonnes = {}
+print(f"\nlecture de {emf.name} ({emf.stat().st_size / 2**30:.2f} Gio) ...", flush=True)
+
+
+def traite_bloc(seqs, alns):
+    """seqs : lignes SEQ decoupees. alns : sequences alignees, dans le meme ordre."""
+    if len(seqs) != len(alns):
+        return
+    prots = [s[2] for s in seqs]
+    touche = [p for p in prots if p in cibles]
+    if not touche:
+        return
+    for p in touche:
+        g = gene_de_prot[p]
+        h = alns[prots.index(p)]
+        garde = ortho[g]
+        # colonnes du MSA restreintes aux membres orthologues, paralogues ecartes
+        membres = [alns[i] for i, q in enumerate(prots) if q in garde]
+        L = sum(1 for c in h if c != "-")
+        comptes = np.zeros((L, 20), dtype=np.int32)
+        prof = np.zeros(L, dtype=np.int32)
+        pos_col = [k for k, c in enumerate(h) if c != "-"]
+        for m in membres:
+            if len(m) != len(h):
+                continue
+            for i, k in enumerate(pos_col):
+                c = m[k]
+                j = IDX.get(c)
+                if j is not None:
+                    comptes[i, j] += 1
+                    prof[i] += 1
+        # le residu humain lui-meme, compte une fois, comme en analyse 05
+        humaine = h.replace("-", "")
+        for i, a in enumerate(humaine):
+            j = IDX.get(a)
+            if j is not None:
+                comptes[i, j] += 1
+                prof[i] += 1
+        colonnes[g] = {"comptes": comptes, "profondeur": prof, "sequence": humaine,
+                       "n_membres_arbre": len(prots), "n_orthologues_retenus": len(membres)}
+        print(f"  {g:8s} arbre de {len(prots):5d} membres, {len(membres):4d} orthologues "
+              f"retenus, {L:5d} colonnes, profondeur mediane "
+              f"{int(np.median(prof)):4d}", flush=True)
+
+
+seqs, alns, dans_data = [], [], False
+with gzip.open(emf, "rt", encoding="utf-8") as fh:
+    for ligne in fh:
+        ligne = ligne.rstrip("\n")
+        if ligne.startswith("SEQ "):
+            if dans_data:                       # un nouveau bloc commence
+                traite_bloc(seqs, alns)
+                seqs, alns, dans_data = [], [], False
+            seqs.append(ligne.split())
+        elif ligne == "DATA":
+            dans_data = True
+        elif ligne == "//":
+            traite_bloc(seqs, alns)
+            seqs, alns, dans_data = [], [], False
+        elif dans_data and ligne:
+            alns.append(ligne)
+if dans_data:
+    traite_bloc(seqs, alns)
+
+# ------------------------------------------- 4. memes variants que les valeurs publiees
+cons05 = json.loads(gzip.open(
+    A05.parent / "data" / "analyse05" / "processed" / "conservation.json.gz",
+    "rt", encoding="utf-8").read())[SEUIL_PUBLIE]
+print(f"\nvariants publies au seuil {SEUIL_PUBLIE} : {len(cons05)}")
+
+lignes, manquants = [], {}
+for x in cons05:
+    g, pos = x["gene"], int(x["pos"])
+    col = colonnes.get(g)
+    if col is None:
+        manquants[g] = manquants.get(g, 0) + 1
+        continue
+    i = pos - 1
+    if i >= len(col["profondeur"]) or col["sequence"][i] != x["wt"]:
+        manquants[f"{g}:residu"] = manquants.get(f"{g}:residu", 0) + 1
+        continue
+    if col["profondeur"][i] < int(SEUIL_PUBLIE):
+        manquants[f"{g}:profondeur"] = manquants.get(f"{g}:profondeur", 0) + 1
+        continue
+    c = col["comptes"][i].astype(np.float64)
+    p = c / c.sum()
+    fm = c[IDX[x["mut"]]] / c.sum() if x["mut"] in IDX else 0.0
+    lignes.append({"label": x["label"], "cons_jsd": jsd(p),
+                   "cons_entropie": -entropie(p), "cons_freq_mutant": -float(fm)})
+
+print(f"variants recalcules : {len(lignes)}")
+if manquants:
+    print("non recalcules :")
+    for k, v in sorted(manquants.items()):
+        print(f"  {k} : {v}")
+
+if not lignes:
+    sys.exit("ARRET : aucun variant recalcule. La comparaison serait vide, et un "
+             "garde-fou qui ne peut pas verifier doit echouer, pas passer.")
+
+# ------------------------------------------------------------- 5. le critere d'echec
+c05 = json.loads((A05 / "results" / "comparaison05.json").read_text(encoding="utf-8"))
+publie = c05["seuils"][SEUIL_PUBLIE]["auroc"]
+MARGE = c05["marge_equivalence"]
+y = [x["label"] for x in lignes]
+
+res, depasse = {}, []
+print(f"\n{'score':20s} {'publie':>12s} {'en masse':>12s} {'ecart':>11s}  verdict")
+for nom in ("cons_entropie", "cons_jsd", "cons_freq_mutant"):
+    a = auroc([x[nom] for x in lignes], y)
+    e = abs(a - publie[nom])
+    ok = e <= MARGE
+    if not ok:
+        depasse.append(nom)
+    res[nom] = {"auroc_publiee": publie[nom], "auroc_en_masse": a, "ecart_absolu": e,
+                "dans_la_marge": bool(ok)}
+    print(f"{nom:20s} {publie[nom]:12.6f} {a:12.6f} {e:11.6f}  "
+          f"{'dans la marge' if ok else 'DEPASSE'}")
+
+verdict = "voie_en_masse_retenue" if not depasse else "repli_sur_rest"
+sortie = {
+    "critere": "les trois ecarts absolus <= marge pre-enregistree",
+    "marge": MARGE, "seuil_profondeur_colonne": int(SEUIL_PUBLIE),
+    "n_variants_publies": len(cons05), "n_variants_recalcules": len(lignes),
+    "non_recalcules": manquants,
+    "n_genes_panel": len(panel), "n_genes_avec_colonnes": len(colonnes),
+    "arbres": {g: {k: v for k, v in c.items() if k.startswith("n_")}
+               for g, c in colonnes.items()},
+    "scores": res, "scores_hors_marge": depasse, "verdict": verdict,
+}
+(RESULTS / "validation_panel07.json").write_text(
+    json.dumps(sortie, indent=2, ensure_ascii=False), encoding="utf-8")
+
+print(f"\nverdict : {verdict}")
+if depasse:
+    print(f"  {len(depasse)} score(s) hors marge : {', '.join(depasse)}")
+    print("  La voie en masse n'est pas equivalente a la methode publiee. "
+          "L'extension repart sur REST, conformement au pre-enregistrement.")
+else:
+    print("  Les trois ecarts tiennent dans la marge. L'extension utilise la voie "
+          "en masse, et publie ces ecarts comme preuve de recoupement.")
+print(f"\n{RESULTS / 'validation_panel07.json'}")
