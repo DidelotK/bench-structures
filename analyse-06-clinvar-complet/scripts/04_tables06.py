@@ -81,17 +81,57 @@ S.append(("perimetre, et ce qui en a ete retire", [
         f"retenus a l'echelle de ClinVar entier).",
 ]))
 
-# T2 : AUROC poolees et H1
+# T2 : AUROC poolees, sur le perimetre entier
 L = ["| Predicteur | AUROC poolee | IC 95 % groupe par gene |", "|---|---:|---:|"]
 for c in ("score_esm", "score_pos_entropy", "score_gene_null"):
     i = ev["ic95_grappe_gene"][c]
     L.append(f"| {LIB[c]} | {n(ev['auroc_poolee'][c])} | [{n(i[0])} ; {n(i[1])}] |")
+# Ces trois lignes sont sur le PERIMETRE ENTIER, et la troisieme y est un oracle :
+# elle inclut les genes mono-classe, ou « la prevalence du gene » EST l'etiquette.
+# La lire comme la comparaison de H1 serait l'erreur que les amendements corrigent.
+nv = ev["null_variantes"]
+L += ["", f"**Ces trois lignes portent sur le perimetre entier** : "
+          f"{mil(ev['n_variants'])} variants, {mil(ev['n_genes'])} genes. "
+          f"**La troisieme n'est pas l'adversaire de H1 et ne doit pas etre lue comme "
+          f"telle** : sur ce perimetre, {mil(nv['n_genes_mono_classe'])} genes ne "
+          f"portent qu'une seule classe, et pour leurs variants la prevalence du gene "
+          f"**est** l'etiquette. C'est un oracle, pas un null. H1 est rendue plus bas, "
+          f"sur un perimetre restreint et un estimateur sans fuite."]
+S.append(("AUROC poolee sur le perimetre entier, et pourquoi le null y est un oracle", L))
+
+# T3 : les cinq estimateurs du null, et celui que H1 retient
+L = ["| Estimateur du null d'identite de gene | Perimetre | AUROC |", "|---|---|---:|"]
+TOUS, DEUX = "tous genes", "genes a deux classes"
+LIB_NULL = [
+    ("en_echantillon_tous_genes", "prevalence en echantillon", TOUS),
+    ("en_echantillon_deux_classes", "prevalence en echantillon", DEUX),
+    ("loo_tous_genes", "laisser-un-dehors brut", TOUS),
+    ("loo_deux_classes", "laisser-un-dehors brut", DEUX),
+    ("loo_lisse_alpha1_deux_classes", "laisser-un-dehors lisse, α = 1", DEUX),
+    ("loo_lisse_alpha5_deux_classes", "laisser-un-dehors lisse, **α = 5 (retenu)**", DEUX),
+    ("loo_lisse_alpha10_deux_classes", "laisser-un-dehors lisse, α = 10", DEUX),
+]
+for k, lib, per in LIB_NULL:
+    if k not in nv:
+        continue
+    gras = "**" if k == nv.get("retenu") else ""
+    L.append(f"| {lib} | {per} | {gras}{n(nv[k])}{gras} |")
 h1 = ev["H1"]
-L += ["", f"**H1 : {h1['verdict']}.** ESM-2 depasse le null d'identite de gene de "
-          f"**{n(h1['delta'])}**, IC [{n(h1['ic95_grappe_gene'][0])} ; "
-          f"{n(h1['ic95_grappe_gene'][1])}], marge ±{n(h1['marge'])}. "
-          f"{ev['n_genes']} grappes de gene reechantillonnees."]
-S.append(("AUROC poolee et H1, la comparaison au vrai adversaire", L))
+L += ["", f"Les sept sont rapportees parce que le verdict de H1 depend du choix : entre "
+          f"le plus bas et le plus haut des estimateurs a deux classes, l'ecart vaut "
+          f"{n(max(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv) - min(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv))}, "
+          f"soit l'ordre de grandeur de la marge ({n(h1['marge'])}). "
+          f"{mil(nv['n_genes_singletons'])} genes ne portent qu'un seul variant : pour "
+          f"eux le laisser-un-dehors brut ne divise plus rien et rend une valeur "
+          f"fabriquee par son propre garde-fou, d'ou le lissage vers la prevalence "
+          f"globale ({n(nv['prevalence_globale'])}).",
+      "", f"**H1 : {h1['verdict']}.** Sur **{mil(h1['n_genes'])} genes et "
+          f"{mil(h1['n_variants'])} variants** (ceux qui portent les deux classes), "
+          f"ESM-2 atteint {n(h1['auroc_esm'])} contre {n(h1['auroc_null'])} pour le "
+          f"null retenu, soit **{n(h1['delta'])}**, IC "
+          f"[{n(h1['ic95_grappe_gene'][0])} ; {n(h1['ic95_grappe_gene'][1])}], "
+          f"marge ±{n(h1['marge'])}. L'IC entier est au-dessus de la marge."]
+S.append(("H1 : le null d'identite de gene, ses sept estimateurs, et le verdict", L))
 
 # T3 : H2 heterogeneite
 L = ["| Minimum par classe | Genes evaluables | Mediane | Etendue | Etendue nulle | I² "
@@ -132,8 +172,43 @@ S.append(("H3, le panel du rapport 01 se generalise-t-il ?", [
     f"| Mediane sur les {p20['n_genes_evaluables']} genes evaluables | "
     f"{n(h3['mediane_tous_evaluables'])} |",
     f"| Ecart | **{n(h3['ecart'])}** (marge ±{n(h3['marge'])}) |",
-    f"| Verdict | **{h3['verdict']}** |",
+    f"| Verdict pre-enregistre | **{h3['verdict']}** |",
+    "", "**Ce verdict ne decide rien, et le tableau suivant dit pourquoi.** Il est "
+        "conserve tel quel parce qu'on ne change pas une regle apres coup, mais il "
+        "compare une estimation ponctuelle a un seuil sans quantifier son incertitude.",
 ]))
+
+# T6 : l'IC de H3, calcule apres coup et declare comme tel
+fic = RESULTS / "ic_h3.json"
+if fic.exists():
+    ich = json.loads(fic.read_text(encoding="utf-8"))
+    L = ["| Taille | Ecart panel / tous | IC 95 % | L'IC contient-il la marge ? |",
+         "|---|---:|---:|---|"]
+    for t in ("650M", "3B"):
+        if t not in ich:
+            continue
+        b = ich[t]
+        L.append(f"| {t} | {n(b['ecart'])} | [{n(b['ic95'][0])} ; {n(b['ic95'][1])}] "
+                 f"| {'**oui**' if b['ic_contient_la_marge'] else 'non'} |")
+    d = ich["difference_3B_moins_650M"]
+    L.append(f"| **difference 3B − 650M** | {n(d['point'])} "
+             f"| [{n(d['ic95'][0])} ; {n(d['ic95'][1])}] "
+             f"| contient zero : {'**oui**' if d['ic_contient_zero'] else 'non'} |")
+    L += ["", f"**{ich['avertissement']}**",
+          "", f"Les genes sont reechantillonnes **une seule fois par tirage** et les deux "
+              f"modeles recalcules sur le meme rechantillon : les ecarts sont apparies "
+              f"par gene. Les traiter independamment surestimerait la variance de leur "
+              f"difference.",
+          "", f"Deux lectures, et la seconde est plus grave que la question posee. "
+              f"**(1)** La difference entre tailles n'est pas etablie : son IC contient "
+              f"zero. Il n'y a pas d'inversion, il y a deux estimations de part et "
+              f"d'autre d'une ligne. **(2)** Les deux IC contiennent la marge, donc le "
+              f"verdict de H3 n'est etabli **ni a 650M ni a 3B**. Ce n'est pas un defaut "
+              f"de la comparaison entre tailles, c'est un defaut de H3 : "
+              f"{ich['n_genes_panel']} genes de panel ne permettent pas de trancher un "
+              f"ecart de medianes contre un seuil de {n(ich['marge'])}.",
+          "", f"**Multiplicite : {ich['multiplicite']['note']}**"]
+    S.append(("H3 n'est pas etablie, a aucune des deux tailles", L))
 
 # T5 : H4 et H5
 h4, h5 = ev["H4"], ev["H5"]
@@ -161,6 +236,12 @@ if ev3:
         f"| {'**oui**' if ev['H3']['verdict'] == ev3['H3']['verdict'] else '**NON**'} |",
         f"| H5 | {ev['H5']['verdict']} | {ev3['H5']['verdict']} "
         f"| {'**oui**' if ev['H5']['verdict'] == ev3['H5']['verdict'] else '**NON**'} |",
+        "", "Le 3B etait pre-enregistre comme simple controle de taille. **La ligne H3 "
+            "ne doit pas se lire comme une inversion** : le tableau precedent montre que "
+            "la difference entre les deux tailles n'est pas etablie, et que le verdict "
+            "de H3 ne l'est a aucune des deux. C'est ce controle qui a conduit a "
+            "decouvrir que H3 ne decide rien ; sans lui, « le panel se generalise » "
+            "serait rendu comme un fait regle.",
     ]))
 
 out = ["<!-- Genere par scripts/04_tables06.py. Ne pas editer a la main. -->\n"]

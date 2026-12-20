@@ -56,6 +56,11 @@ def valeurs_json() -> set:
         visite(json.loads(f.read_text(encoding="utf-8")))
 
     formes = set()
+    # Une part stockee en fraction est souvent ecrite en pourcentage dans le rapport :
+    # 0,0653 -> 6,53 %. C'est une MISE EN FORME de la meme valeur, pas un autre nombre.
+    # Le facteur est applique aux seules fractions, pour ne pas fabriquer des formes a
+    # partir de comptes entiers (61 936 ne devient pas 6 193 600).
+    vus |= {v * 100 for v in vus if 0 < abs(v) < 1}
     for v in vus:
         # Le signe est ecrit a part dans le rapport : c'est la GRANDEUR qui compte.
         for x in (v, -v):
@@ -105,6 +110,11 @@ def autotest(formes: set, bruts: list) -> float:
 texte = RAPPORT.read_text(encoding="utf-8")
 # on ignore les blocs de code (commandes de reproduction)
 texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
+# ... et les extraits en ligne entre accents graves : ce sont des noms de fichiers et des
+# renvois a des lignes de code (`01_census03.py:142`, `QUESTION-06.md`), jamais des
+# mesures. Les laisser passer obligerait a inscrire chaque numero de ligne dans la liste
+# des valeurs autorisees, ce qui la rendrait assez permissive pour ne plus rien verifier.
+texte = re.sub(r"`[^`]*`", " ", texte)
 formes = valeurs_json()
 
 # Un nombre colle a des lettres fait partie d'un identifiant (TP53, GRCh37, BRCA1,
