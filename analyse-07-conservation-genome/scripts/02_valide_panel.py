@@ -134,65 +134,87 @@ colonnes = {}
 print(f"\nlecture de {emf.name} ({emf.stat().st_size / 2**30:.2f} Gio) ...", flush=True)
 
 
-def traite_bloc(seqs, alns):
-    """seqs : lignes SEQ decoupees. alns : sequences alignees, dans le meme ordre."""
-    if len(seqs) != len(alns):
-        return
+def traite_bloc(seqs, data):
+    """seqs : lignes SEQ decoupees. data : lignes de la section DATA.
+
+    LE FORMAT EMF EST ECRIT COLONNE PAR COLONNE, pas sequence par sequence. Chaque ligne
+    de DATA est UNE colonne d'alignement, avec un caractere par ligne SEQ, dans l'ordre
+    des SEQ. Ma premiere version lisait ces lignes comme des sequences alignees : elle
+    n'a trouve aucun bloc exploitable et le garde-fou a arrete la chaine. Verifie sur
+    TP53 : sa colonne (indice 517 sur 663) reconstruit bien 393 aa commencant par
+    MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLML, soit exactement la sequence et la
+    longueur publiees par l'analyse 05.
+    """
     prots = [s[2] for s in seqs]
-    touche = [p for p in prots if p in cibles]
+    touche = [q for q in prots if q in cibles]
     if not touche:
         return
-    for p in touche:
-        g = gene_de_prot[p]
-        h = alns[prots.index(p)]
+    n = len(seqs)
+    cols = [l for l in data if len(l) == n]
+    # Une ligne de DATA qui n'a pas exactement un caractere par SEQ signifie que ma
+    # lecture du format est fausse, pas qu'il faut la sauter. Seul le terminateur « // »
+    # est tolere. Le garde-fou echoue quand il ne peut pas verifier.
+    anormales = [len(l) for l in data if len(l) != n and l != "//"]
+    if anormales:
+        sys.exit(f"ARRET : {len(anormales)} ligne(s) de DATA n'ont pas {n} caracteres "
+                 f"(une par SEQ), par exemple {sorted(set(anormales))[:5]}. La lecture "
+                 f"du format EMF est fausse ; refus de construire des colonnes dessus.")
+
+    for q in touche:
+        g = gene_de_prot[q]
+        j = prots.index(q)
         garde = ortho[g]
-        # colonnes du MSA restreintes aux membres orthologues, paralogues ecartes
-        membres = [alns[i] for i, q in enumerate(prots) if q in garde]
-        L = sum(1 for c in h if c != "-")
+        idx = [i for i, r in enumerate(prots) if r in garde]
+        if not idx:
+            sys.exit(f"ARRET sur {g} : aucun membre de l'arbre n'est declare orthologue "
+                     f"par le TSV, alors qu'il en compte {len(garde)}. Appariement des "
+                     f"identifiants a verifier.")
+        # une position humaine = une colonne ou la ligne humaine n'est pas un gap
+        humaines = [c for c in cols if c[j] != "-"]
+        L = len(humaines)
         comptes = np.zeros((L, 20), dtype=np.int32)
         prof = np.zeros(L, dtype=np.int32)
-        pos_col = [k for k, c in enumerate(h) if c != "-"]
-        for m in membres:
-            if len(m) != len(h):
-                continue
-            for i, k in enumerate(pos_col):
-                c = m[k]
-                j = IDX.get(c)
-                if j is not None:
-                    comptes[i, j] += 1
+        for i, c in enumerate(humaines):
+            for k in idx:
+                t = IDX.get(c[k])
+                if t is not None:
+                    comptes[i, t] += 1
                     prof[i] += 1
-        # le residu humain lui-meme, compte une fois, comme en analyse 05
-        humaine = h.replace("-", "")
-        for i, a in enumerate(humaine):
-            j = IDX.get(a)
-            if j is not None:
-                comptes[i, j] += 1
+            # le residu humain lui-meme, compte une fois, comme en analyse 05
+            t = IDX.get(c[j])
+            if t is not None:
+                comptes[i, t] += 1
                 prof[i] += 1
-        colonnes[g] = {"comptes": comptes, "profondeur": prof, "sequence": humaine,
-                       "n_membres_arbre": len(prots), "n_orthologues_retenus": len(membres)}
-        print(f"  {g:8s} arbre de {len(prots):5d} membres, {len(membres):4d} orthologues "
-              f"retenus, {L:5d} colonnes, profondeur mediane "
-              f"{int(np.median(prof)):4d}", flush=True)
+        colonnes[g] = {"comptes": comptes, "profondeur": prof,
+                       "sequence": "".join(c[j] for c in humaines),
+                       "n_membres_arbre": len(prots),
+                       "n_orthologues_retenus": len(idx),
+                       "n_colonnes_msa": len(cols)}
+        print(f"  {g:8s} arbre de {len(prots):5d} membres, {len(idx):4d} orthologues "
+              f"retenus, {len(cols):5d} colonnes MSA -> {L:5d} positions humaines, "
+              f"profondeur mediane {int(np.median(prof)):4d}", flush=True)
 
 
-seqs, alns, dans_data = [], [], False
+seqs, data, dans_data = [], [], False
 with gzip.open(emf, "rt", encoding="utf-8") as fh:
     for ligne in fh:
         ligne = ligne.rstrip("\n")
         if ligne.startswith("SEQ "):
             if dans_data:                       # un nouveau bloc commence
-                traite_bloc(seqs, alns)
-                seqs, alns, dans_data = [], [], False
+                traite_bloc(seqs, data)
+                seqs, data, dans_data = [], [], False
             seqs.append(ligne.split())
         elif ligne == "DATA":
             dans_data = True
-        elif ligne == "//":
-            traite_bloc(seqs, alns)
-            seqs, alns, dans_data = [], [], False
         elif dans_data and ligne:
-            alns.append(ligne)
+            data.append(ligne)
 if dans_data:
-    traite_bloc(seqs, alns)
+    traite_bloc(seqs, data)
+
+print(f"\ngenes avec colonnes : {len(colonnes)} sur {len(panel)}")
+absents = sorted(set(panel) - set(colonnes))
+if absents:
+    print(f"  sans arbre trouve dans le dump : {', '.join(absents)}")
 
 # ------------------------------------------- 4. memes variants que les valeurs publiees
 cons05 = json.loads(gzip.open(

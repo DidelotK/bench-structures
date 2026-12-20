@@ -1,0 +1,26 @@
+{
+  "release": 116,
+  "agent": "bench-structures/1.0 (research benchmark; automated client)",
+  "fichiers": {
+    "Compara.116.protein_default.homologies.tsv.gz": {
+      "url": "https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/Compara.116.protein_default.homologies.tsv.gz",
+      "taille_annoncee": 11230217327,
+      "taille_obtenue": 11230217327,
+      "md5_publie": "5262a6daeb6c2a12ae724da3003c17ac",
+      "md5_calcule": "5262a6daeb6c2a12ae724da3003c17ac",
+      "duree_s": 2339.5,
+      "debit_Mio_s": 4.58,
+      "horodatage_utc": "2026-12-20T02:20:21.879549+00:00"
+    },
+    "Compara.116.protein_default.aln.emf.gz": {
+      "url": "https://ftp.ensembl.org/pub/release-116/emf/ensembl-compara/homologies/Compara.116.protein_default.aln.emf.gz",
+      "taille_annoncee": 1295174285,
+      "taille_obtenue": 1295174285,
+      "md5_publie": "208fe4b315d46412ba458f3da91a6d6d",
+      "md5_calcule": "208fe4b315d46412ba458f3da91a6d6d",
+      "duree_s": 276.6,
+      "debit_Mio_s": 4.47,
+      "horodatage_utc": "2026-12-20T02:25:00.218459+00:00"
+    }
+  }
+}

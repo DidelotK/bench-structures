@@ -1,0 +1,104 @@
+{
+  "critere": "les trois ecarts absolus <= marge pre-enregistree",
+  "marge": 0.01796195383978494,
+  "seuil_profondeur_colonne": 10,
+  "n_variants_publies": 1967,
+  "n_variants_recalcules": 1967,
+  "non_recalcules": {},
+  "n_genes_panel": 14,
+  "n_genes_avec_colonnes": 14,
+  "arbres": {
+    "TP53": {
+      "n_membres_arbre": 663,
+      "n_orthologues_retenus": 255,
+      "n_colonnes_msa": 3198
+    },
+    "RB1": {
+      "n_membres_arbre": 619,
+      "n_orthologues_retenus": 204,
+      "n_colonnes_msa": 3445
+    },
+    "APC": {
+      "n_membres_arbre": 406,
+      "n_orthologues_retenus": 216,
+      "n_colonnes_msa": 7304
+    },
+    "PTEN": {
+      "n_membres_arbre": 333,
+      "n_orthologues_retenus": 138,
+      "n_colonnes_msa": 2566
+    },
+    "PIK3CA": {
+      "n_membres_arbre": 279,
+      "n_orthologues_retenus": 218,
+      "n_colonnes_msa": 1867
+    },
+    "KRAS": {
+      "n_membres_arbre": 267,
+      "n_orthologues_retenus": 216,
+      "n_colonnes_msa": 1386
+    },
+    "ATM": {
+      "n_membres_arbre": 231,
+      "n_orthologues_retenus": 223,
+      "n_colonnes_msa": 3618
+    },
+    "STK11": {
+      "n_membres_arbre": 224,
+      "n_orthologues_retenus": 218,
+      "n_colonnes_msa": 1399
+    },
+    "MSH2": {
+      "n_membres_arbre": 220,
+      "n_orthologues_retenus": 219,
+      "n_colonnes_msa": 1621
+    },
+    "MLH1": {
+      "n_membres_arbre": 207,
+      "n_orthologues_retenus": 204,
+      "n_colonnes_msa": 1652
+    },
+    "BRCA1": {
+      "n_membres_arbre": 206,
+      "n_orthologues_retenus": 199,
+      "n_colonnes_msa": 4267
+    },
+    "BRCA2": {
+      "n_membres_arbre": 175,
+      "n_orthologues_retenus": 174,
+      "n_colonnes_msa": 7920
+    },
+    "VHL": {
+      "n_membres_arbre": 181,
+      "n_orthologues_retenus": 140,
+      "n_colonnes_msa": 405
+    },
+    "CDH1": {
+      "n_membres_arbre": 174,
+      "n_orthologues_retenus": 138,
+      "n_colonnes_msa": 2384
+    }
+  },
+  "scores": {
+    "cons_entropie": {
+      "auroc_publiee": 0.9000011929084843,
+      "auroc_en_masse": 0.9010617969973409,
+      "ecart_absolu": 0.0010606040888565538,
+      "dans_la_marge": true
+    },
+    "cons_jsd": {
+      "auroc_publiee": 0.8972103292861202,
+      "auroc_en_masse": 0.8978675134147981,
+      "ecart_absolu": 0.000657184128677879,
+      "dans_la_marge": true
+    },
+    "cons_freq_mutant": {
+      "auroc_publiee": 0.8148698211504843,
+      "auroc_en_masse": 0.8164677762884496,
+      "ecart_absolu": 0.0015979551379652346,
+      "dans_la_marge": true
+    }
+  },
+  "scores_hors_marge": [],
+  "verdict": "voie_en_masse_retenue"
+}
