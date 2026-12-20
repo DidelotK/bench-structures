@@ -1,23 +1,43 @@
 """Tests de regression du depot. Lire la docstring de chaque test avant de s'y fier.
 
 L'intention etait que chaque test echoue sur le code d'avant correction et passe sur celui
-d'apres. Une relecture adverse a montre que ce n'est VRAI QUE POUR test_01 et test_06 :
+d'apres. Une relecture adverse a montre que ce n'etait vrai que pour test_01 et test_06.
+test_04 et test_05 ont depuis ete repris selon un protocole plus strict, emprunte a une
+session voisine :
+
+  1. relire le code d'avant DANS GIT (commit 9503dfc) ;
+  2. verifier d'abord qu'il porte les marqueurs du defaut, pour qu'on ne puisse pas
+     l'accuser d'avoir ete caricature afin de le faire echouer ;
+  3. appliquer LA MEME assertion aux deux versions ;
+  4. exiger l'echec d'un cote et le succes de l'autre.
+
+C'est plus fort que « rouge avant, vert apres » : cela prouve en meme temps que le defaut
+etait reel, que l'assertion le detecte, et que l'ancien code n'a pas ete truque.
 
   * test_01 (variance nulle)      : authentique, le defaut se reproduit a l'identique.
   * test_02 (format de sequences) : moitie utile (les deux schemas, le recoupement TP53),
                                     moitie triviale (TypeError est une propriete de Python).
-  * test_03 (genes hors panel)    : sa partie comportementale passait DEJA sur le code
-                                    d'avant ; elle ne prouve pas le correctif.
-  * test_04 (concordance wt)      : test unitaire solide, mais le cablage n'est verifie que
-                                    par une regex sur le source.
-  * test_05 (arret sur echec)     : extraits PowerShell ecrits sur place, le vrai fichier
-                                    n'est jamais execute.
+  * test_03 (genes hors panel)    : NON REPRIS. Sa partie comportementale passait DEJA sur
+                                    le code d'avant - 08_heterogeneite.py n'a jamais ete
+                                    fige sur le panel - donc elle ne prouve pas le
+                                    correctif. Gardee en non-regression, pas comme preuve.
+  * test_04 (concordance wt)      : test unitaire solide ; le cablage est desormais verifie
+                                    sur l'ARBRE SYNTAXIQUE des deux versions, ce qui rejette
+                                    un appel commente, sous `if False:`, ou hors boucle.
+                                    Reste de l'analyse statique : le scorer n'est pas
+                                    execute, le garde-fou etant appele apres le chargement
+                                    du modele.
+  * test_05 (arret sur echec)     : execute desormais le VRAI run_all.ps1 des deux commits,
+                                    interpreteur remplace par un bouchon qui echoue a
+                                    l'etape 01. L'ancien enchaine jusqu'a 02, le nouveau
+                                    s'arrete. Ne couvre pas run_all.sh, qui avait deja
+                                    `set -euo pipefail`.
   * test_06 (composition)         : authentique, couvre une regression introduite par un
                                     correctif.
 
-Ils sont gardes pour la non-regression, pas comme preuves. La vraie couverture
-fonctionnelle vient de l'essai de bout en bout a echelle reduite (phase B), qui a trouve
-l'inversion de signe d'ESM-2 qu'aucun de ces tests n'aurait vue.
+La vraie couverture fonctionnelle vient de l'essai de bout en bout a echelle reduite
+(tests/verrou_phase_b.py), qui a trouve l'inversion de signe d'ESM-2 et deux defauts que
+trois relectures avaient manques - dont un dans le verrou lui-meme.
 """
 import subprocess
 import sys
