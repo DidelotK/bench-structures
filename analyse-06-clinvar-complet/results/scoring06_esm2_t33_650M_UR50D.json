@@ -1,0 +1,8 @@
+{
+  "modele": "facebook/esm2_t33_650M_UR50D",
+  "n_positions": 55945,
+  "n_lots": 14,
+  "fenetre_max_residus": 1022,
+  "batch_size": 8,
+  "alphabet": "ACDEFGHIKLMNPQRSTVWY"
+}

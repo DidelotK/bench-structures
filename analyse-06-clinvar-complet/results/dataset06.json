@@ -6,11 +6,12 @@
   "exclusions": {
     "gene_absent_du_proteome": 0,
     "position_hors_sequence": 0,
-    "residu_sauvage_discordant": 0
+    "residu_sauvage_discordant": 0,
+    "gene_a_isoforme_douteuse": 684
   },
-  "n_variants_retenus": 62620,
-  "n_pathogene": 24615,
-  "n_benin": 38005,
-  "n_genes": 7068,
-  "n_positions_distinctes": 56584
+  "n_variants_retenus": 61936,
+  "n_pathogene": 24454,
+  "n_benin": 37482,
+  "n_genes": 6877,
+  "n_positions_distinctes": 55945
 }
