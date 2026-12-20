@@ -1,0 +1,12 @@
+{
+  "consequence": "nombre de benins a relire pour capturer 90 % des pathogenes ; un changement de 5 points de taux de faux positifs est juge perceptible",
+  "sensibilite_fixee": 0.9,
+  "delta_faux_positifs_juge_perceptible": 0.05,
+  "ancrage_auroc": 0.89,
+  "ancrage_source": "rapport 01, ablation d'entropie de position, valeur deja publiee ; information anterieure, pas issue de la comparaison a venir",
+  "modele": "ROC binormale a variances egales, non ajustee sur les donnees",
+  "fpr_a_l_ancrage": 0.3252667608533806,
+  "fpr_cible": 0.2752667608533806,
+  "auroc_correspondante": 0.907961953839785,
+  "MARGE_EQUIVALENCE_AUROC": 0.01796195383978494
+}
