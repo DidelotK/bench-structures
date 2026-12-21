@@ -14,6 +14,8 @@ FIC = RESULTS / "ic_tailles07.json"
 IC = json.loads(FIC.read_text(encoding="utf-8")) if FIC.exists() else None
 FACC = RESULTS / "accord_voies07.json"
 ACC = json.loads(FACC.read_text(encoding="utf-8")) if FACC.exists() else None
+FPLA = RESULTS / "accord_plancher07.json"
+PLA = json.loads(FPLA.read_text(encoding="utf-8")) if FPLA.exists() else None
 FVAR = RESULTS / "variances_genes_h2_07.json"
 VARH2 = json.loads(FVAR.read_text(encoding="utf-8")) if FVAR.exists() else None
 
@@ -133,7 +135,9 @@ if not FSTATS.exists():
              f"de rendre un tableau de perimetre sans les statistiques par gene.")
 _lignes = FSTATS.read_text(encoding="utf-8").splitlines()
 _col = _lignes[0].split(",").index("n_orthologues_retenus")
-ortho = sorted(int(l.split(",")[_col]) for l in _lignes[1:] if l)
+_genes_stats = [l.split(",")[0] for l in _lignes[1:] if l]
+ortho_par_gene = [int(l.split(",")[_col]) for l in _lignes[1:] if l]
+ortho = sorted(ortho_par_gene)
 if len(ortho) != CONS["n_genes_scores"]:
     sys.exit(f"ARRET : {FSTATS.name} decrit {len(ortho)} genes alors que la construction "
              f"en a score {CONS['n_genes_scores']}. Les deux fichiers ne viennent pas du "
@@ -471,6 +475,104 @@ if VARH2:
                   f"laquelle le verdict de H2 reste celui du bootstrap, pas celui d'un "
                   f"decompte de genes."]
     S.append(("ce qui entre dans l'intervalle de H2, par gene", L))
+
+# T12 : l'accord des deux voies au plancher d'orthologues, et loin de lui
+if PLA:
+    G = PLA["groupes"]
+    TITRES = {"plancher": "au plancher", "contraste": "loin du plancher"}
+    L = ["| | " + " | ".join(f"groupe **{k}** ({TITRES.get(k, k)})" for k in G) + " |",
+         "|---|" + "---:|" * len(G)]
+
+    def ligne(libelle, f):
+        L.append(f"| {libelle} | " + " | ".join(f(G[k]) for k in G) + " |")
+
+    ligne("Genes selectionnes", lambda b: mil(b["bilan"]["n_genes_selectionnes"]))
+    ligne("Orthologues retenus par la voie en masse",
+          lambda b: f"{mil(b['orthologues_retenus_voie_en_masse']['min'])} a "
+                    f"{mil(b['orthologues_retenus_voie_en_masse']['max'])}")
+    ligne("Genes exclus par la voie REST", lambda b: mil(b["bilan"]["n_genes_exclus"]))
+    ligne("Variants evalues par la voie en masse",
+          lambda b: mil(b["bilan"]["n_variants_de_la_selection"]))
+    ligne("Variants apparies entre les deux voies",
+          lambda b: f"**{mil(b['bilan']['n_variants_apparies'])}**")
+    ligne("dont profondeur de colonne identique",
+          lambda b: mil(b["n_variants_a_profondeur_identique"]))
+    for cle in ("cons_jsd", "cons_entropie", "cons_freq_mutant"):
+        ligne(f"**{LIB[cle]}** — variants au score identique",
+              lambda b, c=cle: f"**{mil(b['scores'][c]['n_variants_au_score_identique'])} "
+                               f"sur {mil(b['bilan']['n_variants_apparies'])}** "
+                               f"({n(100 * b['scores'][c]['part_variants_au_score_identique'], 1)} %)")
+        ligne(f"&nbsp;&nbsp;genes sans aucune divergence",
+              lambda b, c=cle: f"{mil(b['scores'][c]['n_genes_sans_aucune_divergence'])} "
+                               f"sur {mil(b['scores'][c]['n_genes_apparies'])}")
+        ligne(f"&nbsp;&nbsp;ecart maximal / etendue du score",
+              lambda b, c=cle: f"{n(b['scores'][c]['ecart_maximum'], 4)} / "
+                               f"{n(b['scores'][c]['etendue_du_score'], 4)}")
+        ligne(f"&nbsp;&nbsp;Spearman",
+              lambda b, c=cle: n(b["scores"][c]["spearman_rho"])
+              if "spearman_rho" in b["scores"][c] else "non evaluable")
+    bas, haut = G["plancher"]["scores"]["cons_jsd"], G["contraste"]["scores"]["cons_jsd"]
+    DERIVES["part_identiques_plancher_jsd"] = 100 * bas["part_variants_au_score_identique"]
+    DERIVES["part_identiques_contraste_jsd"] = 100 * haut["part_variants_au_score_identique"]
+    for k, b in G.items():
+        DERIVES[f"part_profondeur_identique_{k}"] = (
+            100 * b["n_variants_a_profondeur_identique"]
+            / b["bilan"]["n_variants_apparies"])
+    # Combien de genes du perimetre sont dans le regime du groupe plancher : c'est
+    # l'exposition reelle du resultat, et elle ne se lit pas dans le tableau ci-dessus.
+    plafond = G["plancher"]["orthologues_retenus_voie_en_masse"]["max"]
+    exposes = [g for g, k in zip(_genes_stats, ortho_par_gene) if k <= plafond]
+    DERIVES["n_genes_du_perimetre_sous_le_plafond_du_groupe_plancher"] = len(exposes)
+    DERIVES["part_genes_du_perimetre_sous_le_plafond_du_groupe_plancher"] = (
+        100 * len(exposes) / len(_genes_stats))
+    L += ["", f"**Combien de genes du perimetre sont dans ce regime ? On ne le sait pas, "
+              f"et il faut le dire.** La bande effectivement mesuree — au plus autant "
+              f"d'orthologues retenus que le plus fourni du groupe plancher — compte "
+              f"{mil(DERIVES['n_genes_du_perimetre_sous_le_plafond_du_groupe_plancher'])} "
+              f"genes, soit "
+              f"{n(DERIVES['part_genes_du_perimetre_sous_le_plafond_du_groupe_plancher'], 1)} % "
+              f"du perimetre. Ce n'est **ni** la part du perimetre touchee, **ni** une "
+              f"borne : rien n'a ete mesure entre ce plafond et les "
+              f"{mil(mini_panel)} orthologues du gene le moins fourni du panel, et c'est "
+              f"la que vit l'essentiel du perimetre. L'accord peut s'y retablir "
+              f"progressivement ou pas du tout ; ces deux groupes ne le disent pas. "
+              f"A l'interieur meme de la bande mesuree, la divergence ne frappe qu'une "
+              f"partie des genes.",
+          "", "Au point de fonctionnement pre-enregistre, sur la divergence de "
+              "Jensen-Shannon — mesure **secondaire et grossiere**, le seuil a 90 % de "
+              "sensibilite etant fixe par un seul variant :",
+          "", "| Groupe | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |",
+          "|---|---:|---:|---:|---:|"]
+    for k, b in G.items():
+        pf = b["scores"]["cons_jsd"]["point_de_fonctionnement"]
+        if isinstance(pf, str):
+            L.append(f"| **{k}** | — | — | — | non evaluable |")
+            continue
+        L.append(f"| **{k}** | {mil(pf['benins_a_relire_rest'])} "
+                 f"| {mil(pf['benins_a_relire_en_masse'])} | {mil(pf['communs'])} "
+                 f"| {n(pf['jaccard'], 3)} |")
+    L += ["", "Loin du plancher, les deux voies designent **exactement la meme liste** de "
+              "benins a relire. Au plancher, elles n'en designent meme pas le meme "
+              "nombre, et moins de la moitie de l'union est commune. Ce chiffre est "
+              "grossier et ne doit pas porter la conclusion — c'est la part de variants "
+              "au score identique, qui ne regarde aucune etiquette, qui la porte — mais "
+              "il montre que le desaccord a une consequence du cote ou il se lit.",
+          "", f"Selection par **rang et non par bande** (QUESTION-07 section 11, commitee "
+              f"avant le premier appel) : les {mil(PLA['n_par_groupe'])} genes aux plus "
+              f"petit et plus grand nombres d'orthologues retenus portant au moins un "
+              f"variant evalue, egalites departagees par le symbole. Aucune frontiere ne "
+              f"pouvait donc etre deplacee apres avoir vu un resultat.",
+          "", f"**La voie REST est reconstruite ici, et la reconstruction est verifiee et "
+              f"non affirmee** : avant toute mesure, le script rejoue les "
+              f"{mil(PLA['autotest_voie_rest']['n_variants_rejoues'])} variants du panel "
+              f"depuis les caches REST deja sur disque et exige que les trois scores "
+              f"**et** les profondeurs de colonne redonnent exactement la sortie publiee "
+              f"de l'analyse 05. Au moindre ecart il s'arrete.",
+          "", f"**La release est verifiee avant tout appel** : REST annonce "
+              f"{PLA['provenance_rest']['releases'][0]}, celle des dumps et celle "
+              f"interrogee par l'analyse 05. Une autre release aurait fait abandonner la "
+              f"mesure — l'ecart entre voies n'aurait plus ete attribuable a la methode."]
+    S.append(("l'accord des deux voies au plancher d'orthologues, et loin de lui", L))
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):

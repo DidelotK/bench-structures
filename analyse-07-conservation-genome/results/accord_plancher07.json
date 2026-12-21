@@ -1,0 +1,322 @@
+{
+  "question": "les deux voies produisent-elles encore la meme colonne sur les genes les moins bien echantillonnes du perimetre ?",
+  "pre_enregistrement": "QUESTION-07.md section 11, commit ff8a3ac, ecrite avant le premier appel REST de cette mesure",
+  "statut": "descriptif ; aucune regle de decision pre-enregistree, aucun verdict de l'analyse 07 n'en depend",
+  "profondeur": 20,
+  "n_par_groupe": 60,
+  "regle_de_selection": "un RANG et non une bande : les N genes aux plus petit et plus grand nombres d'orthologues retenus portant au moins un variant evalue, egalites departagees par le symbole",
+  "release_exigee": 116,
+  "autotest_voie_rest": {
+    "n_variants_rejoues": 1967,
+    "n_genes": 13,
+    "verdict": "la reimplementation de la voie REST redonne exactement la sortie publiee de l'analyse 05"
+  },
+  "provenance_rest": {
+    "source": "Ensembl Compara, /homology/symbol/human/{gene}",
+    "releases": [
+      116
+    ],
+    "rest_version": 116,
+    "agent": "bench-structures/1.0 (research benchmark; automated client)",
+    "n_genes": 120,
+    "detail_par_gene": "results/provenance_plancher07.csv",
+    "n_homologies_total": 40916
+  },
+  "groupes": {
+    "plancher": {
+      "orthologues_retenus_voie_en_masse": {
+        "min": 50,
+        "max": 66,
+        "median": 58
+      },
+      "bilan": {
+        "n_genes_selectionnes": 60,
+        "n_genes_exclus": 1,
+        "genes_exclus": {
+          "HBG1": "sequence Ensembl REST != proteome (724 vs 147 aa)"
+        },
+        "n_variants_de_la_selection": 211,
+        "rejets_variant": {
+          "gene exclu": 2,
+          "profondeur REST sous le seuil": 0,
+          "position hors sequence REST": 0,
+          "colonne REST vide": 0,
+          "residu sauvage discordant": 0
+        },
+        "n_variants_apparies": 209,
+        "boucle": true
+      },
+      "n_variants_a_profondeur_identique": 118,
+      "scores": {
+        "cons_jsd": {
+          "n_variants_au_score_identique": 121,
+          "part_variants_au_score_identique": 0.5789473684210527,
+          "n_variants_differents": 88,
+          "n_genes_apparies": 59,
+          "n_genes_sans_aucune_divergence": 36,
+          "part_genes_sans_aucune_divergence": 0.6101694915254238,
+          "variants_differents_par_gene": {
+            "CNGB1": 17,
+            "ARSL": 14,
+            "CHST6": 9,
+            "PXDNL": 9,
+            "SLC7A13": 7,
+            "AHNAK2": 5,
+            "CYP4F3": 3,
+            "NOTCH4": 3,
+            "CHI3L2": 2,
+            "CHST5": 2,
+            "CLEC4C": 2,
+            "PEBP1": 2,
+            "PRDM9": 2,
+            "SLC2A7": 2,
+            "DEFB108B": 1,
+            "HBG2": 1,
+            "MAGEB3": 1,
+            "NCR3": 1,
+            "REG3G": 1,
+            "RTP5": 1,
+            "TIGD7": 1,
+            "ZFP69B": 1,
+            "ZFYVE16": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 0.4111680117086725,
+          "etendue_du_score": 0.7479455945372726,
+          "spearman_rho": 0.844847547816564,
+          "kendall_tau_b": 0.7269212251146454,
+          "deplacement_de_rang_median": 17.0,
+          "deplacement_de_rang_maximum": 137.0,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 20 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 52,
+            "benins_a_relire_en_masse": 28,
+            "communs": 24,
+            "jaccard": 0.42857142857142855,
+            "communs_attendus_si_independants": 7.703703703703703,
+            "rapport_observe_sur_attendu": 3.1153846153846154
+          }
+        },
+        "cons_entropie": {
+          "n_variants_au_score_identique": 121,
+          "part_variants_au_score_identique": 0.5789473684210527,
+          "n_variants_differents": 88,
+          "n_genes_apparies": 59,
+          "n_genes_sans_aucune_divergence": 36,
+          "part_genes_sans_aucune_divergence": 0.6101694915254238,
+          "variants_differents_par_gene": {
+            "CNGB1": 17,
+            "ARSL": 14,
+            "CHST6": 9,
+            "PXDNL": 9,
+            "SLC7A13": 7,
+            "AHNAK2": 5,
+            "CYP4F3": 3,
+            "NOTCH4": 3,
+            "CHI3L2": 2,
+            "CHST5": 2,
+            "CLEC4C": 2,
+            "PEBP1": 2,
+            "PRDM9": 2,
+            "SLC2A7": 2,
+            "DEFB108B": 1,
+            "HBG2": 1,
+            "MAGEB3": 1,
+            "NCR3": 1,
+            "REG3G": 1,
+            "RTP5": 1,
+            "TIGD7": 1,
+            "ZFP69B": 1,
+            "ZFYVE16": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 2.10541795009298,
+          "etendue_du_score": 3.550144035408455,
+          "spearman_rho": 0.8595017320216017,
+          "kendall_tau_b": 0.7383632915667198,
+          "deplacement_de_rang_median": 19.0,
+          "deplacement_de_rang_maximum": 136.0,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 20 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 51,
+            "benins_a_relire_en_masse": 26,
+            "communs": 21,
+            "jaccard": 0.375,
+            "communs_attendus_si_independants": 7.015873015873016,
+            "rapport_observe_sur_attendu": 2.993212669683258
+          }
+        },
+        "cons_freq_mutant": {
+          "n_variants_au_score_identique": 150,
+          "part_variants_au_score_identique": 0.7177033492822966,
+          "n_variants_differents": 59,
+          "n_genes_apparies": 59,
+          "n_genes_sans_aucune_divergence": 37,
+          "part_genes_sans_aucune_divergence": 0.6271186440677966,
+          "variants_differents_par_gene": {
+            "ARSL": 10,
+            "CNGB1": 8,
+            "PXDNL": 6,
+            "SLC7A13": 6,
+            "AHNAK2": 5,
+            "CYP4F3": 3,
+            "CHI3L2": 2,
+            "CHST6": 2,
+            "CLEC4C": 2,
+            "NOTCH4": 2,
+            "PRDM9": 2,
+            "CHST5": 1,
+            "DEFB108B": 1,
+            "MAGEB3": 1,
+            "NCR3": 1,
+            "PEBP1": 1,
+            "REG3G": 1,
+            "RTP5": 1,
+            "SLC2A7": 1,
+            "TIGD7": 1,
+            "ZFP69B": 1,
+            "ZFYVE16": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 0.6351472343812177,
+          "etendue_du_score": 0.9482758620689655,
+          "spearman_rho": 0.9135283820092815,
+          "kendall_tau_b": 0.8453348459035719,
+          "deplacement_de_rang_median": 10.5,
+          "deplacement_de_rang_maximum": 104.5,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 20 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 56,
+            "benins_a_relire_en_masse": 76,
+            "communs": 56,
+            "jaccard": 0.7368421052631579,
+            "communs_attendus_si_independants": 22.51851851851852,
+            "rapport_observe_sur_attendu": 2.486842105263158
+          }
+        }
+      },
+      "n_pathogenes": 20,
+      "n_benins": 189
+    },
+    "contraste": {
+      "orthologues_retenus_voie_en_masse": {
+        "min": 405,
+        "max": 1290,
+        "median": 464
+      },
+      "bilan": {
+        "n_genes_selectionnes": 60,
+        "n_genes_exclus": 0,
+        "genes_exclus": {},
+        "n_variants_de_la_selection": 212,
+        "rejets_variant": {
+          "gene exclu": 0,
+          "profondeur REST sous le seuil": 0,
+          "position hors sequence REST": 0,
+          "colonne REST vide": 0,
+          "residu sauvage discordant": 0
+        },
+        "n_variants_apparies": 212,
+        "boucle": true
+      },
+      "n_variants_a_profondeur_identique": 201,
+      "scores": {
+        "cons_jsd": {
+          "n_variants_au_score_identique": 201,
+          "part_variants_au_score_identique": 0.9481132075471698,
+          "n_variants_differents": 11,
+          "n_genes_apparies": 60,
+          "n_genes_sans_aucune_divergence": 57,
+          "part_genes_sans_aucune_divergence": 0.95,
+          "variants_differents_par_gene": {
+            "C3": 9,
+            "CAPN2": 1,
+            "LGALS2": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 0.059085335616698376,
+          "etendue_du_score": 0.8520106954278543,
+          "spearman_rho": 0.9997795935074545,
+          "kendall_tau_b": 0.9964215423152621,
+          "deplacement_de_rang_median": 0.0,
+          "deplacement_de_rang_maximum": 11.0,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 54 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 102,
+            "benins_a_relire_en_masse": 102,
+            "communs": 102,
+            "jaccard": 1.0,
+            "communs_attendus_si_independants": 65.84810126582279,
+            "rapport_observe_sur_attendu": 1.549019607843137
+          }
+        },
+        "cons_entropie": {
+          "n_variants_au_score_identique": 201,
+          "part_variants_au_score_identique": 0.9481132075471698,
+          "n_variants_differents": 11,
+          "n_genes_apparies": 60,
+          "n_genes_sans_aucune_divergence": 57,
+          "part_genes_sans_aucune_divergence": 0.95,
+          "variants_differents_par_gene": {
+            "C3": 9,
+            "CAPN2": 1,
+            "LGALS2": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 0.2196595353914527,
+          "etendue_du_score": 3.8403212753004214,
+          "spearman_rho": 0.9995944505213892,
+          "kendall_tau_b": 0.9961526417035744,
+          "deplacement_de_rang_median": 0.0,
+          "deplacement_de_rang_maximum": 22.0,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 54 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 106,
+            "benins_a_relire_en_masse": 106,
+            "communs": 106,
+            "jaccard": 1.0,
+            "communs_attendus_si_independants": 71.11392405063292,
+            "rapport_observe_sur_attendu": 1.490566037735849
+          }
+        },
+        "cons_freq_mutant": {
+          "n_variants_au_score_identique": 203,
+          "part_variants_au_score_identique": 0.9575471698113207,
+          "n_variants_differents": 9,
+          "n_genes_apparies": 60,
+          "n_genes_sans_aucune_divergence": 57,
+          "part_genes_sans_aucune_divergence": 0.95,
+          "variants_differents_par_gene": {
+            "C3": 7,
+            "CAPN2": 1,
+            "LGALS2": 1
+          },
+          "ecart_median": 0.0,
+          "ecart_maximum": 0.00962713936430315,
+          "etendue_du_score": 0.9212827988338192,
+          "spearman_rho": 0.9999825367831416,
+          "kendall_tau_b": 0.9991379112197349,
+          "deplacement_de_rang_median": 0.0,
+          "deplacement_de_rang_maximum": 3.0,
+          "point_de_fonctionnement": {
+            "avertissement": "grossier : avec 54 pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant",
+            "benins_a_relire_rest": 62,
+            "benins_a_relire_en_masse": 62,
+            "communs": 62,
+            "jaccard": 1.0,
+            "communs_attendus_si_independants": 24.329113924050635,
+            "rapport_observe_sur_attendu": 2.5483870967741935
+          }
+        }
+      },
+      "n_pathogenes": 54,
+      "n_benins": 158
+    }
+  },
+  "ce_que_ca_ne_dit_pas": [
+    "Laquelle des deux voies a raison. Aucune n'est une verite de terrain : un desaccord dit qu'au moins l'une se trompe, jamais laquelle.",
+    "Rien sur les genes du plancher qui ne portent aucun variant evalue, et ils sont la majorite : la selection exige au moins un variant a la profondeur primaire.",
+    "Aucun effet causal de la profondeur d'echantillonnage. Les genes a peu d'orthologues different des autres par bien plus que ce nombre — plus souvent recents, mal annotes ou specifiques d'une lignee.",
+    "Rien avec un intervalle. Aucun bootstrap n'est fait ; les parts portent sur quelques centaines de variants groupes en quelques dizaines de genes."
+  ]
+}

@@ -222,3 +222,43 @@ Les AUROC **intra-gene** sont dans le meme fichier, pour les 1 738 genes qui por
 
 **Et surtout, les deux lectures ne s'accordent meme pas sur le signe.** La difference moyenne intra-gene vaut 0,0153 — le 3B au-dessus — tandis que la difference des AUROC poolees vaut -0,0083 — le 3B en dessous. Il n'y a la aucune contradiction : ce sont deux quantites differentes, et l'AUROC poolee classe aussi des variants de genes differents, ce qu'aucune AUROC intra-gene ne fait. C'est la demonstration la plus directe de ce que le tableau affirme plus haut — **aucune statistique par gene ne redonne la statistique poolee** — et la raison pour laquelle le verdict de H2 reste celui du bootstrap, pas celui d'un decompte de genes.
 
+### Tableau 12 — l'accord des deux voies au plancher d'orthologues, et loin de lui
+
+| | groupe **plancher** (au plancher) | groupe **contraste** (loin du plancher) |
+|---|---:|---:|
+| Genes selectionnes | 60 | 60 |
+| Orthologues retenus par la voie en masse | 50 a 66 | 405 a 1 290 |
+| Genes exclus par la voie REST | 1 | 0 |
+| Variants evalues par la voie en masse | 211 | 212 |
+| Variants apparies entre les deux voies | **209** | **212** |
+| dont profondeur de colonne identique | 118 | 201 |
+| **conservation, divergence de Jensen-Shannon de la colonne** — variants au score identique | **121 sur 209** (57,9 %) | **201 sur 212** (94,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 36 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 0,4112 / 0,7479 | 0,0591 / 0,8520 |
+| &nbsp;&nbsp;Spearman | 0,8448 | 0,9998 |
+| **conservation, entropie de colonne** — variants au score identique | **121 sur 209** (57,9 %) | **201 sur 212** (94,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 36 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 2,1054 / 3,5501 | 0,2197 / 3,8403 |
+| &nbsp;&nbsp;Spearman | 0,8595 | 0,9996 |
+| **conservation, frequence du residu mutant** — variants au score identique | **150 sur 209** (71,8 %) | **203 sur 212** (95,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 37 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 0,6351 / 0,9483 | 0,0096 / 0,9213 |
+| &nbsp;&nbsp;Spearman | 0,9135 | 1,0000 |
+
+**Combien de genes du perimetre sont dans ce regime ? On ne le sait pas, et il faut le dire.** La bande effectivement mesuree — au plus autant d'orthologues retenus que le plus fourni du groupe plancher — compte 65 genes, soit 1,0 % du perimetre. Ce n'est **ni** la part du perimetre touchee, **ni** une borne : rien n'a ete mesure entre ce plafond et les 138 orthologues du gene le moins fourni du panel, et c'est la que vit l'essentiel du perimetre. L'accord peut s'y retablir progressivement ou pas du tout ; ces deux groupes ne le disent pas. A l'interieur meme de la bande mesuree, la divergence ne frappe qu'une partie des genes.
+
+Au point de fonctionnement pre-enregistre, sur la divergence de Jensen-Shannon — mesure **secondaire et grossiere**, le seuil a 90 % de sensibilite etant fixe par un seul variant :
+
+| Groupe | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |
+|---|---:|---:|---:|---:|
+| **plancher** | 52 | 28 | 24 | 0,429 |
+| **contraste** | 102 | 102 | 102 | 1,000 |
+
+Loin du plancher, les deux voies designent **exactement la meme liste** de benins a relire. Au plancher, elles n'en designent meme pas le meme nombre, et moins de la moitie de l'union est commune. Ce chiffre est grossier et ne doit pas porter la conclusion — c'est la part de variants au score identique, qui ne regarde aucune etiquette, qui la porte — mais il montre que le desaccord a une consequence du cote ou il se lit.
+
+Selection par **rang et non par bande** (QUESTION-07 section 11, commitee avant le premier appel) : les 60 genes aux plus petit et plus grand nombres d'orthologues retenus portant au moins un variant evalue, egalites departagees par le symbole. Aucune frontiere ne pouvait donc etre deplacee apres avoir vu un resultat.
+
+**La voie REST est reconstruite ici, et la reconstruction est verifiee et non affirmee** : avant toute mesure, le script rejoue les 1 967 variants du panel depuis les caches REST deja sur disque et exige que les trois scores **et** les profondeurs de colonne redonnent exactement la sortie publiee de l'analyse 05. Au moindre ecart il s'arrete.
+
+**La release est verifiee avant tout appel** : REST annonce 116, celle des dumps et celle interrogee par l'analyse 05. Une autre release aurait fait abandonner la mesure — l'ecart entre voies n'aurait plus ete attribuable a la methode.
+

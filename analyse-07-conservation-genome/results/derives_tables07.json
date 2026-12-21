@@ -9,5 +9,11 @@
   "part_variants_identiques_cons_entropie": 97.4580579562786,
   "n_variants_differents_cons_freq_mutant": 18,
   "part_variants_identiques_cons_freq_mutant": 99.08490086426029,
-  "n_genes_identiques_entre_voies": 12
+  "n_genes_identiques_entre_voies": 12,
+  "part_identiques_plancher_jsd": 57.89473684210527,
+  "part_identiques_contraste_jsd": 94.81132075471697,
+  "part_profondeur_identique_plancher": 56.45933014354067,
+  "part_profondeur_identique_contraste": 94.81132075471699,
+  "n_genes_du_perimetre_sous_le_plafond_du_groupe_plancher": 65,
+  "part_genes_du_perimetre_sous_le_plafond_du_groupe_plancher": 1.0123033795358978
 }

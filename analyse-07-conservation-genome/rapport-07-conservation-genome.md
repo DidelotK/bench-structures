@@ -172,11 +172,81 @@ sur treize. La regle de conduite reste la bonne — on ne publie pas deux instru
 meme nom sans l'avoir verifie — mais la description « deux methodes differentes » decrit mal
 ce qui se passe sur douze de ces genes.
 
-**Et cela ne transporte rien au perimetre etendu.** Le tableau suivant donne l'intervalle
-d'orthologues retenus des genes du panel et la part du perimetre qui passe sous son
-plancher. Rien ne dit que les deux voies produisent la meme colonne sur un gene qui frole le
-minimum autorise, et cette mesure-la n'a pas ete faite. Le seul gene du panel ou elles
-divergent montre precisement qu'elles le peuvent.
+**Et cela ne transportait rien au perimetre etendu** — ce qui etait une conjecture, et
+qui est maintenant mesure.
+
+### L'accord ne tient pas au plancher d'orthologues
+
+La question laissee ouverte etait precise : les deux voies produisent-elles encore la meme
+colonne sur les genes les moins bien echantillonnes du perimetre ? Le panel ne pouvait pas
+y repondre — ses genes ont de 138 a 255 orthologues retenus, quand le perimetre descend a
+50. La mesure a donc ete pre-enregistree en section 11 du pre-enregistrement, commitee
+avant le premier appel, puis faite sur deux groupes de 60 genes pris par **rang** : les plus
+bas et les plus hauts du perimetre.
+
+### Tableau 12 — l'accord des deux voies au plancher d'orthologues, et loin de lui
+
+| | groupe **plancher** (au plancher) | groupe **contraste** (loin du plancher) |
+|---|---:|---:|
+| Genes selectionnes | 60 | 60 |
+| Orthologues retenus par la voie en masse | 50 a 66 | 405 a 1 290 |
+| Genes exclus par la voie REST | 1 | 0 |
+| Variants evalues par la voie en masse | 211 | 212 |
+| Variants apparies entre les deux voies | **209** | **212** |
+| dont profondeur de colonne identique | 118 | 201 |
+| **conservation, divergence de Jensen-Shannon de la colonne** — variants au score identique | **121 sur 209** (57,9 %) | **201 sur 212** (94,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 36 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 0,4112 / 0,7479 | 0,0591 / 0,8520 |
+| &nbsp;&nbsp;Spearman | 0,8448 | 0,9998 |
+| **conservation, entropie de colonne** — variants au score identique | **121 sur 209** (57,9 %) | **201 sur 212** (94,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 36 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 2,1054 / 3,5501 | 0,2197 / 3,8403 |
+| &nbsp;&nbsp;Spearman | 0,8595 | 0,9996 |
+| **conservation, frequence du residu mutant** — variants au score identique | **150 sur 209** (71,8 %) | **203 sur 212** (95,8 %) |
+| &nbsp;&nbsp;genes sans aucune divergence | 37 sur 59 | 57 sur 60 |
+| &nbsp;&nbsp;ecart maximal / etendue du score | 0,6351 / 0,9483 | 0,0096 / 0,9213 |
+| &nbsp;&nbsp;Spearman | 0,9135 | 1,0000 |
+
+**Combien de genes du perimetre sont dans ce regime ? On ne le sait pas, et il faut le dire.** La bande effectivement mesuree — au plus autant d'orthologues retenus que le plus fourni du groupe plancher — compte 65 genes, soit 1,0 % du perimetre. Ce n'est **ni** la part du perimetre touchee, **ni** une borne : rien n'a ete mesure entre ce plafond et les 138 orthologues du gene le moins fourni du panel, et c'est la que vit l'essentiel du perimetre. L'accord peut s'y retablir progressivement ou pas du tout ; ces deux groupes ne le disent pas. A l'interieur meme de la bande mesuree, la divergence ne frappe qu'une partie des genes.
+
+Au point de fonctionnement pre-enregistre, sur la divergence de Jensen-Shannon — mesure **secondaire et grossiere**, le seuil a 90 % de sensibilite etant fixe par un seul variant :
+
+| Groupe | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |
+|---|---:|---:|---:|---:|
+| **plancher** | 52 | 28 | 24 | 0,429 |
+| **contraste** | 102 | 102 | 102 | 1,000 |
+
+Loin du plancher, les deux voies designent **exactement la meme liste** de benins a relire. Au plancher, elles n'en designent meme pas le meme nombre, et moins de la moitie de l'union est commune. Ce chiffre est grossier et ne doit pas porter la conclusion — c'est la part de variants au score identique, qui ne regarde aucune etiquette, qui la porte — mais il montre que le desaccord a une consequence du cote ou il se lit.
+
+Selection par **rang et non par bande** (QUESTION-07 section 11, commitee avant le premier appel) : les 60 genes aux plus petit et plus grand nombres d'orthologues retenus portant au moins un variant evalue, egalites departagees par le symbole. Aucune frontiere ne pouvait donc etre deplacee apres avoir vu un resultat.
+
+**La voie REST est reconstruite ici, et la reconstruction est verifiee et non affirmee** : avant toute mesure, le script rejoue les 1 967 variants du panel depuis les caches REST deja sur disque et exige que les trois scores **et** les profondeurs de colonne redonnent exactement la sortie publiee de l'analyse 05. Au moindre ecart il s'arrete.
+
+**La release est verifiee avant tout appel** : REST annonce 116, celle des dumps et celle interrogee par l'analyse 05. Une autre release aurait fait abandonner la mesure — l'ecart entre voies n'aurait plus ete attribuable a la methode.
+
+**La reponse est non, et elle est nette.** Loin du plancher, les deux voies se comportent
+comme sur le panel : 94,8 % des variants recoivent exactement le meme score, et les deux
+voies designent la meme liste de benins a relire. Au plancher, la part tombe a 57,9 %, le
+Spearman de 0,9998 a 0,8448, et l'ecart maximal atteint plus de la moitie de l'etendue du
+score. Sur ces genes-la, **ce ne sont plus deux mises en oeuvre du meme calcul, ce sont
+bien deux instruments differents**, comme le pre-enregistrement l'avait annonce et comme le
+panel ne permettait pas de le voir.
+
+**Ce que cela fait a la validation de la section 4.** Elle reste ce qu'elle etait — un
+critere ecrit d'avance, honore — mais son domaine est maintenant connu : elle vaut la ou
+les deux voies coincident, et elle ne vaut pas la ou le perimetre est le plus mince. Dit
+autrement : l'instrument valide sur le panel n'est pas, sur les genes du plancher,
+l'instrument qui a servi. Aucun verdict de cette analyse n'en depend — tous reposent sur la
+seule voie en masse — mais la phrase « voie validee sur le panel avant d'etre utilisee » ne
+doit plus etre lue comme une garantie portant sur tout le perimetre.
+
+**Et ce que cela ne fait pas.** La mesure ne dit pas laquelle des deux voies a raison :
+aucune n'est une verite de terrain, un desaccord dit qu'au moins l'une se trompe. Elle ne
+dit pas non plus quelle part du perimetre est concernee — rien n'est mesure entre le
+plafond du groupe plancher et le minimum du panel, et c'est la que vit l'essentiel des
+genes. Enfin, les genes a peu d'orthologues different des autres par bien plus que ce
+nombre : rien ici n'etablit que c'est la profondeur d'echantillonnage qui produit le
+desaccord.
 
 ## 3. Le perimetre reellement couvert
 
@@ -467,22 +537,25 @@ concluraient la meme chose sur une autre statistique, ni sur d'autres donnees.
    etabli au-dela de la marge** — contrairement a H1, qui porte sur le perimetre entier.
    Les deux ne se contredisent pas, mais ce sous-ensemble est selectionne sur les
    etiquettes et le verdict ne se transporte pas.
-5. **Les deux voies d'alignement produisent le meme calcul sur douze des treize genes du
-   panel** — meme profondeur de colonne et meme score, variant par variant. C'est un fait
-   mesure, mais il se lit comme une limite de la validation plus que comme un resultat :
-   l'accord des trois AUROC y etait largement acquis d'avance. La seule divergence du
-   panel est portee par un gene, et rien de tout cela ne vaut hors du panel.
+5. **L'accord des deux voies d'alignement depend du nombre d'orthologues, et la
+   validation du panel a ete faite la ou elles coincident.** Sur douze des treize genes du
+   panel, les deux voies produisent le meme calcul — meme profondeur de colonne, meme
+   score. Sur les 60 genes du perimetre aux orthologues les plus rares, 57,9 % seulement
+   des variants recoivent le meme score, contre 94,8 % sur les 60 les mieux fournis. La
+   validation reste honoree, son domaine est desormais connu, et il ne couvre pas la
+   partie la plus mince du perimetre.
 
 ## 9. Ce qu'elle n'etablit pas
 
 1. **Elle ne dit pas lequel mesure « mieux » la contrainte fonctionnelle.** Elle compare
    deux predicteurs sur une tache de classement de variants ClinVar, rien de plus.
-2. **Elle ne departage pas les deux voies d'alignement**, et la validation sur le panel
-   ne pouvait guere le faire : sur douze de ses treize genes, les deux voies sont le meme
-   calcul. L'accord est donc mesure, sans intervalle, la ou il etait acquis, et la seule
-   divergence observee tient a un gene. Rien n'est mesure sur un gene proche du plancher
-   d'orthologues que l'extension autorise. Que deux voies se trompent sur les memes
-   variants ne dirait de toute facon pas qu'elles ont raison.
+2. **Elle ne departage pas les deux voies d'alignement**, et un desaccord entre elles ne
+   dirait pas laquelle se trompe : aucune n'est une verite de terrain. L'accord est
+   maintenant mesure au plancher d'orthologues comme loin de lui, mais **sans aucun
+   intervalle**, sur quelques centaines de variants, et rien n'est mesure entre le plafond
+   du groupe plancher et le minimum du panel — c'est-a-dire sur l'essentiel du perimetre.
+   La question « a partir de combien d'orthologues les deux voies se rejoignent-elles ? »
+   reste ouverte, et elle appellerait son propre pre-enregistrement.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -512,6 +585,7 @@ python -I scripts/03_conservation_genome.py   # scores de conservation, tout le 
 python -I scripts/04_evaluate07.py            # les cinq comparaisons, bootstrap par gene
 python -I scripts/05_ic_tailles07.py          # IC des differences entre tailles, et H4a-H4b
 python -I scripts/10_accord_voies07.py        # accord des deux voies, variant par variant
+python -I scripts/12_accord_plancher07.py     # accord au plancher d'orthologues (REST)
 python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport
