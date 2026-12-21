@@ -216,3 +216,125 @@ En plus de la section 7 : les 456 genes exclus et les 3 596 variants qu'ils port
 (5,81 %) ne sont pas manquants au hasard. Les 285 exclus pour sequence Ensembl
 discordante sont enrichis en genes a annotation instable, et rien ne garantit qu'ESM-2 et
 la conservation s'y comportent comme sur les 6 421 retenus.
+
+---
+
+## 11. Amendement du 21 decembre — l'accord des deux voies la ou la voie en masse est la plus faible
+
+**Ecrit et commite AVANT le premier appel REST de cette mesure, et avant tout calcul
+d'accord sur un gene hors du panel.** Il ne contient aucun resultat de cette mesure.
+
+### Pourquoi cet amendement est necessaire
+
+L'accord des deux voies a ete mesure variant par variant sur le panel (commit `1c60ae5`),
+et le resultat oblige a cette suite : **sur 12 des 13 genes evaluables du panel, les deux
+voies rendent exactement le meme score a partir de la meme colonne**. La validation de la
+section 4 compare donc deux instruments la ou ils effectuent le meme calcul, et elle ne
+pouvait pas les departager. Toute la divergence du panel tient a un seul gene.
+
+Le panel echantillonne par ailleurs tres mal le domaine d'application : ses genes ont de
+138 a 255 orthologues retenus, quand le perimetre etendu descend au plancher de 50. La
+question laissee ouverte par la section 7 et par le tableau 3 du rapport est donc precise,
+et elle est mesurable : **les deux voies produisent-elles encore la meme colonne sur les
+genes les moins bien echantillonnes du perimetre ?** C'est la que la voie en masse a le
+plus de raisons de s'ecarter — un arbre a peu de membres, un filtrage aux orthologues qui
+en retire une part, et un MSA d'arbre dont le contexte depend des membres presents.
+
+### Ce que j'ai sonde AVANT d'ecrire cet amendement, et que je declare
+
+Comme en section 2, ces mesures sont anterieures au present paragraphe et doivent etre
+connues pour le lire. **Aucune d'elles ne porte sur un accord entre voies** : ce sont des
+effectifs, qui servent a dimensionner la depense.
+
+- Distribution du nombre d'orthologues retenus sur les 6 421 genes scores : minimum 50
+  (le plancher lui-meme), 1er centile 66, mediane 202, maximum 1 290.
+- Effectifs des bandes candidates, en genes portant au moins un variant evalue a la
+  profondeur 20 : 22 genes et 80 variants a 55 orthologues ou moins, 99 genes et
+  365 variants a 70 ou moins, 476 genes et 2 394 variants a 100 ou moins.
+- Les 60 genes les plus bas portant au moins un variant couvrent 50 a 66 orthologues et
+  211 variants ; les 60 les plus hauts couvrent 405 a 1 290 et 212 variants ; les deux
+  ensembles sont disjoints.
+- L'analyse 05 a interroge REST a la **release 116**, celle des dumps
+  (`provenance05.json`), et une requete par gene y a coute environ 2,4 s.
+
+### La selection des genes, fixee maintenant
+
+Deux groupes, pris dans les 6 421 genes scores par la voie en masse :
+
+| groupe | regle |
+|---|---|
+| **plancher** | les **60** genes au plus petit `n_orthologues_retenus` portant au moins un variant evalue a la profondeur 20 ; egalites departagees par le symbole du gene, ordre croissant |
+| **contraste** | les **60** genes au plus grand `n_orthologues_retenus`, meme condition et meme depart d'egalites |
+
+**Aucun seuil n'est choisi ici** : la regle est un rang, pas une bande, pour qu'aucune
+frontiere ne puisse etre deplacee apres avoir vu un resultat. Le nombre 60 est une
+**decision de depense**, pas une decision statistique : 120 requetes a une infrastructure
+publique de tiers, contre 14 pour l'analyse 05 entiere, et environ 200 variants par
+groupe. Il n'est pas choisi pour atteindre une puissance, et aucune puissance n'est
+annoncee.
+
+**Le groupe de contraste existe pour rendre le premier lisible.** Un taux d'accord au
+plancher ne veut rien dire sans reference, et le panel n'en est pas une bonne : il differe
+du perimetre sur bien d'autres axes que la profondeur d'echantillonnage.
+
+### Ce qui est mesure
+
+**Mesure primaire, et elle ne regarde aucune etiquette** : la part des variants dont les
+trois scores de conservation sont **rigoureusement identiques** entre les deux voies, le
+nombre de genes dont aucun variant ne diverge, et l'accord des **profondeurs de colonne**,
+qui tranche entre « meme colonne » et « colonne differente ». Cette mesure ne peut pas
+etre influencee par le resultat qu'on cherche : elle ignore P et B.
+
+**Mesures secondaires** : Spearman et Kendall tau-b, le deplacement de rang, et le
+recouvrement des erreurs au point de fonctionnement pre-enregistre de l'analyse 05
+(capturer 90 % des pathogenes). Ce dernier est declare **non evaluable** pour un groupe
+comptant moins de 20 pathogenes ou moins de 20 benins, et il reste grossier au-dela : avec
+une vingtaine de pathogenes, le seuil a 90 % de sensibilite est fixe par un seul variant.
+C'est dit ici pour qu'on ne le lise pas comme le resultat principal.
+
+### Regles d'exclusion, et elles sont comptees
+
+Un gene selectionne est **exclu et compte, jamais impute**, si REST ne rend aucune
+homologie, s'il en rend moins que le plancher de 50 — le meme que la voie en masse —, ou
+si la sequence humaine qu'il rend differe de celle du proteome qui a servi au scoring
+ESM-2. Un bilan au niveau variant accompagne celui au niveau gene, comme en section 3.
+
+### Un garde-fou qui decide de la validite de toute la mesure
+
+Les dumps sont de la release 116 et l'analyse 05 a interroge REST a la release 116. **Si
+REST annonce aujourd'hui une autre release, la mesure est abandonnee et le script
+s'arrete** : un ecart entre les deux voies ne serait plus attribuable a la methode, la
+release en serait une cause concurrente, et aucun des deux effets ne serait separable de
+l'autre. Ce n'est pas une precaution de forme — c'est la condition sans laquelle la mesure
+ne veut rien dire.
+
+### Aucune regle de decision
+
+Aucun seuil d'accord n'est fixe, ni ici ni ailleurs, et il n'y en avait pas davantage pour
+la mesure sur le panel. **Les chiffres seront descriptifs et publies comme tels.** Rien
+dans cette mesure ne peut changer un verdict de l'analyse 07 : ils reposent sur la seule
+voie en masse, et aucun ne suppose un accord entre voies. Ce qui peut changer est ce qu'on
+a le droit de dire de la **portee** de la validation du panel.
+
+### Ce que cette mesure ne pourra pas etablir
+
+- **Laquelle des deux voies a raison.** Aucune des deux n'est une verite de terrain. Un
+  desaccord dira qu'au moins l'une se trompe, jamais laquelle.
+- **Une generalisation aux genes sans variant evalue.** La selection exige au moins un
+  variant a la profondeur 20 ; les genes du plancher qui n'en portent aucun sont hors
+  mesure, et ils sont la majorite.
+- **Un effet de la profondeur d'echantillonnage, au sens causal.** Les genes a peu
+  d'orthologues different des autres par bien plus que ce nombre : ils sont plus souvent
+  recents, mal annotes, ou specifiques d'une lignee. Un desaccord plus frequent au
+  plancher ne dira pas que c'est le nombre d'orthologues qui le produit.
+- **Quoi que ce soit avec un intervalle.** Aucun bootstrap n'est prevu, et les parts
+  mesurees porteront sur quelques centaines de variants groupes en 60 genes.
+
+### Garde-fous d'acces
+
+Premier recours a l'API REST de ce depot depuis l'analyse 05, donc la section 8
+s'applique : identifiant de client **generique**, sans nom ni adresse, et il n'y en aura
+pas meme si l'API en reclame une ; respect de la limite de debit annoncee par Ensembl, y
+compris l'en-tete `Retry-After` quand elle est presente ; backoff exponentiel sur 429 et
+5xx ; cache disque par gene, pour qu'une reprise ne redemande jamais ce qui est deja
+obtenu. Rien publie en ligne, aucun compte cree.
