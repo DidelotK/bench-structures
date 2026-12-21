@@ -173,7 +173,26 @@ for nom in SCORES:
     manques_a = {communs[i] for i in range(n) if labels[i] == 1 and a[i] < sa}
     manques_b = {communs[i] for i in range(n) if labels[i] == 1 and b[i] < sb}
 
+    # Le « montant » que le pre-enregistrement annoncait ne pas connaitre, section 3 :
+    # l'ecart des scores eux-memes, et non son effet sur un classement. Les deux voies
+    # emploient la MEME formule dans les MEMES unites (JSD et entropie en bits, frequence
+    # en part), donc la difference absolue est interpretable telle quelle.
+    ecart = np.abs(a - b)
+    etendue = float(max(a.max() - a.min(), b.max() - b.min()))
+
     bloc = {
+        "ecart_des_scores": {
+            "median": float(np.median(ecart)),
+            "centile_90": float(np.percentile(ecart, 90)),
+            "maximum": float(ecart.max()),
+            "n_identiques_au_bit_pres": int((ecart == 0).sum()),
+            "etendue_du_score": etendue,
+            # Rapporte a l'etendue du score, un ecart absolu devient comparable d'un
+            # score a l'autre : 0,01 bit ne veut pas dire la meme chose sur une entropie
+            # et sur une frequence.
+            "median_en_part_de_l_etendue": float(np.median(ecart) / etendue),
+            "maximum_en_part_de_l_etendue": float(ecart.max() / etendue),
+        },
         "spearman_rho": float(rho.statistic),
         "kendall_tau_b": float(tau.statistic),
         "deplacement_de_rang": {
@@ -195,6 +214,10 @@ for nom in SCORES:
     }
     sortie["scores"][nom] = bloc
     print(f"\n{nom}")
+    e = bloc["ecart_des_scores"]
+    print(f"  ecart des scores : median {e['median']:.5f}, 90e centile "
+          f"{e['centile_90']:.5f}, max {e['maximum']:.5f} "
+          f"(etendue du score {etendue:.4f}, {e['n_identiques_au_bit_pres']} identiques)")
     print(f"  Spearman {bloc['spearman_rho']:.4f}   Kendall tau-b "
           f"{bloc['kendall_tau_b']:.4f}")
     print(f"  deplacement de rang : median {bloc['deplacement_de_rang']['median']:.1f}, "
