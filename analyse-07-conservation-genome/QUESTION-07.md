@@ -338,3 +338,119 @@ pas meme si l'API en reclame une ; respect de la limite de debit annoncee par En
 compris l'en-tete `Retry-After` quand elle est presente ; backoff exponentiel sur 429 et
 5xx ; cache disque par gene, pour qu'une reprise ne redemande jamais ce qui est deja
 obtenu. Rien publie en ligne, aucun compte cree.
+
+## 12. Amendement du 21 decembre (soir) — a partir de combien d'orthologues les deux voies se rejoignent
+
+La section 11 a mesure l'accord des deux voies a deux endroits et a trouve un ecart net :
+57,9 % des variants au score identique au plancher contre 94,8 % loin de lui. Elle a aussi
+enonce ce qu'elle ne pouvait pas dire, et c'est de cela que vient cet amendement : **rien
+n'est mesure entre 66 orthologues retenus — le plafond du groupe plancher — et 138, le
+minimum du panel.** C'est la que vivent l'essentiel des 6 421 genes du perimetre, et c'est
+ce trou qui empeche aujourd'hui de dire quelle part du perimetre est concernee.
+
+### Ce que cet amendement declare, et pourquoi c'est une regle et non une courbe
+
+« A partir de combien d'orthologues les deux voies sont-elles interchangeables » n'est
+**pas** une question descriptive. C'est une regle de decision avec des branches, appliquee
+a chaque valeur d'une grille. Publier une courbe d'accord puis y lire un seuil apres coup
+serait exactement le defaut que ce pre-enregistrement existe pour empecher. Deux choses
+sont donc declarees ici, et separees :
+
+1. **Une regle d'equivalence par bande**, qui est la mesure primaire et qui porte seule la
+   reponse a la question.
+2. **Une courbe descriptive** — part de variants au score identique, concordance des
+   profondeurs, Spearman — qui accompagne la regle. **Il est interdit d'y lire un seuil.**
+   Elle sert a voir la forme du phenomene, pas a trancher.
+
+### La grille de bandes, fixee d'avance
+
+Six bandes de nombre d'orthologues retenus par la voie en masse, contigues, couvrant tout
+le perimetre et en particulier le trou de la section 11 :
+
+| bande | orthologues retenus | genes eligibles | genes tires | variants attendus |
+|---|---:|---:|---:|---:|
+| B1 | 50 a 74 | 129 | 60 | 226 |
+| B2 | 75 a 99 | 330 | 60 | 277 |
+| B3 | 100 a 137 | 597 | 60 | 415 |
+| B4 | 138 a 199 | 1 887 | 60 | 426 |
+| B5 | 200 a 299 | 3 327 | 60 | 416 |
+| B6 | 300 et plus | 147 | 60 | 435 |
+
+Ces effectifs ont ete comptes avant d'ecrire cet amendement, sur
+`construction_stats_par_gene07.csv` et le fichier de conservation a la profondeur 20, et
+ils sont declares ici comme tels. B3 et B4 encadrent le trou ; la frontiere a 138 est le
+minimum d'orthologues du panel, et celle a 74 ne doit rien a un resultat vu.
+
+**Selection dans une bande** : parmi les genes de la bande portant au moins un variant
+evalue a la profondeur 20, 60 genes tires **sans remise, graine 0**, apres tri par symbole.
+Un tirage et non un rang, parce qu'ici la bande est deja le critere : prendre les extremes
+d'une bande rajouterait un biais que la bande sert a exclure. Les 60 sont une decision de
+depense — environ 307 appels REST nouveaux, les autres genes etant deja en cache — et non
+un calcul de puissance.
+
+### La regle, et la marge qui n'est pas rechoisie
+
+Pour chaque bande : difference d'AUROC de `cons_jsd` entre la voie REST et la voie en
+masse sur les variants apparies de la bande, intervalle par **bootstrap de grappe par
+gene** (10 000 tirages, graine 0), compare a la marge d'equivalence **deja
+pre-enregistree** de l'analyse 05 — 0,017962, lue a la meme source que
+`04_evaluate07.py`. Elle n'est pas rechoisie, et aucune marge nouvelle n'est introduite.
+
+- intervalle entierement dans [−marge, +marge] -> **les deux voies sont equivalentes dans
+  cette bande** ;
+- intervalle entierement hors de [−marge, +marge] -> **difference etablie** ;
+- sinon -> **indetermine**.
+
+La reponse a la question sera la plus petite bande dont le verdict est « equivalentes ».
+
+**Multiplicite.** Six bandes sont testees et la reponse retenue est la plus petite qui
+passe : c'est une selection sur les donnees, et la taire rendrait l'intervalle trop
+optimiste. Les intervalles qui decident sont donc corriges par **Bonferroni sur six
+bandes** — z = 2,6383 au lieu de 1,9600, soit un intervalle elargi de 35 %. Les
+intervalles non corriges seront publies a cote, et ce sont bien les corriges qui
+tranchent. La correction durcit la branche d'equivalence, c'est-a-dire precisement celle
+qui porte la reponse attendue : c'est voulu.
+
+### Le banc d'essai est passe AVANT cet amendement
+
+La regle ci-dessus a ete simulee par `13_banc_seuils07.py` — machinerie recopiee du banc
+de l'analyse 04 de l'autre depot — et son resultat est commite en 618cd8e, **avant** le
+present amendement. Les trois branches sont vivantes. Le balayage dit plus que la
+frequence agregee, et il est declare ici parce qu'il borne ce que la regle pourra rendre :
+
+- la branche **equivalence est morte** sous 0,80 de variants au score identique, et ne
+  devient franche qu'a partir de 0,90 ;
+- la branche **difference etablie reste faible partout** (2 a 6 %) : a cette taille
+  d'echantillon, une difference d'AUROC est trop peu sensible pour etre etablie meme quand
+  les scores par variant divergent grossierement.
+
+**Consequence declaree d'avance, et elle est contraignante : un verdict « indetermine » sur
+une bande basse ne doit JAMAIS se lire comme une equivalence.** La regle est asymetrique
+par construction — elle peut etablir que les voies se rejoignent, elle ne peut presque
+jamais etablir qu'elles different. C'est pour cela que la mesure descriptive de la
+section 11, qui montre le desaccord au plancher sans intervalle, n'est pas remplacee par
+celle-ci mais gardee a cote.
+
+### Ce que cette mesure n'etablira pas
+
+- **Laquelle des deux voies a raison.** Aucune n'est une verite de terrain. Une equivalence
+  d'AUROC dit que les deux classent aussi bien, pas qu'elles classent juste.
+- **Que le nombre d'orthologues est la cause.** Les genes a peu d'orthologues different des
+  autres par bien plus que ce nombre. Une bande ou l'equivalence est etablie et une bande
+  ou elle ne l'est pas different par tout ce qui accompagne la profondeur
+  d'echantillonnage.
+- **Une convergence valable pour tout le perimetre.** 60 genes tires dans une bande qui en
+  compte jusqu'a 3 327 ne se transportent pas mecaniquement a la bande entiere, et encore
+  moins aux genes sans variant evalue, qui ne sont pas tirables.
+- **Un seuil fin.** La reponse sera une bande, large de 25 a 100 orthologues, pas un
+  nombre. Dire « a partir de 138 » quand la bande est 138–199 serait lire la frontiere
+  comme un resultat.
+- **Quoi que ce soit sur les deux autres scores.** La regle porte sur `cons_jsd` seul,
+  declare ici ; `cons_entropie` et `cons_freq_mutant` resteront descriptifs.
+
+### Garde-fous d'acces
+
+Identiques a ceux de la section 11, qui s'appliquent sans changement : identifiant de
+client generique, respect de `Retry-After`, backoff exponentiel sur 429 et 5xx, cache
+disque par gene, et abandon de la mesure si la release annoncee par REST n'est pas la 116,
+celle des dumps et celle de l'analyse 05. Rien publie, aucun compte.
