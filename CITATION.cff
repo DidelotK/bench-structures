@@ -12,9 +12,18 @@ abstract: >-
   divergent à mesure que l'information disponible se raréfie, et une question
   pré-enregistrée s'est révélée indécidable pour une raison structurelle et non par manque
   de données. Aucune conclusion clinique n'est tirée.
-# Nom complet et ORCID a completer par l'auteur avant publication.
+# Nom de famille et ORCID a completer par Kevin avant tout depot de preprint.
+#
+# AVERTISSEMENT SUR LA SECONDE ENTREE. Claude Opus 5 est un assistant IA, pas une
+# personne. Il figure ici parce qu'il a ecrit le code et conduit les analyses, et
+# que l'effacer serait inexact. Mais la plupart des revues et des serveurs de
+# preprints (ICMJE, bioRxiv) N'ACCEPTENT PAS une IA comme auteur, au motif qu'elle
+# ne peut pas assumer la responsabilite du travail. Pour un depot formel, il faudra
+# la deplacer en remerciements ou en section Contributions. Le fichier CONTRIBUTORS.md
+# dit qui a fait quoi, precisement.
 authors:
   - name: "Kévin"
+  - name: "Claude Opus 5 (Anthropic) — assistant IA, voir CONTRIBUTORS.md"
 license: MIT
 keywords:
   - ESM-2
