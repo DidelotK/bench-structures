@@ -121,7 +121,20 @@ L.append(f"| Variants sur genes a deux classes (perimetre de H4a et H4b) "
 # bootstrapees sur CES grappes-la, pas sur les 6 417.
 L.append(f"| **Genes** a deux classes (grappes de H4a et H4b) "
          f"| **{mil(BLOC['n_genes_deux_classes'])}** |")
-ortho = sorted(g["n_orthologues_retenus"] for g in CONS["stats_par_gene"].values())
+# Les statistiques par gene sont dans un CSV et non dans results/*.json, pour que le
+# verificateur du rapport ne tienne pas 6 421 x 4 entiers pour autant de valeurs
+# acceptables. Son absence est une erreur, pas un cas a contourner.
+FSTATS = RESULTS / "construction_stats_par_gene07.csv"
+if not FSTATS.exists():
+    sys.exit(f"ARRET : {FSTATS.name} absent. Relancer 03_conservation_genome.py ; refus "
+             f"de rendre un tableau de perimetre sans les statistiques par gene.")
+_lignes = FSTATS.read_text(encoding="utf-8").splitlines()
+_col = _lignes[0].split(",").index("n_orthologues_retenus")
+ortho = sorted(int(l.split(",")[_col]) for l in _lignes[1:] if l)
+if len(ortho) != CONS["n_genes_scores"]:
+    sys.exit(f"ARRET : {FSTATS.name} decrit {len(ortho)} genes alors que la construction "
+             f"en a score {CONS['n_genes_scores']}. Les deux fichiers ne viennent pas du "
+             f"meme run.")
 DERIVES["n_genes_sous_le_minimum_du_panel"] = sum(
     1 for x in ortho if x < min(a["n_orthologues_retenus"] for a in VAL["arbres"].values()))
 DERIVES["mediane_orthologues_perimetre"] = ortho[len(ortho) // 2]

@@ -350,8 +350,24 @@ with gzip.open(PROCESSED / "conservation_genome.json.gz", "wt", encoding="utf-8"
                                             for k, v in rejets_profondeur.items()},
     "bilan_variants_par_seuil": bilan_variants,
     "n_genes_par_seuil": {str(k): len({x["gene"] for x in v}) for k, v in sorties.items()},
-    "stats_par_gene": stats_gene,
+    # Les statistiques PAR GENE vont dans un CSV, pas ici. Raison mesuree, pas de
+    # principe : 07_verifie_rapport07.py accepte comme valide tout nombre du rapport
+    # qu'il retrouve dans results/*.json, et 6 421 genes x quatre entiers couvraient
+    # assez d'entiers de trois et quatre chiffres pour qu'un compte faux du rapport ait
+    # de bonnes chances d'etre accepte. Le controle negatif du verificateur est tombe
+    # de 78,3 % a 67,2 %, sous son propre seuil, quand le rapport s'est mis a citer
+    # davantage de comptes. Sortir ce vidage rend le verificateur plus severe.
+    "stats_par_gene": "results/construction_stats_par_gene07.csv, une ligne par gene",
     "fond": "BLOSUM62 (Robinson & Robinson), constante publiee",
     "jsd": "Capra & Singh 2007, sans le terme de fenetre",
 }, indent=2, ensure_ascii=False), encoding="utf-8")
+lignes_csv = ["gene,n_membres_arbre,n_orthologues_retenus,n_positions,profondeur_mediane"]
+for g in sorted(stats_gene):
+    x = stats_gene[g]
+    lignes_csv.append(f"{g},{x['n_membres_arbre']},{x['n_orthologues_retenus']},"
+                      f"{x['n_positions']},{x['profondeur_mediane']}")
+(RESULTS / "construction_stats_par_gene07.csv").write_text(
+    "\n".join(lignes_csv) + "\n", encoding="utf-8")
+
 print(f"\n{RESULTS / 'construction_conservation07.json'}")
+print(f"{RESULTS / 'construction_stats_par_gene07.csv'} ({len(stats_gene)} genes)")
