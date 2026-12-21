@@ -100,6 +100,32 @@ Le repertoire de donnees se deplace par `BENCH_DATA_DIR` (voir `scripts/paths.py
   absent des resultats. Son controle negatif perturbe le dernier chiffre de chaque nombre
   reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui
   accepte tout ne verifie rien.
+- **Un chiffre rapporte n'est pas un resultat tant qu'il n'a pas ete re-derive depuis les
+  fichiers.** Un nombre qui arrive par une prose — le compte rendu d'un agent, d'une autre
+  session, un message de commit, ou un message anterieur de l'auteur du rapport — est une
+  *affirmation sur les fichiers*, pas une mesure. Il n'entre dans un rapport, un README ou
+  un pre-enregistrement qu'apres avoir ete relu dans `results/*.json`, et recalcule depuis
+  les donnees quand il est derive. S'il ne peut pas l'etre, il n'est pas ecrit ; si on
+  l'ecrit quand meme, on ecrit a cote qu'il n'a pas ete re-derive et ce qui manque pour le
+  faire. Cette regle vaut aussi pour les chiffres que l'on a produits soi-meme plus tot :
+  la source d'un nombre est le fichier, jamais le souvenir qu'on en a.
+  - Pourquoi elle est necessaire malgre le verificateur : celui-ci controle qu'un nombre
+    **existe** dans les resultats, jamais que la phrase l'attache a la **bonne grandeur**.
+    Une erreur d'ecart-type, de perimetre ou de branche passe sans alerte. Les deux
+    controles sont complementaires, aucun ne remplace l'autre.
+  - Ce qu'elle a deja attrape dans ce depot : l'affirmation du rapport 07 selon laquelle
+    le bilan d'exclusion « apparaitrait au prochain recalcul » etait fausse — les
+    compteurs existants en auraient manque 97 au seuil 10.
+  - Et un cas ou elle s'applique a elle-meme. Le diagnostic qui a motive la refonte du
+    verificateur (commit `b552566`) chiffrait les collisions de l'ancien critere. Ce
+    chiffre **n'est plus re-derivable** : le code qui le produisait a ete remplace par le
+    critere a cle, donc il reste un constat date dans un message de commit et n'est pas
+    cite comme mesure. Ce qui est re-derivable aujourd'hui, et verifiable en relancant
+    `scripts/07_verifie_rapport07.py`, c'est que les 529 nombres du rapport 07 viennent
+    tous d'une cle de `results/*.json` ou de la liste des constantes declarees, avec
+    **88,4 %** des coquilles d'un chiffre rejetees.
+  - Une re-derivation qui **confirme** le chiffre n'est pas une depense inutile : c'est le
+    seul etat dans lequel on sait qu'il est juste.
 - Le chemin GPU des metriques est valide contre un chemin CPU en float64
   (`python -I scripts/metrics.py`) avant toute production de chiffres.
 - **Reproduction croisee** : le harnais a ete rejoue sous Windows et sous WSL2. Jeu de
