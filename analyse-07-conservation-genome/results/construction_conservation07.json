@@ -9,6 +9,11 @@
     "sequence Ensembl != proteome": 285,
     "aucun arbre proteique dans le dump": 2
   },
+  "motifs_exclusion_variants": {
+    "< 50 orthologues": 902,
+    "sequence Ensembl != proteome": 2681,
+    "aucun arbre proteique dans le dump": 13
+  },
   "genes_exclus": {
     "GPR132": "35 orthologues < 50",
     "KLK4": "sequence Ensembl != proteome (254 vs 254 aa)",
@@ -477,6 +482,52 @@
     "10": 58243,
     "20": 58160,
     "40": 57939
+  },
+  "n_variants_perimetre": 61936,
+  "n_variants_sur_genes_exclus": 3596,
+  "rejets_variant_dans_genes_scores": {
+    "position hors sequence": 0,
+    "colonne vide": 0
+  },
+  "rejets_variant_profondeur_par_seuil": {
+    "10": 97,
+    "20": 180,
+    "40": 401
+  },
+  "bilan_variants_par_seuil": {
+    "10": {
+      "etapes": {
+        "perimetre analyse 06": 61936,
+        "sur genes exclus": -3596,
+        "position hors sequence reconstruite": 0,
+        "colonne vide (profondeur nulle)": 0,
+        "profondeur de colonne < 10": -97
+      },
+      "retenus": 58243,
+      "boucle": true
+    },
+    "20": {
+      "etapes": {
+        "perimetre analyse 06": 61936,
+        "sur genes exclus": -3596,
+        "position hors sequence reconstruite": 0,
+        "colonne vide (profondeur nulle)": 0,
+        "profondeur de colonne < 20": -180
+      },
+      "retenus": 58160,
+      "boucle": true
+    },
+    "40": {
+      "etapes": {
+        "perimetre analyse 06": 61936,
+        "sur genes exclus": -3596,
+        "position hors sequence reconstruite": 0,
+        "colonne vide (profondeur nulle)": 0,
+        "profondeur de colonne < 40": -401
+      },
+      "retenus": 57939,
+      "boucle": true
+    }
   },
   "n_genes_par_seuil": {
     "10": 6418,

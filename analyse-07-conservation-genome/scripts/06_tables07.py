@@ -251,6 +251,63 @@ if IC and "H4a_moins_H4b" in IC:
               f"plus de ne pas transporter ce verdict au perimetre entier."]
     S.append(("H4a moins H4b : l'asymetrie, testee", L))
 
+# T9 : le bilan d'exclusion au niveau du VARIANT, et sa cloture
+BIL = CONS.get("bilan_variants_par_seuil")
+if BIL is None:
+    # Le bilan vient de 03_conservation_genome.py. S'il manque, c'est que le fichier de
+    # construction date d'avant son ajout : on ne fabrique pas un bilan a partir d'autre
+    # chose, on arrete. Un garde-fou qui ne peut pas verifier doit echouer, pas passer.
+    sys.exit("ARRET : construction_conservation07.json ne contient pas "
+             "`bilan_variants_par_seuil`. Relancer 03_conservation_genome.py ; refus de "
+             "reconstituer un bilan d'exclusion autrement que par le script qui le mesure.")
+b = BIL[PROF]
+L = ["| Etape | Variants |", "|---|---:|"]
+for i, (etape, v) in enumerate(b["etapes"].items()):
+    # La premiere etape est le perimetre de depart ; toutes les suivantes en sont
+    # retranchees, y compris celles qui valent zero. Un zero indente reste une etape.
+    creux = "" if i == 0 else "&nbsp;&nbsp;"
+    signe = "" if i == 0 or v == 0 else "−"
+    L.append(f"| {creux}{etape} | {signe}{mil(abs(v))} |")
+L.append(f"| **Variants evalues a la profondeur {PROF}** | **{mil(b['retenus'])}** |")
+DERIVES["part_variants_perdus_profondeur_primaire"] = 100 * (
+    1 - b["retenus"] / CONS["n_variants_perimetre"])
+L += ["", f"**La somme des etapes redonne exactement le nombre de variants evalues**, et "
+          f"ce n'est pas la prose qui l'affirme : `03_conservation_genome.py` compare les "
+          f"deux et **s'arrete** si l'egalite est fausse, a chacun des trois seuils de "
+          f"profondeur. Un bilan qui ne boucle pas signalerait qu'un variant quitte le "
+          f"perimetre par un chemin que le script ne compte pas.",
+      "", f"Au total, {n(DERIVES['part_variants_perdus_profondeur_primaire'], 2)} % des "
+          f"variants du perimetre de l'analyse 06 ne sont pas evalues ici. "
+          + ("L'essentiel part avec les genes exclus, et non avec le filtre de "
+             "profondeur."
+             if CONS["n_variants_sur_genes_exclus"]
+             > CONS["rejets_variant_profondeur_par_seuil"][PROF]
+             else "L'essentiel part par le filtre de profondeur de colonne, et non "
+                  "avec les genes exclus."),
+      "", "| Motif d'exclusion du gene | Genes | Variants emportes |", "|---|---:|---:|"]
+for motif, k in sorted(CONS["motifs_exclusion"].items(), key=lambda x: -x[1]):
+    L.append(f"| « {motif} » | {mil(k)} | {mil(CONS['motifs_exclusion_variants'][motif])} |")
+L += ["", "Le compte par gene et le compte par variant ne se deduisent pas l'un de "
+          "l'autre : un motif qui ne frappe que deux genes peut emporter beaucoup de "
+          "variants, ou presque aucun. C'est pourquoi les deux sont rendus.",
+      "", "| Seuil de profondeur | Variants ecartes par le seuil | Bilan boucle ? |",
+      "|---:|---:|---|"]
+for s in sorted(BIL, key=int):
+    r = CONS["rejets_variant_profondeur_par_seuil"][s]
+    L.append(f"| {s} | {mil(r)} | {'**oui**' if BIL[s]['boucle'] else '**NON**'} |")
+AUTRES = CONS["rejets_variant_dans_genes_scores"]
+nuls = [k for k, v in AUTRES.items() if v == 0]
+non_nuls = {k: v for k, v in AUTRES.items() if v != 0}
+L += ["", "Les deux autres rejets du script — position hors de la sequence reconstruite, "
+          "colonne vide — "
+          + ("sont **nuls sur ces donnees**. " if not non_nuls else
+             f"ne sont pas tous nuls : "
+             + ", ".join(f"« {k} » {mil(v)}" for k, v in non_nuls.items()) + ". ")
+      + "Ils sont comptes quand meme : la regle « exclu et compte, jamais impute » doit "
+        "etre tenue par le code, pas constatee apres coup, et un compteur a zero est une "
+        "mesure, pas une absence."]
+S.append(("le bilan d'exclusion au niveau du variant, et sa cloture", L))
+
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):
     out.append(f"### Tableau {i} — {t}\n")

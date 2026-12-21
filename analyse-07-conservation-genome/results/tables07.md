@@ -124,3 +124,34 @@ Un IC qui enjambe la bande d'equivalence signale un verdict **non etabli a cette
 
 **Resultat : l'asymetrie est etablie, et plus nettement que H1.** Sur ce sous-ensemble, l'intervalle est entierement au-dessus de la marge (0,0180), alors que celui de H1 sur le perimetre entier l'enjambe. Les deux ne se contredisent pas : ils portent sur des perimetres differents, et celui-ci est **selectionne sur les etiquettes** — il faut au moins un pathogene et un benin par gene. C'est une raison de plus de ne pas transporter ce verdict au perimetre entier.
 
+### Tableau 9 — le bilan d'exclusion au niveau du variant, et sa cloture
+
+| Etape | Variants |
+|---|---:|
+| perimetre analyse 06 | 61 936 |
+| &nbsp;&nbsp;sur genes exclus | −3 596 |
+| &nbsp;&nbsp;position hors sequence reconstruite | 0 |
+| &nbsp;&nbsp;colonne vide (profondeur nulle) | 0 |
+| &nbsp;&nbsp;profondeur de colonne < 20 | −180 |
+| **Variants evalues a la profondeur 20** | **58 160** |
+
+**La somme des etapes redonne exactement le nombre de variants evalues**, et ce n'est pas la prose qui l'affirme : `03_conservation_genome.py` compare les deux et **s'arrete** si l'egalite est fausse, a chacun des trois seuils de profondeur. Un bilan qui ne boucle pas signalerait qu'un variant quitte le perimetre par un chemin que le script ne compte pas.
+
+Au total, 6,10 % des variants du perimetre de l'analyse 06 ne sont pas evalues ici. L'essentiel part avec les genes exclus, et non avec le filtre de profondeur.
+
+| Motif d'exclusion du gene | Genes | Variants emportes |
+|---|---:|---:|
+| « sequence Ensembl != proteome » | 285 | 2 681 |
+| « < 50 orthologues » | 169 | 902 |
+| « aucun arbre proteique dans le dump » | 2 | 13 |
+
+Le compte par gene et le compte par variant ne se deduisent pas l'un de l'autre : un motif qui ne frappe que deux genes peut emporter beaucoup de variants, ou presque aucun. C'est pourquoi les deux sont rendus.
+
+| Seuil de profondeur | Variants ecartes par le seuil | Bilan boucle ? |
+|---:|---:|---|
+| 10 | 97 | **oui** |
+| 20 | 180 | **oui** |
+| 40 | 401 | **oui** |
+
+Les deux autres rejets du script — position hors de la sequence reconstruite, colonne vide — sont **nuls sur ces donnees**. Ils sont comptes quand meme : la regle « exclu et compte, jamais impute » doit etre tenue par le code, pas constatee apres coup, et un compteur a zero est une mesure, pas une absence.
+

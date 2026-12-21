@@ -1,5 +1,6 @@
 {
   "n_genes_sous_le_minimum_du_panel": 1057,
   "mediane_orthologues_perimetre": 202,
-  "part_genes_sous_le_minimum_du_panel": 16.46161034106837
+  "part_genes_sous_le_minimum_du_panel": 16.46161034106837,
+  "part_variants_perdus_profondeur_primaire": 6.096615861534483
 }
