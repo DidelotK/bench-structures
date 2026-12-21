@@ -176,9 +176,16 @@ def intervalle(lignes):
                 "verdict": "non evaluable",
                 "pourquoi": "moins de 90 % de tirages finis"}
     se = float(fin.std(ddof=1))
+    # Une equivalence exige |delta| + z*se <= marge. Donc AUCUN delta, meme nul, ne
+    # peut la rendre si z*se depasse deja la marge. On enregistre ce plafond et on
+    # dit, bande par bande, si l'equivalence y etait atteignable : sinon un
+    # « indetermine » ne mesure que l'imprecision de la bande.
+    atteignable = bool(Z_BONF * se <= MARGE)
     out = {"delta": float(delta), "n_genes": int(K), "n_variants": int(len(y)),
            "n_pathogenes": int(y.sum()), "part_tirages_finis": float(part_finie),
            "ecart_type_de_grappe": se,
+           "equivalence_atteignable_a_delta_nul": atteignable,
+           "demi_largeur_bonferroni": float(Z_BONF * se),
            "ic_percentile_non_corrige": [float(np.percentile(fin, 2.5)),
                                          float(np.percentile(fin, 97.5))],
            "ic_normal_non_corrige": [float(delta - Z_NU * se),
@@ -200,6 +207,13 @@ def intervalle(lignes):
                  f"compterait silencieusement faux.")
     if out["verdict"] == "indetermine":
         out["rappel"] = RAPPEL_INDETERMINE
+        if not atteignable:
+            out["rappel_atteignabilite"] = (
+                f"dans cette bande, l'equivalence n'etait atteignable sous AUCUN "
+                f"delta : la demi-largeur de l'intervalle corrige "
+                f"({Z_BONF * se:.5f}) depasse deja la marge ({MARGE:.6f}). Cet "
+                f"indetermine mesure l'imprecision de la bande, pas un desaccord "
+                f"des deux voies.")
     return out
 
 
@@ -292,6 +306,11 @@ def main():
             f"sur les donnees. Les intervalles corriges tranchent ; les non corriges "
             f"sont publies a cote.",
         "asymetrie_declaree": RAPPEL_INDETERMINE,
+        "ecart_type_de_grappe_maximal_pour_une_equivalence": MARGE / Z_BONF,
+        "pourquoi_ce_plafond": (
+            "une equivalence exige |delta| + z*se <= marge ; une bande dont z*se "
+            "depasse deja la marge ne peut pas etre jugee equivalente, quel que "
+            "soit son delta. Le plafond est donc marge / z."),
         "release_exigee": AC.RELEASE_EXIGEE,
         "provenance_rest": prov,
         "autotest_voie_rest": auto,
@@ -333,6 +352,9 @@ def main():
     # La reponse : la plus petite bande jugee equivalente, section 12.
     equiv = [n for n, _, _ in BANDES
              if sortie["bandes"][n]["regle"].get("verdict") == VERDICT_EQUIVALENCE]
+    incapables = [n for n, _, _ in BANDES
+                  if sortie["bandes"][n]["regle"].get(
+                      "equivalence_atteignable_a_delta_nul") is False]
     sortie["reponse"] = {
         "plus_petite_bande_equivalente": equiv[0] if equiv else None,
         "bandes_equivalentes": equiv,
@@ -344,6 +366,15 @@ def main():
             "constat de difference : le banc a montre d'avance que la branche "
             "d'equivalence est exigeante et que la branche de difference est "
             "faible a cette taille d'echantillon."),
+        "bandes_ou_l_equivalence_etait_inatteignable": incapables,
+        "mise_en_garde_centrale": (
+            f"les bandes {', '.join(incapables)} ne pouvaient pas etre jugees "
+            f"equivalentes sous AUCUN delta : leur intervalle corrige est plus large "
+            f"que la marge. Le seuil rendu par la regle marque donc d'abord l'endroit "
+            f"ou la mesure devient assez precise, et non l'endroit ou les deux voies "
+            f"deviennent equivalentes. A 60 genes par bande, la regle mesure autant la "
+            f"precision que l'accord." if incapables else
+            "toutes les bandes pouvaient etre jugees equivalentes a delta nul."),
         "ce_que_ca_ne_dit_pas": [
             "pas un seuil fin : la reponse est une bande, large de 25 a 100 "
             "orthologues, et sa frontiere n'est pas un resultat",
@@ -355,6 +386,9 @@ def main():
             "en compte jusqu'a 3 327, et les genes sans variant evalue ne sont pas "
             "tirables",
             "rien sur cons_entropie ni cons_freq_mutant, hors de la regle",
+            "pas l'endroit ou les voies deviennent equivalentes, mais l'endroit ou "
+            "l'intervalle devient plus etroit que la marge : voir "
+            "mise_en_garde_centrale",
         ],
     }
     (RESULTS / "convergence_voies07.json").write_text(
