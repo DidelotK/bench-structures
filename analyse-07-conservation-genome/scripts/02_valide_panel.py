@@ -239,7 +239,9 @@ for x in cons05:
     c = col["comptes"][i].astype(np.float64)
     p = c / c.sum()
     fm = c[IDX[x["mut"]]] / c.sum() if x["mut"] in IDX else 0.0
-    lignes.append({"label": x["label"], "cons_jsd": jsd(p),
+    lignes.append({"gene": g, "pos": pos, "wt": x["wt"], "mut": x["mut"],
+                   "label": x["label"], "profondeur_colonne": int(col["profondeur"][i]),
+                   "cons_jsd": jsd(p),
                    "cons_entropie": -entropie(p), "cons_freq_mutant": -float(fm)})
 
 print(f"variants recalcules : {len(lignes)}")
@@ -251,6 +253,18 @@ if manquants:
 if not lignes:
     sys.exit("ARRET : aucun variant recalcule. La comparaison serait vide, et un "
              "garde-fou qui ne peut pas verifier doit echouer, pas passer.")
+
+# Les scores de la voie en masse, VARIANT PAR VARIANT, ecrits sur disque. Sans eux, seule
+# l'AUROC agregee des deux voies etait comparable, et le tableau 2 du rapport declarait
+# lui-meme cette limite : « deux instruments peuvent classer les variants differemment et
+# rendre la meme AUROC ». Les scores de la voie REST sont deja sur disque
+# (data/analyse05/processed/conservation.json.gz) ; ceux-ci manquaient pour que l'accord
+# variant par variant soit calculable. Aucun nombre publie ne depend de cette ecriture.
+with gzip.open(PROCESSED / "conservation_panel_en_masse.json.gz",
+               "wt", encoding="utf-8") as fh:
+    json.dump({SEUIL_PUBLIE: lignes}, fh)
+print(f"scores par variant de la voie en masse : "
+      f"{PROCESSED / 'conservation_panel_en_masse.json.gz'} ({len(lignes)} variants)")
 
 # ------------------------------------------------------------- 5. le critere d'echec
 c05 = json.loads((A05 / "results" / "comparaison05.json").read_text(encoding="utf-8"))
