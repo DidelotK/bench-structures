@@ -538,3 +538,41 @@ Ceux des sections 11 et 12, sans changement : identifiant de client generique, r
 mesure si la release annoncee par REST n'est pas la 116. Le volume est le point nouveau —
 environ 1 350 appels nouveaux, les autres genes etant deja en cache — donc la pause entre
 appels est conservee et la reprise sur cache doit etre verifiee avant de lancer.
+
+## 14. Amendement du 21 decembre (tard) — la section 13 s'est trompee sur la loi d'echelle, et la mesure le dit
+
+Cette section ne pre-enregistre rien. Elle **consigne une erreur** de la section 13, parce
+que le journal d'amendements est additif : la section 13 n'est pas reecrite, elle est
+corrigee ici, a sa date.
+
+**Ce que la section 13 affirmait.** Que la precision ne s'achete presque pas en ajoutant
+des genes, le produit `se x racine(K)` montant avec K au lieu d'etre constant, et que la
+dispersion est donc dominee par l'heterogeneite entre genes. C'est sur cette affirmation,
+et sur le refus du banc qui en decoulait, que la regle d'equivalence a ete abandonnee comme
+mesure primaire.
+
+**Ce que la mesure ordonnee par la section 13 a trouve.** Le contraire, mais inegalement
+selon la bande, et c'est dit ici tel quel plutot qu'arrondi vers la conclusion commode.
+Mesure jusqu'a la bande entiere, avec replicats, `se x racine(K)` ne monte avec K dans
+AUCUNE des trois bandes : la tendance que la section 13 affirmait n'existe pas. Qu'il soit
+par ailleurs *constant* — c'est-a-dire que la loi en 1/racine(K) tienne — est bien etabli
+sur B3, ou l'ecart relatif maximal a sa mediane vaut 5,6 %, plus lachement sur B4 a 24,6 %,
+et mal sur B2 a 58 %, ou un jeu de replicats aberrant a 50 genes domine l'ecart. La
+precision s'achete donc bien en ajoutant des genes, et a peu pres au rythme attendu. La
+sonde preliminaire, plafonnee a 59 genes, avait lu du bruit comme une tendance — ce qui est
+exactement l'extrapolation hors du domaine mesure que ce depot s'interdit ailleurs.
+
+**Consequence sur le statut de la regle.** La regle reste ce que la section 13 a declare
+qu'elle serait : calculee pour continuite, pas primaire. Ce statut n'est PAS releve
+retroactivement parce que son resultat s'avere favorable — c'est precisement ce qu'un
+pre-enregistrement interdit. L'erreur a pousse a publier un resultat avec plus de
+precautions qu'il n'en demandait, ce qui est le sens d'erreur le moins couteux, mais c'est
+une erreur et elle est consignee. Relever ce statut demanderait un pre-enregistrement
+ecrit avant une mesure non encore vue ; il ne peut pas l'etre sur ces donnees-ci.
+
+**Ce que la correction ne change pas.** Le banc n'a pas menti : il a correctement conclu
+d'une dispersion qu'on lui avait donnee. L'entree etait fausse, pas le raisonnement. Et la
+raison pour laquelle B2 et B3 restent indecidables n'a pas disparu — elle a seulement
+change de nature : ce n'est plus que la precision refuse de s'acheter, c'est que la bande
+ne contient pas assez de genes pour l'acheter, ce qui est desormais chiffre et non
+suppose.
