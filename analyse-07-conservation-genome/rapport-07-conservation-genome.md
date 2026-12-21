@@ -308,10 +308,64 @@ section 12 interdit de lire un seuil dans cette courbe, et pourquoi la bande ren
 regle ne doit pas etre citee hors de la reserve ci-dessus.
 
 **Ce que cela laisse au perimetre.** La part du perimetre concernee par un desaccord reste
-non etablie, et elle l'est maintenant pour une raison precise plutot que par absence de
+non etablie a ce stade, et elle l'est pour une raison precise plutot que par absence de
 mesure : la ou le perimetre est le plus mince, la regle ne peut pas trancher a cette taille
-d'echantillon. Trancher demanderait beaucoup plus de genes par bande, et c'est une depense,
-pas une difficulte de methode.
+d'echantillon. La suite de cette section recense trois de ces bandes en entier, ce qui
+deplace la reponse — et corrige au passage une phrase que ce rapport portait ici meme, selon
+laquelle trancher ne serait « qu'une depense, pas une difficulte de methode ». Pour une des
+trois bandes c'etait vrai ; pour les deux autres c'est faux, et le recensement le chiffre.
+
+### Le recensement des bandes intermediaires
+
+Les trois bandes qui portent l'essentiel du perimetre ont ete reprises sans tirage pour
+deux d'entre elles : tous leurs genes eligibles. Les parts qui suivent ne sont donc pas des
+estimations mais des comptes complets, et elles corrigent celles du tableau precedent.
+
+### Tableau 14 — recensement des bandes intermediaires
+
+| bande | orthologues retenus | genes pris | variants apparies | score identique | profondeur identique | genes sans aucune divergence | Spearman | ecart maximum |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| B2 | 75 a 99 | **330, toute la bande** | 1 545 | 1 124 (72,8 %) | 70,6 % | 220 (67,5 %) | 0,9071 | 0,5634 |
+| B3 | 100 a 137 | **597, toute la bande** | 4 972 | 3 263 (65,6 %) | 64,6 % | 401 (68,2 %) | 0,9387 | 0,5717 |
+| B4 | 138 a 199 | 600 tires sur 1 887 | 5 341 | 4 747 (88,9 %) | 88,4 % | 461 (78,5 %) | 0,9912 | 0,3170 |
+
+**Pour B2 et B3, ce ne sont pas des estimations : ce sont les comptes complets de la bande.** Tous les genes eligibles y sont pris — 330 et 597 —, un gene etant eligible s'il porte au moins un variant evalue a la profondeur 20. B4 reste un tirage de 600 genes sur 1 887. Le bilan au niveau variant de chaque bande boucle, et les genes exclus sont listes dans `exclus_recensement07.csv`.
+
+**Et le recensement corrige la courbe de la section precedente, assez pour en inverser l'ordre.** Sur 60 genes tires, la part de variants au score identique se lisait 63,0 % en B2, 76,3 % en B3 et 81,5 % en B4. Recensee, elle vaut 72,8 %, 65,6 % et 88,9 %. L'ecart depasse dix points, et dans les deux sens : B3 passait pour mieux accordee que B2, elle l'est moins. **Un tirage de 60 genes ne suffisait pas a ordonner ces bandes.** Les chiffres du tableau precedent restent ceux qui ont ete pre-enregistres pour B1, B5 et B6, qui n'ont pas ete recensees.
+
+### La precision s'achete-t-elle en ajoutant des genes
+
+Cette question a ete posee parce que la reponse qu'on lui avait donnee sans la mesurer a
+servi a abandonner une regle. La mesure dit le contraire de ce qui avait ete suppose, et ce
+rapport le signale plutot que de le laisser passer.
+
+### Tableau 15 — la precision s'achete-t-elle en ajoutant des genes
+
+| bande | genes | ecart-type de grappe | ecart-type x racine(genes) |
+|---|---:|---:|---:|
+| B2 | 25 | 0,03932 | 0,19662 |
+| B2 | 50 | 0,05016 | 0,35467 |
+| B2 | 100 | 0,02210 | 0,22099 |
+| B2 | 200 | 0,01705 | 0,24119 |
+| B2 | 326 | 0,01243 | 0,22440 |
+| B3 | 25 | 0,04417 | 0,22084 |
+| B3 | 50 | 0,03360 | 0,23757 |
+| B3 | 100 | 0,02197 | 0,21971 |
+| B3 | 200 | 0,01611 | 0,22789 |
+| B3 | 400 | 0,01189 | 0,23783 |
+| B3 | 588 | 0,00994 | 0,24112 |
+| B4 | 25 | 0,01092 | 0,05458 |
+| B4 | 50 | 0,00994 | 0,07030 |
+| B4 | 100 | 0,00778 | 0,07783 |
+| B4 | 200 | 0,00512 | 0,07245 |
+| B4 | 400 | 0,00269 | 0,05378 |
+| B4 | 587 | 0,00211 | 0,05113 |
+
+**La colonne de droite est tout le tableau.** Si la precision s'achete en ajoutant des genes au rythme attendu, elle est constante d'une ligne a l'autre d'une meme bande. Elle l'est : son ecart relatif maximal a sa mediane vaut 5,6 % sur B3, 24,6 % sur B4, et 58,1 % sur B2, ou un seul jeu de replicats s'ecarte nettement des autres. **Aucune des trois bandes ne montre la tendance montante** que la section 13 du pre-enregistrement affirmait, et sur laquelle elle s'appuyait pour abandonner la regle d'equivalence. La sonde preliminaire qui l'avait cru ne depassait pas 59 genes : elle avait lu du bruit comme une tendance. La section 14 consigne cette erreur, et ce rapport la signale ici plutot que de la laisser passer.
+
+**Ce que cela change pour les bandes basses, et ce que cela ne change pas.** La loi etant connue, le nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite de **0,0075** se deduit, par extrapolation declaree : il en faudrait **895** pour B2, qui n'en compte que 330, et **963** pour B3, qui n'en compte que 597. **Ces deux bandes ne peuvent donc pas etre tranchees, meme recensees en entier : la bande s'epuise avant que la precision ne suffise.** L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison change — ce n'est pas que la precision refuse de s'acheter, c'est que la bande ne contient pas assez de genes pour l'acheter. B4, elle, en aurait eu besoin de 70 et en compte 1 887.
+
+**La regle d'equivalence, publiee pour continuite et non comme mesure primaire.** La section 13 l'a abandonnee comme primaire AVANT cette mesure, sur la foi de la sonde erronee et du refus du banc qui en decoulait. Appliquee ici, elle rend « indetermine » sur B2 (ecart -0,0108, ecart-type 0,0124) et sur B3 (-0,0143 et 0,0101), les deux restant au-dessus du plafond d'atteignabilite, et **equivalence** sur B4, ou l'ecart vaut 0,0003 pour un ecart-type de 0,0022 et un intervalle de Bonferroni de [-0,0049 ; 0,0056] — cette fois entierement dans la marge, et pour une bande ou l'equivalence etait bel et bien atteignable. **Ce statut n'est pas releve retroactivement parce que le resultat s'avere favorable** : un pre-enregistrement s'ecrit avant la mesure, et le relever apres coup reviendrait a choisir la regle sur ses resultats. Le resultat est publie, son statut reste celui qui avait ete declare, et l'erreur qui a conduit a ce statut est consignee. **Les « indetermine » de B2 et B3 ne valent toujours pas accord des deux voies.**
 
 ## 3. Le perimetre reellement couvert
 
@@ -640,10 +694,19 @@ affirme autour du nombre.
    couvrant tout le perimetre. La regle d'equivalence pre-enregistree rend une bande, mais
    les bandes inferieures a celle-la **ne pouvaient pas** etre jugees equivalentes, leur
    intervalle etant plus large que la marge a lui seul : la ou le perimetre est le plus
-   mince, la regle ne tranche pas a cette taille d'echantillon. La question « a partir de
-   combien d'orthologues les deux voies se rejoignent-elles ? » n'est donc pas close ; ce
-   qui est acquis est que leur concordance de rang monte regulierement, sans rupture, et
-   qu'aucun seuil net ne se lit dans cette montee.
+   mince, la regle ne tranche pas a cette taille d'echantillon. Trois bandes
+   intermediaires ont depuis ete recensees, deux d'entre elles en entier, ce qui a
+   deplace la reponse sur deux points et pas sur un troisieme. Premierement, les parts
+   mesurees sur 60 genes tires etaient fausses de plus de dix points et dans les deux
+   sens, au point d'inverser l'ordre de deux bandes : la courbe de la grille ne suffit
+   pas a ordonner les bandes. Deuxiemement, pour les deux bandes les plus basses recensees,
+   l'indecidabilite est desormais chiffree et definitive — il faudrait plus de genes
+   qu'elles n'en contiennent —, alors que la bande au-dessus, elle, a bien ete jugee
+   equivalente sur une mesure assez fine pour cela. Troisiemement, et c'est ce qui n'a pas
+   bouge, rien de cela ne dit laquelle des deux voies se trompe la ou elles different. La
+   question « a partir de combien d'orthologues les deux voies se rejoignent-elles ? »
+   reste donc ouverte au-dessous de la bande tranchee, et definitivement hors de portee de
+   cette regle pour deux des bandes basses.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -676,6 +739,7 @@ python -I scripts/10_accord_voies07.py        # accord des deux voies, variant p
 python -I scripts/12_accord_plancher07.py     # accord au plancher d'orthologues (REST)
 python -I scripts/13_banc_seuils07.py         # banc d'essai de la regle, AVANT l'amendement
 python -I scripts/14_convergence_voies07.py   # a partir de quelle bande les voies se rejoignent
+python -I scripts/15_recensement_bandes07.py  # recensement des bandes B2 a B4 et loi d'echelle
 python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport

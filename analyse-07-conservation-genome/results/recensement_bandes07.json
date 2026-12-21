@@ -1,0 +1,361 @@
+{
+ "question": "quelle part du desaccord des deux voies les bandes intermediaires portent-elles, et la precision s'achete-t-elle en ajoutant des genes ?",
+ "pre_enregistrement": "QUESTION-07.md section 13, commit fe0642c, ecrite avant ce script",
+ "banc_d_essai": "13_banc_seuils07.py, commit 5bd9593 : la regle d'equivalence elargie a ses deux branches decisives MORTES, et la section 13 l'a abandonnee pour ces bandes",
+ "statut": "descriptif. Deux mesures, toutes deux sans regle de decision : un recensement et une loi d'echelle. Aucun verdict de l'analyse 07 n'en depend.",
+ "regle_equivalence_abandonnee": "la regle d'equivalence n'est PAS la mesure primaire de cette section : le banc 13_banc_seuils07.py (commit 5bd9593) a declare ses deux branches decisives mortes sous la dispersion reellement sondee, et la section 13 l'a abandonnee pour ces bandes avant toute mesure. Elle est calculee ici pour continuite avec la section 12. Un verdict indetermine NE VAUT PAS un accord des deux voies.",
+ "score": "cons_jsd",
+ "profondeur": 20,
+ "marge_equivalence": 0.01796195383978494,
+ "z_bonferroni": 2.3939797998185104,
+ "ecart_type_de_grappe_maximal_pour_une_equivalence": 0.007502968003801306,
+ "release_exigee": 116,
+ "provenance_rest": {
+  "source": "Ensembl Compara, /homology/symbol/human/{gene}",
+  "releases": [
+   116
+  ],
+  "rest_version": 116,
+  "agent": "bench-structures/1.0 (research benchmark; automated client)",
+  "n_genes": 1527
+ },
+ "autotest_voie_rest": {
+  "n_variants_rejoues": 1967,
+  "n_genes": 13,
+  "verdict": "la reimplementation de la voie REST redonne exactement la sortie publiee de l'analyse 05"
+ },
+ "bandes": {
+  "B2": {
+   "bornes_declarees": [
+    75,
+    99
+   ],
+   "mode": "recensement complet de la bande",
+   "n_genes_eligibles_dans_la_bande": 330,
+   "n_genes_pris": 330,
+   "recensement_complet": true,
+   "orthologues_retenus": {
+    "min": 75,
+    "median": 90.0,
+    "max": 99
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 1565,
+    "n_variants_apparies": 1545,
+    "n_genes_exclus": 4,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 20,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "detail_genes_exclus": "results/exclus_recensement07.csv"
+   },
+   "recensement": {
+    "n_variants_apparies": 1545,
+    "n_variants_au_score_identique": 1124,
+    "part_variants_au_score_identique": 0.7275080906148867,
+    "n_variants_a_profondeur_identique": 1091,
+    "part_variants_a_profondeur_identique": 0.7061488673139159,
+    "n_genes_apparies": 326,
+    "n_genes_sans_aucune_divergence": 220,
+    "part_genes_sans_aucune_divergence": 0.6748466257668712,
+    "ecart_maximum": 0.5634470388045225,
+    "spearman_rho": 0.9070752105756352
+   },
+   "regle_pour_continuite": {
+    "delta": -0.010801683173702115,
+    "se": 0.012396774418519326,
+    "n_genes": 326,
+    "n_variants": 1545,
+    "n_pathogenes": 334,
+    "part_tirages_finis": 1.0,
+    "ic_normal_bonferroni": [
+     -0.04047931071454424,
+     0.01887594436714001
+    ],
+    "equivalence_atteignable_a_delta_nul": false,
+    "verdict_pour_continuite": "indetermine",
+    "avertissement": "la regle d'equivalence n'est PAS la mesure primaire de cette section : le banc 13_banc_seuils07.py (commit 5bd9593) a declare ses deux branches decisives mortes sous la dispersion reellement sondee, et la section 13 l'a abandonnee pour ces bandes avant toute mesure. Elle est calculee ici pour continuite avec la section 12. Un verdict indetermine NE VAUT PAS un accord des deux voies."
+   },
+   "loi_d_echelle": {
+    "avertissement": "descriptif : aucun seuil n'est pre-enregistre et aucun verdict n'en depend. La section 13 interdit d'y lire une regle apres coup.",
+    "lecture": "si la precision s'achetait en ajoutant des genes, se x racine(K) serait constant d'un point a l'autre.",
+    "points": [
+     {
+      "K": 25,
+      "n_replicats": 6,
+      "se_moyen": 0.03932411738784214,
+      "se_median": 0.030077696814573805,
+      "se_fois_racine_K": 0.1966205869392107
+     },
+     {
+      "K": 50,
+      "n_replicats": 6,
+      "se_moyen": 0.05015789867675808,
+      "se_median": 0.03572681231697125,
+      "se_fois_racine_K": 0.354669902844034
+     },
+     {
+      "K": 100,
+      "n_replicats": 6,
+      "se_moyen": 0.02209921532703155,
+      "se_median": 0.02093912213420984,
+      "se_fois_racine_K": 0.2209921532703155
+     },
+     {
+      "K": 200,
+      "n_replicats": 6,
+      "se_moyen": 0.017054406729514564,
+      "se_median": 0.01737014420430346,
+      "se_fois_racine_K": 0.2411857329510648
+     },
+     {
+      "K": 326,
+      "n_replicats": 1,
+      "se_moyen": 0.012428359482181243,
+      "se_median": 0.012428359482181243,
+      "se_fois_racine_K": 0.2243998728394777
+     }
+    ],
+    "constante_se_fois_racine_K_mediane": 0.2243998728394777,
+    "ecart_relatif_max_a_la_constante": 0.580526309378721,
+    "n_genes_pour_atteindre_le_plafond": 895,
+    "extrapolation": "nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite, SI la loi en 1/racine(K) continue de tenir au-dela du dernier point mesure. Ce n'est pas une mesure et aucun verdict n'en depend.",
+    "la_bande_contient_assez_de_genes": false,
+    "n_genes_eligibles_dans_la_bande": 330,
+    "lecture_du_deficit": "la bande compte 330 genes eligibles et il en faudrait 895 : elle n en contient PAS assez, si bien quun recensement complet ne suffit pas"
+   }
+  },
+  "B3": {
+   "bornes_declarees": [
+    100,
+    137
+   ],
+   "mode": "recensement complet de la bande",
+   "n_genes_eligibles_dans_la_bande": 597,
+   "n_genes_pris": 597,
+   "recensement_complet": true,
+   "orthologues_retenus": {
+    "min": 100,
+    "median": 121.0,
+    "max": 137
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 5011,
+    "n_variants_apparies": 4972,
+    "n_genes_exclus": 9,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 39,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "detail_genes_exclus": "results/exclus_recensement07.csv"
+   },
+   "recensement": {
+    "n_variants_apparies": 4972,
+    "n_variants_au_score_identique": 3263,
+    "part_variants_au_score_identique": 0.6562751407884151,
+    "n_variants_a_profondeur_identique": 3210,
+    "part_variants_a_profondeur_identique": 0.6456154465004023,
+    "n_genes_apparies": 588,
+    "n_genes_sans_aucune_divergence": 401,
+    "part_genes_sans_aucune_divergence": 0.6819727891156463,
+    "ecart_maximum": 0.5717395593191728,
+    "spearman_rho": 0.9386844773553021
+   },
+   "regle_pour_continuite": {
+    "delta": -0.014280281721647081,
+    "se": 0.010067253033792514,
+    "n_genes": 588,
+    "n_variants": 4972,
+    "n_pathogenes": 2105,
+    "part_tirages_finis": 1.0,
+    "ic_normal_bonferroni": [
+     -0.038381082124207974,
+     0.009820518680913812
+    ],
+    "equivalence_atteignable_a_delta_nul": false,
+    "verdict_pour_continuite": "indetermine",
+    "avertissement": "la regle d'equivalence n'est PAS la mesure primaire de cette section : le banc 13_banc_seuils07.py (commit 5bd9593) a declare ses deux branches decisives mortes sous la dispersion reellement sondee, et la section 13 l'a abandonnee pour ces bandes avant toute mesure. Elle est calculee ici pour continuite avec la section 12. Un verdict indetermine NE VAUT PAS un accord des deux voies."
+   },
+   "loi_d_echelle": {
+    "avertissement": "descriptif : aucun seuil n'est pre-enregistre et aucun verdict n'en depend. La section 13 interdit d'y lire une regle apres coup.",
+    "lecture": "si la precision s'achetait en ajoutant des genes, se x racine(K) serait constant d'un point a l'autre.",
+    "points": [
+     {
+      "K": 25,
+      "n_replicats": 6,
+      "se_moyen": 0.04416714762045751,
+      "se_median": 0.033263188356467625,
+      "se_fois_racine_K": 0.22083573810228754
+     },
+     {
+      "K": 50,
+      "n_replicats": 6,
+      "se_moyen": 0.03359763998079629,
+      "se_median": 0.029072989139445397,
+      "se_fois_racine_K": 0.23757119062285323
+     },
+     {
+      "K": 100,
+      "n_replicats": 6,
+      "se_moyen": 0.02197077357824545,
+      "se_median": 0.018171693937771023,
+      "se_fois_racine_K": 0.2197077357824545
+     },
+     {
+      "K": 200,
+      "n_replicats": 6,
+      "se_moyen": 0.01611441138014154,
+      "se_median": 0.013641586854462852,
+      "se_fois_racine_K": 0.2278921912345551
+     },
+     {
+      "K": 400,
+      "n_replicats": 6,
+      "se_moyen": 0.011891554075615528,
+      "se_median": 0.012589747703173755,
+      "se_fois_racine_K": 0.23783108151231055
+     },
+     {
+      "K": 588,
+      "n_replicats": 1,
+      "se_moyen": 0.009943710813291394,
+      "se_median": 0.009943710813291394,
+      "se_fois_racine_K": 0.2411221728214983
+     }
+    ],
+    "constante_se_fois_racine_K_mediane": 0.23273169092870416,
+    "ecart_relatif_max_a_la_constante": 0.05596124487506714,
+    "n_genes_pour_atteindre_le_plafond": 963,
+    "extrapolation": "nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite, SI la loi en 1/racine(K) continue de tenir au-dela du dernier point mesure. Ce n'est pas une mesure et aucun verdict n'en depend.",
+    "la_bande_contient_assez_de_genes": false,
+    "n_genes_eligibles_dans_la_bande": 597,
+    "lecture_du_deficit": "la bande compte 597 genes eligibles et il en faudrait 963 : elle n en contient PAS assez, si bien quun recensement complet ne suffit pas"
+   }
+  },
+  "B4": {
+   "bornes_declarees": [
+    138,
+    199
+   ],
+   "mode": "tirage sans remise de 600 genes, graine 0",
+   "n_genes_eligibles_dans_la_bande": 1887,
+   "n_genes_pris": 600,
+   "recensement_complet": false,
+   "orthologues_retenus": {
+    "min": 138,
+    "median": 189.0,
+    "max": 199
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 5521,
+    "n_variants_apparies": 5341,
+    "n_genes_exclus": 13,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 7,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 173,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "detail_genes_exclus": "results/exclus_recensement07.csv"
+   },
+   "recensement": {
+    "n_variants_apparies": 5341,
+    "n_variants_au_score_identique": 4747,
+    "part_variants_au_score_identique": 0.8887848717468639,
+    "n_variants_a_profondeur_identique": 4719,
+    "part_variants_a_profondeur_identique": 0.8835424077888036,
+    "n_genes_apparies": 587,
+    "n_genes_sans_aucune_divergence": 461,
+    "part_genes_sans_aucune_divergence": 0.7853492333901193,
+    "ecart_maximum": 0.31695258328452414,
+    "spearman_rho": 0.9912463517198308
+   },
+   "regle_pour_continuite": {
+    "delta": 0.00034432583546739615,
+    "se": 0.002175308387153061,
+    "n_genes": 587,
+    "n_variants": 5341,
+    "n_pathogenes": 2426,
+    "part_tirages_finis": 1.0,
+    "ic_normal_bonferroni": [
+     -0.004863318501752815,
+     0.005551970172687607
+    ],
+    "equivalence_atteignable_a_delta_nul": true,
+    "verdict_pour_continuite": "equivalence",
+    "avertissement": "la regle d'equivalence n'est PAS la mesure primaire de cette section : le banc 13_banc_seuils07.py (commit 5bd9593) a declare ses deux branches decisives mortes sous la dispersion reellement sondee, et la section 13 l'a abandonnee pour ces bandes avant toute mesure. Elle est calculee ici pour continuite avec la section 12. Un verdict indetermine NE VAUT PAS un accord des deux voies."
+   },
+   "loi_d_echelle": {
+    "avertissement": "descriptif : aucun seuil n'est pre-enregistre et aucun verdict n'en depend. La section 13 interdit d'y lire une regle apres coup.",
+    "lecture": "si la precision s'achetait en ajoutant des genes, se x racine(K) serait constant d'un point a l'autre.",
+    "points": [
+     {
+      "K": 25,
+      "n_replicats": 6,
+      "se_moyen": 0.010915955919724296,
+      "se_median": 0.005150632823248866,
+      "se_fois_racine_K": 0.05457977959862148
+     },
+     {
+      "K": 50,
+      "n_replicats": 6,
+      "se_moyen": 0.009942191782255276,
+      "se_median": 0.007114863217900028,
+      "se_fois_racine_K": 0.07030191229089873
+     },
+     {
+      "K": 100,
+      "n_replicats": 6,
+      "se_moyen": 0.007782893324102768,
+      "se_median": 0.006264167550120882,
+      "se_fois_racine_K": 0.07782893324102769
+     },
+     {
+      "K": 200,
+      "n_replicats": 6,
+      "se_moyen": 0.005123184137473038,
+      "se_median": 0.004477195735351186,
+      "se_fois_racine_K": 0.07245276489749078
+     },
+     {
+      "K": 400,
+      "n_replicats": 6,
+      "se_moyen": 0.002689241847688401,
+      "se_median": 0.0028502285572102517,
+      "se_fois_racine_K": 0.05378483695376802
+     },
+     {
+      "K": 587,
+      "n_replicats": 1,
+      "se_moyen": 0.002110382064309324,
+      "se_median": 0.002110382064309324,
+      "se_fois_racine_K": 0.0511305115608032
+     }
+    ],
+    "constante_se_fois_racine_K_mediane": 0.062440845944760105,
+    "ecart_relatif_max_a_la_constante": 0.24644264605064845,
+    "n_genes_pour_atteindre_le_plafond": 70,
+    "extrapolation": "nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite, SI la loi en 1/racine(K) continue de tenir au-dela du dernier point mesure. Ce n'est pas une mesure et aucun verdict n'en depend.",
+    "la_bande_contient_assez_de_genes": true,
+    "n_genes_eligibles_dans_la_bande": 1887,
+    "lecture_du_deficit": "la bande compte 1887 genes eligibles et il en faudrait 70 : elle en contient assez"
+   }
+  }
+ }
+}

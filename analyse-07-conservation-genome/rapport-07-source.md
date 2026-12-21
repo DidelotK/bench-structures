@@ -180,10 +180,28 @@ section 12 interdit de lire un seuil dans cette courbe, et pourquoi la bande ren
 regle ne doit pas etre citee hors de la reserve ci-dessus.
 
 **Ce que cela laisse au perimetre.** La part du perimetre concernee par un desaccord reste
-non etablie, et elle l'est maintenant pour une raison precise plutot que par absence de
+non etablie a ce stade, et elle l'est pour une raison precise plutot que par absence de
 mesure : la ou le perimetre est le plus mince, la regle ne peut pas trancher a cette taille
-d'echantillon. Trancher demanderait beaucoup plus de genes par bande, et c'est une depense,
-pas une difficulte de methode.
+d'echantillon. La suite de cette section recense trois de ces bandes en entier, ce qui
+deplace la reponse — et corrige au passage une phrase que ce rapport portait ici meme, selon
+laquelle trancher ne serait « qu'une depense, pas une difficulte de methode ». Pour une des
+trois bandes c'etait vrai ; pour les deux autres c'est faux, et le recensement le chiffre.
+
+### Le recensement des bandes intermediaires
+
+Les trois bandes qui portent l'essentiel du perimetre ont ete reprises sans tirage pour
+deux d'entre elles : tous leurs genes eligibles. Les parts qui suivent ne sont donc pas des
+estimations mais des comptes complets, et elles corrigent celles du tableau precedent.
+
+<!--T14-->
+
+### La precision s'achete-t-elle en ajoutant des genes
+
+Cette question a ete posee parce que la reponse qu'on lui avait donnee sans la mesurer a
+servi a abandonner une regle. La mesure dit le contraire de ce qui avait ete suppose, et ce
+rapport le signale plutot que de le laisser passer.
+
+<!--T15-->
 
 ## 3. Le perimetre reellement couvert
 
@@ -379,10 +397,19 @@ affirme autour du nombre.
    couvrant tout le perimetre. La regle d'equivalence pre-enregistree rend une bande, mais
    les bandes inferieures a celle-la **ne pouvaient pas** etre jugees equivalentes, leur
    intervalle etant plus large que la marge a lui seul : la ou le perimetre est le plus
-   mince, la regle ne tranche pas a cette taille d'echantillon. La question « a partir de
-   combien d'orthologues les deux voies se rejoignent-elles ? » n'est donc pas close ; ce
-   qui est acquis est que leur concordance de rang monte regulierement, sans rupture, et
-   qu'aucun seuil net ne se lit dans cette montee.
+   mince, la regle ne tranche pas a cette taille d'echantillon. Trois bandes
+   intermediaires ont depuis ete recensees, deux d'entre elles en entier, ce qui a
+   deplace la reponse sur deux points et pas sur un troisieme. Premierement, les parts
+   mesurees sur 60 genes tires etaient fausses de plus de dix points et dans les deux
+   sens, au point d'inverser l'ordre de deux bandes : la courbe de la grille ne suffit
+   pas a ordonner les bandes. Deuxiemement, pour les deux bandes les plus basses recensees,
+   l'indecidabilite est desormais chiffree et definitive — il faudrait plus de genes
+   qu'elles n'en contiennent —, alors que la bande au-dessus, elle, a bien ete jugee
+   equivalente sur une mesure assez fine pour cela. Troisiemement, et c'est ce qui n'a pas
+   bouge, rien de cela ne dit laquelle des deux voies se trompe la ou elles different. La
+   question « a partir de combien d'orthologues les deux voies se rejoignent-elles ? »
+   reste donc ouverte au-dessous de la bande tranchee, et definitivement hors de portee de
+   cette regle pour deux des bandes basses.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -415,6 +442,7 @@ python -I scripts/10_accord_voies07.py        # accord des deux voies, variant p
 python -I scripts/12_accord_plancher07.py     # accord au plancher d'orthologues (REST)
 python -I scripts/13_banc_seuils07.py         # banc d'essai de la regle, AVANT l'amendement
 python -I scripts/14_convergence_voies07.py   # a partir de quelle bande les voies se rejoignent
+python -I scripts/15_recensement_bandes07.py  # recensement des bandes B2 a B4 et loi d'echelle
 python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport

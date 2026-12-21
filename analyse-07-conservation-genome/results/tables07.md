@@ -287,3 +287,43 @@ La marge n'est pas rechoisie : c'est celle de l'analyse 05, **0,0180**, la meme 
 
 La part de variants au score **rigoureusement identique**, elle, n'est pas monotone : B1 55,1 %, B2 63,0 %, B3 76,3 %, B4 81,5 %, B5 72,4 %, B6 97,2 %. Une bande peut donc mieux concorder en rang tout en ayant moins de scores exactement egaux. Ces parts ne tranchent rien, et la section 12 du pre-enregistrement interdit d'y lire un seuil.
 
+### Tableau 14 — recensement des bandes intermediaires
+
+| bande | orthologues retenus | genes pris | variants apparies | score identique | profondeur identique | genes sans aucune divergence | Spearman | ecart maximum |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| B2 | 75 a 99 | **330, toute la bande** | 1 545 | 1 124 (72,8 %) | 70,6 % | 220 (67,5 %) | 0,9071 | 0,5634 |
+| B3 | 100 a 137 | **597, toute la bande** | 4 972 | 3 263 (65,6 %) | 64,6 % | 401 (68,2 %) | 0,9387 | 0,5717 |
+| B4 | 138 a 199 | 600 tires sur 1 887 | 5 341 | 4 747 (88,9 %) | 88,4 % | 461 (78,5 %) | 0,9912 | 0,3170 |
+
+**Pour B2 et B3, ce ne sont pas des estimations : ce sont les comptes complets de la bande.** Tous les genes eligibles y sont pris — 330 et 597 —, un gene etant eligible s'il porte au moins un variant evalue a la profondeur 20. B4 reste un tirage de 600 genes sur 1 887. Le bilan au niveau variant de chaque bande boucle, et les genes exclus sont listes dans `exclus_recensement07.csv`.
+
+**Et le recensement corrige la courbe de la section precedente, assez pour en inverser l'ordre.** Sur 60 genes tires, la part de variants au score identique se lisait 63,0 % en B2, 76,3 % en B3 et 81,5 % en B4. Recensee, elle vaut 72,8 %, 65,6 % et 88,9 %. L'ecart depasse dix points, et dans les deux sens : B3 passait pour mieux accordee que B2, elle l'est moins. **Un tirage de 60 genes ne suffisait pas a ordonner ces bandes.** Les chiffres du tableau precedent restent ceux qui ont ete pre-enregistres pour B1, B5 et B6, qui n'ont pas ete recensees.
+
+### Tableau 15 — la precision s'achete-t-elle en ajoutant des genes
+
+| bande | genes | ecart-type de grappe | ecart-type x racine(genes) |
+|---|---:|---:|---:|
+| B2 | 25 | 0,03932 | 0,19662 |
+| B2 | 50 | 0,05016 | 0,35467 |
+| B2 | 100 | 0,02210 | 0,22099 |
+| B2 | 200 | 0,01705 | 0,24119 |
+| B2 | 326 | 0,01243 | 0,22440 |
+| B3 | 25 | 0,04417 | 0,22084 |
+| B3 | 50 | 0,03360 | 0,23757 |
+| B3 | 100 | 0,02197 | 0,21971 |
+| B3 | 200 | 0,01611 | 0,22789 |
+| B3 | 400 | 0,01189 | 0,23783 |
+| B3 | 588 | 0,00994 | 0,24112 |
+| B4 | 25 | 0,01092 | 0,05458 |
+| B4 | 50 | 0,00994 | 0,07030 |
+| B4 | 100 | 0,00778 | 0,07783 |
+| B4 | 200 | 0,00512 | 0,07245 |
+| B4 | 400 | 0,00269 | 0,05378 |
+| B4 | 587 | 0,00211 | 0,05113 |
+
+**La colonne de droite est tout le tableau.** Si la precision s'achete en ajoutant des genes au rythme attendu, elle est constante d'une ligne a l'autre d'une meme bande. Elle l'est : son ecart relatif maximal a sa mediane vaut 5,6 % sur B3, 24,6 % sur B4, et 58,1 % sur B2, ou un seul jeu de replicats s'ecarte nettement des autres. **Aucune des trois bandes ne montre la tendance montante** que la section 13 du pre-enregistrement affirmait, et sur laquelle elle s'appuyait pour abandonner la regle d'equivalence. La sonde preliminaire qui l'avait cru ne depassait pas 59 genes : elle avait lu du bruit comme une tendance. La section 14 consigne cette erreur, et ce rapport la signale ici plutot que de la laisser passer.
+
+**Ce que cela change pour les bandes basses, et ce que cela ne change pas.** La loi etant connue, le nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite de **0,0075** se deduit, par extrapolation declaree : il en faudrait **895** pour B2, qui n'en compte que 330, et **963** pour B3, qui n'en compte que 597. **Ces deux bandes ne peuvent donc pas etre tranchees, meme recensees en entier : la bande s'epuise avant que la precision ne suffise.** L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison change — ce n'est pas que la precision refuse de s'acheter, c'est que la bande ne contient pas assez de genes pour l'acheter. B4, elle, en aurait eu besoin de 70 et en compte 1 887.
+
+**La regle d'equivalence, publiee pour continuite et non comme mesure primaire.** La section 13 l'a abandonnee comme primaire AVANT cette mesure, sur la foi de la sonde erronee et du refus du banc qui en decoulait. Appliquee ici, elle rend « indetermine » sur B2 (ecart -0,0108, ecart-type 0,0124) et sur B3 (-0,0143 et 0,0101), les deux restant au-dessus du plafond d'atteignabilite, et **equivalence** sur B4, ou l'ecart vaut 0,0003 pour un ecart-type de 0,0022 et un intervalle de Bonferroni de [-0,0049 ; 0,0056] — cette fois entierement dans la marge, et pour une bande ou l'equivalence etait bel et bien atteignable. **Ce statut n'est pas releve retroactivement parce que le resultat s'avere favorable** : un pre-enregistrement s'ecrit avant la mesure, et le relever apres coup reviendrait a choisir la regle sur ses resultats. Le resultat est publie, son statut reste celui qui avait ete declare, et l'erreur qui a conduit a ce statut est consignee. **Les « indetermine » de B2 et B3 ne valent toujours pas accord des deux voies.**
+

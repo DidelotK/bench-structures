@@ -22,6 +22,8 @@ FCNV = RESULTS / "convergence_voies07.json"
 CNV = json.loads(FCNV.read_text(encoding="utf-8")) if FCNV.exists() else None
 FBNC = RESULTS / "banc_seuils07.json"
 BNC = json.loads(FBNC.read_text(encoding="utf-8")) if FBNC.exists() else None
+FREC = RESULTS / "recensement_bandes07.json"
+REC = json.loads(FREC.read_text(encoding="utf-8")) if FREC.exists() else None
 
 PRIM = EV["modele_primaire"]
 PROF = str(EV["profondeur_primaire"])
@@ -705,6 +707,129 @@ if CNV is not None and BNC is not None:
                     "et la section 12 du pre-enregistrement interdit d'y lire un "
                     "seuil."]
     S.append(("a partir de quelle bande d'orthologues les deux voies se rejoignent", L))
+
+# ------------------------------------------- T14 : recensement des bandes B2 a B4
+if REC is not None:
+    L = ["| bande | orthologues retenus | genes pris | variants apparies | "
+         "score identique | profondeur identique | genes sans aucune divergence | "
+         "Spearman | ecart maximum |",
+         "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
+    for nom, b in REC["bandes"].items():
+        r = b["recensement"]
+        bo = b["bornes_declarees"]
+        pris = (f"**{mil(b['n_genes_pris'])}, toute la bande**"
+                if b["recensement_complet"]
+                else f"{mil(b['n_genes_pris'])} tires sur "
+                     f"{mil(b['n_genes_eligibles_dans_la_bande'])}")
+        L.append(
+            f"| {nom} | {mil(bo[0])} a {mil(bo[1])} | {pris} | "
+            f"{mil(r['n_variants_apparies'])} | "
+            f"{mil(r['n_variants_au_score_identique'])} "
+            f"({n(100 * r['part_variants_au_score_identique'], 1)} %) | "
+            f"{n(100 * r['part_variants_a_profondeur_identique'], 1)} % | "
+            f"{mil(r['n_genes_sans_aucune_divergence'])} "
+            f"({n(100 * r['part_genes_sans_aucune_divergence'], 1)} %) | "
+            f"{n(r['spearman_rho'], 4)} | {n(r['ecart_maximum'], 4)} |")
+
+    L += ["", f"**Pour B2 et B3, ce ne sont pas des estimations : ce sont les comptes "
+              f"complets de la bande.** Tous les genes eligibles y sont pris — "
+              f"{mil(REC['bandes']['B2']['n_genes_eligibles_dans_la_bande'])} et "
+              f"{mil(REC['bandes']['B3']['n_genes_eligibles_dans_la_bande'])} —, un "
+              f"gene etant eligible s'il porte au moins un variant evalue a la "
+              f"profondeur {mil(REC['profondeur'])}. B4 reste un tirage de "
+              f"{mil(REC['bandes']['B4']['n_genes_pris'])} genes sur "
+              f"{mil(REC['bandes']['B4']['n_genes_eligibles_dans_la_bande'])}. Le "
+              f"bilan au niveau variant de chaque bande boucle, et les genes exclus "
+              f"sont listes dans `exclus_recensement07.csv`."]
+
+    if CNV is not None:
+        a12 = {k: (v.get("descriptif") or {}).get("part_variants_au_score_identique")
+               for k, v in CNV["bandes"].items()}
+        L += ["", f"**Et le recensement corrige la courbe de la section precedente, "
+                  f"assez pour en inverser l'ordre.** Sur 60 genes tires, la part de "
+                  f"variants au score identique se lisait "
+                  f"{n(100 * a12['B2'], 1)} % en B2, {n(100 * a12['B3'], 1)} % en B3 "
+                  f"et {n(100 * a12['B4'], 1)} % en B4. Recensee, elle vaut "
+                  f"{n(100 * REC['bandes']['B2']['recensement']['part_variants_au_score_identique'], 1)} %, "
+                  f"{n(100 * REC['bandes']['B3']['recensement']['part_variants_au_score_identique'], 1)} % "
+                  f"et "
+                  f"{n(100 * REC['bandes']['B4']['recensement']['part_variants_au_score_identique'], 1)} %. "
+                  f"L'ecart depasse dix points, et dans les deux sens : B3 passait "
+                  f"pour mieux accordee que B2, elle l'est moins. **Un tirage de 60 "
+                  f"genes ne suffisait pas a ordonner ces bandes.** Les chiffres du "
+                  f"tableau precedent restent ceux qui ont ete pre-enregistres pour "
+                  f"B1, B5 et B6, qui n'ont pas ete recensees."]
+    S.append(("recensement des bandes intermediaires", L))
+
+# --------------------------------------------- T15 : la loi d'echelle de precision
+if REC is not None:
+    L = ["| bande | genes | ecart-type de grappe | ecart-type x racine(genes) |",
+         "|---|---:|---:|---:|"]
+    for nom, b in REC["bandes"].items():
+        for pt in b["loi_d_echelle"]["points"]:
+            L.append(f"| {nom} | {mil(pt['K'])} | {n(pt['se_moyen'], 5)} | "
+                     f"{n(pt['se_fois_racine_K'], 5)} |")
+
+    L += ["", f"**La colonne de droite est tout le tableau.** Si la precision "
+              f"s'achete en ajoutant des genes au rythme attendu, elle est constante "
+              f"d'une ligne a l'autre d'une meme bande. Elle l'est : son ecart relatif "
+              f"maximal a sa mediane vaut "
+              f"{n(100 * REC['bandes']['B3']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
+              f"sur B3, "
+              f"{n(100 * REC['bandes']['B4']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
+              f"sur B4, et "
+              f"{n(100 * REC['bandes']['B2']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
+              f"sur B2, ou un seul jeu de replicats s'ecarte nettement des autres. "
+              f"**Aucune des trois bandes ne montre la tendance montante** que la "
+              f"section 13 du pre-enregistrement affirmait, et sur laquelle elle "
+              f"s'appuyait pour abandonner la regle d'equivalence. La sonde "
+              f"preliminaire qui l'avait cru ne depassait pas 59 genes : elle avait "
+              f"lu du bruit comme une tendance. La section 14 consigne cette erreur, "
+              f"et ce rapport la signale ici plutot que de la laisser passer."]
+
+    L += ["", f"**Ce que cela change pour les bandes basses, et ce que cela ne change "
+              f"pas.** La loi etant connue, le nombre de genes qu'il faudrait pour "
+              f"que l'ecart-type de grappe passe sous le plafond d'atteignabilite de "
+              f"**{n(REC['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)}** "
+              f"se deduit, par extrapolation declaree : il en faudrait "
+              f"**{mil(REC['bandes']['B2']['loi_d_echelle']['n_genes_pour_atteindre_le_plafond'])}** "
+              f"pour B2, qui n'en compte que "
+              f"{mil(REC['bandes']['B2']['n_genes_eligibles_dans_la_bande'])}, et "
+              f"**{mil(REC['bandes']['B3']['loi_d_echelle']['n_genes_pour_atteindre_le_plafond'])}** "
+              f"pour B3, qui n'en compte que "
+              f"{mil(REC['bandes']['B3']['n_genes_eligibles_dans_la_bande'])}. **Ces "
+              f"deux bandes ne peuvent donc pas etre tranchees, meme recensees en "
+              f"entier : la bande s'epuise avant que la precision ne suffise.** "
+              f"L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison "
+              f"change — ce n'est pas que la precision refuse de s'acheter, c'est que "
+              f"la bande ne contient pas assez de genes pour l'acheter. B4, elle, en "
+              f"aurait eu besoin de "
+              f"{mil(REC['bandes']['B4']['loi_d_echelle']['n_genes_pour_atteindre_le_plafond'])} "
+              f"et en compte "
+              f"{mil(REC['bandes']['B4']['n_genes_eligibles_dans_la_bande'])}."]
+
+    rg = {k: v["regle_pour_continuite"] for k, v in REC["bandes"].items()}
+    L += ["", f"**La regle d'equivalence, publiee pour continuite et non comme mesure "
+              f"primaire.** La section 13 l'a abandonnee comme primaire AVANT cette "
+              f"mesure, sur la foi de la sonde erronee et du refus du banc qui en "
+              f"decoulait. Appliquee ici, elle rend « indetermine » sur B2 (ecart "
+              f"{n(rg['B2']['delta'], 4)}, ecart-type {n(rg['B2']['se'], 4)}) et sur "
+              f"B3 ({n(rg['B3']['delta'], 4)} et {n(rg['B3']['se'], 4)}), les deux "
+              f"restant au-dessus du plafond d'atteignabilite, et **equivalence** sur "
+              f"B4, ou l'ecart vaut {n(rg['B4']['delta'], 4)} pour un ecart-type de "
+              f"{n(rg['B4']['se'], 4)} et un intervalle de Bonferroni de "
+              f"[{n(rg['B4']['ic_normal_bonferroni'][0], 4)} ; "
+              f"{n(rg['B4']['ic_normal_bonferroni'][1], 4)}] — cette fois entierement "
+              f"dans la marge, et pour une bande ou l'equivalence etait bel et bien "
+              f"atteignable. **Ce statut n'est pas releve retroactivement parce que le "
+              f"resultat s'avere favorable** : un pre-enregistrement s'ecrit avant la "
+              f"mesure, et le relever apres coup reviendrait a choisir la regle sur "
+              f"ses resultats. Le resultat est publie, son statut reste celui qui "
+              f"avait ete declare, et l'erreur qui a conduit a ce statut est "
+              f"consignee. **Les « indetermine » de B2 et B3 ne valent toujours pas "
+              f"accord des deux voies.**"]
+    S.append(("la precision s'achete-t-elle en ajoutant des genes", L))
+
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):
