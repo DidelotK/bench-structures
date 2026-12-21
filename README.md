@@ -4,8 +4,31 @@ Evaluation zero-shot de **ESM-2** sur la prediction de l'effet des variants faux
 dans des genes du cancer, a partir de **ClinVar** (donnees publiques uniquement), puis
 analyse de la structure meme des etiquettes de ClinVar.
 
+> **English summary.** A zero-shot benchmark of **ESM-2** on missense variant effect
+> prediction, built from public **ClinVar** data only, plus an analysis of the structure
+> of ClinVar's own labels. Every question is pre-registered with its thresholds before any
+> computation, amendments are append-only and dated, and no threshold has been moved after
+> seeing a result. Each report is machine-checked: every number in it must come from a
+> **named key** in `results/*.json`, and a negative control measures how many corrupted
+> digits the checker rejects. Two notable methodological results: two independent
+> implementations of the same conservation computation **diverge as the available
+> information thins out** (94.8 % identical scores on the best-sampled genes, 57.9 % at the
+> ortholog floor), and one pre-registered question was shown **undecidable for a structural
+> reason rather than for lack of data**. No clinical conclusion is drawn: this evaluates
+> models and a database, not patients.
+
 Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm_120),
 32 Go de VRAM, Windows 11, Python 3.12.
+
+## Ce que ce dépôt ne dit pas
+
+- **Aucun avis médical sur un variant particulier**, et aucune conclusion clinique. Ce
+  dépôt évalue des modèles et la structure d'une base de données.
+- **Rien sur les variants hors périmètre.** Les règles d'inclusion sont écrites, les
+  exclusions comptées motif par motif, et leur bilan doit boucler — un variant non évalué
+  est un variant nommé, jamais un variant oublié.
+- **Rien que le pré-enregistrement n'ait prévu.** Une question tranchée après coup n'est
+  pas tranchée : elle est proposée comme travail distinct.
 
 ## Les analyses
 

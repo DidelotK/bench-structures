@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce travail, merci de le citer ainsi."
+title: "bench-structures : benchmark indépendant d'ESM-2 sur les variants faux-sens de ClinVar"
+abstract: >-
+  Évaluation zero-shot d'ESM-2 sur la prédiction de l'effet des variants faux-sens dans des
+  gènes du cancer, à partir de données ClinVar publiques, puis analyse de la structure des
+  étiquettes de ClinVar elle-même. Chaque question est pré-enregistrée avec ses seuils avant
+  tout calcul, les amendements sont additifs et datés, et aucun seuil n'a été déplacé après
+  coup. Chaque rapport est vérifié par script : tout nombre doit provenir d'une clé nommée
+  des résultats, avec un contrôle négatif qui mesure le taux de coquilles rejetées. Deux
+  résultats de méthode : deux implémentations indépendantes d'un même calcul de conservation
+  divergent à mesure que l'information disponible se raréfie, et une question
+  pré-enregistrée s'est révélée indécidable pour une raison structurelle et non par manque
+  de données. Aucune conclusion clinique n'est tirée.
+# Nom complet et ORCID a completer par l'auteur avant publication.
+authors:
+  - name: "Kévin"
+license: MIT
+keywords:
+  - ESM-2
+  - protein language model
+  - variant effect prediction
+  - ClinVar
+  - pre-registration
+  - reproducibility
+  - Ensembl Compara
