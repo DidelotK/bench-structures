@@ -127,6 +127,14 @@ if set(i_rest) != set(i_masse):
              f"({len(i_rest)} REST, {len(i_masse)} en masse, {len(communs)} communs). "
              f"Relancer 02_valide_panel.py.")
 
+for quoi, d in (("REST", i_rest), ("en masse", i_masse)):
+    if not all("profondeur_colonne" in x for x in d.values()):
+        # La profondeur de colonne dit si les deux voies ont construit la MEME colonne,
+        # et pas seulement rendu le meme score. Sans elle on ne peut pas repondre, et un
+        # garde-fou qui ne peut pas verifier doit echouer, pas sauter la mesure.
+        sys.exit(f"ARRET : la voie {quoi} ne porte pas `profondeur_colonne` pour tous "
+                 f"ses variants ; l'accord des colonnes ne serait pas mesurable.")
+
 labels = np.array([i_rest[k]["label"] for k in communs], dtype=np.int64)
 # Les deux fichiers portent la meme etiquette pour le meme variant : verifie, pas suppose.
 if not all(i_rest[k]["label"] == i_masse[k]["label"] for k in communs):
@@ -180,6 +188,29 @@ for nom in SCORES:
     ecart = np.abs(a - b)
     etendue = float(max(a.max() - a.min(), b.max() - b.min()))
 
+    # OU la divergence se trouve. Un ecart reparti sur tous les genes et un ecart
+    # concentre sur un seul ne se lisent pas de la meme facon, et la moyenne ne les
+    # distingue pas. `profondeur_colonne` tranche entre « meme colonne, score different »
+    # (impossible : le score est une fonction de la colonne) et « colonne differente ».
+    diff_i = [i for i in range(n) if ecart[i] > 0]
+    par_gene = {}
+    for i in diff_i:
+        par_gene[communs[i][0]] = par_gene.get(communs[i][0], 0) + 1
+    prof_r = np.array([i_rest[k]["profondeur_colonne"] for k in communs])
+    prof_m = np.array([i_masse[k]["profondeur_colonne"] for k in communs])
+    localisation = {
+        "n_variants_differents": len(diff_i),
+        "n_genes_comparables": len({k[0] for k in communs}),
+        "n_genes_portant_au_moins_un_variant_different": len(par_gene),
+        "variants_differents_par_gene": dict(sorted(par_gene.items(),
+                                                    key=lambda x: -x[1])),
+        "n_variants_a_profondeur_de_colonne_identique": int((prof_r == prof_m).sum()),
+        "n_variants_differents_dont_la_profondeur_differe": int(
+            sum(1 for i in diff_i if prof_r[i] != prof_m[i])),
+        "n_variants_identiques_dont_la_profondeur_differe": int(
+            sum(1 for i in range(n) if ecart[i] == 0 and prof_r[i] != prof_m[i])),
+    }
+
     bloc = {
         "ecart_des_scores": {
             "median": float(np.median(ecart)),
@@ -193,6 +224,7 @@ for nom in SCORES:
             "median_en_part_de_l_etendue": float(np.median(ecart) / etendue),
             "maximum_en_part_de_l_etendue": float(ecart.max() / etendue),
         },
+        "ou_se_trouve_la_divergence": localisation,
         "spearman_rho": float(rho.statistic),
         "kendall_tau_b": float(tau.statistic),
         "deplacement_de_rang": {
@@ -218,6 +250,14 @@ for nom in SCORES:
     print(f"  ecart des scores : median {e['median']:.5f}, 90e centile "
           f"{e['centile_90']:.5f}, max {e['maximum']:.5f} "
           f"(etendue du score {etendue:.4f}, {e['n_identiques_au_bit_pres']} identiques)")
+    lo = bloc["ou_se_trouve_la_divergence"]
+    print(f"  divergence sur {lo['n_variants_differents']} variants, portes par "
+          f"{lo['n_genes_portant_au_moins_un_variant_different']} gene(s) sur "
+          f"{lo['n_genes_comparables']} : {lo['variants_differents_par_gene']}")
+    print(f"    dont la profondeur de colonne differe : "
+          f"{lo['n_variants_differents_dont_la_profondeur_differe']} ; variants au score "
+          f"identique mais a profondeur differente : "
+          f"{lo['n_variants_identiques_dont_la_profondeur_differe']}")
     print(f"  Spearman {bloc['spearman_rho']:.4f}   Kendall tau-b "
           f"{bloc['kendall_tau_b']:.4f}")
     print(f"  deplacement de rang : median {bloc['deplacement_de_rang']['median']:.1f}, "
