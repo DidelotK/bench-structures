@@ -26,6 +26,11 @@ AUTORISES = {
     "116",             # release Ensembl
     "2.5", "97.5",     # percentiles de l'IC
     "50",              # seuil « >= 50 orthologues » de la regle d'exclusion
+    # Taille du modele primaire, « 650 millions de parametres » : une propriete declaree
+    # du modele, pas une mesure de cette analyse. Elle etait acceptee jusqu'ici parce
+    # qu'un gene du vidage `stats_par_gene` portait la valeur 650 ; sortir ce vidage de
+    # results/*.json a rendu la coincidence visible, ce qui est exactement l'effet voulu.
+    "650",
     "10.7", "1.2",     # tailles des dumps en Go, telles qu'annoncees par Ensembl
     "8", "9",          # numeros de section
 }
