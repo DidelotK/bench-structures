@@ -201,3 +201,24 @@ Au point de fonctionnement pre-enregistre de l'analyse 05 — capturer 90 % des 
 
 — Aucune regle de decision. Aucun seuil d'accord n'avait ete pre-enregistre pour cette question ; ces chiffres decrivent, ils ne tranchent pas.
 
+### Tableau 11 — ce qui entre dans l'intervalle de H2, par gene
+
+| | |
+|---|---:|
+| AUROC de l'entropie de position, 650M | 0,8686 |
+| AUROC de l'entropie de position, 3B | 0,8602 |
+| Difference 3B − 650M | **-0,0083** |
+| Ecart-type de grappe (jackknife par gene) | 0,0025 |
+| IC 95 % normal, depuis cette variance | [-0,0133 ; -0,0033] |
+| IC 95 % par percentiles du bootstrap, publie | [-0,0133 ; -0,0032] |
+| Largeur normal / largeur bootstrap | 0,0100 / 0,0101 |
+| Genes decrits, un par ligne de `variances_genes_h2_07.csv` | 6 417 |
+
+**La difference de H2 entre tailles se simplifie exactement.** `cons_entropie` ne depend pas de la taille du modele, donc (AUROC 3B − conservation) − (AUROC 650M − conservation) est la difference des deux AUROC d'ESM-2, et rien d'autre. Le script le **verifie** contre `ic_tailles07.json` a la precision machine et s'arrete si l'egalite est fausse, au lieu de l'affirmer.
+
+L'intervalle normal tire de la variance de grappe et l'intervalle par percentiles concluent la meme chose sur zero, et leurs largeurs se tiennent. **Cet ecart mesure ce que l'approximation normale coute ; il ne la valide pas.** L'AUROC compare des variants de genes differents : elle n'est pas une somme sur les genes, donc aucune statistique par gene ne redonne exactement l'intervalle par percentiles. Ce qui devient reconstructible depuis `results/` seuls est la variance de grappe et l'intervalle normal.
+
+Les AUROC **intra-gene** sont dans le meme fichier, pour les 1 738 genes qui portent les deux classes : le 3B fait mieux sur 489 d'entre eux, le 650M sur 443, et 806 sont ex aequo, pour une difference moyenne de 0,0153 et un ecart-type de 0,1619. **Ces signes ne doivent pas etre lus comme un vote** : beaucoup de ces AUROC portent sur quelques variants, aucun intervalle ne les accompagne, et ce n'est pas la statistique sur laquelle le verdict repose.
+
+**Et surtout, les deux lectures ne s'accordent meme pas sur le signe.** La difference moyenne intra-gene vaut 0,0153 — le 3B au-dessus — tandis que la difference des AUROC poolees vaut -0,0083 — le 3B en dessous. Il n'y a la aucune contradiction : ce sont deux quantites differentes, et l'AUROC poolee classe aussi des variants de genes differents, ce qu'aucune AUROC intra-gene ne fait. C'est la demonstration la plus directe de ce que le tableau affirme plus haut — **aucune statistique par gene ne redonne la statistique poolee** — et la raison pour laquelle le verdict de H2 reste celui du bootstrap, pas celui d'un decompte de genes.
+

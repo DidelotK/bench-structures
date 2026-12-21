@@ -1,0 +1,45 @@
+{
+  "statistique": "H2, difference appariee 3B moins 650M de l'ecart score_pos_entropy contre cons_entropie",
+  "simplification": "cons_entropie ne depend pas de la taille du modele, donc la difference des ecarts EGALE la difference des AUROC de l'entropie de position ESM-2. Verifiee contre ic_tailles07.json a la precision machine, non supposee.",
+  "profondeur": 20,
+  "n_variants": 58160,
+  "n_genes": 6417,
+  "auroc_pos_entropy_650M": 0.8685711596060859,
+  "auroc_pos_entropy_3B": 0.8602429706841104,
+  "auroc_cons_entropie": 0.8921114867154201,
+  "difference_3B_moins_650M": -0.00832818892197551,
+  "detail_par_gene": "results/variances_genes_h2_07.csv, une ligne par gene",
+  "variance_de_grappe_jackknife": 6.500851784649675e-06,
+  "ecart_type_de_grappe": 0.002549676800037541,
+  "ic95_normal_depuis_la_variance_de_grappe": [
+    -0.013325463622266423,
+    -0.003330914221684597
+  ],
+  "ic95_percentiles_du_bootstrap": [
+    -0.013267301604123188,
+    -0.003157474079376641
+  ],
+  "ecart_des_bornes_normal_moins_bootstrap": [
+    -5.816201814323567e-05,
+    -0.00017344014230795575
+  ],
+  "largeur_normal": 0.009994549400581827,
+  "largeur_bootstrap": 0.010109827524746547,
+  "meme_conclusion_sur_zero": true,
+  "genes_a_deux_classes_intra": 1738,
+  "difference_intra_gene": {
+    "moyenne": 0.01532148093304823,
+    "variance": 0.026222478391769666,
+    "ecart_type": 0.1619335616596191,
+    "mediane": 0.0,
+    "n_genes_ou_le_3B_fait_mieux": 489,
+    "n_genes_ou_le_650M_fait_mieux": 443,
+    "n_genes_ex_aequo": 806
+  },
+  "ce_que_ca_ne_permet_pas": [
+    "Reconstruire a l'identique l'intervalle par percentiles. L'AUROC compare des variants de genes differents, elle n'est pas une somme sur les genes : aucune statistique par gene ne la redonne exactement. Le fichier rend reconstructible la variance de grappe et l'intervalle normal, pas l'autre.",
+    "Conclure que l'approximation normale est bonne. L'ecart entre les deux intervalles est publie ; il mesure ce que l'approximation coute, il ne la valide pas.",
+    "Changer un verdict. H2 reste indetermine a 650M et « le second apporte » a 3B, et la difference entre tailles reste etablie : ce script decompose un intervalle deja publie, il ne le recalcule pas autrement.",
+    "Dire que les genes ou le 3B fait mieux different de ceux ou le 650M fait mieux pour une raison. Les AUROC intra-gene portent souvent sur quelques variants ; leur signe est tres bruite et aucun intervalle ne les accompagne."
+  ]
+}

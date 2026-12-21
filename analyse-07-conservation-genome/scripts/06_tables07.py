@@ -14,6 +14,8 @@ FIC = RESULTS / "ic_tailles07.json"
 IC = json.loads(FIC.read_text(encoding="utf-8")) if FIC.exists() else None
 FACC = RESULTS / "accord_voies07.json"
 ACC = json.loads(FACC.read_text(encoding="utf-8")) if FACC.exists() else None
+FVAR = RESULTS / "variances_genes_h2_07.json"
+VARH2 = json.loads(FVAR.read_text(encoding="utf-8")) if FVAR.exists() else None
 
 PRIM = EV["modele_primaire"]
 PROF = str(EV["profondeur_primaire"])
@@ -411,6 +413,64 @@ if ACC:
     for x in ACC["ce_que_ca_ne_dit_pas"]:
         L += ["", f"— {x}"]
     S.append(("l'accord des deux voies d'alignement, variant par variant", L))
+
+# T11 : les quantites par gene qui entrent dans l'intervalle de H2
+if VARH2:
+    v = VARH2
+    L = ["| | |", "|---|---:|"]
+    L.append(f"| AUROC de l'entropie de position, 650M | {n(v['auroc_pos_entropy_650M'])} |")
+    L.append(f"| AUROC de l'entropie de position, 3B | {n(v['auroc_pos_entropy_3B'])} |")
+    L.append(f"| Difference 3B − 650M | **{n(v['difference_3B_moins_650M'])}** |")
+    L.append(f"| Ecart-type de grappe (jackknife par gene) | {n(v['ecart_type_de_grappe'])} |")
+    L.append(f"| IC 95 % normal, depuis cette variance "
+             f"| [{n(v['ic95_normal_depuis_la_variance_de_grappe'][0])} ; "
+             f"{n(v['ic95_normal_depuis_la_variance_de_grappe'][1])}] |")
+    L.append(f"| IC 95 % par percentiles du bootstrap, publie "
+             f"| [{n(v['ic95_percentiles_du_bootstrap'][0])} ; "
+             f"{n(v['ic95_percentiles_du_bootstrap'][1])}] |")
+    L.append(f"| Largeur normal / largeur bootstrap "
+             f"| {n(v['largeur_normal'])} / {n(v['largeur_bootstrap'])} |")
+    L.append(f"| Genes decrits, un par ligne de `variances_genes_h2_07.csv` "
+             f"| {mil(v['n_genes'])} |")
+    di = v["difference_intra_gene"]
+    L += ["", f"**La difference de H2 entre tailles se simplifie exactement.** "
+              f"`cons_entropie` ne depend pas de la taille du modele, donc "
+              f"(AUROC 3B − conservation) − (AUROC 650M − conservation) est la "
+              f"difference des deux AUROC d'ESM-2, et rien d'autre. Le script le "
+              f"**verifie** contre `ic_tailles07.json` a la precision machine et "
+              f"s'arrete si l'egalite est fausse, au lieu de l'affirmer.",
+          "", f"L'intervalle normal tire de la variance de grappe et l'intervalle par "
+              f"percentiles "
+              f"{'concluent la meme chose sur zero' if v['meme_conclusion_sur_zero'] else 'NE concluent PAS la meme chose sur zero'}"
+              f", et leurs largeurs se tiennent. **Cet ecart mesure ce que "
+              f"l'approximation normale coute ; il ne la valide pas.** L'AUROC compare "
+              f"des variants de genes differents : elle n'est pas une somme sur les "
+              f"genes, donc aucune statistique par gene ne redonne exactement "
+              f"l'intervalle par percentiles. Ce qui devient reconstructible depuis "
+              f"`results/` seuls est la variance de grappe et l'intervalle normal.",
+          "", f"Les AUROC **intra-gene** sont dans le meme fichier, pour les "
+              f"{mil(v['genes_a_deux_classes_intra'])} genes qui portent les deux "
+              f"classes : le 3B fait mieux sur "
+              f"{mil(di['n_genes_ou_le_3B_fait_mieux'])} d'entre eux, le 650M sur "
+              f"{mil(di['n_genes_ou_le_650M_fait_mieux'])}, et "
+              f"{mil(di['n_genes_ex_aequo'])} sont ex aequo, pour une difference moyenne "
+              f"de {n(di['moyenne'])} et un ecart-type de {n(di['ecart_type'])}. "
+              f"**Ces signes ne doivent pas etre lus comme un vote** : beaucoup de ces "
+              f"AUROC portent sur quelques variants, aucun intervalle ne les accompagne, "
+              f"et ce n'est pas la statistique sur laquelle le verdict repose."]
+    if di["moyenne"] * v["difference_3B_moins_650M"] < 0:
+        L += ["", f"**Et surtout, les deux lectures ne s'accordent meme pas sur le "
+                  f"signe.** La difference moyenne intra-gene vaut {n(di['moyenne'])} "
+                  f"— le 3B au-dessus — tandis que la difference des AUROC poolees vaut "
+                  f"{n(v['difference_3B_moins_650M'])} — le 3B en dessous. Il n'y a la "
+                  f"aucune contradiction : ce sont deux quantites differentes, et "
+                  f"l'AUROC poolee classe aussi des variants de genes differents, ce "
+                  f"qu'aucune AUROC intra-gene ne fait. C'est la demonstration la plus "
+                  f"directe de ce que le tableau affirme plus haut — **aucune statistique "
+                  f"par gene ne redonne la statistique poolee** — et la raison pour "
+                  f"laquelle le verdict de H2 reste celui du bootstrap, pas celui d'un "
+                  f"decompte de genes."]
+    S.append(("ce qui entre dans l'intervalle de H2, par gene", L))
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):

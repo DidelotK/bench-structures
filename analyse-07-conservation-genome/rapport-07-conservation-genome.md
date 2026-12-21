@@ -420,6 +420,40 @@ Trois lectures, dans l'ordre d'importance :
    desaccord est rapporte sans qu'on choisisse apres coup la taille qui arrange.
 3. **Pour H1 et H4a, la taille ne change rien** d'etabli.
 
+### Ce qui entre dans l'intervalle de H2
+
+L'intervalle ci-dessus etait publie sans aucune de ses entrees : `ic_tailles07.json` n'en
+contenait que les bornes, et personne — moi compris, dans trois jours — ne pouvait refaire
+le calcul depuis `results/` seuls, ni voir si l'intervalle tenait a quelques genes ou a
+tous. Les quantites par gene sont desormais sur disque.
+
+### Tableau 11 — ce qui entre dans l'intervalle de H2, par gene
+
+| | |
+|---|---:|
+| AUROC de l'entropie de position, 650M | 0,8686 |
+| AUROC de l'entropie de position, 3B | 0,8602 |
+| Difference 3B − 650M | **-0,0083** |
+| Ecart-type de grappe (jackknife par gene) | 0,0025 |
+| IC 95 % normal, depuis cette variance | [-0,0133 ; -0,0033] |
+| IC 95 % par percentiles du bootstrap, publie | [-0,0133 ; -0,0032] |
+| Largeur normal / largeur bootstrap | 0,0100 / 0,0101 |
+| Genes decrits, un par ligne de `variances_genes_h2_07.csv` | 6 417 |
+
+**La difference de H2 entre tailles se simplifie exactement.** `cons_entropie` ne depend pas de la taille du modele, donc (AUROC 3B − conservation) − (AUROC 650M − conservation) est la difference des deux AUROC d'ESM-2, et rien d'autre. Le script le **verifie** contre `ic_tailles07.json` a la precision machine et s'arrete si l'egalite est fausse, au lieu de l'affirmer.
+
+L'intervalle normal tire de la variance de grappe et l'intervalle par percentiles concluent la meme chose sur zero, et leurs largeurs se tiennent. **Cet ecart mesure ce que l'approximation normale coute ; il ne la valide pas.** L'AUROC compare des variants de genes differents : elle n'est pas une somme sur les genes, donc aucune statistique par gene ne redonne exactement l'intervalle par percentiles. Ce qui devient reconstructible depuis `results/` seuls est la variance de grappe et l'intervalle normal.
+
+Les AUROC **intra-gene** sont dans le meme fichier, pour les 1 738 genes qui portent les deux classes : le 3B fait mieux sur 489 d'entre eux, le 650M sur 443, et 806 sont ex aequo, pour une difference moyenne de 0,0153 et un ecart-type de 0,1619. **Ces signes ne doivent pas etre lus comme un vote** : beaucoup de ces AUROC portent sur quelques variants, aucun intervalle ne les accompagne, et ce n'est pas la statistique sur laquelle le verdict repose.
+
+**Et surtout, les deux lectures ne s'accordent meme pas sur le signe.** La difference moyenne intra-gene vaut 0,0153 — le 3B au-dessus — tandis que la difference des AUROC poolees vaut -0,0083 — le 3B en dessous. Il n'y a la aucune contradiction : ce sont deux quantites differentes, et l'AUROC poolee classe aussi des variants de genes differents, ce qu'aucune AUROC intra-gene ne fait. C'est la demonstration la plus directe de ce que le tableau affirme plus haut — **aucune statistique par gene ne redonne la statistique poolee** — et la raison pour laquelle le verdict de H2 reste celui du bootstrap, pas celui d'un decompte de genes.
+
+Ce fichier ne rend pas le bootstrap reconstructible a l'identique, et le tableau le dit :
+c'est la variance de grappe et l'intervalle normal qui le deviennent. **L'ecart entre les
+deux intervalles est une mesure du cout de l'approximation, pas une validation de cette
+approximation** — qu'ils concluent la meme chose sur zero ne prouve pas qu'ils
+concluraient la meme chose sur une autre statistique, ni sur d'autres donnees.
+
 ## 8. Ce que cette analyse etablit
 
 1. **La position l'emporte sur la substitution**, sur une distribution exterieure a ESM-2 —
@@ -478,6 +512,7 @@ python -I scripts/03_conservation_genome.py   # scores de conservation, tout le 
 python -I scripts/04_evaluate07.py            # les cinq comparaisons, bootstrap par gene
 python -I scripts/05_ic_tailles07.py          # IC des differences entre tailles, et H4a-H4b
 python -I scripts/10_accord_voies07.py        # accord des deux voies, variant par variant
+python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport
 python -I scripts/07_verifie_rapport07.py     # controle des chiffres

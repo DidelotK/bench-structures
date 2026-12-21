@@ -118,6 +118,12 @@ def autotest(formes: set, bruts: list) -> float:
 
 
 texte = RAPPORT.read_text(encoding="utf-8")
+# Le numero d'un titre « ### Tableau N — » n'est pas une mesure : il est emis par
+# l'enumeration de 06_tables07.py, et le confronter a results/*.json n'a aucun sens. Les
+# numeros 1 a 10 ne passaient que parce qu'un resultat valait par ailleurs 1, 2, 3 ... ;
+# le onzieme tableau l'a rendu visible. Seul le NUMERO est retire, le corps du tableau
+# reste integralement verifie.
+texte = re.sub(r"(?m)^### Tableau \d+ — ", "### Tableau — ", texte)
 # on ignore les blocs de code (commandes de reproduction)
 texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
 # ... et les extraits en ligne entre accents graves : ce sont des noms de fichiers et des
