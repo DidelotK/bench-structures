@@ -143,6 +143,48 @@ genes. Enfin, les genes a peu d'orthologues different des autres par bien plus q
 nombre : rien ici n'etablit que c'est la profondeur d'echantillonnage qui produit le
 desaccord.
 
+### A partir de quelle bande d'orthologues les deux voies se rejoignent
+
+Le trou laisse par la mesure precedente — rien entre le plafond du groupe plancher et le
+minimum du panel, c'est-a-dire sur l'essentiel du perimetre — a ete comble par une mesure
+en six bandes contigues de nombre d'orthologues retenus, dont deux encadrent precisement ce
+trou. Elle est pre-enregistree en section 12, commitee avant le script.
+
+**C'est une regle de decision, et elle est declaree comme telle.** « A partir de combien
+d'orthologues les deux voies sont-elles interchangeables » n'est pas une question
+descriptive : c'est une regle avec des branches, appliquee a chaque bande. Publier une
+courbe d'accord puis y lire un seuil apres coup serait exactement le defaut que le
+pre-enregistrement existe pour empecher. La regle **ne rechoisit aucune marge** : elle
+compare la difference d'AUROC des deux voies, bande par bande, a la marge d'equivalence de
+l'analyse 05 — celle qui porte deja tous les verdicts de ce rapport — et les intervalles
+qui tranchent sont corriges de la multiplicite des bandes, parce que la reponse retenue est
+la plus petite bande qui passe, donc une selection sur les donnees.
+
+<!--T13-->
+
+**Ce que la mesure etablit, et c'est moins que la question ne le demandait.** La regle
+place l'equivalence a partir de l'avant-derniere bande, celle que le tableau nomme B5. Mais
+les quatre bandes inferieures **ne pouvaient pas** etre jugees equivalentes, quel que soit
+leur ecart, parce que leur intervalle est plus large que la marge a lui seul. Le seuil
+rendu marque donc d'abord l'endroit ou la mesure devient assez precise, pas l'endroit ou
+les deux voies deviennent equivalentes. Les deux bandes qui l'encadrent le disent sans
+detour : leurs ecarts sont aussi proches de zero l'un que l'autre, et seule leur precision
+differe. La bande juste en dessous du seuil n'a pas ete jugee non equivalente — elle n'a
+pas pu etre jugee.
+
+**Ce que la mesure montre en revanche nettement**, et sans que cela tranche quoi que ce
+soit, c'est que la concordance de rang des deux voies monte **regulierement** avec le
+nombre d'orthologues, bande apres bande, sans aucune rupture. Les deux voies ne se
+rejoignent pas a un seuil : elles convergent progressivement. C'est bien pourquoi la
+section 12 interdit de lire un seuil dans cette courbe, et pourquoi la bande rendue par la
+regle ne doit pas etre citee hors de la reserve ci-dessus.
+
+**Ce que cela laisse au perimetre.** La part du perimetre concernee par un desaccord reste
+non etablie, et elle l'est maintenant pour une raison precise plutot que par absence de
+mesure : la ou le perimetre est le plus mince, la regle ne peut pas trancher a cette taille
+d'echantillon. Trancher demanderait beaucoup plus de genes par bande, et c'est une depense,
+pas une difficulte de methode.
+
 ## 3. Le perimetre reellement couvert
 
 <!--T3-->
@@ -309,15 +351,28 @@ concluraient la meme chose sur une autre statistique, ni sur d'autres donnees.
 
 ## 9. Ce qu'elle n'etablit pas
 
+**Avertissement sur la verification de ce rapport.** Le controle negatif du verificateur de
+rapport est actuellement **sous son seuil** : les nombres cites ici ne sont donc pas
+couverts par cette verification-la, et il ne faut pas la presenter comme une garantie. La
+cause est connue et mesuree — le verificateur controle qu'un nombre existe quelque part
+dans les fichiers de resultats, et les entiers de trois chiffres y sont devenus assez
+denses pour qu'une coquille d'un chiffre tombe souvent sur un autre resultat reel. Ni le
+seuil ni la liste des formes acceptees n'ont ete modifies pour faire passer le controle :
+la reparation de fond — exiger qu'un nombre se retrouve avec sa cle ou son unite, et pas
+seulement comme suite de chiffres — est un chantier a part, qui n'est pas tranche.
+
 1. **Elle ne dit pas lequel mesure « mieux » la contrainte fonctionnelle.** Elle compare
    deux predicteurs sur une tache de classement de variants ClinVar, rien de plus.
 2. **Elle ne departage pas les deux voies d'alignement**, et un desaccord entre elles ne
    dirait pas laquelle se trompe : aucune n'est une verite de terrain. L'accord est
-   maintenant mesure au plancher d'orthologues comme loin de lui, mais **sans aucun
-   intervalle**, sur quelques centaines de variants, et rien n'est mesure entre le plafond
-   du groupe plancher et le minimum du panel — c'est-a-dire sur l'essentiel du perimetre.
-   La question « a partir de combien d'orthologues les deux voies se rejoignent-elles ? »
-   reste ouverte, et elle appellerait son propre pre-enregistrement.
+   maintenant mesure au plancher d'orthologues, loin de lui, et sur une grille de bandes
+   couvrant tout le perimetre. La regle d'equivalence pre-enregistree rend une bande, mais
+   les bandes inferieures a celle-la **ne pouvaient pas** etre jugees equivalentes, leur
+   intervalle etant plus large que la marge a lui seul : la ou le perimetre est le plus
+   mince, la regle ne tranche pas a cette taille d'echantillon. La question « a partir de
+   combien d'orthologues les deux voies se rejoignent-elles ? » n'est donc pas close ; ce
+   qui est acquis est que leur concordance de rang monte regulierement, sans rupture, et
+   qu'aucun seuil net ne se lit dans cette montee.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -348,6 +403,8 @@ python -I scripts/04_evaluate07.py            # les cinq comparaisons, bootstrap
 python -I scripts/05_ic_tailles07.py          # IC des differences entre tailles, et H4a-H4b
 python -I scripts/10_accord_voies07.py        # accord des deux voies, variant par variant
 python -I scripts/12_accord_plancher07.py     # accord au plancher d'orthologues (REST)
+python -I scripts/13_banc_seuils07.py         # banc d'essai de la regle, AVANT l'amendement
+python -I scripts/14_convergence_voies07.py   # a partir de quelle bande les voies se rejoignent
 python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport

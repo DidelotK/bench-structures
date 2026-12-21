@@ -580,10 +580,10 @@ if PLA:
 
 # ---------------------------------------------------------------- T13 : convergence
 if CNV is not None and BNC is not None:
-    L = ["| bande | orthologues retenus | genes tires | variants apparies | "
-         "variants au score identique | delta d'AUROC | IC de grappe, Bonferroni | "
-         "verdict |",
-         "|---|---:|---:|---:|---:|---:|---|---|"]
+    L = ["| bande | orthologues retenus | variants apparies | "
+         "variants au score identique | Spearman | delta d'AUROC | "
+         "IC de grappe, Bonferroni | equivalence atteignable ? | verdict |",
+         "|---|---:|---:|---:|---:|---:|---|---|---|"]
     MOTS = {"equivalence": "**equivalentes**",
             "le premier apporte": "difference etablie (REST au-dessus)",
             "le second apporte": "difference etablie (voie en masse au-dessus)",
@@ -593,23 +593,60 @@ if CNV is not None and BNC is not None:
         lo, hi = r.get("ic_normal_bonferroni", [None, None])
         bo = b["bornes_declarees"]
         borne = f"{bo[0]} a {bo[1]}" if bo[1] else f"{bo[0]} et plus"
+        att = r.get("equivalence_atteignable_a_delta_nul")
         L.append(
-            f"| {nom} | {borne} | {b['n_genes_tires']} | "
+            f"| {nom} | {borne} | "
             f"{mil(d.get('n_variants_apparies', 0))} | "
             f"{mil(d.get('n_variants_au_score_identique', 0))} "
             f"({n(100 * d.get('part_variants_au_score_identique', 0), 1)} %) | "
-            f"{n(r.get('delta'), 5) if r.get('delta') is not None else '—'} | "
-            f"{('[' + n(lo, 5) + ' ; ' + n(hi, 5) + ']') if lo is not None else '—'} | "
+            f"{n(d.get('spearman_rho'), 4) if d.get('spearman_rho') is not None else '—'} | "
+            f"{n(r.get('delta'), 4) if r.get('delta') is not None else '—'} | "
+            f"{('[' + n(lo, 4) + ' ; ' + n(hi, 4) + ']') if lo is not None else '—'} | "
+            f"{'oui' if att else '**non**' if att is False else '—'} | "
             f"{MOTS.get(r.get('verdict'), r.get('verdict'))} |")
 
+    # Toute quantite derivee affichee est persistee, jamais seulement calculee ici.
+    DERIVES["elargissement_ic_bonferroni_pct"] = 100 * (
+        CNV["z_bonferroni"] / CNV["z_non_corrige"] - 1)
     rep = CNV["reponse"]
-    L += ["", f"**La reponse : {rep['lecture']}.**"]
+    L += ["", f"**La reponse que la regle rend : {rep['lecture']}.** "
+              f"Chaque bande compte {CNV['bandes']['B1']['n_genes_tires']} genes "
+              f"tires, et le bilan au niveau variant de chacune boucle."]
+    inat = rep.get("bandes_ou_l_equivalence_etait_inatteignable") or []
+    if inat:
+        L += ["", f"**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit "
+                  f"ou les deux voies deviennent equivalentes.** Une equivalence exige "
+                  f"que l'ecart ET tout son intervalle tiennent dans la marge, donc "
+                  f"que la demi-largeur de l'intervalle soit deja plus petite que la "
+                  f"marge a elle seule : au-dela d'un ecart-type de grappe de "
+                  f"**{n(CNV['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)}**, "
+                  f"aucune bande ne peut etre jugee equivalente, **quel que soit son "
+                  f"ecart, meme nul**. Les bandes "
+                  f"{', '.join(inat)} sont dans ce cas. Leur « indetermine » ne dit "
+                  f"donc rien sur l'accord des deux voies : il dit que la bande n'a "
+                  f"pas ete mesuree assez precisement pour trancher. **Le seuil rendu "
+                  f"marque d'abord l'endroit ou la mesure devient assez fine**, et a "
+                  f"60 genes par bande cette regle mesure autant la precision que "
+                  f"l'accord. C'est la fragilite que le banc avait annoncee sous une "
+                  f"autre forme en designant l'equivalence comme la branche menacee."]
+        b4 = CNV["bandes"].get("B4", {}).get("regle") or {}
+        b5 = CNV["bandes"].get("B5", {}).get("regle") or {}
+        if b4.get("delta") is not None and b5.get("delta") is not None:
+            L += ["", f"La comparaison des deux bandes qui encadrent le seuil le "
+                      f"montre sans detour : B4 a un ecart de "
+                      f"{n(b4['delta'], 4)} et B5 un ecart de {n(b5['delta'], 4)} — "
+                      f"deux ecarts aussi proches de zero l'un que l'autre. Ce qui "
+                      f"les separe n'est pas leur accord mais leur precision : "
+                      f"l'ecart-type de grappe passe de "
+                      f"{n(b4['ecart_type_de_grappe'], 4)} a "
+                      f"{n(b5['ecart_type_de_grappe'], 4)}. **B4 n'a pas ete jugee "
+                      f"non equivalente : elle n'a pas pu etre jugee.**"]
     L += ["", f"La marge n'est pas rechoisie : c'est celle de l'analyse 05, "
-              f"**{n(CNV['marge_equivalence'], 6)}**, la meme que tous les verdicts du "
+              f"**{n(CNV['marge_equivalence'], 4)}**, la meme que tous les verdicts du "
               f"depot. Les intervalles qui tranchent sont corriges par Bonferroni sur "
               f"{CNV['n_bandes']} bandes (z = {n(CNV['z_bonferroni'], 4)} au lieu de "
               f"{n(CNV['z_non_corrige'], 4)}, soit un intervalle elargi de "
-              f"{n(100 * (CNV['z_bonferroni'] / CNV['z_non_corrige'] - 1), 0)} %), parce "
+              f"{n(DERIVES['elargissement_ic_bonferroni_pct'], 0)} %), parce "
               f"que la reponse retenue est la plus petite bande qui passe : c'est une "
               f"selection sur les donnees, et la taire rendrait l'intervalle trop "
               f"optimiste. Les intervalles non corriges sont dans "
@@ -629,16 +666,28 @@ if CNV is not None and BNC is not None:
               f"desaccord au plancher sans intervalle, est gardee a cote plutot que "
               f"remplacee."]
 
+    rhos = {k: (v.get("descriptif") or {}).get("spearman_rho")
+            for k, v in CNV["bandes"].items()}
+    rhos = {k: v for k, v in rhos.items() if v is not None}
+    if rhos:
+        L += ["", "**Ce que la courbe descriptive montre, et dont il est interdit de "
+                  "lire un seuil.** La concordance de rang des deux voies monte de "
+                  "facon reguliere avec le nombre d'orthologues : "
+                  + ", ".join(f"{k} {n(v, 4)}" for k, v in rhos.items())
+                  + ". Aucune rupture n'y apparait — les deux voies se rapprochent "
+                    "progressivement, ce qui est precisement pourquoi un seuil net "
+                    "serait un artefact du decoupage en bandes."]
     ident = {k: (v.get("descriptif") or {}).get("part_variants_au_score_identique")
              for k, v in CNV["bandes"].items()}
     ident = {k: v for k, v in ident.items() if v is not None}
     if ident:
-        L += ["", "**La courbe descriptive, dont il est interdit de lire un seuil.** "
-                  "Part de variants au score identique, bande par bande : "
+        L += ["", "La part de variants au score **rigoureusement identique**, elle, "
+                  "n'est pas monotone : "
                   + ", ".join(f"{k} {n(100 * v, 1)} %" for k, v in ident.items())
-                  + ". Elle montre la forme du phenomene ; elle ne tranche rien, et la "
-                    "section 12 du pre-enregistrement interdit d'y lire le seuil que "
-                    "seule la regle ci-dessus etablit."]
+                  + ". Une bande peut donc mieux concorder en rang tout en ayant "
+                    "moins de scores exactement egaux. Ces parts ne tranchent rien, "
+                    "et la section 12 du pre-enregistrement interdit d'y lire un "
+                    "seuil."]
     S.append(("a partir de quelle bande d'orthologues les deux voies se rejoignent", L))
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]

@@ -1,0 +1,458 @@
+{
+ "question": "a partir de combien d'orthologues retenus les deux voies d'alignement rendent-elles le meme classement ?",
+ "pre_enregistrement": "QUESTION-07.md section 12, commit 2adb694, ecrite avant ce script",
+ "banc_d_essai": "13_banc_seuils07.py, commit 618cd8e, passe avant l'amendement ; toutes les branches vivantes",
+ "statut": "mesure primaire avec regle de decision pre-enregistree ; aucun verdict des hypotheses H1 a H4b de l'analyse 07 n'en depend",
+ "score": "cons_jsd",
+ "profondeur": 20,
+ "marge_equivalence": 0.01796195383978494,
+ "n_bandes": 6,
+ "z_non_corrige": 1.959963984540054,
+ "z_bonferroni": 2.638257273476751,
+ "correction_de_multiplicite": "Bonferroni sur 6 bandes, declare en section 12 parce que la reponse retenue est la plus petite bande qui passe, donc une selection sur les donnees. Les intervalles corriges tranchent ; les non corriges sont publies a cote.",
+ "asymetrie_declaree": "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la branche d'equivalence est morte sous 0,80 de variants au score identique",
+ "ecart_type_de_grappe_maximal_pour_une_equivalence": 0.006808264690620676,
+ "pourquoi_ce_plafond": "une equivalence exige |delta| + z*se <= marge ; une bande dont z*se depasse deja la marge ne peut pas etre jugee equivalente, quel que soit son delta. Le plafond est donc marge / z.",
+ "release_exigee": 116,
+ "provenance_rest": {
+  "source": "Ensembl Compara, /homology/symbol/human/{gene}",
+  "releases": [
+   116
+  ],
+  "rest_version": 116,
+  "agent": "bench-structures/1.0 (research benchmark; automated client)"
+ },
+ "autotest_voie_rest": {
+  "n_variants_rejoues": 1967,
+  "n_genes": 13,
+  "verdict": "la reimplementation de la voie REST redonne exactement la sortie publiee de l'analyse 05"
+ },
+ "bandes": {
+  "B1": {
+   "bornes_declarees": [
+    50,
+    74
+   ],
+   "n_genes_eligibles_dans_la_bande": 129,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 50,
+    "median": 66.0,
+    "max": 74
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 226,
+    "n_variants_apparies": 225,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 1,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {
+     "LGALS9": "sequence source discordante"
+    }
+   },
+   "descriptif": {
+    "n_variants_apparies": 225,
+    "n_variants_au_score_identique": 124,
+    "part_variants_au_score_identique": 0.5511111111111111,
+    "n_variants_a_profondeur_identique": 123,
+    "part_variants_a_profondeur_identique": 0.5466666666666666,
+    "n_genes_apparies": 59,
+    "n_genes_sans_aucune_divergence": 36,
+    "ecart_maximum": 0.41953709270217954,
+    "spearman_rho": 0.74992236869444,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": -0.00036284470246739087,
+    "n_genes": 59,
+    "n_variants": 225,
+    "n_pathogenes": 13,
+    "part_tirages_finis": 0.9825,
+    "ecart_type_de_grappe": 0.04487089502398209,
+    "equivalence_atteignable_a_delta_nul": false,
+    "demi_largeur_bonferroni": 0.11838096516443249,
+    "ic_percentile_non_corrige": [
+     -0.0560662701784197,
+     0.11349154795210671
+    ],
+    "ic_normal_non_corrige": [
+     -0.0883081829035498,
+     0.08758249349861502
+    ],
+    "ic_normal_bonferroni": [
+     -0.11874380986689988,
+     0.1180181204619651
+    ],
+    "verdict": "indetermine",
+    "verdict_non_corrige": "indetermine",
+    "rappel": "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la branche d'equivalence est morte sous 0,80 de variants au score identique",
+    "rappel_atteignabilite": "dans cette bande, l'equivalence n'etait atteignable sous AUCUN delta : la demi-largeur de l'intervalle corrige (0.11838) depasse deja la marge (0.017962). Cet indetermine mesure l'imprecision de la bande, pas un desaccord des deux voies."
+   }
+  },
+  "B2": {
+   "bornes_declarees": [
+    75,
+    99
+   ],
+   "n_genes_eligibles_dans_la_bande": 330,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 75,
+    "median": 91.0,
+    "max": 99
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 277,
+    "n_variants_apparies": 276,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 1,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {
+     "IL27": "sequence source discordante"
+    }
+   },
+   "descriptif": {
+    "n_variants_apparies": 276,
+    "n_variants_au_score_identique": 174,
+    "part_variants_au_score_identique": 0.6304347826086957,
+    "n_variants_a_profondeur_identique": 166,
+    "part_variants_a_profondeur_identique": 0.6014492753623188,
+    "n_genes_apparies": 59,
+    "n_genes_sans_aucune_divergence": 43,
+    "ecart_maximum": 0.3829708653891539,
+    "spearman_rho": 0.8667891651026285,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": 0.028409586056644898,
+    "n_genes": 59,
+    "n_variants": 276,
+    "n_pathogenes": 51,
+    "part_tirages_finis": 1.0,
+    "ecart_type_de_grappe": 0.02112431169025651,
+    "equivalence_atteignable_a_delta_nul": false,
+    "demi_largeur_bonferroni": 0.055731368964009195,
+    "ic_percentile_non_corrige": [
+     -0.009677754290903215,
+     0.07382988030504727
+    ],
+    "ic_normal_non_corrige": [
+     -0.012993304054456298,
+     0.0698124761677461
+    ],
+    "ic_normal_bonferroni": [
+     -0.027321782907364298,
+     0.08414095502065409
+    ],
+    "verdict": "indetermine",
+    "verdict_non_corrige": "indetermine",
+    "rappel": "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la branche d'equivalence est morte sous 0,80 de variants au score identique",
+    "rappel_atteignabilite": "dans cette bande, l'equivalence n'etait atteignable sous AUCUN delta : la demi-largeur de l'intervalle corrige (0.05573) depasse deja la marge (0.017962). Cet indetermine mesure l'imprecision de la bande, pas un desaccord des deux voies."
+   }
+  },
+  "B3": {
+   "bornes_declarees": [
+    100,
+    137
+   ],
+   "n_genes_eligibles_dans_la_bande": 597,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 100,
+    "median": 121.0,
+    "max": 137
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 415,
+    "n_variants_apparies": 414,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 1,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {
+     "RPL10": "sequence source discordante"
+    }
+   },
+   "descriptif": {
+    "n_variants_apparies": 414,
+    "n_variants_au_score_identique": 316,
+    "part_variants_au_score_identique": 0.7632850241545893,
+    "n_variants_a_profondeur_identique": 309,
+    "part_variants_a_profondeur_identique": 0.7463768115942029,
+    "n_genes_apparies": 59,
+    "n_genes_sans_aucune_divergence": 40,
+    "ecart_maximum": 0.17548898601403906,
+    "spearman_rho": 0.9813075637378353,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": -0.036877725973830655,
+    "n_genes": 59,
+    "n_variants": 414,
+    "n_pathogenes": 109,
+    "part_tirages_finis": 1.0,
+    "ecart_type_de_grappe": 0.02013945009523675,
+    "equivalence_atteignable_a_delta_nul": false,
+    "demi_largeur_bonferroni": 0.0531330506975804,
+    "ic_percentile_non_corrige": [
+     -0.06633751715079779,
+     0.0050870982730570145
+    ],
+    "ic_normal_non_corrige": [
+     -0.07635032282893645,
+     0.0025948708812751353
+    ],
+    "ic_normal_bonferroni": [
+     -0.09001077667141105,
+     0.016255324723749742
+    ],
+    "verdict": "indetermine",
+    "verdict_non_corrige": "indetermine",
+    "rappel": "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la branche d'equivalence est morte sous 0,80 de variants au score identique",
+    "rappel_atteignabilite": "dans cette bande, l'equivalence n'etait atteignable sous AUCUN delta : la demi-largeur de l'intervalle corrige (0.05313) depasse deja la marge (0.017962). Cet indetermine mesure l'imprecision de la bande, pas un desaccord des deux voies."
+   }
+  },
+  "B4": {
+   "bornes_declarees": [
+    138,
+    199
+   ],
+   "n_genes_eligibles_dans_la_bande": 1887,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 138,
+    "median": 186.5,
+    "max": 199
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 426,
+    "n_variants_apparies": 422,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 4,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {
+     "SPP2": "sequence source discordante"
+    }
+   },
+   "descriptif": {
+    "n_variants_apparies": 422,
+    "n_variants_au_score_identique": 344,
+    "part_variants_au_score_identique": 0.8151658767772512,
+    "n_variants_a_profondeur_identique": 342,
+    "part_variants_a_profondeur_identique": 0.8104265402843602,
+    "n_genes_apparies": 59,
+    "n_genes_sans_aucune_divergence": 45,
+    "ecart_maximum": 0.16941073390674966,
+    "spearman_rho": 0.9877336156893863,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": -0.002516714543559506,
+    "n_genes": 59,
+    "n_variants": 422,
+    "n_pathogenes": 139,
+    "part_tirages_finis": 1.0,
+    "ecart_type_de_grappe": 0.01150791405929338,
+    "equivalence_atteignable_a_delta_nul": false,
+    "demi_largeur_bonferroni": 0.030360837969476123,
+    "ic_percentile_non_corrige": [
+     -0.03337313201458983,
+     0.010910475411606663
+    ],
+    "ic_normal_non_corrige": [
+     -0.025071811636956667,
+     0.020038382549837655
+    ],
+    "ic_normal_bonferroni": [
+     -0.03287755251303563,
+     0.027844123425916616
+    ],
+    "verdict": "indetermine",
+    "verdict_non_corrige": "indetermine",
+    "rappel": "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la branche d'equivalence est morte sous 0,80 de variants au score identique",
+    "rappel_atteignabilite": "dans cette bande, l'equivalence n'etait atteignable sous AUCUN delta : la demi-largeur de l'intervalle corrige (0.03036) depasse deja la marge (0.017962). Cet indetermine mesure l'imprecision de la bande, pas un desaccord des deux voies."
+   }
+  },
+  "B5": {
+   "bornes_declarees": [
+    200,
+    299
+   ],
+   "n_genes_eligibles_dans_la_bande": 3327,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 201,
+    "median": 213.5,
+    "max": 295
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 416,
+    "n_variants_apparies": 416,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 0,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {}
+   },
+   "descriptif": {
+    "n_variants_apparies": 416,
+    "n_variants_au_score_identique": 301,
+    "part_variants_au_score_identique": 0.7235576923076923,
+    "n_variants_a_profondeur_identique": 300,
+    "part_variants_a_profondeur_identique": 0.7211538461538461,
+    "n_genes_apparies": 60,
+    "n_genes_sans_aucune_divergence": 45,
+    "ecart_maximum": 0.11890431668058121,
+    "spearman_rho": 0.9915148857431174,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": 0.0011496196111580037,
+    "n_genes": 60,
+    "n_variants": 416,
+    "n_pathogenes": 91,
+    "part_tirages_finis": 1.0,
+    "ecart_type_de_grappe": 0.0060629649461057976,
+    "equivalence_atteignable_a_delta_nul": true,
+    "demi_largeur_bonferroni": 0.015995661367898196,
+    "ic_percentile_non_corrige": [
+     -0.009202798529920297,
+     0.014298440191116377
+    ],
+    "ic_normal_non_corrige": [
+     -0.01073357332273819,
+     0.013032812545054197
+    ],
+    "ic_normal_bonferroni": [
+     -0.014846041756740192,
+     0.0171452809790562
+    ],
+    "verdict": "equivalence",
+    "verdict_non_corrige": "equivalence"
+   }
+  },
+  "B6": {
+   "bornes_declarees": [
+    300,
+    null
+   ],
+   "n_genes_eligibles_dans_la_bande": 147,
+   "n_genes_tires": 60,
+   "orthologues_retenus": {
+    "min": 301,
+    "median": 391.0,
+    "max": 651
+   },
+   "bilan": {
+    "n_variants_dans_la_selection": 435,
+    "n_variants_apparies": 433,
+    "rejets_par_motif": {
+     "sequence du proteome absente": 0,
+     "aucune homologie rendue": 0,
+     "moins de 50 orthologues cote REST": 0,
+     "sequence source discordante": 2,
+     "position hors sequence REST": 0,
+     "residu sauvage discordant": 0,
+     "profondeur REST sous le seuil": 0,
+     "colonne REST vide": 0
+    },
+    "genes_exclus": {
+     "NAT1": "sequence source discordante",
+     "NAT2": "sequence source discordante"
+    }
+   },
+   "descriptif": {
+    "n_variants_apparies": 433,
+    "n_variants_au_score_identique": 421,
+    "part_variants_au_score_identique": 0.9722863741339491,
+    "n_variants_a_profondeur_identique": 421,
+    "part_variants_a_profondeur_identique": 0.9722863741339491,
+    "n_genes_apparies": 58,
+    "n_genes_sans_aucune_divergence": 53,
+    "ecart_maximum": 0.0399117038015695,
+    "spearman_rho": 0.9999148561590149,
+    "avertissement": "descriptif : la section 12 interdit de lire un seuil dans ces parts. Seule la regle d'equivalence tranche."
+   },
+   "regle": {
+    "delta": 0.00014738393515112413,
+    "n_genes": 58,
+    "n_variants": 433,
+    "n_pathogenes": 138,
+    "part_tirages_finis": 1.0,
+    "ecart_type_de_grappe": 0.00048411551474745665,
+    "equivalence_atteignable_a_delta_nul": true,
+    "demi_largeur_bonferroni": 0.0012772212779854188,
+    "ic_percentile_non_corrige": [
+     -0.0002801389559479228,
+     0.0016164556575456446
+    ],
+    "ic_normal_non_corrige": [
+     -0.0008014650381109603,
+     0.0010962329084132085
+    ],
+    "ic_normal_bonferroni": [
+     -0.0011298373428342947,
+     0.001424605213136543
+    ],
+    "verdict": "equivalence",
+    "verdict_non_corrige": "equivalence"
+   }
+  }
+ },
+ "reponse": {
+  "plus_petite_bande_equivalente": "B5",
+  "bandes_equivalentes": [
+   "B5",
+   "B6"
+  ],
+  "lecture": "les deux voies sont jugees equivalentes a partir de la bande B5, au sens de la marge pre-enregistree et apres correction de multiplicite",
+  "bandes_ou_l_equivalence_etait_inatteignable": [
+   "B1",
+   "B2",
+   "B3",
+   "B4"
+  ],
+  "mise_en_garde_centrale": "les bandes B1, B2, B3, B4 ne pouvaient pas etre jugees equivalentes sous AUCUN delta : leur intervalle corrige est plus large que la marge. Le seuil rendu par la regle marque donc d'abord l'endroit ou la mesure devient assez precise, et non l'endroit ou les deux voies deviennent equivalentes. A 60 genes par bande, la regle mesure autant la precision que l'accord.",
+  "ce_que_ca_ne_dit_pas": [
+   "pas un seuil fin : la reponse est une bande, large de 25 a 100 orthologues, et sa frontiere n'est pas un resultat",
+   "pas laquelle des deux voies a raison : une equivalence d'AUROC dit que les deux classent aussi bien, pas qu'elles classent juste",
+   "pas un effet causal du nombre d'orthologues : les genes a peu d'orthologues different des autres par bien plus que ce nombre",
+   "pas une propriete de toute la bande : 60 genes tires dans une bande qui en compte jusqu'a 3 327, et les genes sans variant evalue ne sont pas tirables",
+   "rien sur cons_entropie ni cons_freq_mutant, hors de la regle",
+   "pas l'endroit ou les voies deviennent equivalentes, mais l'endroit ou l'intervalle devient plus etroit que la marge : voir mise_en_garde_centrale"
+  ]
+ }
+}

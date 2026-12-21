@@ -248,6 +248,71 @@ genes. Enfin, les genes a peu d'orthologues different des autres par bien plus q
 nombre : rien ici n'etablit que c'est la profondeur d'echantillonnage qui produit le
 desaccord.
 
+### A partir de quelle bande d'orthologues les deux voies se rejoignent
+
+Le trou laisse par la mesure precedente — rien entre le plafond du groupe plancher et le
+minimum du panel, c'est-a-dire sur l'essentiel du perimetre — a ete comble par une mesure
+en six bandes contigues de nombre d'orthologues retenus, dont deux encadrent precisement ce
+trou. Elle est pre-enregistree en section 12, commitee avant le script.
+
+**C'est une regle de decision, et elle est declaree comme telle.** « A partir de combien
+d'orthologues les deux voies sont-elles interchangeables » n'est pas une question
+descriptive : c'est une regle avec des branches, appliquee a chaque bande. Publier une
+courbe d'accord puis y lire un seuil apres coup serait exactement le defaut que le
+pre-enregistrement existe pour empecher. La regle **ne rechoisit aucune marge** : elle
+compare la difference d'AUROC des deux voies, bande par bande, a la marge d'equivalence de
+l'analyse 05 — celle qui porte deja tous les verdicts de ce rapport — et les intervalles
+qui tranchent sont corriges de la multiplicite des bandes, parce que la reponse retenue est
+la plus petite bande qui passe, donc une selection sur les donnees.
+
+### Tableau 13 — a partir de quelle bande d'orthologues les deux voies se rejoignent
+
+| bande | orthologues retenus | variants apparies | variants au score identique | Spearman | delta d'AUROC | IC de grappe, Bonferroni | equivalence atteignable ? | verdict |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| B1 | 50 a 74 | 225 | 124 (55,1 %) | 0,7499 | -0,0004 | [-0,1187 ; 0,1180] | **non** | indetermine |
+| B2 | 75 a 99 | 276 | 174 (63,0 %) | 0,8668 | 0,0284 | [-0,0273 ; 0,0841] | **non** | indetermine |
+| B3 | 100 a 137 | 414 | 316 (76,3 %) | 0,9813 | -0,0369 | [-0,0900 ; 0,0163] | **non** | indetermine |
+| B4 | 138 a 199 | 422 | 344 (81,5 %) | 0,9877 | -0,0025 | [-0,0329 ; 0,0278] | **non** | indetermine |
+| B5 | 200 a 299 | 416 | 301 (72,4 %) | 0,9915 | 0,0011 | [-0,0148 ; 0,0171] | oui | **equivalentes** |
+| B6 | 300 et plus | 433 | 421 (97,2 %) | 0,9999 | 0,0001 | [-0,0011 ; 0,0014] | oui | **equivalentes** |
+
+**La reponse que la regle rend : les deux voies sont jugees equivalentes a partir de la bande B5, au sens de la marge pre-enregistree et apres correction de multiplicite.** Chaque bande compte 60 genes tires, et le bilan au niveau variant de chacune boucle.
+
+**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit ou les deux voies deviennent equivalentes.** Une equivalence exige que l'ecart ET tout son intervalle tiennent dans la marge, donc que la demi-largeur de l'intervalle soit deja plus petite que la marge a elle seule : au-dela d'un ecart-type de grappe de **0,0068**, aucune bande ne peut etre jugee equivalente, **quel que soit son ecart, meme nul**. Les bandes B1, B2, B3, B4 sont dans ce cas. Leur « indetermine » ne dit donc rien sur l'accord des deux voies : il dit que la bande n'a pas ete mesuree assez precisement pour trancher. **Le seuil rendu marque d'abord l'endroit ou la mesure devient assez fine**, et a 60 genes par bande cette regle mesure autant la precision que l'accord. C'est la fragilite que le banc avait annoncee sous une autre forme en designant l'equivalence comme la branche menacee.
+
+La comparaison des deux bandes qui encadrent le seuil le montre sans detour : B4 a un ecart de -0,0025 et B5 un ecart de 0,0011 — deux ecarts aussi proches de zero l'un que l'autre. Ce qui les separe n'est pas leur accord mais leur precision : l'ecart-type de grappe passe de 0,0115 a 0,0061. **B4 n'a pas ete jugee non equivalente : elle n'a pas pu etre jugee.**
+
+La marge n'est pas rechoisie : c'est celle de l'analyse 05, **0,0180**, la meme que tous les verdicts du depot. Les intervalles qui tranchent sont corriges par Bonferroni sur 6 bandes (z = 2,6383 au lieu de 1,9600, soit un intervalle elargi de 35 %), parce que la reponse retenue est la plus petite bande qui passe : c'est une selection sur les donnees, et la taire rendrait l'intervalle trop optimiste. Les intervalles non corriges sont dans `convergence_voies07.json`.
+
+**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai `13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit ecrit. Ses trois branches sont vivantes, mais son balayage borne ce qu'elle pourra dire : la branche d'equivalence est **morte** sous 0,80 de variants au score identique, et la branche « difference etablie » reste faible partout. A cette taille d'echantillon, une difference d'AUROC est trop peu sensible pour etre etablie meme quand les scores par variant divergent grossierement. **Un verdict « indetermine » sur une bande basse ne se lit donc jamais comme une equivalence** : c'est pour cela que la mesure descriptive du tableau precedent, qui montre le desaccord au plancher sans intervalle, est gardee a cote plutot que remplacee.
+
+**Ce que la courbe descriptive montre, et dont il est interdit de lire un seuil.** La concordance de rang des deux voies monte de facon reguliere avec le nombre d'orthologues : B1 0,7499, B2 0,8668, B3 0,9813, B4 0,9877, B5 0,9915, B6 0,9999. Aucune rupture n'y apparait — les deux voies se rapprochent progressivement, ce qui est precisement pourquoi un seuil net serait un artefact du decoupage en bandes.
+
+La part de variants au score **rigoureusement identique**, elle, n'est pas monotone : B1 55,1 %, B2 63,0 %, B3 76,3 %, B4 81,5 %, B5 72,4 %, B6 97,2 %. Une bande peut donc mieux concorder en rang tout en ayant moins de scores exactement egaux. Ces parts ne tranchent rien, et la section 12 du pre-enregistrement interdit d'y lire un seuil.
+
+**Ce que la mesure etablit, et c'est moins que la question ne le demandait.** La regle
+place l'equivalence a partir de l'avant-derniere bande, celle que le tableau nomme B5. Mais
+les quatre bandes inferieures **ne pouvaient pas** etre jugees equivalentes, quel que soit
+leur ecart, parce que leur intervalle est plus large que la marge a lui seul. Le seuil
+rendu marque donc d'abord l'endroit ou la mesure devient assez precise, pas l'endroit ou
+les deux voies deviennent equivalentes. Les deux bandes qui l'encadrent le disent sans
+detour : leurs ecarts sont aussi proches de zero l'un que l'autre, et seule leur precision
+differe. La bande juste en dessous du seuil n'a pas ete jugee non equivalente — elle n'a
+pas pu etre jugee.
+
+**Ce que la mesure montre en revanche nettement**, et sans que cela tranche quoi que ce
+soit, c'est que la concordance de rang des deux voies monte **regulierement** avec le
+nombre d'orthologues, bande apres bande, sans aucune rupture. Les deux voies ne se
+rejoignent pas a un seuil : elles convergent progressivement. C'est bien pourquoi la
+section 12 interdit de lire un seuil dans cette courbe, et pourquoi la bande rendue par la
+regle ne doit pas etre citee hors de la reserve ci-dessus.
+
+**Ce que cela laisse au perimetre.** La part du perimetre concernee par un desaccord reste
+non etablie, et elle l'est maintenant pour une raison precise plutot que par absence de
+mesure : la ou le perimetre est le plus mince, la regle ne peut pas trancher a cette taille
+d'echantillon. Trancher demanderait beaucoup plus de genes par bande, et c'est une depense,
+pas une difficulte de methode.
+
 ## 3. Le perimetre reellement couvert
 
 ### Tableau 3 — ce que la conservation couvre, et ce qu'elle laisse dehors
@@ -547,15 +612,28 @@ concluraient la meme chose sur une autre statistique, ni sur d'autres donnees.
 
 ## 9. Ce qu'elle n'etablit pas
 
+**Avertissement sur la verification de ce rapport.** Le controle negatif du verificateur de
+rapport est actuellement **sous son seuil** : les nombres cites ici ne sont donc pas
+couverts par cette verification-la, et il ne faut pas la presenter comme une garantie. La
+cause est connue et mesuree — le verificateur controle qu'un nombre existe quelque part
+dans les fichiers de resultats, et les entiers de trois chiffres y sont devenus assez
+denses pour qu'une coquille d'un chiffre tombe souvent sur un autre resultat reel. Ni le
+seuil ni la liste des formes acceptees n'ont ete modifies pour faire passer le controle :
+la reparation de fond — exiger qu'un nombre se retrouve avec sa cle ou son unite, et pas
+seulement comme suite de chiffres — est un chantier a part, qui n'est pas tranche.
+
 1. **Elle ne dit pas lequel mesure « mieux » la contrainte fonctionnelle.** Elle compare
    deux predicteurs sur une tache de classement de variants ClinVar, rien de plus.
 2. **Elle ne departage pas les deux voies d'alignement**, et un desaccord entre elles ne
    dirait pas laquelle se trompe : aucune n'est une verite de terrain. L'accord est
-   maintenant mesure au plancher d'orthologues comme loin de lui, mais **sans aucun
-   intervalle**, sur quelques centaines de variants, et rien n'est mesure entre le plafond
-   du groupe plancher et le minimum du panel — c'est-a-dire sur l'essentiel du perimetre.
-   La question « a partir de combien d'orthologues les deux voies se rejoignent-elles ? »
-   reste ouverte, et elle appellerait son propre pre-enregistrement.
+   maintenant mesure au plancher d'orthologues, loin de lui, et sur une grille de bandes
+   couvrant tout le perimetre. La regle d'equivalence pre-enregistree rend une bande, mais
+   les bandes inferieures a celle-la **ne pouvaient pas** etre jugees equivalentes, leur
+   intervalle etant plus large que la marge a lui seul : la ou le perimetre est le plus
+   mince, la regle ne tranche pas a cette taille d'echantillon. La question « a partir de
+   combien d'orthologues les deux voies se rejoignent-elles ? » n'est donc pas close ; ce
+   qui est acquis est que leur concordance de rang monte regulierement, sans rupture, et
+   qu'aucun seuil net ne se lit dans cette montee.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -586,6 +664,8 @@ python -I scripts/04_evaluate07.py            # les cinq comparaisons, bootstrap
 python -I scripts/05_ic_tailles07.py          # IC des differences entre tailles, et H4a-H4b
 python -I scripts/10_accord_voies07.py        # accord des deux voies, variant par variant
 python -I scripts/12_accord_plancher07.py     # accord au plancher d'orthologues (REST)
+python -I scripts/13_banc_seuils07.py         # banc d'essai de la regle, AVANT l'amendement
+python -I scripts/14_convergence_voies07.py   # a partir de quelle bande les voies se rejoignent
 python -I scripts/11_variances_genes_h2.py    # ce qui entre dans l'intervalle de H2
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport

@@ -262,3 +262,28 @@ Selection par **rang et non par bande** (QUESTION-07 section 11, commitee avant 
 
 **La release est verifiee avant tout appel** : REST annonce 116, celle des dumps et celle interrogee par l'analyse 05. Une autre release aurait fait abandonner la mesure — l'ecart entre voies n'aurait plus ete attribuable a la methode.
 
+### Tableau 13 — a partir de quelle bande d'orthologues les deux voies se rejoignent
+
+| bande | orthologues retenus | variants apparies | variants au score identique | Spearman | delta d'AUROC | IC de grappe, Bonferroni | equivalence atteignable ? | verdict |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| B1 | 50 a 74 | 225 | 124 (55,1 %) | 0,7499 | -0,0004 | [-0,1187 ; 0,1180] | **non** | indetermine |
+| B2 | 75 a 99 | 276 | 174 (63,0 %) | 0,8668 | 0,0284 | [-0,0273 ; 0,0841] | **non** | indetermine |
+| B3 | 100 a 137 | 414 | 316 (76,3 %) | 0,9813 | -0,0369 | [-0,0900 ; 0,0163] | **non** | indetermine |
+| B4 | 138 a 199 | 422 | 344 (81,5 %) | 0,9877 | -0,0025 | [-0,0329 ; 0,0278] | **non** | indetermine |
+| B5 | 200 a 299 | 416 | 301 (72,4 %) | 0,9915 | 0,0011 | [-0,0148 ; 0,0171] | oui | **equivalentes** |
+| B6 | 300 et plus | 433 | 421 (97,2 %) | 0,9999 | 0,0001 | [-0,0011 ; 0,0014] | oui | **equivalentes** |
+
+**La reponse que la regle rend : les deux voies sont jugees equivalentes a partir de la bande B5, au sens de la marge pre-enregistree et apres correction de multiplicite.** Chaque bande compte 60 genes tires, et le bilan au niveau variant de chacune boucle.
+
+**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit ou les deux voies deviennent equivalentes.** Une equivalence exige que l'ecart ET tout son intervalle tiennent dans la marge, donc que la demi-largeur de l'intervalle soit deja plus petite que la marge a elle seule : au-dela d'un ecart-type de grappe de **0,0068**, aucune bande ne peut etre jugee equivalente, **quel que soit son ecart, meme nul**. Les bandes B1, B2, B3, B4 sont dans ce cas. Leur « indetermine » ne dit donc rien sur l'accord des deux voies : il dit que la bande n'a pas ete mesuree assez precisement pour trancher. **Le seuil rendu marque d'abord l'endroit ou la mesure devient assez fine**, et a 60 genes par bande cette regle mesure autant la precision que l'accord. C'est la fragilite que le banc avait annoncee sous une autre forme en designant l'equivalence comme la branche menacee.
+
+La comparaison des deux bandes qui encadrent le seuil le montre sans detour : B4 a un ecart de -0,0025 et B5 un ecart de 0,0011 — deux ecarts aussi proches de zero l'un que l'autre. Ce qui les separe n'est pas leur accord mais leur precision : l'ecart-type de grappe passe de 0,0115 a 0,0061. **B4 n'a pas ete jugee non equivalente : elle n'a pas pu etre jugee.**
+
+La marge n'est pas rechoisie : c'est celle de l'analyse 05, **0,0180**, la meme que tous les verdicts du depot. Les intervalles qui tranchent sont corriges par Bonferroni sur 6 bandes (z = 2,6383 au lieu de 1,9600, soit un intervalle elargi de 35 %), parce que la reponse retenue est la plus petite bande qui passe : c'est une selection sur les donnees, et la taire rendrait l'intervalle trop optimiste. Les intervalles non corriges sont dans `convergence_voies07.json`.
+
+**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai `13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit ecrit. Ses trois branches sont vivantes, mais son balayage borne ce qu'elle pourra dire : la branche d'equivalence est **morte** sous 0,80 de variants au score identique, et la branche « difference etablie » reste faible partout. A cette taille d'echantillon, une difference d'AUROC est trop peu sensible pour etre etablie meme quand les scores par variant divergent grossierement. **Un verdict « indetermine » sur une bande basse ne se lit donc jamais comme une equivalence** : c'est pour cela que la mesure descriptive du tableau precedent, qui montre le desaccord au plancher sans intervalle, est gardee a cote plutot que remplacee.
+
+**Ce que la courbe descriptive montre, et dont il est interdit de lire un seuil.** La concordance de rang des deux voies monte de facon reguliere avec le nombre d'orthologues : B1 0,7499, B2 0,8668, B3 0,9813, B4 0,9877, B5 0,9915, B6 0,9999. Aucune rupture n'y apparait — les deux voies se rapprochent progressivement, ce qui est precisement pourquoi un seuil net serait un artefact du decoupage en bandes.
+
+La part de variants au score **rigoureusement identique**, elle, n'est pas monotone : B1 55,1 %, B2 63,0 %, B3 76,3 %, B4 81,5 %, B5 72,4 %, B6 97,2 %. Une bande peut donc mieux concorder en rang tout en ayant moins de scores exactement egaux. Ces parts ne tranchent rien, et la section 12 du pre-enregistrement interdit d'y lire un seuil.
+
