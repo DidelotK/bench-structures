@@ -37,16 +37,29 @@ LIB = {
 }
 
 
+# Chaque nombre affiche est enregistre avec la valeur dont il est la mise en forme.
+# C'est ce registre, et non la simple suite de chiffres, que 07_verifie_rapport07.py
+# verifie : un nombre du rapport est accepte parce qu'un tableau l'a rendu a partir
+# d'une valeur persistee sous une cle, pas parce que ses chiffres se retrouvent
+# quelque part dans results/*.json.
+_RENDUS: dict[str, set] = {}
+
+
+def _note(rendu, valeur, mise_en_forme):
+    _RENDUS.setdefault(rendu, set()).add((float(valeur), mise_en_forme))
+    return rendu
+
+
 def n(x, d=4):
-    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+    return _note(f"{x:,.{d}f}".replace(",", " ").replace(".", ","), x, f"n:{d}")
 
 
 def mil(v):
-    return f"{v:,}".replace(",", " ")
+    return _note(f"{v:,}".replace(",", " "), v, "mil")
 
 
 def gio(octets):
-    return f"{octets / 2**30:.2f}".replace(".", ",")
+    return _note(f"{octets / 2**30:.2f}".replace(".", ","), octets, "gio")
 
 
 S = []
@@ -85,9 +98,9 @@ L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. 
           f"Recalcul sur **exactement** les {mil(VAL['n_variants_publies'])} memes "
           f"variants que l'analyse 05, aucun laisse de cote "
           f"({mil(VAL['n_variants_recalcules'])} recalcules), a la profondeur de colonne "
-          f"{VAL['seuil_profondeur_colonne']}. Les {VAL['n_genes_panel']} genes du panel "
+          f"{mil(VAL['seuil_profondeur_colonne'])}. Les {mil(VAL['n_genes_panel'])} genes du panel "
           f"ont tous un arbre proteique dans le dump "
-          f"({VAL['n_genes_avec_colonnes']} sur {VAL['n_genes_panel']}) ; le jeu de "
+          f"({mil(VAL['n_genes_avec_colonnes'])} sur {mil(VAL['n_genes_panel'])}) ; le jeu de "
           f"variants publie, lui, ne couvre pas KRAS, que l'analyse 05 avait exclu pour "
           f"sequence discordante.",
       "", ("**La voie en masse est jugee equivalente a la methode publiee au perimetre du "
@@ -152,10 +165,10 @@ DERIVES["mediane_orthologues_perimetre"] = ortho[len(ortho) // 2]
 mini_panel = min(a["n_orthologues_retenus"] for a in VAL["arbres"].values())
 sous_panel = sum(1 for x in ortho if x < mini_panel)
 L += ["", f"**Le panel sur lequel la voie a ete validee n'echantillonne pas le domaine "
-          f"ou elle est appliquee.** Ses {VAL['n_genes_panel']} genes ont entre "
-          f"{mini_panel} et {max(a['n_orthologues_retenus'] for a in VAL['arbres'].values())} "
+          f"ou elle est appliquee.** Ses {mil(VAL['n_genes_panel'])} genes ont entre "
+          f"{mil(mini_panel)} et {mil(max(a['n_orthologues_retenus'] for a in VAL['arbres'].values()))} "
           f"orthologues retenus. Le perimetre etendu descend jusqu'au plancher de "
-          f"{CONS['min_orthologues']} fixe par le script, et "
+          f"{mil(CONS['min_orthologues'])} fixe par le script, et "
           f"**{mil(sous_panel)} genes ({n(DERIVES.setdefault('part_genes_sous_le_minimum_du_panel', 100 * sous_panel / len(ortho)), 1)} %) sont "
           f"sous le minimum du panel** (mediane du perimetre : {mil(ortho[len(ortho) // 2])}). "
           f"La validation n'a donc teste l'instrument sur aucun gene proche de ce "
@@ -592,7 +605,8 @@ if CNV is not None and BNC is not None:
         d, r = b.get("descriptif") or {}, b.get("regle") or {}
         lo, hi = r.get("ic_normal_bonferroni", [None, None])
         bo = b["bornes_declarees"]
-        borne = f"{bo[0]} a {bo[1]}" if bo[1] else f"{bo[0]} et plus"
+        borne = (f"{mil(bo[0])} a {mil(bo[1])}" if bo[1]
+                 else f"{mil(bo[0])} et plus")
         att = r.get("equivalence_atteignable_a_delta_nul")
         L.append(
             f"| {nom} | {borne} | "
@@ -656,9 +670,11 @@ if CNV is not None and BNC is not None:
     L += ["", f"**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai "
               f"`13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit "
               f"ecrit. Ses trois branches sont vivantes, mais son balayage borne ce "
-              f"qu'elle pourra dire : la branche d'equivalence est **morte** sous 0,80 "
-              f"de variants au score identique, et la branche « difference etablie » "
-              f"reste faible partout. A cette taille d'echantillon, une difference "
+              f"qu'elle pourra dire : la branche d'equivalence est **morte** tant que "
+              f"les deux voies ne s'accordent pas sur la grande majorite des variants, "
+              f"et la branche « difference etablie » reste faible partout — le balayage "
+              f"chiffre par chiffre est dans `banc_seuils07.json`. A cette taille "
+              f"d'echantillon, une difference "
               f"d'AUROC est trop peu sensible pour etre etablie meme quand les scores "
               f"par variant divergent grossierement. **Un verdict « indetermine » sur "
               f"une bande basse ne se lit donc jamais comme une equivalence** : c'est "
@@ -698,4 +714,103 @@ for i, (t, lignes) in enumerate(S, 1):
 (RESULTS / "tables07.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 (RESULTS / "derives_tables07.json").write_text(
     json.dumps(DERIVES, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+# ----------------------------------------------- le manifeste des nombres affiches
+def _cle_num(v):
+    """Normalise a 12 chiffres significatifs.
+
+    Une fraction affichee en pourcentage passe par v * 100, et (v * 100) / 100 ne
+    redonne pas toujours v au bit pres en binaire. Comparer les valeurs brutes faisait
+    donc echouer la resolution de nombres pourtant persistes. On compare des valeurs
+    normalisees, des deux cotes.
+    """
+    return float(f"{float(v):.12g}")
+
+
+def _index_resultats():
+    """Toutes les valeurs numeriques de results/*.json, avec le chemin de leur cle."""
+    idx = {}
+
+    def visite(o, fichier, chemin):
+        if isinstance(o, bool):
+            return
+        if isinstance(o, (int, float)):
+            # Le chemin est une LISTE de segments, jamais une chaine jointe par des
+            # points : des cles de provenance07_dumps.json contiennent elles-memes des
+            # points (« Compara.116.protein_default.aln.emf.gz »), et un chemin joint
+            # serait alors impossible a reparcourir.
+            idx.setdefault(_cle_num(o), []).append([fichier, list(chemin)])
+        elif isinstance(o, str) and o.isdigit():
+            idx.setdefault(_cle_num(o), []).append([fichier, list(chemin)])
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                visite(v, fichier, chemin + [str(k)])
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                visite(v, fichier, chemin + [str(i)])
+
+    for f in sorted(RESULTS.glob("*.json")):
+        # Le manifeste est EXCLU de son propre index. L'y laisser rendrait
+        # l'ensemble accepte auto-referentiel : un rendu deja enregistre une fois se
+        # retrouverait « sous une cle » — celle du manifeste — et se justifierait
+        # tout seul au tour suivant. Un garde-fou qui se nourrit de sa propre sortie
+        # ne verifie plus rien.
+        if f.name == "manifeste_nombres07.json":
+            continue
+        visite(json.loads(f.read_text(encoding="utf-8")), f.name, [])
+    return idx
+
+
+IDX = _index_resultats()
+# Les seules transformations declarees : une fraction ecrite en pourcentage, et rien
+# d'autre. Toute autre arithmetique faite dans une f-string rendrait le nombre
+# introuvable, et c'est voulu : la quantite derivee doit etre persistee dans DERIVES.
+TRANSFORMS = (("tel quel", lambda v: v), ("pourcentage d'une fraction",
+                                          lambda v: v / 100))
+
+manifeste, orphelins = {}, []
+for rendu, entrees in sorted(_RENDUS.items()):
+    trouve = None
+    for valeur, mise_en_forme in sorted(entrees):
+        for nom_t, f_t in TRANSFORMS:
+            cand = _cle_num(f_t(valeur))
+            if cand in IDX:
+                trouve = {"valeur_persistee": cand, "transformation": nom_t,
+                          "mise_en_forme": mise_en_forme,
+                          "cles": IDX[cand][:4], "n_cles": len(IDX[cand])}
+                break
+        if trouve:
+            break
+    if trouve:
+        manifeste[rendu] = trouve
+    else:
+        orphelins.append((rendu, sorted(v for v, _ in entrees)))
+
+if orphelins:
+    print(f"ARRET : {len(orphelins)} nombre(s) affiche(s) par les tableaux ne se "
+          f"retrouvent sous AUCUNE cle de results/*.json. Une quantite derivee "
+          f"affichee doit etre persistee, pas seulement calculee dans une f-string :")
+    for rendu, valeurs in orphelins[:40]:
+        print(f"  « {rendu} »  (valeur {valeurs})")
+    sys.exit(1)
+
+import hashlib  # noqa: E402
+
+(RESULTS / "manifeste_nombres07.json").write_text(json.dumps({
+    "a_quoi_ca_sert":
+        "registre des nombres affiches par les tableaux, chacun rattache a la cle de "
+        "results/*.json dont il est la mise en forme. 07_verifie_rapport07.py s'en sert "
+        "comme ensemble de formes acceptees, a la place d'une recherche de suite de "
+        "chiffres dans tous les resultats : c'est la difference entre « ce nombre existe "
+        "quelque part » et « ce nombre vient de cette cle ».",
+    "empreinte_tables07_md": hashlib.sha256(
+        (RESULTS / "tables07.md").read_bytes()).hexdigest(),
+    "n_rendus": len(manifeste),
+    "transformations_declarees": [t[0] for t in TRANSFORMS],
+    "rendus": manifeste,
+}, indent=1, ensure_ascii=True), encoding="utf-8")
+
 print(f"results/tables07.md ({len(S)} tableaux)")
+print(f"results/manifeste_nombres07.json ({len(manifeste)} nombres affiches, "
+      f"tous rattaches a une cle)")

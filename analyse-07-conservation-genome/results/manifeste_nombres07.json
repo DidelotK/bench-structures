@@ -1,0 +1,6176 @@
+{
+ "a_quoi_ca_sert": "registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. 07_verifie_rapport07.py s'en sert comme ensemble de formes acceptees, a la place d'une recherche de suite de chiffres dans tous les resultats : c'est la difference entre \u00ab ce nombre existe quelque part \u00bb et \u00ab ce nombre vient de cette cle \u00bb.",
+ "empreinte_tables07_md": "dbe9771055476002d36baf77df446fa4b05a38603c505b40b47389348e3b4db7",
+ "n_rendus": 252,
+ "transformations_declarees": [
+  "tel quel",
+  "pourcentage d'une fraction"
+ ],
+ "rendus": {
+  "-0,0004": {
+   "valeur_persistee": -0.000362844702467,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "regle",
+      "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0011": {
+   "valeur_persistee": -0.00112983734283,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0023": {
+   "valeur_persistee": -0.00226327271921,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_difference",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0024": {
+   "valeur_persistee": -0.00236663489274,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_difference",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0025": {
+   "valeur_persistee": -0.00251671454356,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0032": {
+   "valeur_persistee": -0.00315747407938,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ic95_difference",
+      "1"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "ic95_percentiles_du_bootstrap",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0033": {
+   "valeur_persistee": -0.00333091422168,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "ic95_normal_depuis_la_variance_de_grappe",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0083": {
+   "valeur_persistee": -0.00832818892198,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H2",
+      "ecart_des_deltas"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "difference_3B_moins_650M"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_3B_moins_650M"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "-0,0112": {
+   "valeur_persistee": -0.0111526860798,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4b",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0114": {
+   "valeur_persistee": -0.0113978938072,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H2",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ic95_650M",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0133": {
+   "valeur_persistee": -0.0133254636223,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "ic95_normal_depuis_la_variance_de_grappe",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0148": {
+   "valeur_persistee": -0.0148460417567,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0190": {
+   "valeur_persistee": -0.01899384702,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H2",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ic95_3B",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0229": {
+   "valeur_persistee": -0.0228921022718,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H2",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H2",
+      "delta_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0235": {
+   "valeur_persistee": -0.0235403271093,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H2",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H2",
+      "delta_650M"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ecart_650M"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "-0,0238": {
+   "valeur_persistee": -0.0237662027574,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H2",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H2",
+      "delta_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0273": {
+   "valeur_persistee": -0.0273217829074,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0319": {
+   "valeur_persistee": -0.0318685160313,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H2",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H2",
+      "delta_3B"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ecart_3B"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "-0,0329": {
+   "valeur_persistee": -0.032877552513,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0358": {
+   "valeur_persistee": -0.0357881973868,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H2",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ic95_650M",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0369": {
+   "valeur_persistee": -0.0368777259738,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "regle",
+      "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,0450": {
+   "valeur_persistee": -0.0449553536924,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H2",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H2",
+      "ic95_3B",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0544": {
+   "valeur_persistee": -0.0543850615614,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H3",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H3",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0599": {
+   "valeur_persistee": -0.0599000761767,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H3",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H3",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "-0,0603": {
+   "valeur_persistee": -0.0603282132293,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H3",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H3",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "-0,0605": {
+   "valeur_persistee": -0.0604741720151,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H3",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H3",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H3",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "-0,0663": {
+   "valeur_persistee": -0.0663427913462,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H3",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H3",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "-0,0900": {
+   "valeur_persistee": -0.0900107766714,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "-0,1187": {
+   "valeur_persistee": -0.118743809867,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "regle",
+      "ic_normal_bonferroni",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0": {
+   "valeur_persistee": 0.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "profondeur REST sous le seuil"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "position hors sequence REST"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "colonne REST vide"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "residu sauvage discordant"
+     ]
+    ]
+   ],
+   "n_cles": 96
+  },
+  "0,0": {
+   "valeur_persistee": 0.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "profondeur REST sous le seuil"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "position hors sequence REST"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "colonne REST vide"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "residu sauvage discordant"
+     ]
+    ]
+   ],
+   "n_cles": 96
+  },
+  "0,0001": {
+   "valeur_persistee": 0.000147383935151,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0007": {
+   "valeur_persistee": 0.000657184128678,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ecart_absolu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0011": {
+   "valeur_persistee": 0.00106060408886,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "ecart_absolu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0012": {
+   "valeur_persistee": 0.00118432125161,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H1",
+      "ecart_des_deltas"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "difference_3B_moins_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0014": {
+   "valeur_persistee": 0.00142460521314,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0016": {
+   "valeur_persistee": 0.00159795513797,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "ecart_absolu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0017": {
+   "valeur_persistee": 0.00172093691034,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H4a",
+      "ecart_des_deltas"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "difference_3B_moins_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0025": {
+   "valeur_persistee": 0.00254967680004,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "ecart_type_de_grappe"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0034": {
+   "valeur_persistee": 0.00337160268771,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H4b",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H4b",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "0,0038": {
+   "valeur_persistee": 0.00379596548307,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H4b",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H4b",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "0,0047": {
+   "valeur_persistee": 0.0046876504495,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4b",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H4b",
+      "delta_650M"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H4b",
+      "delta_3B"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "0,0049": {
+   "valeur_persistee": 0.00486395499088,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_difference",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0059": {
+   "valeur_persistee": 0.00588457549825,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_difference",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0061": {
+   "valeur_persistee": 0.00606296494611,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "regle",
+      "ecart_type_de_grappe"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0068": {
+   "valeur_persistee": 0.00680826469062,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "ecart_type_de_grappe_maximal_pour_une_equivalence"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0096": {
+   "valeur_persistee": 0.0096271393643,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0100": {
+   "valeur_persistee": 0.00999454940058,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "largeur_normal"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0101": {
+   "valeur_persistee": 0.0101098275247,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "largeur_bootstrap"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0115": {
+   "valeur_persistee": 0.0115079140593,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "ecart_type_de_grappe"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0140": {
+   "valeur_persistee": 0.0140186915888,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "ecart_des_scores",
+      "maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0144": {
+   "valeur_persistee": 0.0143868246401,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H1",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_650M",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0153": {
+   "valeur_persistee": 0.015321480933,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_intra_gene",
+      "moyenne"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0156": {
+   "valeur_persistee": 0.0155626000726,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H1",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_3B",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0163": {
+   "valeur_persistee": 0.0162553247237,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0171": {
+   "valeur_persistee": 0.0171452809791,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0180": {
+   "valeur_persistee": 0.0179619538398,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "banc_seuils07.json",
+     [
+      "marge"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "marge_equivalence"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "marge"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "marge"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "0,0216": {
+   "valeur_persistee": 0.0215874781892,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4b",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0230": {
+   "valeur_persistee": 0.0230088163814,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "650M",
+      "ic95",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0231": {
+   "valeur_persistee": 0.0230547459545,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_650M",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0241": {
+   "valeur_persistee": 0.0240617888843,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4a",
+      "ic95_grappe_gene",
+      "0"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_3B",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0247": {
+   "valeur_persistee": 0.0246951101246,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "3B",
+      "ic95",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0249": {
+   "valeur_persistee": 0.0249399806164,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H1",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H1",
+      "delta_650M"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ecart_650M"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "0,0250": {
+   "valeur_persistee": 0.025031160001,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H1",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H1",
+      "delta_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0261": {
+   "valeur_persistee": 0.026124301868,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H1",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H1",
+      "delta_3B"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ecart_3B"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "0,0278": {
+   "valeur_persistee": 0.0278441234259,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0284": {
+   "valeur_persistee": 0.0284095860566,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "regle",
+      "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0346": {
+   "valeur_persistee": 0.0345517325998,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "650M",
+      "difference"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0355": {
+   "valeur_persistee": 0.0355167712232,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H1",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_650M",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0356": {
+   "valeur_persistee": 0.0355953230447,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ecart_des_scores",
+      "maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0363": {
+   "valeur_persistee": 0.0362726695102,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "3B",
+      "difference"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0368": {
+   "valeur_persistee": 0.036792970113,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H1",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H1",
+      "ic95_3B",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0381": {
+   "valeur_persistee": 0.0380796438497,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "accord_tailles",
+      "H4a",
+      "delta_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0383": {
+   "valeur_persistee": 0.0383476980829,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H4a",
+      "delta_650M"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ecart_650M"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "0,0393": {
+   "valeur_persistee": 0.0393281371008,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "accord_tailles",
+      "H4a",
+      "delta_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0401": {
+   "valeur_persistee": 0.0400686349932,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4a",
+      "delta"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "accord_tailles",
+      "H4a",
+      "delta_3B"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ecart_3B"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "0,0460": {
+   "valeur_persistee": 0.0460213845331,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "650M",
+      "ic95",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0480": {
+   "valeur_persistee": 0.0479663241479,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "modeles",
+      "3B",
+      "ic95",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0558": {
+   "valeur_persistee": 0.0558087342981,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_650M",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0581": {
+   "valeur_persistee": 0.058094244954,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4a",
+      "ic95_grappe_gene",
+      "1"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "comparaisons",
+      "H4a",
+      "ic95_3B",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,0591": {
+   "valeur_persistee": 0.0590853356167,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,0841": {
+   "valeur_persistee": 0.0841409550207,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,1180": {
+   "valeur_persistee": 0.118018120462,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "regle",
+      "ic_normal_bonferroni",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,1280": {
+   "valeur_persistee": 0.1279988974,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "ecart_des_scores",
+      "maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,1619": {
+   "valeur_persistee": 0.16193356166,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_intra_gene",
+      "ecart_type"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,2197": {
+   "valeur_persistee": 0.219659535391,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,4112": {
+   "valeur_persistee": 0.411168011709,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,429": {
+   "valeur_persistee": 0.428571428571,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "jaccard"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,6351": {
+   "valeur_persistee": 0.635147234381,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,7479": {
+   "valeur_persistee": 0.747945594537,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,7499": {
+   "valeur_persistee": 0.749922368694,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,7607": {
+   "valeur_persistee": 0.760712112942,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ecart_des_scores",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8149": {
+   "valeur_persistee": 0.81486982115,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "auroc_publiee"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8165": {
+   "valeur_persistee": 0.816467776288,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "auroc_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8180": {
+   "valeur_persistee": 0.817969777848,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "cons_freq_mutant"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "auroc",
+      "cons_freq_mutant"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,8448": {
+   "valeur_persistee": 0.844847547817,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8520": {
+   "valeur_persistee": 0.852010695428,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8595": {
+   "valeur_persistee": 0.859501732022,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8602": {
+   "valeur_persistee": 0.860242970684,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "auroc",
+      "score_pos_entropy"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "auroc_pos_entropy_3B"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,8668": {
+   "valeur_persistee": 0.866789165103,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8686": {
+   "valeur_persistee": 0.868571159606,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "score_pos_entropy"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "auroc_pos_entropy_650M"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,8783": {
+   "valeur_persistee": 0.878297991077,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "cons_jsd"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "auroc",
+      "cons_jsd"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,8921": {
+   "valeur_persistee": 0.892111486715,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "cons_entropie"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "auroc",
+      "cons_entropie"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "auroc_cons_entropie"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "0,8972": {
+   "valeur_persistee": 0.897210329286,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "auroc_publiee"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,8979": {
+   "valeur_persistee": 0.897867513415,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "auroc_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9000": {
+   "valeur_persistee": 0.900001192908,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "auroc_publiee"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9011": {
+   "valeur_persistee": 0.901061796997,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "auroc_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9032": {
+   "valeur_persistee": 0.903237971693,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "score_esm"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9135": {
+   "valeur_persistee": 0.913528382009,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9171": {
+   "valeur_persistee": 0.91709603133,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "auroc",
+      "score_gene_null"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "auroc",
+      "score_gene_null"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "0,9213": {
+   "valeur_persistee": 0.921282798834,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,943": {
+   "valeur_persistee": 0.94262295082,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "pathogenes_manques",
+      "jaccard"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9483": {
+   "valeur_persistee": 0.948275862069,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9813": {
+   "valeur_persistee": 0.981307563738,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9859": {
+   "valeur_persistee": 0.985854819006,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "kendall_tau_b"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9877": {
+   "valeur_persistee": 0.987733615689,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9915": {
+   "valeur_persistee": 0.991514885743,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,992": {
+   "valeur_persistee": 0.992366412214,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "jaccard"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9929": {
+   "valeur_persistee": 0.992875397756,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "kendall_tau_b"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9931": {
+   "valeur_persistee": 0.993078167201,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "kendall_tau_b"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9946": {
+   "valeur_persistee": 0.994568085674,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9961": {
+   "valeur_persistee": 0.99614460329,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9991": {
+   "valeur_persistee": 0.999078372956,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9996": {
+   "valeur_persistee": 0.999594450521,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9998": {
+   "valeur_persistee": 0.999779593507,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,9999": {
+   "valeur_persistee": 0.999914856159,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1": {
+   "valeur_persistee": 1.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_genes_exclus"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "DEFB108B"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "HBG2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "MAGEB3"
+     ]
+    ]
+   ],
+   "n_cles": 70
+  },
+  "1 057": {
+   "valeur_persistee": 1057.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "n_genes_sous_le_minimum_du_panel"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1 290": {
+   "valeur_persistee": 1290.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "orthologues_retenus_voie_en_masse",
+      "max"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1 738": {
+   "valeur_persistee": 1738.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "n_genes_deux_classes"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "n_genes_deux_classes"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "H4a_moins_H4b",
+      "n_genes"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "genes_a_deux_classes_intra"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "1 917": {
+   "valeur_persistee": 1917.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ecart_des_scores",
+      "n_identiques_au_bit_pres"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ou_se_trouve_la_divergence",
+      "n_variants_a_profondeur_de_colonne_identique"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "ecart_des_scores",
+      "n_identiques_au_bit_pres"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "ou_se_trouve_la_divergence",
+      "n_variants_a_profondeur_de_colonne_identique"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "1 949": {
+   "valeur_persistee": 1949.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "ecart_des_scores",
+      "n_identiques_au_bit_pres"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1 967": {
+   "valeur_persistee": 1967.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "autotest_voie_rest",
+      "n_variants_rejoues"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "n_variants"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "autotest_voie_rest",
+      "n_variants_rejoues"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "n_variants_publies"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "1,0": {
+   "valeur_persistee": 1.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_genes_exclus"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "DEFB108B"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "HBG2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "MAGEB3"
+     ]
+    ]
+   ],
+   "n_cles": 70
+  },
+  "1,000": {
+   "valeur_persistee": 1.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_genes_exclus"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "DEFB108B"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "HBG2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "MAGEB3"
+     ]
+    ]
+   ],
+   "n_cles": 70
+  },
+  "1,0000": {
+   "valeur_persistee": 0.999982536783,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "spearman_rho"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1,21": {
+   "valeur_persistee": 1295174285.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "gio",
+   "cles": [
+    [
+     "provenance07_dumps.json",
+     [
+      "fichiers",
+      "Compara.116.protein_default.aln.emf.gz",
+      "taille_annoncee"
+     ]
+    ],
+    [
+     "provenance07_dumps.json",
+     [
+      "fichiers",
+      "Compara.116.protein_default.aln.emf.gz",
+      "taille_obtenue"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "1,9600": {
+   "valeur_persistee": 1.95996398454,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "z_non_corrige"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "10": {
+   "valeur_persistee": 10.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "variants_differents_par_gene",
+      "ARSL"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "seuils_profondeur_colonne",
+      "0"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "seuil_profondeur_colonne"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "10 000": {
+   "valeur_persistee": 10000.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "n_bootstrap"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "n_bootstrap"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "10,05": {
+   "valeur_persistee": 10.0504201681,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "10,14": {
+   "valeur_persistee": 10.1355932203,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "pathogenes_manques",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "10,46": {
+   "valeur_persistee": 11230217327.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "gio",
+   "cles": [
+    [
+     "provenance07_dumps.json",
+     [
+      "fichiers",
+      "Compara.116.protein_default.homologies.tsv.gz",
+      "taille_annoncee"
+     ]
+    ],
+    [
+     "provenance07_dumps.json",
+     [
+      "fichiers",
+      "Compara.116.protein_default.homologies.tsv.gz",
+      "taille_obtenue"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "100": {
+   "valeur_persistee": 100.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "bornes_declarees",
+      "0"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "orthologues_retenus",
+      "min"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "102": {
+   "valeur_persistee": 102.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "11,6": {
+   "valeur_persistee": 11.6421404682,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "pathogenes_manques",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "11,7": {
+   "valeur_persistee": 11.7408026756,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "pathogenes_manques",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "11,8": {
+   "valeur_persistee": 11.8403010033,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "115": {
+   "valeur_persistee": 115.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "pathogenes_manques",
+      "n_communs"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "118": {
+   "valeur_persistee": 118.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "n_variants_a_profondeur_identique"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "pathogenes_manques",
+      "n_voie_rest"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "pathogenes_manques",
+      "n_voie_en_masse"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "pathogenes_manques",
+      "n_communs"
+     ]
+    ]
+   ],
+   "n_cles": 6
+  },
+  "119": {
+   "valeur_persistee": 119.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "n_voie_rest"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "n_voie_en_masse"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "n_communs"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "pathogenes_manques",
+      "n_union"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "12": {
+   "valeur_persistee": 12.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "deplacement_de_rang",
+      "centile_90"
+     ]
+    ],
+    [
+     "derives_tables07.json",
+     [
+      "n_genes_identiques_entre_voies"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "12,0": {
+   "valeur_persistee": 12.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "deplacement_de_rang",
+      "centile_90"
+     ]
+    ],
+    [
+     "derives_tables07.json",
+     [
+      "n_genes_identiques_entre_voies"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "121": {
+   "valeur_persistee": 121.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "orthologues_retenus",
+      "median"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "124": {
+   "valeur_persistee": 124.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "13": {
+   "valeur_persistee": 13.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "autotest_voie_rest",
+      "n_genes"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ou_se_trouve_la_divergence",
+      "n_genes_comparables"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "ou_se_trouve_la_divergence",
+      "n_genes_comparables"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "ou_se_trouve_la_divergence",
+      "n_genes_comparables"
+     ]
+    ]
+   ],
+   "n_cles": 7
+  },
+  "137": {
+   "valeur_persistee": 137.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "deplacement_de_rang_maximum"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "bornes_declarees",
+      "1"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "orthologues_retenus",
+      "max"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "138": {
+   "valeur_persistee": 138.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "bornes_declarees",
+      "0"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "orthologues_retenus",
+      "min"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "n_pathogenes"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "PTEN",
+      "n_orthologues_retenus"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "14": {
+   "valeur_persistee": 14.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "ARSL"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "variants_differents_par_gene",
+      "ARSL"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "n_genes_panel"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "n_genes_avec_colonnes"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "150": {
+   "valeur_persistee": 150.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "n_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "16,5": {
+   "valeur_persistee": 16.4616103411,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "part_genes_sous_le_minimum_du_panel"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "169": {
+   "valeur_persistee": 169.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "motifs_exclusion",
+      "< 50 orthologues"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "174": {
+   "valeur_persistee": 174.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "BRCA2",
+      "n_orthologues_retenus"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "CDH1",
+      "n_membres_arbre"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "180": {
+   "valeur_persistee": 180.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "rejets_variant_profondeur_par_seuil",
+      "20"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "196": {
+   "valeur_persistee": 196.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "n_voie_rest"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "n_voie_en_masse"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "n_communs"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "n_union"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "199": {
+   "valeur_persistee": 199.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "bornes_declarees",
+      "1"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "orthologues_retenus",
+      "max"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "BRCA1",
+      "n_orthologues_retenus"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "2": {
+   "valeur_persistee": 2.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "rejets_variant",
+      "gene exclu"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "CHI3L2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "CHST5"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "CLEC4C"
+     ]
+    ]
+   ],
+   "n_cles": 20
+  },
+  "2 681": {
+   "valeur_persistee": 2681.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "motifs_exclusion_variants",
+      "sequence Ensembl != proteome"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "2,1054": {
+   "valeur_persistee": 2.10541795009,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "2,6383": {
+   "valeur_persistee": 2.63825727348,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "banc_seuils07.json",
+     [
+      "z_bonferroni"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "z_bonferroni"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "2,94": {
+   "valeur_persistee": 2.9427480916,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "200": {
+   "valeur_persistee": 200.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "bornes_declarees",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "201": {
+   "valeur_persistee": 201.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "n_variants_a_profondeur_identique"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "orthologues_retenus",
+      "min"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "202": {
+   "valeur_persistee": 202.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "mediane_orthologues_perimetre"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "203": {
+   "valeur_persistee": 203.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "benins_a_relire",
+      "n_voie_rest"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "benins_a_relire",
+      "n_voie_en_masse"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "benins_a_relire",
+      "n_communs"
+     ]
+    ]
+   ],
+   "n_cles": 5
+  },
+  "209": {
+   "valeur_persistee": 209.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "211": {
+   "valeur_persistee": 211.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_variants_de_la_selection"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "212": {
+   "valeur_persistee": 212.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "bilan",
+      "n_variants_de_la_selection"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "225": {
+   "valeur_persistee": 225.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "24": {
+   "valeur_persistee": 24.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "25,2": {
+   "valeur_persistee": 25.2,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "deplacement_de_rang",
+      "centile_90"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "255": {
+   "valeur_persistee": 255.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "TP53",
+      "n_orthologues_retenus"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "260": {
+   "valeur_persistee": 260.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "n_voie_en_masse"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "n_communs"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "262": {
+   "valeur_persistee": 262.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "n_voie_rest"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "n_union"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "276": {
+   "valeur_persistee": 276.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "279": {
+   "valeur_persistee": 279.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:0",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "deplacement_de_rang",
+      "maximum"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "PIK3CA",
+      "n_membres_arbre"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "28": {
+   "valeur_persistee": 28.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "285": {
+   "valeur_persistee": 285.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "motifs_exclusion",
+      "sequence Ensembl != proteome"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "299": {
+   "valeur_persistee": 299.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "bornes_declarees",
+      "1"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "3 596": {
+   "valeur_persistee": 3596.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_variants_sur_genes_exclus"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "3,5501": {
+   "valeur_persistee": 3.55014403541,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "3,80": {
+   "valeur_persistee": 3.79802955665,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "benins_a_relire",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "3,8403": {
+   "valeur_persistee": 3.8403212753,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "etendue_du_score"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "3,93": {
+   "valeur_persistee": 3.93367346939,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "300": {
+   "valeur_persistee": 300.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "descriptif",
+      "n_variants_a_profondeur_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "bornes_declarees",
+      "0"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "301": {
+   "valeur_persistee": 301.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "orthologues_retenus",
+      "min"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "316": {
+   "valeur_persistee": 316.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "344": {
+   "valeur_persistee": 344.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "35": {
+   "valeur_persistee": 34.6074363757,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:0",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "elargissement_ic_bonferroni_pct"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "36": {
+   "valeur_persistee": 36.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "descriptif",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "37": {
+   "valeur_persistee": 37.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "38 762": {
+   "valeur_persistee": 38762.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "n_variants_deux_classes"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4a",
+      "n_variants"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "650M",
+      "comparaisons",
+      "H4b",
+      "n_variants"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "modeles",
+      "3B",
+      "comparaisons",
+      "H4a",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 6
+  },
+  "401": {
+   "valeur_persistee": 401.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "rejets_variant_profondeur_par_seuil",
+      "40"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "405": {
+   "valeur_persistee": 405.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "orthologues_retenus_voie_en_masse",
+      "min"
+     ]
+    ],
+    [
+     "validation_panel07.json",
+     [
+      "arbres",
+      "VHL",
+      "n_colonnes_msa"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "414": {
+   "valeur_persistee": 414.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "416": {
+   "valeur_persistee": 416.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "bilan",
+      "n_variants_dans_la_selection"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "421": {
+   "valeur_persistee": 421.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "n_variants_au_score_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "n_variants_a_profondeur_identique"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "422": {
+   "valeur_persistee": 422.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "433": {
+   "valeur_persistee": 433.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "bilan",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "n_variants_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "443": {
+   "valeur_persistee": 443.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_intra_gene",
+      "n_genes_ou_le_650M_fait_mieux"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "456": {
+   "valeur_persistee": 456.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_exclus"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "489": {
+   "valeur_persistee": 489.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_intra_gene",
+      "n_genes_ou_le_3B_fait_mieux"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "49,8": {
+   "valeur_persistee": 49.8261997406,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "benins_a_relire",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "5,0": {
+   "valeur_persistee": 5.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "variants_differents_par_gene",
+      "AHNAK2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "variants_differents_par_gene",
+      "AHNAK2"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "variants_differents_par_gene",
+      "AHNAK2"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "deplacement_de_rang",
+      "median"
+     ]
+    ]
+   ],
+   "n_cles": 6
+  },
+  "50": {
+   "valeur_persistee": 50.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "orthologues_retenus_voie_en_masse",
+      "min"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ou_se_trouve_la_divergence",
+      "n_variants_differents"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ou_se_trouve_la_divergence",
+      "variants_differents_par_gene",
+      "PIK3CA"
+     ]
+    ],
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_jsd",
+      "ou_se_trouve_la_divergence",
+      "n_variants_differents_dont_la_profondeur_differe"
+     ]
+    ]
+   ],
+   "n_cles": 12
+  },
+  "52": {
+   "valeur_persistee": 52.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "53,4": {
+   "valeur_persistee": 53.448767834,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_entropie",
+      "benins_a_relire",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "55,1": {
+   "valeur_persistee": 0.551111111111,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "57": {
+   "valeur_persistee": 57.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "n_genes_sans_aucune_divergence"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "57 939": {
+   "valeur_persistee": 57939.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_variants_par_seuil",
+      "40"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "40",
+      "retenus"
+     ]
+    ],
+    [
+     "defaut_appariement07.json",
+     [
+      "profondeurs",
+      "40",
+      "n_variants"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 10
+  },
+  "57,9": {
+   "valeur_persistee": 57.8947368421,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "part_identiques_plancher_jsd"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "58 160": {
+   "valeur_persistee": 58160.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_variants_par_seuil",
+      "20"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "20",
+      "retenus"
+     ]
+    ],
+    [
+     "defaut_appariement07.json",
+     [
+      "profondeurs",
+      "20",
+      "n_variants"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 11
+  },
+  "58 243": {
+   "valeur_persistee": 58243.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_variants_par_seuil",
+      "10"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "10",
+      "retenus"
+     ]
+    ],
+    [
+     "defaut_appariement07.json",
+     [
+      "profondeurs",
+      "10",
+      "n_variants"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "n_variants"
+     ]
+    ]
+   ],
+   "n_cles": 10
+  },
+  "59": {
+   "valeur_persistee": 59.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_jsd",
+      "n_genes_apparies"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "n_genes_apparies"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "n_variants_differents"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "n_genes_apparies"
+     ]
+    ]
+   ],
+   "n_cles": 12
+  },
+  "6 405": {
+   "valeur_persistee": 6405.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_par_seuil",
+      "40"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "40",
+      "n_genes"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "6 417": {
+   "valeur_persistee": 6417.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_par_seuil",
+      "20"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "20",
+      "n_genes"
+     ]
+    ],
+    [
+     "ic_tailles07.json",
+     [
+      "n_genes"
+     ]
+    ],
+    [
+     "variances_genes_h2_07.json",
+     [
+      "n_genes"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "6 418": {
+   "valeur_persistee": 6418.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_par_seuil",
+      "10"
+     ]
+    ],
+    [
+     "evaluation07.json",
+     [
+      "profondeurs",
+      "10",
+      "n_genes"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "6 421": {
+   "valeur_persistee": 6421.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_scores"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "6 877": {
+   "valeur_persistee": 6877.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_genes_perimetre"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "6,10": {
+   "valeur_persistee": 6.09661586153,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "part_variants_perdus_profondeur_primaire"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "60": {
+   "valeur_persistee": 60.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "n_par_groupe"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "bilan",
+      "n_genes_selectionnes"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "bilan",
+      "n_genes_selectionnes"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_jsd",
+      "n_genes_apparies"
+     ]
+    ]
+   ],
+   "n_cles": 14
+  },
+  "61 936": {
+   "valeur_persistee": 61936.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "n_variants_perimetre"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "10",
+      "etapes",
+      "perimetre analyse 06"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "20",
+      "etapes",
+      "perimetre analyse 06"
+     ]
+    ],
+    [
+     "construction_conservation07.json",
+     [
+      "bilan_variants_par_seuil",
+      "40",
+      "etapes",
+      "perimetre analyse 06"
+     ]
+    ]
+   ],
+   "n_cles": 4
+  },
+  "63,0": {
+   "valeur_persistee": 0.630434782609,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "65": {
+   "valeur_persistee": 65.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "n_genes_du_perimetre_sous_le_plafond_du_groupe_plancher"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "66": {
+   "valeur_persistee": 66.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "orthologues_retenus_voie_en_masse",
+      "max"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "orthologues_retenus",
+      "median"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "71,8": {
+   "valeur_persistee": 0.717703349282,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "72,4": {
+   "valeur_persistee": 0.723557692308,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "74": {
+   "valeur_persistee": 74.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "bornes_declarees",
+      "1"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B1",
+      "orthologues_retenus",
+      "max"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "75": {
+   "valeur_persistee": 75.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "bornes_declarees",
+      "0"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "orthologues_retenus",
+      "min"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "76,3": {
+   "valeur_persistee": 0.763285024155,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "806": {
+   "valeur_persistee": 806.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "variances_genes_h2_07.json",
+     [
+      "difference_intra_gene",
+      "n_genes_ex_aequo"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "81,5": {
+   "valeur_persistee": 0.815165876777,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "88,4": {
+   "valeur_persistee": 88.3527885863,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "benins_a_relire",
+      "n_communs_attendus_si_independants"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "9,79": {
+   "valeur_persistee": 9.79490101125,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "scores",
+      "cons_freq_mutant",
+      "pathogenes_manques",
+      "rapport_observe_sur_attendu"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "90": {
+   "valeur_persistee": 0.9,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:0",
+   "cles": [
+    [
+     "accord_voies07.json",
+     [
+      "sensibilite_point_de_fonctionnement"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "902": {
+   "valeur_persistee": 902.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "motifs_exclusion_variants",
+      "< 50 orthologues"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "94,8": {
+   "valeur_persistee": 94.8113207547,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "part_identiques_contraste_jsd"
+     ]
+    ],
+    [
+     "derives_tables07.json",
+     [
+      "part_profondeur_identique_contraste"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "95,8": {
+   "valeur_persistee": 0.957547169811,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "part_variants_au_score_identique"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "97": {
+   "valeur_persistee": 97.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "construction_conservation07.json",
+     [
+      "rejets_variant_profondeur_par_seuil",
+      "10"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "97,2": {
+   "valeur_persistee": 0.972286374134,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "part_variants_au_score_identique"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "part_variants_a_profondeur_identique"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "97,5": {
+   "valeur_persistee": 97.4580579563,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "part_variants_identiques_cons_jsd"
+     ]
+    ],
+    [
+     "derives_tables07.json",
+     [
+      "part_variants_identiques_cons_entropie"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
+  "99": {
+   "valeur_persistee": 99.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "bornes_declarees",
+      "1"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "orthologues_retenus",
+      "max"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  }
+ }
+}

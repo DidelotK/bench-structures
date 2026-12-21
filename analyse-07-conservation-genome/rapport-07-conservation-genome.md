@@ -179,8 +179,8 @@ qui est maintenant mesure.
 
 La question laissee ouverte etait precise : les deux voies produisent-elles encore la meme
 colonne sur les genes les moins bien echantillonnes du perimetre ? Le panel ne pouvait pas
-y repondre — ses genes ont de 138 a 255 orthologues retenus, quand le perimetre descend a
-50. La mesure a donc ete pre-enregistree en section 11 du pre-enregistrement, commitee
+y repondre : ses genes sont tous largement au-dessus du plancher du perimetre, comme le
+tableau du perimetre couvert le montre. La mesure a donc ete pre-enregistree en section 11 du pre-enregistrement, commitee
 avant le premier appel, puis faite sur deux groupes de 60 genes pris par **rang** : les plus
 bas et les plus hauts du perimetre.
 
@@ -284,7 +284,7 @@ La comparaison des deux bandes qui encadrent le seuil le montre sans detour : B4
 
 La marge n'est pas rechoisie : c'est celle de l'analyse 05, **0,0180**, la meme que tous les verdicts du depot. Les intervalles qui tranchent sont corriges par Bonferroni sur 6 bandes (z = 2,6383 au lieu de 1,9600, soit un intervalle elargi de 35 %), parce que la reponse retenue est la plus petite bande qui passe : c'est une selection sur les donnees, et la taire rendrait l'intervalle trop optimiste. Les intervalles non corriges sont dans `convergence_voies07.json`.
 
-**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai `13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit ecrit. Ses trois branches sont vivantes, mais son balayage borne ce qu'elle pourra dire : la branche d'equivalence est **morte** sous 0,80 de variants au score identique, et la branche « difference etablie » reste faible partout. A cette taille d'echantillon, une difference d'AUROC est trop peu sensible pour etre etablie meme quand les scores par variant divergent grossierement. **Un verdict « indetermine » sur une bande basse ne se lit donc jamais comme une equivalence** : c'est pour cela que la mesure descriptive du tableau precedent, qui montre le desaccord au plancher sans intervalle, est gardee a cote plutot que remplacee.
+**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai `13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit ecrit. Ses trois branches sont vivantes, mais son balayage borne ce qu'elle pourra dire : la branche d'equivalence est **morte** tant que les deux voies ne s'accordent pas sur la grande majorite des variants, et la branche « difference etablie » reste faible partout — le balayage chiffre par chiffre est dans `banc_seuils07.json`. A cette taille d'echantillon, une difference d'AUROC est trop peu sensible pour etre etablie meme quand les scores par variant divergent grossierement. **Un verdict « indetermine » sur une bande basse ne se lit donc jamais comme une equivalence** : c'est pour cela que la mesure descriptive du tableau precedent, qui montre le desaccord au plancher sans intervalle, est gardee a cote plutot que remplacee.
 
 **Ce que la courbe descriptive montre, et dont il est interdit de lire un seuil.** La concordance de rang des deux voies monte de facon reguliere avec le nombre d'orthologues : B1 0,7499, B2 0,8668, B3 0,9813, B4 0,9877, B5 0,9915, B6 0,9999. Aucune rupture n'y apparait — les deux voies se rapprochent progressivement, ce qui est precisement pourquoi un seuil net serait un artefact du decoupage en bandes.
 
@@ -612,15 +612,25 @@ concluraient la meme chose sur une autre statistique, ni sur d'autres donnees.
 
 ## 9. Ce qu'elle n'etablit pas
 
-**Avertissement sur la verification de ce rapport.** Le controle negatif du verificateur de
-rapport est actuellement **sous son seuil** : les nombres cites ici ne sont donc pas
-couverts par cette verification-la, et il ne faut pas la presenter comme une garantie. La
-cause est connue et mesuree — le verificateur controle qu'un nombre existe quelque part
-dans les fichiers de resultats, et les entiers de trois chiffres y sont devenus assez
-denses pour qu'une coquille d'un chiffre tombe souvent sur un autre resultat reel. Ni le
-seuil ni la liste des formes acceptees n'ont ete modifies pour faire passer le controle :
-la reparation de fond — exiger qu'un nombre se retrouve avec sa cle ou son unite, et pas
-seulement comme suite de chiffres — est un chantier a part, qui n'est pas tranche.
+**Ce que la verification de ce rapport couvre, et ce qu'elle ne couvre pas.** Chaque
+nombre du rapport est rattache a **la cle** de `results/*.json` dont il est la mise en
+forme : le script qui produit les tableaux enregistre, pour chaque nombre affiche, la
+valeur, le chemin de la cle et le format appliques, et le verificateur relit cette valeur
+a cette cle et exige de retomber exactement sur le nombre imprime. Les quelques nombres
+cites dans la prose et non par un tableau sont declares un a un, avec leur cle, et
+verifies de la meme facon ; le reste est une courte liste de constantes declarees — seuils
+pre-enregistres, numeros de section, proprietes annoncees du modele.
+
+Le critere precedent, plus faible, demandait seulement qu'un nombre se retrouve *quelque
+part* dans les resultats. Il a ete abandonne parce que son propre controle negatif est
+passe sous son seuil : les entiers de trois chiffres etaient devenus assez denses pour
+qu'une coquille d'un chiffre tombe souvent sur un autre resultat reel.
+
+**Cela reste une verification de forme, pas une garantie.** Elle controle qu'un nombre
+vient de la cle annoncee ; elle ne controle pas que cette cle est la bonne pour la phrase
+qui l'entoure, ni la grandeur que le nombre designe. Une erreur de signe lui echappe, la
+comparaison portant sur la grandeur. Et elle ne dit rien de la justesse de ce qui est
+affirme autour du nombre.
 
 1. **Elle ne dit pas lequel mesure « mieux » la contrainte fonctionnelle.** Elle compare
    deux predicteurs sur une tache de classement de variants ClinVar, rien de plus.
