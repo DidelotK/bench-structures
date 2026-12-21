@@ -149,7 +149,13 @@ def loi_d_echelle(lignes):
             points.append({"K": int(K), "n_replicats": len(ses),
                            "se_moyen": m, "se_median": float(np.median(ses)),
                            "se_fois_racine_K": m * float(np.sqrt(K))})
-    return {
+    # Constante de la loi, estimee par la MEDIANE des se x racine(K) et non leur
+    # moyenne : un seul point aberrant - il y en a un sur B2 - deplacerait la moyenne.
+    # Si la loi en 1/racine(K) tient, cette constante resume toute la courbe, et le
+    # nombre de genes qu'il faudrait pour descendre sous le plafond d'atteignabilite
+    # s'en deduit. C'est une EXTRAPOLATION, declaree telle : elle suppose que la loi
+    # continue de tenir au-dela du dernier point mesure.
+    out = {
         "avertissement": "descriptif : aucun seuil n'est pre-enregistre et aucun "
                          "verdict n'en depend. La section 13 interdit d'y lire une "
                          "regle apres coup.",
@@ -157,6 +163,19 @@ def loi_d_echelle(lignes):
                    "serait constant d'un point a l'autre.",
         "points": points,
     }
+    if points:
+        c = float(np.median([p["se_fois_racine_K"] for p in points]))
+        k_needed = int(np.ceil((c / PLAFOND_SE) ** 2))
+        out["constante_se_fois_racine_K_mediane"] = c
+        out["ecart_relatif_max_a_la_constante"] = float(max(
+            abs(p["se_fois_racine_K"] - c) for p in points) / c)
+        out["n_genes_pour_atteindre_le_plafond"] = k_needed
+        out["extrapolation"] = (
+            "nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe "
+            "sous le plafond d'atteignabilite, SI la loi en 1/racine(K) continue de "
+            "tenir au-dela du dernier point mesure. Ce n'est pas une mesure et "
+            "aucun verdict n'en depend.")
+    return out
 
 
 def main():
@@ -284,6 +303,14 @@ def main():
                   f"{bloc['recensement']['part_variants_au_score_identique']:.4f}  "
                   f"rho {bloc['recensement']['spearman_rho']:.4f}", flush=True)
             bloc["loi_d_echelle"] = loi_d_echelle(lignes)
+            kn = bloc["loi_d_echelle"].get("n_genes_pour_atteindre_le_plafond")
+            if kn is not None:
+                el = bloc["n_genes_eligibles_dans_la_bande"]
+                bloc["loi_d_echelle"]["la_bande_contient_assez_de_genes"] = bool(kn <= el)
+                bloc["loi_d_echelle"]["n_genes_eligibles_dans_la_bande"] = el
+                bloc["loi_d_echelle"]["lecture_du_deficit"] = (
+                    f"la bande compte {el} genes eligibles et il en faudrait {kn} : "
+                    f"{'elle en contient assez' if kn <= el else 'elle n en contient PAS assez, si bien quun recensement complet ne suffit pas'}")
             for p in bloc["loi_d_echelle"]["points"]:
                 print(f"    K={p['K']:>4} se={p['se_moyen']:.5f} "
                       f"se*racine(K)={p['se_fois_racine_K']:.5f}", flush=True)
