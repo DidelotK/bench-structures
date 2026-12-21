@@ -25,7 +25,7 @@ Critere pre-enregistre : les trois ecarts absolus <= marge pre-enregistree, marg
 
 Le repli etait le defaut ecrit d'avance, non parce que la voie REST serait meilleure — rien ne le dit — mais parce qu'on ne remplace pas un instrument valide par un instrument non valide au milieu d'une extension de perimetre.
 
-**Trois limites de cette validation, qu'il faut lire avec elle.** **(1)** Le critere porte sur des estimations **ponctuelles** : aucun intervalle n'accompagne les trois ecarts. Un test d'equivalence en bonne et due forme exigerait que l'IC de l'ecart tienne dans la bande ; tel quel, le dispositif conclut des que le point y tombe, donc il peut declarer une equivalence alors que la vraie difference est a la marge. La comparaison etant parfaitement appariee, ce calcul aurait ete bon marche. **(2)** L'AUROC est un critere d'accord **faible** : deux instruments peuvent classer les variants differemment et rendre la meme AUROC. Aucune concordance de rangs variant par variant n'est calculee, alors que les scores publies de l'analyse 05 sont sur disque. Le pre-enregistrement annoncait que « les scores differeront d'un montant que je ne connais pas » : ce montant n'a jamais ete mesure, seulement son effet agrege. **(3)** Le domaine de validation ne couvre pas celui de l'extension, sur un axe quantifiable : voir le tableau suivant.
+**Trois limites de cette validation, qu'il faut lire avec elle.** **(1)** Le critere porte sur des estimations **ponctuelles** : aucun intervalle n'accompagne les trois ecarts. Un test d'equivalence en bonne et due forme exigerait que l'IC de l'ecart tienne dans la bande ; tel quel, le dispositif conclut des que le point y tombe, donc il peut declarer une equivalence alors que la vraie difference est a la marge. La comparaison etant parfaitement appariee, ce calcul aurait ete bon marche. **(2)** L'AUROC est un critere d'accord **faible** : deux instruments peuvent classer les variants differemment et rendre la meme AUROC. Cette limite etait declaree et laissee ouverte ; l'accord variant par variant est desormais mesure, et rendu plus bas dans la meme section. Il reste que ce critere-ci, a lui seul, n'etablissait rien de l'accord des classements. **(3)** Le domaine de validation ne couvre pas celui de l'extension, sur un axe quantifiable : voir le tableau du perimetre couvert, section 3.
 
 ### Tableau 3 — ce que la conservation couvre, et ce qu'elle laisse dehors
 
@@ -154,4 +154,50 @@ Le compte par gene et le compte par variant ne se deduisent pas l'un de l'autre 
 | 40 | 401 | **oui** |
 
 Les deux autres rejets du script — position hors de la sequence reconstruite, colonne vide — sont **nuls sur ces donnees**. Ils sont comptes quand meme : la regle « exclu et compte, jamais impute » doit etre tenue par le code, pas constatee apres coup, et un compteur a zero est une mesure, pas une absence.
+
+### Tableau 10 — l'accord des deux voies d'alignement, variant par variant
+
+| Score | Variants au score identique | Ecart max | Spearman | Kendall tau-b | Deplacement de rang median | 90e centile |
+|---|---:|---:|---:|---:|---:|---:|
+| conservation, divergence de Jensen-Shannon de la colonne | 1 917 sur 1 967 | 0,0356 | 0,9991 | 0,9931 | 1,0 | 12,0 |
+| conservation, entropie de colonne | 1 917 sur 1 967 | 0,1280 | 0,9961 | 0,9859 | 0,0 | 25,2 |
+| conservation, frequence du residu mutant | 1 949 sur 1 967 | 0,0140 | 0,9946 | 0,9929 | 5,0 | 5,0 |
+
+**Le resultat marquant n'est pas la correlation, c'est le nombre de variants au score rigoureusement identique.** Sur la divergence de Jensen-Shannon, 1 917 des 1 967 variants recoivent exactement la meme valeur par les deux voies, soit 97,5 %.
+
+| | |
+|---|---:|
+| Genes comparables | 13 |
+| Genes ou **aucun** variant ne diverge | **12** |
+| Genes portant au moins un variant divergent | 1 |
+| &nbsp;&nbsp;dont `PIK3CA` | 50 variants |
+| Variants a profondeur de colonne identique entre les deux voies | 1 917 sur 1 967 |
+| Variants divergents dont la profondeur differe aussi | 50 sur 50 |
+
+**La divergence n'est pas repartie, elle est portee par un seul gene**, et la les deux voies n'ont pas construit la meme colonne : la profondeur differe pour **tous** les variants divergents. Ailleurs, les deux voies ne donnent pas des scores proches, elles donnent le **meme** score a partir de la **meme** colonne. Aucune moyenne, et aucune difference d'AUROC, ne pouvait montrer cela.
+
+Ce constat se lit d'abord comme une **limite de la validation** : comparer deux instruments la ou ils effectuent le meme calcul ne les departage pas. Il reste que l'ecart existe la ou les colonnes different, et qu'il peut etre grand : jusqu'a 0,0356 sur une etendue de 0,7607, et un deplacement allant jusqu'a 279 rangs.
+
+Au point de fonctionnement pre-enregistre de l'analyse 05 — capturer 90 % des pathogenes, la sensibilite dont la marge d'equivalence est derivee — les deux voies se trompent-elles sur les MEMES variants ?
+
+| Score | Ensemble | Voie REST | Voie en masse | Communs | Attendus si independants | Rapport | Jaccard |
+|---|---|---:|---:|---:|---:|---:|---:|
+| conservation, divergence de Jensen-Shannon de la colonne | benins a relire | 196 | 196 | 196 | 49,8 | 3,93 | 1,000 |
+| conservation, divergence de Jensen-Shannon de la colonne | pathogenes manques | 118 | 118 | 118 | 11,6 | 10,14 | 1,000 |
+| conservation, entropie de colonne | benins a relire | 203 | 203 | 203 | 53,4 | 3,80 | 1,000 |
+| conservation, entropie de colonne | pathogenes manques | 119 | 119 | 119 | 11,8 | 10,05 | 1,000 |
+| conservation, frequence du residu mutant | benins a relire | 262 | 260 | 260 | 88,4 | 2,94 | 0,992 |
+| conservation, frequence du residu mutant | pathogenes manques | 119 | 118 | 115 | 11,7 | 9,79 | 0,943 |
+
+**Les deux voies se trompent sur les memes variants, et tres loin de ce qu'un tirage independant donnerait.** Pour les deux scores de position, les ensembles d'erreurs sont **identiques** : meme liste de benins a relire, meme liste de pathogenes manques. Pour la frequence du residu mutant ils different de quelques variants. Le rapport observe sur attendu est ce qui rend ce constat lisible : deux ensembles de cette taille dans cet univers se recouvriraient deja partiellement par hasard, et le recouvrement mesure est plusieurs fois superieur. Vu ce qui precede, ce n'est pas une surprise : des scores identiques produisent les memes erreurs.
+
+**Ce que cela ne dit pas, et il faut le dire ici.** Que deux instruments se trompent ensemble ne dit pas qu'ils ont raison : un recouvrement d'erreurs total est exactement ce qu'on attend de deux mesures de la meme quantite, qu'elle soit la bonne ou non. Ce resultat retire une inquietude — les deux voies ne sont pas deux instruments differents dont les AUROC coincideraient par compensation — il n'en valide aucune.
+
+— Rien sur les genes du perimetre etendu. L'accord est mesure sur les seuls genes evaluables du panel, dont le tableau 3 montre qu'ils n'echantillonnent pas le domaine ou la voie est appliquee : une part importante du perimetre est sous leur minimum d'orthologues retenus. Un accord eleve ici ne se transporte pas.
+
+— Rien sur laquelle des deux voies mesure le mieux la contrainte fonctionnelle. Les deux peuvent se tromper ensemble : un recouvrement d'erreurs eleve est compatible avec deux instruments egalement faux.
+
+— Aucun intervalle. Les coefficients de concordance et les recouvrements sont des estimations ponctuelles, sans bootstrap de grappe par gene ; on ne peut pas dire si un rapport observe/attendu de 2 differe d'un rapport de 3.
+
+— Aucune regle de decision. Aucun seuil d'accord n'avait ete pre-enregistre pour cette question ; ces chiffres decrivent, ils ne tranchent pas.
 

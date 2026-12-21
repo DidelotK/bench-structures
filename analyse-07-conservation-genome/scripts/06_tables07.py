@@ -12,6 +12,8 @@ CONS = json.loads((RESULTS / "construction_conservation07.json").read_text(encod
 EV = json.loads((RESULTS / "evaluation07.json").read_text(encoding="utf-8"))
 FIC = RESULTS / "ic_tailles07.json"
 IC = json.loads(FIC.read_text(encoding="utf-8")) if FIC.exists() else None
+FACC = RESULTS / "accord_voies07.json"
+ACC = json.loads(FACC.read_text(encoding="utf-8")) if FACC.exists() else None
 
 PRIM = EV["modele_primaire"]
 PROF = str(EV["profondeur_primaire"])
@@ -97,13 +99,12 @@ L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. 
           "equivalence alors que la vraie difference est a la marge. La comparaison "
           "etant parfaitement appariee, ce calcul aurait ete bon marche. "
           "**(2)** L'AUROC est un critere d'accord **faible** : deux instruments "
-          "peuvent classer les variants differemment et rendre la meme AUROC. Aucune "
-          "concordance de rangs variant par variant n'est calculee, alors que les "
-          "scores publies de l'analyse 05 sont sur disque. Le pre-enregistrement "
-          "annoncait que « les scores differeront d'un montant que je ne connais pas » : "
-          "ce montant n'a jamais ete mesure, seulement son effet agrege. "
+          "peuvent classer les variants differemment et rendre la meme AUROC. Cette "
+          "limite etait declaree et laissee ouverte ; l'accord variant par variant est "
+          "desormais mesure, et rendu plus bas dans la meme section. Il reste que ce "
+          "critere-ci, a lui seul, n'etablissait rien de l'accord des classements. "
           "**(3)** Le domaine de validation ne couvre pas celui de l'extension, sur un "
-          "axe quantifiable : voir le tableau suivant."]
+          "axe quantifiable : voir le tableau du perimetre couvert, section 3."]
 S.append(("la voie en masse contre la methode publiee, sur le panel", L))
 
 # T3 : perimetre couvert et exclusions
@@ -320,6 +321,96 @@ L += ["", "Les deux autres rejets du script — position hors de la sequence rec
         "etre tenue par le code, pas constatee apres coup, et un compteur a zero est une "
         "mesure, pas une absence."]
 S.append(("le bilan d'exclusion au niveau du variant, et sa cloture", L))
+
+# T10 : l'accord des deux voies, variant par variant
+if ACC:
+    L = ["| Score | Variants au score identique | Ecart max | Spearman | Kendall tau-b "
+         "| Deplacement de rang median | 90e centile |",
+         "|---|---:|---:|---:|---:|---:|---:|"]
+    for cle, c in ACC["scores"].items():
+        e, d = c["ecart_des_scores"], c["deplacement_de_rang"]
+        DERIVES[f"n_variants_differents_{cle}"] = (ACC["n_variants"]
+                                                  - e["n_identiques_au_bit_pres"])
+        DERIVES[f"part_variants_identiques_{cle}"] = (
+            100 * e["n_identiques_au_bit_pres"] / ACC["n_variants"])
+        L.append(f"| {LIB.get(cle, cle)} | {mil(e['n_identiques_au_bit_pres'])} sur "
+                 f"{mil(ACC['n_variants'])} | {n(e['maximum'], 4)} "
+                 f"| {n(c['spearman_rho'])} | {n(c['kendall_tau_b'])} "
+                 f"| {n(d['median'], 1)} | {n(d['centile_90'], 1)} |")
+    cj = ACC["scores"]["cons_jsd"]
+    lo = cj["ou_se_trouve_la_divergence"]
+    DERIVES["n_genes_identiques_entre_voies"] = (
+        lo["n_genes_comparables"] - lo["n_genes_portant_au_moins_un_variant_different"])
+    L += ["", f"**Le resultat marquant n'est pas la correlation, c'est le nombre de "
+              f"variants au score rigoureusement identique.** Sur la divergence de "
+              f"Jensen-Shannon, "
+              f"{mil(cj['ecart_des_scores']['n_identiques_au_bit_pres'])} des "
+              f"{mil(ACC['n_variants'])} variants recoivent exactement la meme valeur par "
+              f"les deux voies, soit "
+              f"{n(DERIVES['part_variants_identiques_cons_jsd'], 1)} %.",
+          "", "| | |", "|---|---:|"]
+    L.append(f"| Genes comparables | {mil(lo['n_genes_comparables'])} |")
+    L.append(f"| Genes ou **aucun** variant ne diverge "
+             f"| **{mil(DERIVES['n_genes_identiques_entre_voies'])}** |")
+    L.append(f"| Genes portant au moins un variant divergent "
+             f"| {mil(lo['n_genes_portant_au_moins_un_variant_different'])} |")
+    for g, k in lo["variants_differents_par_gene"].items():
+        L.append(f"| &nbsp;&nbsp;dont `{g}` | {mil(k)} variants |")
+    L.append(f"| Variants a profondeur de colonne identique entre les deux voies "
+             f"| {mil(lo['n_variants_a_profondeur_de_colonne_identique'])} sur "
+             f"{mil(ACC['n_variants'])} |")
+    L.append(f"| Variants divergents dont la profondeur differe aussi "
+             f"| {mil(lo['n_variants_differents_dont_la_profondeur_differe'])} sur "
+             f"{mil(lo['n_variants_differents'])} |")
+    L += ["", f"**La divergence n'est pas repartie, elle est portee par "
+              f"{'un seul gene' if lo['n_genes_portant_au_moins_un_variant_different'] == 1 else mil(lo['n_genes_portant_au_moins_un_variant_different']) + ' genes'}"
+              f"**, et la les deux voies n'ont pas construit la meme colonne : la "
+              f"profondeur differe pour **tous** les variants divergents. "
+              f"Ailleurs, les deux voies ne donnent pas des scores proches, elles donnent "
+              f"le **meme** score a partir de la **meme** colonne. Aucune moyenne, et "
+              f"aucune difference d'AUROC, ne pouvait montrer cela.",
+          "", f"Ce constat se lit d'abord comme une **limite de la validation** : "
+              f"comparer deux instruments la ou ils effectuent le meme calcul ne les "
+              f"departage pas. Il reste que l'ecart existe la ou les colonnes different, "
+              f"et qu'il peut etre grand : jusqu'a "
+              f"{n(cj['ecart_des_scores']['maximum'], 4)} sur une etendue de "
+              f"{n(cj['ecart_des_scores']['etendue_du_score'], 4)}, et un deplacement "
+              f"allant jusqu'a {n(cj['deplacement_de_rang']['maximum'], 0)} rangs."]
+    L += ["", f"Au point de fonctionnement pre-enregistre de l'analyse 05 — capturer "
+              f"{n(100 * ACC['sensibilite_point_de_fonctionnement'], 0)} % des "
+              f"pathogenes, la sensibilite dont la marge d'equivalence est derivee — "
+              f"les deux voies se trompent-elles sur les MEMES variants ?",
+          "", "| Score | Ensemble | Voie REST | Voie en masse | Communs "
+              "| Attendus si independants | Rapport | Jaccard |",
+          "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for cle, c in ACC["scores"].items():
+        for quoi, titre in (("benins_a_relire", "benins a relire"),
+                            ("pathogenes_manques", "pathogenes manques")):
+            x = c[quoi]
+            L.append(f"| {LIB.get(cle, cle)} | {titre} | {mil(x['n_voie_rest'])} "
+                     f"| {mil(x['n_voie_en_masse'])} | {mil(x['n_communs'])} "
+                     f"| {n(x['n_communs_attendus_si_independants'], 1)} "
+                     f"| {n(x['rapport_observe_sur_attendu'], 2)} "
+                     f"| {n(x['jaccard'], 3)} |")
+    L += ["", "**Les deux voies se trompent sur les memes variants, et tres loin de ce "
+              "qu'un tirage independant donnerait.** Pour les deux scores de position, "
+              "les ensembles d'erreurs sont **identiques** : meme liste de benins a "
+              "relire, meme liste de pathogenes manques. Pour la frequence du residu "
+              "mutant ils different de quelques variants. Le rapport observe sur attendu "
+              "est ce qui rend ce constat lisible : deux ensembles de cette taille dans "
+              "cet univers se recouvriraient deja partiellement par hasard, et le "
+              "recouvrement mesure est plusieurs fois superieur. Vu ce qui precede, ce "
+              "n'est pas une surprise : des scores identiques produisent les memes "
+              "erreurs.",
+          "", "**Ce que cela ne dit pas, et il faut le dire ici.** Que deux instruments "
+              "se trompent ensemble ne dit pas qu'ils ont raison : un recouvrement "
+              "d'erreurs total est exactement ce qu'on attend de deux mesures de la meme "
+              "quantite, qu'elle soit la bonne ou non. Ce resultat retire une "
+              "inquietude — les deux voies ne sont pas deux instruments differents dont "
+              "les AUROC coincideraient par compensation — il n'en valide aucune."]
+    for x in ACC["ce_que_ca_ne_dit_pas"]:
+        L += ["", f"— {x}"]
+    S.append(("l'accord des deux voies d'alignement, variant par variant", L))
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):

@@ -70,9 +70,46 @@ n'a ete touche depuis, et l'historique du depot le montre.
 Le mot « validee » demande donc d'etre pris au sens etroit : **les trois AUROC agregees
 coincident a environ un millieme pres sur treize genes profondement echantillonnes**. Ce
 n'est pas rien, et c'etait la condition posee d'avance. Mais ce n'est pas « la voie en masse
-reproduit la methode publiee » au sens fort : sans intervalle sur les ecarts, sans accord
-mesure variant par variant, et sans un seul gene proche du plancher d'orthologues que
-l'extension autorise.
+reproduit la methode publiee » au sens fort : sans intervalle sur les ecarts, et sans un
+seul gene proche du plancher d'orthologues que l'extension autorise.
+
+### Ce que les deux voies font variant par variant, et ce que cela retire a la validation
+
+L'AUROC est un critere d'accord **faible** : deux instruments peuvent classer les variants
+differemment et rendre la meme valeur. La version precedente de ce rapport declarait cette
+limite puis la laissait ouverte, alors que les scores des deux voies sont sur disque. Ils
+sont desormais compares un a un.
+
+<!--T10-->
+
+**Ce resultat ne confirme pas la validation : il en reduit la portee.** Sur douze des treize
+genes, les deux voies ne produisent pas des scores proches, elles produisent **exactement les
+memes** — meme profondeur de colonne, meme valeur. Sur ces douze genes, le MSA d'arbre
+restreint aux orthologues et l'empilement d'alignements par paires sont le **meme calcul**,
+et comparer leurs AUROC n'y teste rien. Toute la divergence mesurable du panel tient dans un
+seul gene, PIK3CA, le seul ou les colonnes different reellement.
+
+**Ce que la section 4 du pre-enregistrement appelle une « preuve de recoupement » est donc
+plus faible qu'il n'y paraissait.** Trois AUROC qui coincident au millieme pres, sur un jeu
+ou douze genes sur treize sont calcules a l'identique, etaient largement acquises d'avance.
+Le critere n'est pas pour autant truque : il a ete ecrit et commite avant la mesure, avec sa
+regle de repli, et c'est ce qui permet de constater aujourd'hui qu'il discrimine peu. Un
+critere ecrit apres coup n'aurait pas rendu ce constat possible.
+
+**Cela nuance aussi la section 1 de ce rapport**, qui insiste — a juste titre au moment de
+l'ecrire — sur le fait que la voie en masse « n'est pas une acceleration de la methode
+publiee, c'est une autre methode ». La divergence qu'elle anticipait existe bel et bien,
+mais sur le panel elle est **localisee** : elle n'apparait que la ou l'arbre Compara et
+l'empilement par paires ne reconstruisent pas la meme colonne, et cela n'arrive qu'une fois
+sur treize. La regle de conduite reste la bonne — on ne publie pas deux instruments sous le
+meme nom sans l'avoir verifie — mais la description « deux methodes differentes » decrit mal
+ce qui se passe sur douze de ces genes.
+
+**Et cela ne transporte rien au perimetre etendu.** Le tableau suivant donne l'intervalle
+d'orthologues retenus des genes du panel et la part du perimetre qui passe sous son
+plancher. Rien ne dit que les deux voies produisent la meme colonne sur un gene qui frole le
+minimum autorise, et cette mesure-la n'a pas ete faite. Le seul gene du panel ou elles
+divergent montre precisement qu'elles le peuvent.
 
 ## 3. Le perimetre reellement couvert
 
@@ -215,16 +252,22 @@ Trois lectures, dans l'ordre d'importance :
    etabli au-dela de la marge** — contrairement a H1, qui porte sur le perimetre entier.
    Les deux ne se contredisent pas, mais ce sous-ensemble est selectionne sur les
    etiquettes et le verdict ne se transporte pas.
-5. **Les trois AUROC de conservation coincident** entre la voie en masse et la methode
-   publiee, sur le panel, a environ un millieme pres.
+5. **Les deux voies d'alignement produisent le meme calcul sur douze des treize genes du
+   panel** — meme profondeur de colonne et meme score, variant par variant. C'est un fait
+   mesure, mais il se lit comme une limite de la validation plus que comme un resultat :
+   l'accord des trois AUROC y etait largement acquis d'avance. La seule divergence du
+   panel est portee par un gene, et rien de tout cela ne vaut hors du panel.
 
 ## 9. Ce qu'elle n'etablit pas
 
 1. **Elle ne dit pas lequel mesure « mieux » la contrainte fonctionnelle.** Elle compare
    deux predicteurs sur une tache de classement de variants ClinVar, rien de plus.
-2. **Elle ne departage pas les deux voies d'alignement**, et leur accord n'a ete mesure ni
-   par intervalle, ni variant par variant, ni sur des genes proches du plancher
-   d'orthologues.
+2. **Elle ne departage pas les deux voies d'alignement**, et la validation sur le panel
+   ne pouvait guere le faire : sur douze de ses treize genes, les deux voies sont le meme
+   calcul. L'accord est donc mesure, sans intervalle, la ou il etait acquis, et la seule
+   divergence observee tient a un gene. Rien n'est mesure sur un gene proche du plancher
+   d'orthologues que l'extension autorise. Que deux voies se trompent sur les memes
+   variants ne dirait de toute facon pas qu'elles ont raison.
 3. **Les genes exclus ne manquent pas au hasard.** Le bilan d'exclusion boucle desormais
    au niveau du variant comme au niveau du gene, mais un bilan qui boucle dit ou partent
    les variants, pas si ceux qui partent se comportent comme ceux qui restent. Aucune
@@ -253,6 +296,7 @@ python -I scripts/02_valide_panel.py          # comparaison de la voie sur le pa
 python -I scripts/03_conservation_genome.py   # scores de conservation, tout le perimetre
 python -I scripts/04_evaluate07.py            # les cinq comparaisons, bootstrap par gene
 python -I scripts/05_ic_tailles07.py          # IC des differences entre tailles, et H4a-H4b
+python -I scripts/10_accord_voies07.py        # accord des deux voies, variant par variant
 python -I scripts/06_tables07.py              # tableaux de ce rapport
 python -I scripts/08_assemble07.py            # assemblage du rapport
 python -I scripts/07_verifie_rapport07.py     # controle des chiffres

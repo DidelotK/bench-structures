@@ -1,0 +1,194 @@
+{
+  "question": "les deux voies d'alignement se trompent-elles sur les MEMES variants ?",
+  "statut": "descriptif ; aucune regle de decision pre-enregistree pour cette question, aucun verdict de l'analyse 07 n'en depend",
+  "perimetre": "les 1967 memes variants des 13 genes evaluables du panel, profondeur de colonne 10",
+  "voie_rest": "data/analyse05/processed/conservation.json.gz (methode publiee, alignements par paires ancres sur la proteine humaine)",
+  "voie_en_masse": "data/analyse07/processed/conservation_panel_en_masse.json.gz (MSA d'arbre Compara, membres filtres aux orthologues par le TSV)",
+  "n_variants": 1967,
+  "n_pathogenes": 1196,
+  "n_benins": 771,
+  "sensibilite_point_de_fonctionnement": 0.9,
+  "source_du_point_de_fonctionnement": "analyse-05/results/marge_equivalence.json, pre-enregistre : c'est la sensibilite dont la marge d'equivalence est derivee, pas un seuil choisi ici",
+  "scores": {
+    "cons_jsd": {
+      "ecart_des_scores": {
+        "median": 0.0,
+        "centile_90": 0.0,
+        "maximum": 0.035595323044738114,
+        "n_identiques_au_bit_pres": 1917,
+        "etendue_du_score": 0.760712112941521,
+        "median_en_part_de_l_etendue": 0.0,
+        "maximum_en_part_de_l_etendue": 0.046792107604410486
+      },
+      "ou_se_trouve_la_divergence": {
+        "n_variants_differents": 50,
+        "n_genes_comparables": 13,
+        "n_genes_portant_au_moins_un_variant_different": 1,
+        "variants_differents_par_gene": {
+          "PIK3CA": 50
+        },
+        "n_variants_a_profondeur_de_colonne_identique": 1917,
+        "n_variants_differents_dont_la_profondeur_differe": 50,
+        "n_variants_identiques_dont_la_profondeur_differe": 0
+      },
+      "spearman_rho": 0.9990783729556987,
+      "kendall_tau_b": 0.9930781672008155,
+      "deplacement_de_rang": {
+        "median": 1.0,
+        "centile_90": 12.0,
+        "maximum": 279.0,
+        "median_en_part_du_jeu": 0.0005083884087442806,
+        "centile_90_en_part_du_jeu": 0.006100660904931368,
+        "maximum_en_part_du_jeu": 0.1418403660396543
+      },
+      "point_de_fonctionnement": {
+        "seuil_voie_rest": 0.6615713516858113,
+        "seuil_voie_en_masse": 0.6615713516858113,
+        "sensibilite_atteinte_rest": 0.9013377926421404,
+        "sensibilite_atteinte_en_masse": 0.9013377926421404
+      },
+      "benins_a_relire": {
+        "n_voie_rest": 196,
+        "n_voie_en_masse": 196,
+        "n_communs": 196,
+        "n_union": 196,
+        "jaccard": 1.0,
+        "n_communs_attendus_si_independants": 49.82619974059663,
+        "rapport_observe_sur_attendu": 3.933673469387755,
+        "n_univers": 771
+      },
+      "pathogenes_manques": {
+        "n_voie_rest": 118,
+        "n_voie_en_masse": 118,
+        "n_communs": 118,
+        "n_union": 118,
+        "jaccard": 1.0,
+        "n_communs_attendus_si_independants": 11.642140468227424,
+        "rapport_observe_sur_attendu": 10.135593220338983,
+        "n_univers": 1196
+      }
+    },
+    "cons_entropie": {
+      "ecart_des_scores": {
+        "median": 0.0,
+        "centile_90": 0.0,
+        "maximum": 0.12799889740007098,
+        "n_identiques_au_bit_pres": 1917,
+        "etendue_du_score": 3.414829183968613,
+        "median_en_part_de_l_etendue": 0.0,
+        "maximum_en_part_de_l_etendue": 0.03748325040707145
+      },
+      "ou_se_trouve_la_divergence": {
+        "n_variants_differents": 50,
+        "n_genes_comparables": 13,
+        "n_genes_portant_au_moins_un_variant_different": 1,
+        "variants_differents_par_gene": {
+          "PIK3CA": 50
+        },
+        "n_variants_a_profondeur_de_colonne_identique": 1917,
+        "n_variants_differents_dont_la_profondeur_differe": 50,
+        "n_variants_identiques_dont_la_profondeur_differe": 0
+      },
+      "spearman_rho": 0.9961446032904994,
+      "kendall_tau_b": 0.9858548190057004,
+      "deplacement_de_rang": {
+        "median": 0.0,
+        "centile_90": 25.200000000000045,
+        "maximum": 473.5,
+        "median_en_part_du_jeu": 0.0,
+        "centile_90_en_part_du_jeu": 0.012811387900355894,
+        "maximum_en_part_du_jeu": 0.2407219115404169
+      },
+      "point_de_fonctionnement": {
+        "seuil_voie_rest": -1.0672909731224258,
+        "seuil_voie_en_masse": -1.0672909731224258,
+        "sensibilite_atteinte_rest": 0.9005016722408027,
+        "sensibilite_atteinte_en_masse": 0.9005016722408027
+      },
+      "benins_a_relire": {
+        "n_voie_rest": 203,
+        "n_voie_en_masse": 203,
+        "n_communs": 203,
+        "n_union": 203,
+        "jaccard": 1.0,
+        "n_communs_attendus_si_independants": 53.44876783398184,
+        "rapport_observe_sur_attendu": 3.7980295566502464,
+        "n_univers": 771
+      },
+      "pathogenes_manques": {
+        "n_voie_rest": 119,
+        "n_voie_en_masse": 119,
+        "n_communs": 119,
+        "n_union": 119,
+        "jaccard": 1.0,
+        "n_communs_attendus_si_independants": 11.840301003344482,
+        "rapport_observe_sur_attendu": 10.050420168067227,
+        "n_univers": 1196
+      }
+    },
+    "cons_freq_mutant": {
+      "ecart_des_scores": {
+        "median": 0.0,
+        "centile_90": 0.0,
+        "maximum": 0.014018691588785047,
+        "n_identiques_au_bit_pres": 1949,
+        "etendue_du_score": 0.9518072289156626,
+        "median_en_part_de_l_etendue": 0.0,
+        "maximum_en_part_de_l_etendue": 0.014728498757837454
+      },
+      "ou_se_trouve_la_divergence": {
+        "n_variants_differents": 18,
+        "n_genes_comparables": 13,
+        "n_genes_portant_au_moins_un_variant_different": 1,
+        "variants_differents_par_gene": {
+          "PIK3CA": 18
+        },
+        "n_variants_a_profondeur_de_colonne_identique": 1917,
+        "n_variants_differents_dont_la_profondeur_differe": 18,
+        "n_variants_identiques_dont_la_profondeur_differe": 32
+      },
+      "spearman_rho": 0.9945680856737965,
+      "kendall_tau_b": 0.9928753977564739,
+      "deplacement_de_rang": {
+        "median": 5.0,
+        "centile_90": 5.0,
+        "maximum": 892.0,
+        "median_en_part_du_jeu": 0.002541942043721403,
+        "centile_90_en_part_du_jeu": 0.002541942043721403,
+        "maximum_en_part_du_jeu": 0.45348246059989833
+      },
+      "point_de_fonctionnement": {
+        "seuil_voie_rest": -0.006211180124223602,
+        "seuil_voie_en_masse": -0.006134969325153374,
+        "sensibilite_atteinte_rest": 0.9005016722408027,
+        "sensibilite_atteinte_en_masse": 0.9013377926421404
+      },
+      "benins_a_relire": {
+        "n_voie_rest": 262,
+        "n_voie_en_masse": 260,
+        "n_communs": 260,
+        "n_union": 262,
+        "jaccard": 0.9923664122137404,
+        "n_communs_attendus_si_independants": 88.35278858625162,
+        "rapport_observe_sur_attendu": 2.9427480916030535,
+        "n_univers": 771
+      },
+      "pathogenes_manques": {
+        "n_voie_rest": 119,
+        "n_voie_en_masse": 118,
+        "n_communs": 115,
+        "n_union": 122,
+        "jaccard": 0.9426229508196722,
+        "n_communs_attendus_si_independants": 11.740802675585284,
+        "rapport_observe_sur_attendu": 9.794901011251959,
+        "n_univers": 1196
+      }
+    }
+  },
+  "ce_que_ca_ne_dit_pas": [
+    "Rien sur les genes du perimetre etendu. L'accord est mesure sur les seuls genes evaluables du panel, dont le tableau 3 montre qu'ils n'echantillonnent pas le domaine ou la voie est appliquee : une part importante du perimetre est sous leur minimum d'orthologues retenus. Un accord eleve ici ne se transporte pas.",
+    "Rien sur laquelle des deux voies mesure le mieux la contrainte fonctionnelle. Les deux peuvent se tromper ensemble : un recouvrement d'erreurs eleve est compatible avec deux instruments egalement faux.",
+    "Aucun intervalle. Les coefficients de concordance et les recouvrements sont des estimations ponctuelles, sans bootstrap de grappe par gene ; on ne peut pas dire si un rapport observe/attendu de 2 differe d'un rapport de 3.",
+    "Aucune regle de decision. Aucun seuil d'accord n'avait ete pre-enregistre pour cette question ; ces chiffres decrivent, ils ne tranchent pas."
+  ]
+}
