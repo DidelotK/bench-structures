@@ -466,7 +466,16 @@ def main():
                               "un variant evalue, egalites departagees par le symbole",
         "release_exigee": RELEASE_EXIGEE,
         "autotest_voie_rest": auto,
-        "provenance_rest": prov,
+        # La provenance PAR GENE va dans un CSV, pas ici : meme raison mesuree que pour
+        # stats_par_gene (commit f7f5412). 120 genes fois trois entiers elargiraient
+        # l'ensemble des formes que 07_verifie_rapport07.py accepte, et son controle
+        # negatif est deja tombe sous son seuil une fois pour cette raison. La section 9
+        # du pre-enregistrement exige que cette provenance soit enregistree, pas qu'elle
+        # soit dans un JSON.
+        "provenance_rest": {k: v for k, v in prov.items() if k != "genes"}
+        | {"n_genes": len(prov["genes"]),
+           "detail_par_gene": "results/provenance_plancher07.csv",
+           "n_homologies_total": sum(v["n_homologies"] for v in prov["genes"].values())},
         "groupes": {},
     }
     for nom, g in grp.items():
@@ -484,9 +493,19 @@ def main():
         "Rien avec un intervalle. Aucun bootstrap n'est fait ; les parts portent sur "
         "quelques centaines de variants groupes en quelques dizaines de genes.",
     ]
+    lignes_prov = ["gene,n_homologies,n_especes,proteines_source,horodatage_utc,duree_s"]
+    for g in sorted(prov["genes"]):
+        v = prov["genes"][g]
+        lignes_prov.append(f"{g},{v['n_homologies']},{v['n_especes']},"
+                           f"\"{' '.join(v['proteines_source'])}\","
+                           f"{v['horodatage_utc']},{v['duree_s']}")
+    (RESULTS / "provenance_plancher07.csv").write_text(
+        "\n".join(lignes_prov) + "\n", encoding="utf-8")
+
     (RESULTS / "accord_plancher07.json").write_text(
         json.dumps(sortie, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\n{RESULTS / 'accord_plancher07.json'}")
+    print(f"{RESULTS / 'provenance_plancher07.csv'} ({len(prov['genes'])} genes)")
 
 
 if __name__ == "__main__":
