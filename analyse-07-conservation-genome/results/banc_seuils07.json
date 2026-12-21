@@ -1,0 +1,66 @@
+{
+ "question": "chaque branche de la regle d'equivalence par bande peut-elle se declencher ?",
+ "statut": "banc d'essai lance AVANT l'amendement qui porte la regle ; aucune mesure, aucun verdict de l'analyse 07 n'en depend",
+ "machinerie_recopiee_de": "../horloges-vieillissement/scripts/banc_seuils.py",
+ "plancher_de_branche": 0.01,
+ "n_tirages": 200000,
+ "graine": 0,
+ "marge": 0.01796195383978494,
+ "n_bandes": 6,
+ "z_bonferroni": 2.638257273476751,
+ "ce_que_le_banc_ne_dit_pas": "ni si la regle est interessante, ni si son comparateur a un sens. Un banc vert atteste qu'aucune branche n'est morte, et rien d'autre.",
+ "regles": [
+  {
+   "nom": "EQ(bande)",
+   "enonce": "par bande d'orthologues : IC de grappe Bonferroni (z = 2.6383 pour 6 bandes) du delta d'AUROC entre les deux voies, contre la marge pre-enregistree +-0.017962 ; IC entierement dans la marge -> equivalence, IC entierement hors de la marge -> difference etablie, sinon indeterminee",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.11717,
+    "rejetee": 0.028695,
+    "indeterminee": 0.854135
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.03865,
+    "rejetee": 0.03446,
+    "indeterminee": 0.92689
+   },
+   "etat_des_branches": {
+    "atteinte": "vivante",
+    "rejetee": "vivante",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "q": {
+     "source": "part de variants au score identique dans une bande. Les deux points connus sont mesures et commites (5d2ae08) : 0.5789 au plancher, 0.9481 au contraste. Tire uniforme sur [0,40 ; 1,00], elargi sous le plancher car rien n'interdit qu'une bande intermediaire fasse pire.",
+     "anteriorite": "anterieure"
+    },
+    "u_delta": {
+     "source": "quantile du delta d'AUROC SACHANT q, DERIVE par simulation sous un modele de perturbation conservateur (un variant divergent recoit un score sans rapport avec celui de l'autre voie). Le modele est une hypothese declaree ; les q qui le pilotent sont mesures.",
+     "anteriorite": "anterieure"
+    },
+    "facteur_se": {
+     "source": "facteur d'incertitude sur l'ecart-type de grappe interpole entre les deux points sondes (0,02207 au plancher, 0,00416 au contraste, K ~ 60 genes). La sonde n'a regarde que la dispersion, jamais le delta ni ses bornes.",
+     "anteriorite": "anterieure"
+    }
+   },
+   "lois_non_anterieures": [],
+   "notes": [
+    "La marge n'est PAS rechoisie : c'est celle de l'analyse 05 (0.017962), derivee d'une consequence pratique et utilisee par tous les verdicts du depot.",
+    "Correction de multiplicite : 6 bandes testees, donc z = 2.6383 au lieu de 1.9600. Elle elargit l'IC de 35 %, ce qui durcit la branche d'equivalence : c'est la branche menacee, et c'est voulu.",
+    "LIMITE : la dispersion est interpolee entre DEUX points seulement, tous deux a K ~ 60 genes. Une bande plus fournie en genes aurait un IC plus etroit, donc une branche d'equivalence plus facile : le banc est conservateur sur ce point."
+   ],
+   "verdict_du_banc": "passe",
+   "ou_meurt": [
+    "    q = 0.4      -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0390)",
+    "    q = 0.55     -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0230)",
+    "    q = 0.58     -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0152)",
+    "    q = 0.7      -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0493)",
+    "    q = 0.8      -> vivantes : rejetee, indeterminee   (atteinte 0.0081, rejetee 0.0644)",
+    "    q = 0.9      -> vivantes : atteinte, rejetee, indeterminee   (atteinte 0.1502, rejetee 0.0420)",
+    "    q = 0.95     -> vivantes : atteinte, rejetee, indeterminee   (atteinte 0.3867, rejetee 0.0152)",
+    "    q = 1        -> vivantes : atteinte   (atteinte 1.0000, rejetee 0.0000)"
+   ]
+  }
+ ],
+ "regles_en_echec": [],
+ "empreinte": "2e916aa2a299debb"
+}
