@@ -14,6 +14,12 @@ mutant. Memes regles d'exclusion, et chaque exclusion est COMPTEE :
   - gene a moins de MIN_ORTHOLOGUES orthologues ;
   - position dont la profondeur de colonne est sous le seuil.
 
+Le bilan d'exclusion est rendu AUX DEUX NIVEAUX, gene et variant, et celui du variant
+BOUCLE : seuil par seuil, perimetre moins les variants des genes exclus, moins les
+positions hors sequence, moins les colonnes vides, moins celles sous le seuil de
+profondeur, egale exactement le nombre de variants retenus. Si l'egalite est fausse, le
+script s'arrete : un variant quitterait alors le perimetre par un chemin non compte.
+
 Trois passes, pour tenir en memoire : garder les colonnes des 6 877 genes couterait une
 dizaine de Gio.
   A. EMF, pour associer symbole de gene -> proteine humaine de l'arbre ;
@@ -149,6 +155,11 @@ else:
 # --------------------------------- C. colonnes et scores, gene par gene, sans les garder
 exclus = {}
 rejets_variant = defaultdict(int)   # variants ecartes DANS un gene score, comptes
+# Variants d'un gene SCORE ecartes par le seuil de profondeur de colonne, un compte par
+# seuil. Sans eux le bilan au niveau variant ne BOUCLE pas : a la profondeur 10, 97
+# variants manquaient a l'appel entre le perimetre et les sorties, et les deux rejets
+# ci-dessus n'en expliquent qu'une partie. Un bilan qui ne boucle pas ne vaut rien.
+rejets_profondeur = {s: 0 for s in SEUILS_COLONNE}
 sorties = {s: [] for s in SEUILS_COLONNE}
 faits = set()
 stats_gene = {}
@@ -238,6 +249,8 @@ def traite_bloc(seqs, data):
             for s in SEUILS_COLONNE:
                 if prof[pos] >= s:
                     sorties[s].append(ligne)
+                else:
+                    rejets_profondeur[s] += 1
         if len(faits) % 500 == 0:
             print(f"    {len(faits)} genes scores, {len(exclus)} exclus", flush=True)
 
@@ -263,17 +276,54 @@ sans_arbre = sorted(genes_cibles - faits - set(exclus))
 for g in sans_arbre:
     exclus[g] = "aucun arbre proteique dans le dump"
 
+
+def motif_de(raison):
+    """Normalise une raison d'exclusion en son motif, sans le detail chiffre du gene."""
+    if "orthologues" in raison:
+        return f"< {MIN_ORTHOLOGUES} orthologues"
+    return raison.split(" (")[0].split(" <")[0]
+
+
 print(f"\ngenes scores : {len(faits)} sur {len(genes_cibles)}")
 print(f"genes exclus : {len(exclus)}")
 motifs = defaultdict(int)
-for r in exclus.values():
-    motifs[r.split(" (")[0].split(" <")[0] if "orthologues" not in r else
-           f"< {MIN_ORTHOLOGUES} orthologues"] += 1
+motifs_variants = defaultdict(int)
+for g, r in exclus.items():
+    motifs[motif_de(r)] += 1
+    # Le meme motif, compte en VARIANTS. Un motif qui ne frappe que deux genes peut
+    # emporter beaucoup de variants, ou presque aucun : le bilan par gene ne le dit pas.
+    motifs_variants[motif_de(r)] += len(par_gene.get(g, ()))
 for m, k in sorted(motifs.items(), key=lambda x: -x[1]):
-    print(f"  {m} : {k}")
+    print(f"  {m} : {k} genes, {motifs_variants[m]} variants")
 for s in SEUILS_COLONNE:
     n_g = len({x['gene'] for x in sorties[s]})
     print(f"seuil de colonne {s:2d} : {len(sorties[s]):6d} variants, {n_g} genes")
+
+# ------------------------------------------------- le bilan au niveau VARIANT, et sa cloture
+n_variants_perimetre = int(len(v_gene))
+n_variants_exclus = int(sum(len(par_gene.get(g, ())) for g in exclus))
+bilan_variants = {}
+for s in SEUILS_COLONNE:
+    etapes = {
+        "perimetre analyse 06": n_variants_perimetre,
+        "sur genes exclus": -n_variants_exclus,
+        "position hors sequence reconstruite": -int(rejets_variant["position hors sequence"]),
+        "colonne vide (profondeur nulle)": -int(rejets_variant["colonne vide"]),
+        f"profondeur de colonne < {s}": -int(rejets_profondeur[s]),
+    }
+    retenus = len(sorties[s])
+    total = sum(etapes.values())
+    # Garde-fou : le bilan DOIT boucler. S'il ne boucle pas, c'est qu'un variant sort du
+    # perimetre par un chemin que le script ne compte pas, et publier un bilan
+    # incomplet serait pire que n'en publier aucun. Un garde-fou qui ne peut pas
+    # verifier doit echouer, jamais passer (QUESTION-07, section 8).
+    if total != retenus:
+        sys.exit(f"ARRET : le bilan au niveau variant ne boucle pas au seuil {s} : "
+                 f"{total} attendus contre {retenus} retenus, ecart de {total - retenus}. "
+                 f"Etapes : {etapes}. Un variant quitte le perimetre par un chemin non "
+                 f"compte ; refus d'ecrire un bilan qui ne boucle pas.")
+    bilan_variants[str(s)] = {"etapes": etapes, "retenus": retenus, "boucle": True}
+    print(f"  bilan variant au seuil {s:2d} : boucle ({retenus} retenus)")
 
 with gzip.open(PROCESSED / "conservation_genome.json.gz", "wt", encoding="utf-8") as fh:
     json.dump({str(k): v for k, v in sorties.items()}, fh)
@@ -285,16 +335,20 @@ with gzip.open(PROCESSED / "conservation_genome.json.gz", "wt", encoding="utf-8"
     "n_genes_scores": len(faits),
     "n_genes_exclus": len(exclus),
     "motifs_exclusion": dict(motifs),
+    "motifs_exclusion_variants": dict(motifs_variants),
     "genes_exclus": exclus,
     "min_orthologues": MIN_ORTHOLOGUES,
     "seuils_profondeur_colonne": list(SEUILS_COLONNE),
     "n_variants_par_seuil": {str(k): len(v) for k, v in sorties.items()},
     # Bilan au niveau VARIANT, pour que la chaine perimetre -> evalue boucle, et pas
-    # seulement le bilan par gene.
-    "n_variants_perimetre": int(len(v_gene)),
-    "n_variants_sur_genes_exclus": int(sum(
-        len(par_gene.get(g, ())) for g in exclus)),
+    # seulement le bilan par gene. Verifie ci-dessus seuil par seuil : la somme des
+    # etapes EGALE le nombre de retenus, sinon le script s'arrete.
+    "n_variants_perimetre": n_variants_perimetre,
+    "n_variants_sur_genes_exclus": n_variants_exclus,
     "rejets_variant_dans_genes_scores": dict(rejets_variant),
+    "rejets_variant_profondeur_par_seuil": {str(k): v
+                                            for k, v in rejets_profondeur.items()},
+    "bilan_variants_par_seuil": bilan_variants,
     "n_genes_par_seuil": {str(k): len({x["gene"] for x in v}) for k, v in sorties.items()},
     "stats_par_gene": stats_gene,
     "fond": "BLOSUM62 (Robinson & Robinson), constante publiee",
