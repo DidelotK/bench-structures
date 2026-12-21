@@ -49,6 +49,7 @@
     "LIMITE : la dispersion est interpolee entre DEUX points seulement, tous deux a K ~ 60 genes. Une bande plus fournie en genes aurait un IC plus etroit, donc une branche d'equivalence plus facile : le banc est conservateur sur ce point."
    ],
    "verdict_du_banc": "passe",
+   "renoncee_suite_a_ce_banc": false,
    "ou_meurt": [
     "    q = 0.4      -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0390)",
     "    q = 0.55     -> vivantes : rejetee, indeterminee   (atteinte 0.0000, rejetee 0.0230)",
@@ -59,8 +60,57 @@
     "    q = 0.95     -> vivantes : atteinte, rejetee, indeterminee   (atteinte 0.3867, rejetee 0.0152)",
     "    q = 1        -> vivantes : atteinte   (atteinte 1.0000, rejetee 0.0000)"
    ]
+  },
+  {
+   "nom": "EQ(bande elargie)",
+   "enonce": "la meme regle sur les bandes B2 a B4 elargies a quelques centaines de genes : IC de grappe Bonferroni sur 3 bandes (z = 2.3940) contre la marge +-0.017962",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.0,
+    "rejetee": 0.0,
+    "indeterminee": 1.0
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.002535,
+    "rejetee": 0.845015,
+    "indeterminee": 0.15245
+   },
+   "etat_des_branches": {
+    "atteinte": "morte_en_pratique",
+    "rejetee": "morte_en_pratique",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "se": {
+     "source": "ecart-type de grappe REELLEMENT sonde sur B2 a B4, de 0.01147 a 0.03682, moyenne sur 19 a 20 sous-echantillons de genes par taille. Aucune reduction par elargissement n'est supposee : la sonde montre que se x racine(K) monte avec K au lieu d'etre constant.",
+     "anteriorite": "anterieure"
+    },
+    "delta": {
+     "source": "delta d'AUROC centre sur zero, d'ecart-type 0,01 : les deltas mesures sur B2 a B4 valent +0,0284, -0,0369 et -0,0025, donc cette loi est GENEREUSE envers la branche d'equivalence, pas conservatrice. Si la branche meurt sous une loi genereuse, elle est morte.",
+     "anteriorite": "anterieure"
+    }
+   },
+   "lois_non_anterieures": [],
+   "notes": [
+    "Plafond d'atteignabilite : une equivalence exige z*se <= marge, donc se <= 0.007503. La dispersion sondee la plus BASSE des trois bandes vaut 0.01147, soit deja 1.53 fois ce plafond.",
+    "Ce banc-ci sert a decider s'il faut encore presenter la regle d'equivalence comme la mesure primaire de la section 13. S'il echoue, la reponse est non, et l'amendement doit le dire avant la mesure."
+   ],
+   "verdict_du_banc": "echoue",
+   "renoncee_suite_a_ce_banc": true,
+   "ou_meurt": [
+    "    se = 0.003    -> vivantes : atteinte, rejetee, indeterminee   (atteinte 0.7208, rejetee 0.0115)",
+    "    se = 0.005    -> vivantes : atteinte, indeterminee   (atteinte 0.4486, rejetee 0.0031)",
+    "    se = 0.0068   -> vivantes : atteinte, indeterminee   (atteinte 0.1373, rejetee 0.0006)",
+    "    se = 0.0075   -> vivantes : indeterminee   (atteinte 0.0010, rejetee 0.0003)",
+    "    se = 0.01     -> vivantes : indeterminee   (atteinte 0.0000, rejetee 0.0001)",
+    "    se = 0.015    -> vivantes : indeterminee   (atteinte 0.0000, rejetee 0.0000)",
+    "    se = 0.02     -> vivantes : indeterminee   (atteinte 0.0000, rejetee 0.0000)",
+    "    se = 0.027    -> vivantes : indeterminee   (atteinte 0.0000, rejetee 0.0000)"
+   ]
   }
  ],
  "regles_en_echec": [],
- "empreinte": "2e916aa2a299debb"
+ "regles_refusees_et_abandonnees": [
+  "EQ(bande elargie)"
+ ],
+ "empreinte": "27352868d18ed799"
 }

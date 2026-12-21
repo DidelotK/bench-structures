@@ -54,6 +54,12 @@ class Regle:
     branches: tuple[str, ...] = ("atteinte", "rejetee", "indeterminee")
     balayage: tuple[str, np.ndarray] | None = None
     notes: list[str] = field(default_factory=list)
+    # Une regle que le banc a REFUSEE et qui, pour cette raison, n'est portee par
+    # aucun pre-enregistrement. Le banc la garde comme trace du refus : c'est la
+    # reparation qu'il exige - « reecrire la regle, ou y renoncer et le dire » -, et
+    # non un contournement. Elle ne fait donc pas echouer le banc, mais son etat de
+    # branche reste imprime tel quel.
+    renoncee_suite_a_ce_banc: bool = False
 
 
 def _tire(lois, rng, n, large):
@@ -124,6 +130,7 @@ def examine(regle, graine):
         "notes": regle.notes,
         "verdict_du_banc": ("passe" if all(e == "vivante" for e in etats.values())
                             else "echoue"),
+        "renoncee_suite_a_ce_banc": regle.renoncee_suite_a_ce_banc,
         "ou_meurt": ou_meurt(regle, np.random.default_rng(graine + 2)),
     }
 
@@ -271,34 +278,110 @@ def _regle_07(graine):
     )
 
 
+# --- La mesure elargie de la section 13 : memes regle et marge, plus de genes ---
+# Dispersions SONDEES avant d'ecrire l'amendement, moyennees sur 19 a 20
+# sous-echantillons de genes par taille, et declarees comme telles. Seule la
+# dispersion a ete regardee.
+SONDE_ECHELLE = {           # bande : {K : ecart-type de grappe moyen}
+    "B2": {15: 0.03682, 25: 0.03506, 40: 0.02661, 59: 0.02054},
+    "B3": {15: 0.01885, 25: 0.02125, 40: 0.01631, 59: 0.02009},
+    "B4": {15: 0.01223, 25: 0.01319, 40: 0.01147, 59: 0.01172},
+}
+N_BANDES_ELARGIE = 3
+Z_BONF_ELARGIE = float(norm.ppf(1 - 0.025 / N_BANDES_ELARGIE))
+
+
+def _regle_07_elargie():
+    """La meme regle, sous la dispersion qu'on peut REELLEMENT esperer en elargissant.
+
+    Le dimensionnement naif supposait se proportionnel a 1/racine(K). La sonde dit le
+    contraire : se x racine(K) MONTE avec K dans les trois bandes (B4 : 0,047 a 0,090),
+    donc la precision ne s'achete presque pas en ajoutant des genes a ces tailles. La
+    loi de dispersion declaree ici est donc l'intervalle REELLEMENT observe, sans
+    reduction esperee - l'hypothese optimiste est refusee.
+    """
+    bas = min(min(d.values()) for d in SONDE_ECHELLE.values())
+    haut = max(max(d.values()) for d in SONDE_ECHELLE.values())
+
+    def verdict(d):
+        se = d["se"]
+        delta = d["delta"]
+        b, h = delta - Z_BONF_ELARGIE * se, delta + Z_BONF_ELARGIE * se
+        equivalence = (b >= -MARGE) & (h <= MARGE)
+        difference = (b > MARGE) | (h < -MARGE)
+        return np.where(equivalence, "atteinte",
+                        np.where(difference, "rejetee", "indeterminee"))
+
+    return Regle(
+        nom="EQ(bande elargie)",
+        enonce=(f"la meme regle sur les bandes B2 a B4 elargies a quelques centaines de "
+                f"genes : IC de grappe Bonferroni sur {N_BANDES_ELARGIE} bandes "
+                f"(z = {Z_BONF_ELARGIE:.4f}) contre la marge +-{MARGE:.6f}"),
+        lois={
+            "se": Loi(lambda g, n: g.uniform(bas, haut, n),
+                      f"ecart-type de grappe REELLEMENT sonde sur B2 a B4, de {bas:.5f} "
+                      f"a {haut:.5f}, moyenne sur 19 a 20 sous-echantillons de genes par "
+                      f"taille. Aucune reduction par elargissement n'est supposee : la "
+                      f"sonde montre que se x racine(K) monte avec K au lieu d'etre "
+                      f"constant.",
+                      "anterieure", (0.0001, 0.05)),
+            "delta": Loi(lambda g, n: g.normal(0.0, 0.01, n),
+                         "delta d'AUROC centre sur zero, d'ecart-type 0,01 : les deltas "
+                         "mesures sur B2 a B4 valent +0,0284, -0,0369 et -0,0025, donc "
+                         "cette loi est GENEREUSE envers la branche d'equivalence, pas "
+                         "conservatrice. Si la branche meurt sous une loi genereuse, "
+                         "elle est morte.",
+                         "anterieure", (-0.5, 0.5)),
+        },
+        verdict=verdict,
+        renoncee_suite_a_ce_banc=True,
+        balayage=("se", np.array([0.0030, 0.0050, 0.0068, 0.0075, 0.0100, 0.0150,
+                                  0.0200, 0.0270])),
+        notes=[
+            f"Plafond d'atteignabilite : une equivalence exige z*se <= marge, donc "
+            f"se <= {MARGE / Z_BONF_ELARGIE:.6f}. La dispersion sondee la plus BASSE "
+            f"des trois bandes vaut {bas:.5f}, soit deja "
+            f"{bas / (MARGE / Z_BONF_ELARGIE):.2f} fois ce plafond.",
+            "Ce banc-ci sert a decider s'il faut encore presenter la regle "
+            "d'equivalence comme la mesure primaire de la section 13. S'il echoue, la "
+            "reponse est non, et l'amendement doit le dire avant la mesure.",
+        ],
+    )
+
+
 def main():
     graine = 0
     print(__doc__.split("CE QUE LE BANC NE DIT PAS")[0].strip())
     print("=" * 78)
-    reg = _regle_07(graine)
-    rap = examine(reg, graine)
+    rapports = []
+    for reg in (_regle_07(graine), _regle_07_elargie()):
+        rap = examine(reg, graine)
+        rapports.append(rap)
 
-    print(f"\n### {rap['nom']}\n{rap['enonce']}")
-    print()
-    for b in reg.branches:
-        f = rap["frequences_sous_les_lois_declarees"][b]
-        fl = rap["frequences_en_balayage_large"][b]
-        sens = {"atteinte": "equivalence etablie",
-                "rejetee": "difference etablie",
-                "indeterminee": "indeterminee"}[b]
-        print(f"  {b:<14} {rap['etat_des_branches'][b]:<18} frequence {f:.4f}   "
-              f"(balayage large {fl:.4f})   [{sens}]")
-    if rap["lois_non_anterieures"]:
-        print(f"\n  lois NON anterieures : {', '.join(rap['lois_non_anterieures'])}")
-    else:
-        print("\n  toutes les lois sont anterieures (mesures deja commitees).")
-    for n in rap["notes"]:
-        print(f"  note : {n}")
-    print("\n  ou meurt chaque branche, en fonction de la part de variants au "
-          "score identique :")
-    for l in rap["ou_meurt"]:
-        print(l)
-    print(f"\n  -> banc : {rap['verdict_du_banc'].upper()}")
+        print(f"\n### {rap['nom']}\n{rap['enonce']}")
+        print()
+        for b in reg.branches:
+            f = rap["frequences_sous_les_lois_declarees"][b]
+            fl = rap["frequences_en_balayage_large"][b]
+            sens = {"atteinte": "equivalence etablie",
+                    "rejetee": "difference etablie",
+                    "indeterminee": "indeterminee"}[b]
+            print(f"  {b:<14} {rap['etat_des_branches'][b]:<18} frequence {f:.4f}   "
+                  f"(balayage large {fl:.4f})   [{sens}]")
+        if rap["lois_non_anterieures"]:
+            print(f"\n  lois NON anterieures : {', '.join(rap['lois_non_anterieures'])}")
+        else:
+            print("\n  toutes les lois sont anterieures (mesures deja commitees).")
+        for nt in rap["notes"]:
+            print(f"  note : {nt}")
+        print("\n  ou meurt chaque branche :")
+        for l in rap["ou_meurt"]:
+            print(l)
+        suffixe = ("  — REGLE ABANDONNEE pour cette raison : aucun "
+                   "pre-enregistrement ne la porte"
+                   if rap["renoncee_suite_a_ce_banc"] else "")
+        print(f"\n  -> banc : {rap['verdict_du_banc'].upper()}{suffixe}")
+    rap = rapports[0]
 
     sortie = {
         "question": "chaque branche de la regle d'equivalence par bande peut-elle "
@@ -315,9 +398,12 @@ def main():
         "ce_que_le_banc_ne_dit_pas":
             "ni si la regle est interessante, ni si son comparateur a un sens. Un "
             "banc vert atteste qu'aucune branche n'est morte, et rien d'autre.",
-        "regles": [rap],
-        "regles_en_echec": ([rap["nom"]] if rap["verdict_du_banc"] == "echoue"
-                            else []),
+        "regles": rapports,
+        "regles_en_echec": [r["nom"] for r in rapports
+                            if r["verdict_du_banc"] == "echoue"
+                            and not r["renoncee_suite_a_ce_banc"]],
+        "regles_refusees_et_abandonnees": [
+            r["nom"] for r in rapports if r["renoncee_suite_a_ce_banc"]],
     }
     emp = hashlib.sha256(json.dumps(sortie, sort_keys=True).encode()).hexdigest()[:16]
     sortie["empreinte"] = emp
@@ -326,12 +412,19 @@ def main():
     print(f"\n{RESULTS / 'banc_seuils07.json'} (empreinte {emp})")
 
     if sortie["regles_en_echec"]:
-        print("\nARRET : branche morte. Un amendement portant cette regle ne doit "
+        print(f"\nBRANCHE MORTE dans : {', '.join(sortie['regles_en_echec'])}. Un amendement portant cette regle ne doit "
               "pas etre commite tel quel. Ne PAS deplacer la marge ni la "
               "correction pour faire passer le banc : reecrire la regle, ou "
               "renoncer a la regle et le dire.")
         sys.exit(1)
-    print("\nToutes les branches sont vivantes. Cela n'atteste rien d'autre.")
+    ab = sortie["regles_refusees_et_abandonnees"]
+    if ab:
+        print(f"\nBranche morte dans {', '.join(ab)}, et la regle est ABANDONNEE pour "
+              f"cette raison : aucun pre-enregistrement ne la porte comme mesure "
+              f"primaire. C'est la reparation que ce banc exige, pas un contournement. "
+              f"La trace du refus est gardee ici expres.")
+    print("\nToutes les branches des regles RETENUES sont vivantes. Cela n'atteste "
+          "rien d'autre.")
 
 
 if __name__ == "__main__":
