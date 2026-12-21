@@ -454,3 +454,87 @@ Identiques a ceux de la section 11, qui s'appliquent sans changement : identifia
 client generique, respect de `Retry-After`, backoff exponentiel sur 429 et 5xx, cache
 disque par gene, et abandon de la mesure si la release annoncee par REST n'est pas la 116,
 celle des dumps et celle de l'analyse 05. Rien publie, aucun compte.
+
+## 13. Amendement du 21 decembre (nuit) — recensement des bandes intermediaires, et renoncement a la regle d'equivalence pour elles
+
+La section 12 a laisse une question ouverte et une tentation. La question : quelle part du
+perimetre est reellement touchee par le desaccord des deux voies. La tentation : refaire la
+mesure avec plus de genes par bande en esperant que la regle d'equivalence finisse par
+trancher. **La tentation est ecartee ici, et par une mesure, pas par un avis.**
+
+### Pourquoi la regle d'equivalence n'est PAS reconduite
+
+Avant d'ecrire cet amendement, deux choses ont ete faites et sont declarees :
+
+1. **La loi d'echelle de la precision a ete sondee** sur les bandes B2 a B4, en moyennant
+   l'ecart-type de grappe sur 19 a 20 sous-echantillons de genes par taille. Si la
+   precision s'achetait en ajoutant des genes, le produit `se x racine(K)` serait constant.
+   Il **monte** dans les trois bandes : de 0,047 a 0,090 sur B4, de 0,073 a 0,154 sur B3.
+   La dispersion est dominee par l'heterogeneite **entre genes** — la plupart n'apportent
+   exactement rien, leurs deux scores etant identiques, et quelques-uns apportent tout —
+   et non par leur nombre. Seule la dispersion a ete regardee, jamais un delta ni une
+   borne.
+2. **La regle a ete repassee au banc** sous cette dispersion reellement sondee, avec une
+   loi de delta genereuse envers l'equivalence. Les deux branches decisives sont mortes.
+   L'equivalence n'est vivante que sous un ecart-type de 0,0068, et la bande la mieux
+   mesuree des trois est deja a 0,01147, soit 1,53 fois ce plafond.
+
+**Conclusion, ecrite avant la mesure : elargir l'echantillon ne rendra pas cette regle
+decisive, a aucune taille accessible.** Ce n'est donc pas un manque de donnees, c'est une
+propriete structurelle de la statistique choisie face a des grappes heterogenes. La regle
+est abandonnee comme mesure primaire pour les bandes intermediaires. Elle reste **calculee
+et publiee** pour continuite avec la section 12, accompagnee de son drapeau
+d'atteignabilite et du verdict du banc — et **son indetermination ne vaut pas accord**, ici
+moins que jamais.
+
+### Ce qui est mesure a la place : un recensement
+
+| bande | orthologues retenus | genes eligibles | genes pris | recensement complet ? |
+|---|---:|---:|---:|---|
+| B2 | 75 a 99 | 330 | **330** | **oui, toute la bande** |
+| B3 | 100 a 137 | 597 | **597** | **oui, toute la bande** |
+| B4 | 138 a 199 | 1 887 | 600 | non, tirage graine 0 |
+
+Est eligible un gene de la bande portant au moins un variant evalue a la profondeur 20.
+Pour B2 et B3, **tous** les genes eligibles sont pris : les quantites descriptives
+cessent d'etre des estimations sur 60 genes pour devenir le compte complet de la bande.
+C'est cela qui repond, pour ces deux bandes, a « quelle part du perimetre est touchee ».
+Pour B4, 600 genes sur 1 887 : un tirage, declare comme tel, parce qu'un recensement y
+coute trois fois plus pour une bande ou la section 12 montrait deja le desaccord le plus
+faible.
+
+### Les deux mesures declarees, toutes deux descriptives
+
+1. **Le recensement du desaccord**, bande par bande : part de variants au score
+   rigoureusement identique, part a profondeur de colonne identique, part de genes sans
+   aucune divergence, Spearman, ecart maximal. Sans intervalle et sans regle de decision —
+   pour B2 et B3 ce sont des comptes exhaustifs, pas des estimations.
+2. **La loi d'echelle de la precision**, mesuree et non supposee : l'ecart-type de grappe
+   a plusieurs tailles de sous-echantillon emboitees, avec replicats, jusqu'a la taille
+   complete de la bande. La sonde preliminaire ne depassait pas 59 genes ; cette mesure-ci
+   ira jusqu'a plusieurs centaines et dira si `se x racine(K)` se stabilise enfin ou
+   continue de monter. **Aucun seuil n'est pre-enregistre et aucun verdict n'en depend** :
+   c'est une description, et elle est declaree telle pour qu'on ne puisse pas y lire une
+   regle apres coup.
+
+### Ce que ce recensement n'etablira pas
+
+- **Rien de causal.** Les genes a peu d'orthologues different des autres par bien plus que
+  ce nombre. Une bande qui diverge davantage ne dira pas que c'est la profondeur
+  d'echantillonnage qui le produit.
+- **Laquelle des deux voies a raison.** Aucune n'est une verite de terrain.
+- **Rien sur les genes sans variant evalue**, qui ne sont pas eligibles et forment une part
+  du perimetre que cette mesure ne touche pas.
+- **Rien sur toute la bande B4**, qui reste un tirage et non un recensement.
+- **Rien sur `cons_entropie` ni `cons_freq_mutant`** au-dela du descriptif, la regle
+  abandonnee portant de toute facon sur `cons_jsd` seul.
+- **Aucune extrapolation aux bandes non recensees** : B1, B5 et B6 gardent les chiffres de
+  la section 12, sur 60 genes tires.
+
+### Garde-fous d'acces
+
+Ceux des sections 11 et 12, sans changement : identifiant de client generique, respect de
+`Retry-After`, backoff exponentiel sur 429 et 5xx, cache disque par gene, abandon de la
+mesure si la release annoncee par REST n'est pas la 116. Le volume est le point nouveau —
+environ 1 350 appels nouveaux, les autres genes etant deja en cache — donc la pause entre
+appels est conservee et la reprise sur cache doit etre verifiee avant de lancer.
