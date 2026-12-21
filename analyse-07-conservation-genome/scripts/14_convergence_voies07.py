@@ -64,6 +64,11 @@ N_BOOTSTRAP = 10_000
 MARGE = EV.MARGE
 Z_NU = float(norm.ppf(0.975))
 Z_BONF = float(norm.ppf(1 - 0.025 / len(BANDES)))
+# Les quatre verdicts que 04_evaluate07.py peut rendre. « le premier apporte » et
+# « le second apporte » valent ici « difference etablie », dans un sens ou l'autre.
+VERDICTS_CONNUS = ("equivalence", "le premier apporte", "le second apporte",
+                   "indetermine")
+VERDICT_EQUIVALENCE = "equivalence"
 RAPPEL_INDETERMINE = (
     "un indetermine N'EST PAS une equivalence : le banc (618cd8e) a montre que la "
     "branche d'equivalence est morte sous 0,80 de variants au score identique")
@@ -183,7 +188,17 @@ def intervalle(lignes):
     lo, hi = out["ic_normal_bonferroni"]
     out["verdict"] = EV.verdict(lo, hi, MARGE)
     out["verdict_non_corrige"] = EV.verdict(*out["ic_normal_non_corrige"], MARGE)
-    if out["verdict"] == "indeterminee":
+    # 04_evaluate07.py rend « equivalence », « le premier apporte », « le second
+    # apporte » ou « indetermine ». Une premiere version de ce script filtrait sur
+    # les noms de branches du banc (« atteinte »), qui ne sont pas ceux-la : la
+    # reponse annoncait « aucune bande equivalente » alors que deux l'etaient, sans
+    # rien signaler. Un filtre qui ne reconnait pas ce qu'il filtre doit echouer,
+    # pas compter zero.
+    if out["verdict"] not in VERDICTS_CONNUS:
+        sys.exit(f"ARRET : verdict inattendu '{out['verdict']}' rendu par "
+                 f"04_evaluate07.py. Le depouillement ne sait pas le classer et "
+                 f"compterait silencieusement faux.")
+    if out["verdict"] == "indetermine":
         out["rappel"] = RAPPEL_INDETERMINE
     return out
 
@@ -317,7 +332,7 @@ def main():
 
     # La reponse : la plus petite bande jugee equivalente, section 12.
     equiv = [n for n, _, _ in BANDES
-             if sortie["bandes"][n]["regle"].get("verdict") == "atteinte"]
+             if sortie["bandes"][n]["regle"].get("verdict") == VERDICT_EQUIVALENCE]
     sortie["reponse"] = {
         "plus_petite_bande_equivalente": equiv[0] if equiv else None,
         "bandes_equivalentes": equiv,

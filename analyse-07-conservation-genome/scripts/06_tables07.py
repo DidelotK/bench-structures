@@ -18,6 +18,10 @@ FPLA = RESULTS / "accord_plancher07.json"
 PLA = json.loads(FPLA.read_text(encoding="utf-8")) if FPLA.exists() else None
 FVAR = RESULTS / "variances_genes_h2_07.json"
 VARH2 = json.loads(FVAR.read_text(encoding="utf-8")) if FVAR.exists() else None
+FCNV = RESULTS / "convergence_voies07.json"
+CNV = json.loads(FCNV.read_text(encoding="utf-8")) if FCNV.exists() else None
+FBNC = RESULTS / "banc_seuils07.json"
+BNC = json.loads(FBNC.read_text(encoding="utf-8")) if FBNC.exists() else None
 
 PRIM = EV["modele_primaire"]
 PROF = str(EV["profondeur_primaire"])
@@ -573,6 +577,69 @@ if PLA:
               f"interrogee par l'analyse 05. Une autre release aurait fait abandonner la "
               f"mesure — l'ecart entre voies n'aurait plus ete attribuable a la methode."]
     S.append(("l'accord des deux voies au plancher d'orthologues, et loin de lui", L))
+
+# ---------------------------------------------------------------- T13 : convergence
+if CNV is not None and BNC is not None:
+    L = ["| bande | orthologues retenus | genes tires | variants apparies | "
+         "variants au score identique | delta d'AUROC | IC de grappe, Bonferroni | "
+         "verdict |",
+         "|---|---:|---:|---:|---:|---:|---|---|"]
+    MOTS = {"equivalence": "**equivalentes**",
+            "le premier apporte": "difference etablie (REST au-dessus)",
+            "le second apporte": "difference etablie (voie en masse au-dessus)",
+            "indetermine": "indetermine", "non evaluable": "non evaluable"}
+    for nom, b in CNV["bandes"].items():
+        d, r = b.get("descriptif") or {}, b.get("regle") or {}
+        lo, hi = r.get("ic_normal_bonferroni", [None, None])
+        bo = b["bornes_declarees"]
+        borne = f"{bo[0]} a {bo[1]}" if bo[1] else f"{bo[0]} et plus"
+        L.append(
+            f"| {nom} | {borne} | {b['n_genes_tires']} | "
+            f"{mil(d.get('n_variants_apparies', 0))} | "
+            f"{mil(d.get('n_variants_au_score_identique', 0))} "
+            f"({n(100 * d.get('part_variants_au_score_identique', 0), 1)} %) | "
+            f"{n(r.get('delta'), 5) if r.get('delta') is not None else '—'} | "
+            f"{('[' + n(lo, 5) + ' ; ' + n(hi, 5) + ']') if lo is not None else '—'} | "
+            f"{MOTS.get(r.get('verdict'), r.get('verdict'))} |")
+
+    rep = CNV["reponse"]
+    L += ["", f"**La reponse : {rep['lecture']}.**"]
+    L += ["", f"La marge n'est pas rechoisie : c'est celle de l'analyse 05, "
+              f"**{n(CNV['marge_equivalence'], 6)}**, la meme que tous les verdicts du "
+              f"depot. Les intervalles qui tranchent sont corriges par Bonferroni sur "
+              f"{CNV['n_bandes']} bandes (z = {n(CNV['z_bonferroni'], 4)} au lieu de "
+              f"{n(CNV['z_non_corrige'], 4)}, soit un intervalle elargi de "
+              f"{n(100 * (CNV['z_bonferroni'] / CNV['z_non_corrige'] - 1), 0)} %), parce "
+              f"que la reponse retenue est la plus petite bande qui passe : c'est une "
+              f"selection sur les donnees, et la taire rendrait l'intervalle trop "
+              f"optimiste. Les intervalles non corriges sont dans "
+              f"`convergence_voies07.json`."]
+
+    bb = BNC["regles"][0]
+    L += ["", f"**Ce que cette regle ne peut pas rendre, su d'avance.** Le banc d'essai "
+              f"`13_banc_seuils07.py` a simule la regle avant que l'amendement ne soit "
+              f"ecrit. Ses trois branches sont vivantes, mais son balayage borne ce "
+              f"qu'elle pourra dire : la branche d'equivalence est **morte** sous 0,80 "
+              f"de variants au score identique, et la branche « difference etablie » "
+              f"reste faible partout. A cette taille d'echantillon, une difference "
+              f"d'AUROC est trop peu sensible pour etre etablie meme quand les scores "
+              f"par variant divergent grossierement. **Un verdict « indetermine » sur "
+              f"une bande basse ne se lit donc jamais comme une equivalence** : c'est "
+              f"pour cela que la mesure descriptive du tableau precedent, qui montre le "
+              f"desaccord au plancher sans intervalle, est gardee a cote plutot que "
+              f"remplacee."]
+
+    ident = {k: (v.get("descriptif") or {}).get("part_variants_au_score_identique")
+             for k, v in CNV["bandes"].items()}
+    ident = {k: v for k, v in ident.items() if v is not None}
+    if ident:
+        L += ["", "**La courbe descriptive, dont il est interdit de lire un seuil.** "
+                  "Part de variants au score identique, bande par bande : "
+                  + ", ".join(f"{k} {n(100 * v, 1)} %" for k, v in ident.items())
+                  + ". Elle montre la forme du phenomene ; elle ne tranche rien, et la "
+                    "section 12 du pre-enregistrement interdit d'y lire le seuil que "
+                    "seule la regle ci-dessus etablit."]
+    S.append(("a partir de quelle bande d'orthologues les deux voies se rejoignent", L))
 
 out = ["<!-- Genere par scripts/06_tables07.py. Ne pas editer a la main. -->\n"]
 for i, (t, lignes) in enumerate(S, 1):
