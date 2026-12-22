@@ -484,7 +484,7 @@ Strate ecartee : 7+ variants, aucun variant du groupe A n'y porte de frequence. 
 
 > **Correction.** Cette section rendait d'abord un verdict sur chaque hypothese — « H8 est
 > rejetee », « H9 est atteinte » — **sur la seule estimation ponctuelle, alors que les deux
-> intervalles chevauchent leur seuil**. Une relecture adverse externe l'a releve ; le point
+> intervalles chevauchent leur seuil**. Une relecture adverse l'a releve ; le point
 > est juste, et la formulation est corrigee ci-dessous. **Ni H8 ni H9 n'est tranchee**,
 > meme si cela vide la section de son contenu positif.
 

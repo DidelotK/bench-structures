@@ -2,8 +2,15 @@
 
 **Date** : 2026-12-19 · **Statut** : resultats preliminaires, non revus par les pairs
 **Pre-enregistrement** : [`QUESTION.md`](QUESTION.md), commite avant tout calcul (`76cd8cb`)
-**Tous les chiffres** proviennent de `results/*.json`, produits par `scripts/`. Aucun n'est
-ecrit a la main. `.\run_all.ps1` rejoue l'ensemble.
+**Tous les chiffres** proviennent de `results/*.json`, produits par `scripts/`, **a une
+exception pres, declaree** : le temps de scoring de 196 s du 650M, cite ici et dans
+`QUESTION.md` et `SETUP.md`, est celui de l'execution Windows d'origine et ne figure plus
+dans aucun fichier de `results/`, une re-execution ulterieure y ayant inscrit 159,1 s (voir
+la section « Reproduire »). `.\run_all.ps1` rejoue l'ensemble.
+
+Ce depot n'a pas de verificateur automatique qui confronte chaque nombre publie a sa cle de
+fichier : l'exception ci-dessus a ete trouvee par relecture, et rien ne garantit qu'elle soit
+la seule.
 
 > **Avertissement.** Ce travail evalue des **modeles**, pas des patients. Rien ici ne
 > constitue un avis medical, et aucun variant particulier ne doit etre interprete a partir
@@ -21,8 +28,9 @@ gene (+0,110 [0,088–0,131]). Aucune valeur publiee n'est directement comparabl
 a ce qu'affirmait une version anterieure de ce rapport, **ProteinGym ne publie pas d'AUROC
 clinique pour ESM-2** (section 3).
 
-Mais **trois des cinq hypotheses pre-enregistrees sont rejetees**, et ce sont elles qui
-portent l'information :
+Mais **trois hypotheses sur sept sont rejetees** — dont deux des cinq pre-enregistrees (H2
+et H5), la troisieme (H6) ayant ete ajoutee par amendement — et ce sont elles qui portent
+l'information :
 
 1. **L'etendue de l'AUROC par gene est de 0,089, sous le seuil pre-enregistre de 0,15.**
    H2 est donc rejetee sur son critere. **Mais la lecture que ce rapport en donnait —
@@ -32,8 +40,11 @@ portent l'information :
 2. **Le signal d'ESM-2 est presque entierement positionnel.** Une ablation qui ignore
    *quelle* substitution est en jeu et ne retient que « cette position est-elle
    contrainte ? » atteint deja 0,890. Le log-odds complet n'ajoute que
-   **+0,020**, soit **95 % du pouvoir discriminant au-dessus du hasard qui est purement
-   positionnel**. Le modele sait *ou* les mutations comptent, a peine *lesquelles*.
+   **+0,020** : **une statistique derivee de la seule position recupere 95 % du pouvoir
+   discriminant au-dessus du hasard**. Ce n'est pas une decomposition propre du signal —
+   entropie et log-odds sortent de la meme distribution masquee, voir la section 3 — et
+   l'enoncer comme « 95 % du signal est purement positionnel » n'est pas defendable. Le
+   modele sait *ou* les mutations comptent, a peine *lesquelles*.
    *(L'intervalle publie ici, [0,011–0,029], etait trop etroit : groupe par gene comme le
    pre-enregistrement l'annoncait, il devient [−0,003 ; 0,048] et **inclut
    zero**. Voir 8bis. Le rapport 0,890 / 0,910, lui, ne bouge pas.)*
@@ -48,9 +59,13 @@ testable avec ClinVar, independamment de tout modele — et les 21 paires dispon
 permettent de departager aucun predicteur.
 
 Resultat supplementaire, independant de tout modele : **8 genes du panel sur 14 ne sont
-pas evaluables**, faute de variants benins annotes — dont les deux oncogenes (84
-pathogenes pour **3** benins au total). Les predicteurs sont utilises en diagnostic sur
-ces genes alors qu'aucun benchmark ClinVar ne peut les y evaluer.
+pas evaluables** au seuil de 20 variants par classe. **Cinq** le sont faute de variants
+benins annotes — dont les deux oncogenes (84 pathogenes pour **3** benins au total), ainsi
+que PTEN (187 pour 6) et VHL (104 pour 8). Les **trois** autres sortent par l'autre bout,
+faute de variants *pathogenes* : APC (14 pathogenes pour 42 benins), CDH1 (15 pour 76) et
+RB1 (17 pour 34), qui sont justement les trois plus fortes fractions de benins du panel.
+Les predicteurs sont utilises en diagnostic sur ces genes alors qu'aucun benchmark ClinVar
+ne peut les y evaluer.
 
 ---
 
@@ -209,8 +224,19 @@ bruit. En relachant le seuil on recupere 12 genes sur 14, et l'etendue des AUROC
 | PIK3CA | **0,503** | [0,163–0,857] | 3 |
 
 Un intervalle de confiance large de 0,69, et une AUROC parfaite sur six points. Ces deux
-lignes ne mesurent rien. Elles sont rapportees ici **a titre de demonstration du piege**,
+lignes-la ne mesurent rien. Elles sont rapportees ici **a titre de demonstration du piege**,
 et sont exclues de la metrique primaire (`per_gene_weak` dans les JSON, toujours separe).
+
+*(Correction du 2026-12-22 : les deux lignes ci-dessus sont le maximum et le minimum du
+sous-ensemble relache, choix que rien dans le pre-enregistrement ne prevoyait. Le
+sous-ensemble en compte **douze**, et les voici tous, puisque n'en montrer que les deux
+extremes rend le piege plus spectaculaire qu'il n'est : APC 0,791 · ATM 0,890 · BRCA1 0,956
+· BRCA2 0,894 · CDH1 0,847 · MLH1 0,867 · MSH2 0,918 · PIK3CA 0,503 · PTEN 1,000 · RB1 0,815
+· TP53 0,934 · VHL 0,945. Leur mediane vaut **0,892**, soit presque celle du jeu primaire
+(0,906) : les dix lignes qui n'etaient pas montrees ne ressemblent donc pas a du bruit, et
+l'argument de cette section vaut pour les deux genes a tres peu de benins, non pour le
+sous-ensemble entier. `QUESTION.md` promettait par ailleurs un tableau separe pour ces
+genes ; il n'avait pas ete ecrit.)*
 
 ---
 
@@ -274,18 +300,21 @@ pour ESM-2.
 
 ![AUROC par gene](results/fig1_auroc_par_gene.png)
 
-AUROC intra-gene, ESM-2 650M, six genes a >= 20 variants par classe :
+AUROC intra-gene, six genes a >= 20 variants par classe. La colonne 3B est donnee ici aussi,
+parce que c'est sur elle que la section 8bis conclut a une heterogeneite soutenue :
 
-| Gene | Role | n | Patho | Benin | Prevalence | AUROC | IC 95 % |
-|---|---|---|---|---|---|---|---|
-| MLH1 | reparation MMR | 170 | 138 | 32 | 0,81 | 0,867 | [0,784–0,935] |
-| ATM | suppresseur | 106 | 73 | 33 | 0,69 | 0,890 | [0,825–0,944] |
-| BRCA2 | suppresseur | 315 | 99 | 216 | 0,31 | 0,894 | [0,842–0,940] |
-| MSH2 | reparation MMR | 175 | 116 | 59 | 0,66 | 0,918 | [0,862–0,963] |
-| TP53 | suppresseur | 280 | 205 | 75 | 0,73 | 0,934 | [0,902–0,960] |
-| BRCA1 | suppresseur | 343 | 158 | 185 | 0,46 | 0,956 | [0,930–0,978] |
+| Gene | Role | n | Patho | Benin | Prevalence | AUROC 650M | IC 95 % (650M) | AUROC 3B |
+|---|---|---|---|---|---|---|---|---|
+| MLH1 | reparation MMR | 170 | 138 | 32 | 0,81 | 0,867 | [0,784–0,935] | 0,842 |
+| ATM | suppresseur | 106 | 73 | 33 | 0,69 | 0,890 | [0,825–0,944] | 0,861 |
+| BRCA2 | suppresseur | 315 | 99 | 216 | 0,31 | 0,894 | [0,842–0,940] | 0,892 |
+| MSH2 | reparation MMR | 175 | 116 | 59 | 0,66 | 0,918 | [0,862–0,963] | 0,892 |
+| TP53 | suppresseur | 280 | 205 | 75 | 0,73 | 0,934 | [0,902–0,960] | 0,945 |
+| BRCA1 | suppresseur | 343 | 158 | 185 | 0,46 | 0,956 | [0,930–0,978] | 0,966 |
 
-**Etendue : 0,089.** Le seuil pre-enregistre etait 0,15. **H2 est rejetee.**
+**Etendue : 0,089 a 650M, 0,124 a 3B.** Le seuil pre-enregistre etait 0,15. **H2 est
+rejetee aux deux tailles**, mais l'etendue du 3B en est nettement plus proche, et c'est elle
+que la section 8bis reprend.
 
 C'etait l'hypothese centrale du travail : je m'attendais a ce que la stratification par
 gene revele de fortes disparites. Le seul ecart qui resiste a l'oeil est BRCA1 (0,956)
@@ -394,6 +423,7 @@ cela ne depend d'aucun modele. C'est une limite de l'archive, pas des predicteur
 | ESM-2 3B | 0,905 | [0,762 ; 1,000] |
 | BLOSUM62 | 0,952 | [0,824 ; 1,000] |
 | Grantham | 0,857 | [0,647 ; 0,967] |
+| hydrophobicite | 0,857 | [0,647 ; 1,000] |
 | entropie de position | **0,500** | [0,500 ; 0,500] *(controle)* |
 
 Ces chiffres **ne permettent aucune comparaison entre predicteurs**. L'intervalle
@@ -423,7 +453,9 @@ completent, et le second est le plus utile a qui voudrait concevoir un meilleur 
 | mediane intra-gene | 0,906 | 0,892 | **−0,014** |
 
 Seuil pre-enregistre : +0,02. **H6 est rejetee** — et l'ecart est *negatif*. Un modele
-4,6 fois plus gros, 2,3 fois plus lent (445 s contre 196 s) et 3,5 fois plus gourmand en
+4,6 fois plus gros, 2,8 fois plus lent (445 s contre 159 s, les deux releves actuellement
+dans `results/` ; 2,3 fois si l'on retient les 196 s de l'execution Windows d'origine, voir
+la note de la section « Reproduire ») et 3,5 fois plus gourmand en
 VRAM (5,69 contre 1,62 Gio) ne fait pas mieux ici, il fait legerement moins bien en
 intra-gene.
 
@@ -589,10 +621,10 @@ sur 13 834 variants ne porte aucune information sur l'un d'eux en particulier.
 | H3 | ESM-2 bat la meilleure base naive de >= 0,10 | 0,10 | **+0,231** [0,207–0,256] | +0,231 | atteint |
 | H4 | ESM-2 bat le null d'identite de gene de >= 0,03 | 0,03 | **+0,110** [0,088–0,131] | +0,109 | atteint, **fragilise par 8bis** |
 | H5 | log-odds bat l'entropie de position de >= 0,05 | 0,05 | **+0,020** [0,011–0,029] | +0,029 | **rejetee** |
-| H6 | 3B bat 650M de >= 0,02 en intra-gene | 0,02 | **−0,014** | **rejetee** |
-| H7 | verdict de H3 identique aux deux tailles | — | identique | atteint |
+| H6 | 3B bat 650M de >= 0,02 en intra-gene — la grandeur mesuree est une **difference entre les deux tailles**, que ni l'une ni l'autre colonne ne recouvre : **−0,014** | 0,02 | — | — | **rejetee** |
+| H7 | verdict de H3 identique aux deux tailles | — | identique | identique | atteint |
 
-**Trois rejets sur sept.** Les hypotheses confirmees (H1, H3, H4) sont les moins
+**Trois rejets sur sept.** Les hypotheses confirmees (H1, H3, H4, H7) sont les moins
 informatives : elles disent qu'ESM-2 fonctionne a peu pres comme annonce. Les rejets (H2,
 H5, H6) sont le contenu de ce rapport.
 
@@ -605,7 +637,7 @@ intervalles corrects.
 ## 8bis. Correction post-publication
 
 Cette section est **posterieure a la publication du rapport**. Elle a ete declenchee par une
-relecture adverse externe, qui a identifie deux defauts de specification touchant des
+relecture adverse, qui a identifie deux defauts de specification touchant des
 chiffres deja affiches comme conclusions. Les deux sont reels, je les ai verifies, et ils
 sont corriges ici. **Aucun seuil pre-enregistre n'est deplace** et les verdicts d'origine
 restent affiches tels quels.
@@ -626,7 +658,12 @@ nombre de genes**. Rien ne garantissait que 0,15 separe l'homogeneite de l'heter
 | BLOSUM62 | 0,1627 | 0,1627 | **oui**, a 650M et 3B |
 | Grantham | 0,1817 | 0,1817 | **oui**, a 650M et 3B |
 
-**3 des 4 predicteurs naifs franchissent le seuil** sur le meme jeu de 6 genes (entropie de position, BLOSUM62, Grantham). Personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes » : le seuil ne separait donc pas ce qu'il pretendait separer.
+**2 des 4 predicteurs de comparaison franchissent le seuil a 650M**, le modele primaire pre-enregistre (BLOSUM62, Grantham), **et 3 a 3B** (entropie de position, BLOSUM62, Grantham), sur le meme jeu de 6 genes. L'entropie de position n'est pas un predicteur « naif » mais une **ablation** du modele teste, dont elle n'est pas independante. Cela ne change pas l'argument : personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes », et le seuil ne separait donc pas ce qu'il pretendait separer.
+
+*(Correction du 2026-12-22 : la version anterieure annonçait « 3 des 4 predicteurs naifs »,
+un compte qui prenait l'**union des deux tailles** sans le dire — il ne valait donc pas sur
+le modele primaire — et qui rangeait l'ablation parmi les predicteurs naifs.
+`scripts/10_tables_correction.py` compte desormais par taille.)*
 
 ### B. Ce que disent de vrais tests
 
@@ -639,10 +676,24 @@ Monte-Carlo pour ne dependre d'aucune loi tabulee.
 
 | Modele | Etendue observee | Etendue mediane sous homogeneite | IC 95 % du nul | p | I² | p du Q de Cochran |
 |---|---:|---:|---:|---:|---:|---:|
-| ESM-2 650M | 0,0895 | 0,0633 | [0,0259 ; 0,1257] | 0,1796 | 0,550 | 0,0512 |
-| ESM-2 3B | 0,1238 | 0,0642 | [0,0257 ; 0,1294] | 0,0347 | 0,803 | 0,0001 |
+| ESM-2, 650M | 0,0895 | 0,0633 | [0,0259 ; 0,1257] | 0,1796 | 0,550 | 0,0512 |
+| ESM-2, 3B | 0,1238 | 0,0642 | [0,0257 ; 0,1294] | 0,0347 | 0,803 | 0,0001 |
+| entropie de position, 650M | 0,1429 | 0,0699 | [0,0284 ; 0,1352] | 0,0156 | 0,807 | 0,0000 |
+| entropie de position, 3B | 0,2363 | 0,0833 | [0,0325 ; 0,1687] | 0,0006 | 0,914 | 0,0000 |
+| hydrophobicite (independant du modele) | 0,1338 | 0,0986 | [0,0425 ; 0,1824] | 0,1895 | 0,437 | 0,1194 |
+| BLOSUM62 (independant du modele) | 0,1627 | 0,0961 | [0,0408 ; 0,1822] | 0,0583 | 0,734 | 0,0028 |
+| Grantham (independant du modele) | 0,1817 | 0,0991 | [0,0415 ; 0,1892] | 0,0337 | 0,656 | 0,0119 |
 
 Le nul simule des genes qui ne different **pas**, chacun avec sa propre variance d'echantillonnage. **L'etendue observee a 650M est superieure a la mediane du nul**, pas inferieure : 0,0895 est ce que l'homogeneite produit deja, et un peu plus. Le raisonnement « 0,089 < 0,15 donc homogene » etait donc faux dans son principe meme.
+
+**Ce que les lignes des predicteurs de comparaison ajoutent**, et qui n'etait pas montre
+jusqu'au 2026-12-22 : BLOSUM62 et Grantham ne franchissent pas le seuil par accident. Leur Q
+de Cochran est significatif (p = 0,0028 et p = 0,0119), c'est-a-dire que leur performance est
+**reellement heterogene entre genes**. Le seuil de 0,15 ne produisait donc pas un faux
+positif sur eux ; il signalait une heterogeneite qui existe, pour des predicteurs dont
+personne n'attend une performance homogene. L'argument de C1 reste que le seuil ne separait
+pas ce qu'il pretendait separer, mais la raison en est que l'heterogeneite entre genes est la
+regle sur ce jeu, et non que le seuil se trompait.
 
 **Le raisonnement d'origine etait faux dans son principe.** L'etendue observee a 650M
 (0,0895) est **superieure** a la mediane de ce que l'homogeneite produit (0,0633) : elle
@@ -682,7 +733,10 @@ d'AUROC a elle seule** (H4). La grappe de gene sous-estime donc la variance.
 
 14 genes reechantillonnes avec remise. Les IC publies traitaient 2 002 variants comme independants ; ce travail etablit pourtant lui-meme que l'identite de gene porte 0,800 d'AUROC a elle seule.
 
-**Les intervalles corrects sont trois a quatre fois plus larges.**
+**Les intervalles corrects sont de 2,8 a 4,5 fois plus larges** selon la quantite : ×4,20
+pour l'AUROC poolee, ×2,83 pour H3, ×4,50 pour H4 et ×2,79 pour H5. *(Correction du
+2026-12-22 : la version anterieure annonçait « trois a quatre fois », ce qui etait faux pour
+deux des quatre lignes de ce tableau.)*
 
 #### Tableau C4 — ce que la correction change aux verdicts
 
@@ -721,7 +775,7 @@ dans `results/heterogeneite.json` et `results/bootstrap_grappe.json`.
    [`QUESTION.md`](QUESTION.md) ligne 75.** L'implementation stratifiait par **etiquette**.
    **Cet ecart n'avait pas ete declare** : il a ete trouve par une relecture adverse
    externe, apres publication. La section 8bis le corrige et donne les intervalles
-   groupes par gene, trois a quatre fois plus larges.
+   groupes par gene, de 2,8 a 4,5 fois plus larges.
 
 Aucun seuil n'a ete deplace apres avoir vu un resultat. L'ecart 4 ci-dessus est en
 revanche un manquement reel a la declaration, et non une decision : il est signale comme
@@ -858,5 +912,11 @@ stable, la sixieme ne l'est pas, et aucune conclusion ne repose sur la sixieme.
 **Materiel.** RTX 5090 (Blackwell sm_120), 211 TFLOPS fp16 mesures sous Windows,
 196 TFLOPS sous WSL2. Scoring de 9 651
 positions masquees : **196 s** pour le 650M (1,62 Gio de VRAM), **445 s** pour le 3B
+*(note du 2026-12-22 : ces 196 s sont le releve de l'execution Windows d'origine. Le fichier
+`results/scoring_esm2_t33_650M_UR50D.json` porte aujourd'hui 159,1 s a 60,67 positions/s,
+valeur inscrite par une re-execution ulterieure, et qui ne correspond ni au releve Windows
+— 49,3 positions/s — ni a celui de WSL2 — 65,7 positions/s — documentes dans `SETUP.md`. Le
+fichier ne garde pas trace de la plateforme employee, de sorte que les 196 s ne sont plus
+re-derivables. Le releve du 3B, lui, n'a pas bouge.)*
 (5,69 Gio). Le benchmark entier tient tres largement dans 32 Go — c'est ClinVar qui
 limite ce travail, pas le GPU.

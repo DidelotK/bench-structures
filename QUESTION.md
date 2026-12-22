@@ -301,7 +301,7 @@ de modele : sur 21 paires, aucun predicteur n'est departageable, et le rapport l
 
 ## Corrections posterieures a la publication (19 decembre 2026)
 
-Declarees apres une relecture adverse externe qui a identifie deux defauts de
+Declarees apres une relecture adverse qui a identifie deux defauts de
 specification touchant des chiffres deja affiches comme conclusions. **Aucun seuil
 pre-enregistre n'est deplace et aucun verdict n'est reecrit** : ce qui suit constate des
 defauts et ajoute les instruments qui manquaient. La section 8bis du rapport les expose.
@@ -311,7 +311,11 @@ par gene a un seuil de 0,15. Cette statistique n'a ni esperance nulle connue ni
 distribution tabulee et **croit avec le nombre de genes** ; rien ne garantissait que 0,15
 separe l'homogeneite de l'heterogeneite. De fait, **trois des quatre predicteurs naifs
 franchissent ce seuil sur le meme jeu de six genes** (le tableau C1 du rapport les
-denombre). Conclure de « 0,089 < 0,15 » que
+denombre). *(Note du 2026-12-22, ajoutee sans reecrire ce qui precede : ce compte de trois
+prend l'**union des deux tailles**. A 650M, le modele primaire pre-enregistre, ils sont
+**deux** — BLOSUM62 et Grantham ; le troisieme, l'entropie de position, ne franchit le seuil
+qu'a 3B, et c'est une ablation du modele teste plutot qu'un predicteur naif. L'argument de
+calibration du seuil tient sur deux comme sur trois.)* Conclure de « 0,089 < 0,15 » que
 « la performance n'est pas heterogene entre genes » confondait absence de preuve et preuve
 d'absence. `scripts/08_heterogeneite.py` ajoute une distribution nulle de l'etendue et un
 Q de Cochran avec I² : a 650M ces donnees **ne tranchent pas**, a 3B elles **soutiennent

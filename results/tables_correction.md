@@ -10,16 +10,23 @@
 | BLOSUM62 | 0,1627 | 0,1627 | **oui**, a 650M et 3B |
 | Grantham | 0,1817 | 0,1817 | **oui**, a 650M et 3B |
 
-**3 des 4 predicteurs naifs franchissent le seuil** sur le meme jeu de 6 genes (entropie de position, BLOSUM62, Grantham). Personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes » : le seuil ne separait donc pas ce qu'il pretendait separer.
+**2 des 4 predicteurs de comparaison franchissent le seuil a 650M**, le modele primaire pre-enregistre (BLOSUM62, Grantham), **et 3 a 3B** (entropie de position, BLOSUM62, Grantham), sur le meme jeu de 6 genes. L'entropie de position n'est pas un predicteur « naif » mais une **ablation** du modele teste, dont elle n'est pas independante. Cela ne change pas l'argument : personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes », et le seuil ne separait donc pas ce qu'il pretendait separer.
 
 #### Tableau C2 — distribution nulle de l'etendue, et test d'heterogeneite
 
 | Modele | Etendue observee | Etendue mediane sous homogeneite | IC 95 % du nul | p | I² | p du Q de Cochran |
 |---|---:|---:|---:|---:|---:|---:|
-| ESM-2 650M | 0,0895 | 0,0633 | [0,0259 ; 0,1257] | 0,1796 | 0,550 | 0,0512 |
-| ESM-2 3B | 0,1238 | 0,0642 | [0,0257 ; 0,1294] | 0,0347 | 0,803 | 0,0001 |
+| ESM-2, 650M | 0,0895 | 0,0633 | [0,0259 ; 0,1257] | 0,1796 | 0,550 | 0,0512 |
+| ESM-2, 3B | 0,1238 | 0,0642 | [0,0257 ; 0,1294] | 0,0347 | 0,803 | 0,0001 |
+| entropie de position, 650M | 0,1429 | 0,0699 | [0,0284 ; 0,1352] | 0,0156 | 0,807 | 0,0000 |
+| entropie de position, 3B | 0,2363 | 0,0833 | [0,0325 ; 0,1687] | 0,0006 | 0,914 | 0,0000 |
+| hydrophobicite (independant du modele) | 0,1338 | 0,0986 | [0,0425 ; 0,1824] | 0,1895 | 0,437 | 0,1194 |
+| BLOSUM62 (independant du modele) | 0,1627 | 0,0961 | [0,0408 ; 0,1822] | 0,0583 | 0,734 | 0,0028 |
+| Grantham (independant du modele) | 0,1817 | 0,0991 | [0,0415 ; 0,1892] | 0,0337 | 0,656 | 0,0119 |
 
 Le nul simule des genes qui ne different **pas**, chacun avec sa propre variance d'echantillonnage. **L'etendue observee a 650M est superieure a la mediane du nul**, pas inferieure : 0,0895 est ce que l'homogeneite produit deja, et un peu plus. Le raisonnement « 0,089 < 0,15 donc homogene » etait donc faux dans son principe meme.
+
+**Ce que les lignes des predicteurs de comparaison ajoutent**, et qui n'etait pas montre jusqu'au 2026-12-22 : BLOSUM62 et Grantham ne franchissent pas le seuil par accident. Leur Q de Cochran est significatif (p = 0,0028 et p = 0,0119), c'est-a-dire que leur performance est **reellement heterogene entre genes**. Le seuil de 0,15 ne produisait donc pas un faux positif sur eux ; il signalait une heterogeneite qui existe, pour des predicteurs dont personne n'attend une performance homogene. L'argument de C1 reste que le seuil ne separait pas ce qu'il pretendait separer, mais la raison en est que l'heterogeneite entre genes est la regle sur ce jeu, et non que le seuil se trompait.
 
 #### Tableau C3 — intervalles de confiance : par etiquette contre par grappe de gene
 

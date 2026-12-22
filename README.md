@@ -36,7 +36,7 @@ Sous-projet de [`recherche-bio`](../README.md). Machine : RTX 5090 (Blackwell sm
 
 | | Question | Resultat principal |
 |---|---|---|
-| **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **95 % du signal au-dessus du hasard est positionnel** : l'entropie de la position seule atteint 0,890. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
+| **01** — [rapport](rapport-01-benchmark.md) | ESM-2 bat-il des baselines naives sur les variants faux-sens de 14 genes du cancer ? | AUROC 0,910, mais **une statistique derivee de la seule position recupere 95 % du pouvoir discriminant au-dessus du hasard** : l'entropie de la position seule atteint 0,890. Ce n'est pas une decomposition propre du signal — entropie et log-odds sortent de la meme distribution masquee et sont couplees par construction ; le rapport explique pourquoi la formulation « 95 % du signal est positionnel » n'est pas defendable. Le test qui isolerait l'effet de la substitution ne repose que sur 12 positions |
 | **02** — [rapport](analyse-02-positions-mixtes/rapport-02-positions-mixtes.md) | Pourquoi seulement 12 ? Ces positions « mixtes » sont-elles rares par accident d'echantillonnage ? | **Non.** Sur ClinVar entier, elles sont 6 fois plus rares qu'un placement aleatoire et 20 fois plus rares qu'une permutation a profondeur d'annotation identique. Le regroupement des etiquettes persiste jusqu'a l'echelle du residu |
 | **04** — [rapport](analyse-04-asymetrie-temporelle/rapport-04-asymetrie-temporelle.md) | Les etiquettes se propagent-elles dans le temps a l'interieur d'un residu, comme PM5 le predit et comme la contrainte ne le predit pas ? | **Non etabli, et le rapport demontre pourquoi** : le dispositif qui l'aurait etabli est structurellement impossible. Mais le controle de falsification tranche : a contrainte appariee, le benin depasse le pathogene, alors qu'il n'existe aucun PM5 du benin |
 | **03** — [rapport](analyse-03-pm5-contre-frequence/rapport-03-pm5-contre-frequence.md) | Ce regroupement vient-il du critere ACMG **PM5** (la curation cree la structure) ou de la definition frequentielle du benin (la biologie la cree) ? | **ClinVar seul ne peut pas le dire, et le rapport montre pourquoi.** Toute statistique conditionnee a « la position porte un pathogene » est confondue : ce conditionnement est un proxy de « residu critique », et les deux explications passent par cette meme variable. Trois tentatives, trois impasses — dont une association de 39,3 qui est reelle, robuste, et inexploitable. Sa phase 2, sur les frequences alleliques, trouve la trace predite par la contrainte dans le bon sens mais sous le seuil fixe a l'aveugle |
@@ -154,7 +154,12 @@ Le repertoire de donnees se deplace par `BENCH_DATA_DIR` (voir `scripts/paths.py
 - Le chemin GPU des metriques est valide contre un chemin CPU en float64
   (`python -I scripts/metrics.py`) avant toute production de chiffres.
 - **Reproduction croisee** : le harnais a ete rejoue sous Windows et sous WSL2. Jeu de
-  donnees, metriques et verdicts sont identiques des deux cotes (ecart max 0,00e+00).
+  donnees et verdicts sont identiques des deux cotes, et les **metriques calculees a partir
+  de scores donnes** le sont a 0,00e+00 pres. Les **scores eux-memes** ne le sont pas : 3,9 %
+  seulement des log-odds sont strictement identiques, pour un ecart maximal de 8,2e-02, et
+  l'AUROC poolee se deplace de 6,8e-06. Voir la section « Reproduire » du rapport 01 : la
+  troisieme decimale est stable, la sixieme ne l'est pas, et aucune conclusion ne repose sur
+  la sixieme.
 - **Hypotheses nulles explicites.** Une fraction n'est jamais rapportee seule : l'analyse
   02 donne systematiquement l'observe **et** l'attendu, et dit quel « hasard » elle
   teste.

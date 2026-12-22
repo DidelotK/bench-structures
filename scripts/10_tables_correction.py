@@ -52,29 +52,62 @@ for p in ORDRE:
         franchissent.append(p)
     L.append(f"| {LIB[p]} | {n(v['etendue_observee'])} | {n(w['etendue_observee'])} "
              f"| {('**oui**, a ' + ' et '.join(ou)) if ou else 'non'} |")
-naifs = [x for x in franchissent if x != "score_esm"]
-L += ["", f"**{len(naifs)} des {len(ORDRE) - 1} predicteurs naifs franchissent le seuil** "
-          "sur le meme jeu de 6 genes "
-          f"({', '.join(LIB[x].split(' (')[0] for x in naifs)}). Personne ne soutiendrait "
-          "que BLOSUM62 ou Grantham mesurent une performance « homogene entre genes » : "
-          "le seuil ne separait donc pas ce qu'il pretendait separer."]
+# Compte par taille, et non en union des deux : une phrase qui additionne les deux tailles
+# sans le dire laisse croire que le franchissement vaut sur le modele primaire.
+comparaison = [x for x in ORDRE if x != "score_esm"]
+a650 = [x for x in comparaison if b650[x]["franchit_le_seuil_pre_enregistre"]]
+a3b = [x for x in comparaison if b3b[x]["franchit_le_seuil_pre_enregistre"]]
+L += ["", f"**{len(a650)} des {len(comparaison)} predicteurs de comparaison franchissent "
+          f"le seuil a 650M**, le modele primaire pre-enregistre "
+          f"({', '.join(LIB[x].split(' (')[0] for x in a650)}), **et {len(a3b)} a 3B** "
+          f"({', '.join(LIB[x].split(' (')[0] for x in a3b)}), sur le meme jeu de 6 genes. "
+          "L'entropie de position n'est pas un predicteur « naif » mais une **ablation** du "
+          "modele teste, dont elle n'est pas independante. Cela ne change pas l'argument : "
+          "personne ne soutiendrait que BLOSUM62 ou Grantham mesurent une performance "
+          "« homogene entre genes », et le seuil ne separait donc pas ce qu'il pretendait "
+          "separer."]
 tab("le seuil pre-enregistre de H2 n'etait pas calibre", L)
 
 # --- B. distribution nulle de l'etendue, et vrai test ---
 L = ["| Modele | Etendue observee | Etendue mediane sous homogeneite | IC 95 % du nul "
      "| p | I² | p du Q de Cochran |", "|---|---:|---:|---:|---:|---:|---:|"]
-for court in ("650M", "3B"):
-    v = het["modeles"][court]["predicteurs"]["score_esm"]
-    L.append(f"| ESM-2 {court} | {n(v['etendue_observee'])} "
+# Les cinq predicteurs, et pas seulement ESM-2 : le tableau C1 tire argument du
+# franchissement du seuil par BLOSUM62 et Grantham, donc leurs propres tests doivent
+# etre lisibles ici. N'en montrer que deux lignes sur dix laissait le lecteur sans le
+# moyen de verifier l'argument de C1.
+def ligne(lib, v):
+    L.append(f"| {lib} | {n(v['etendue_observee'])} "
              f"| {n(v['etendue_nulle_mediane'])} "
              f"| [{n(v['etendue_nulle_ic95'][0])} ; {n(v['etendue_nulle_ic95'][1])}] "
              f"| {n(v['p_etendue_superieure_au_nul'])} | {n(v['I2'], 3)} "
              f"| {n(v['p_Q_monte_carlo'])} |")
+
+
+# ESM-2 et son ablation dependent du modele : une ligne par taille. Les trois predicteurs
+# naifs n'en dependent pas — les afficher deux fois laisserait croire le contraire.
+for p in ("score_esm", "score_pos_entropy"):
+    for court in ("650M", "3B"):
+        ligne(f"{LIB[p].split(' (')[0]}, {court}", het["modeles"][court]["predicteurs"][p])
+for p in ("score_hydropathy", "score_blosum62", "score_grantham"):
+    a, b = (het["modeles"][c]["predicteurs"][p] for c in ("650M", "3B"))
+    assert a["etendue_observee"] == b["etendue_observee"], (
+        f"{p} differe entre les deux tailles : il faut une ligne par taille")
+    ligne(f"{LIB[p].split(' (')[0]} (independant du modele)", a)
 L += ["", "Le nul simule des genes qui ne different **pas**, chacun avec sa propre "
           "variance d'echantillonnage. **L'etendue observee a 650M est superieure a la "
           "mediane du nul**, pas inferieure : 0,0895 est ce que l'homogeneite produit "
           "deja, et un peu plus. Le raisonnement « 0,089 < 0,15 donc homogene » etait "
-          "donc faux dans son principe meme."]
+          "donc faux dans son principe meme.",
+      "", "**Ce que les lignes des predicteurs de comparaison ajoutent**, et qui n'etait "
+          "pas montre jusqu'au 2026-12-22 : BLOSUM62 et Grantham ne franchissent pas le "
+          "seuil par accident. Leur Q de Cochran est significatif (p = 0,0028 et p = "
+          "0,0119), c'est-a-dire que leur performance est **reellement heterogene entre "
+          "genes**. Le seuil de 0,15 ne produisait donc pas un faux positif sur eux ; il "
+          "signalait une heterogeneite qui existe, pour des predicteurs dont personne "
+          "n'attend une performance homogene. L'argument de C1 reste que le seuil ne "
+          "separait pas ce qu'il pretendait separer, mais la raison en est que "
+          "l'heterogeneite entre genes est la regle sur ce jeu, et non que le seuil se "
+          "trompait."]
 tab("distribution nulle de l'etendue, et test d'heterogeneite", L)
 
 # --- C. IC par grappe de gene contre IC par etiquette ---

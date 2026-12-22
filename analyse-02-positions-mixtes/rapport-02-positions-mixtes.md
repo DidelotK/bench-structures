@@ -124,7 +124,7 @@ positions mixtes ne diminue pas quand on resserre la preuve : elle est **plus el
 | doublons fusionnes (meme substitution) | 1 515 |
 | **variants faux-sens uniques retenus** | 187 049 |
 
-Les deux tiers des lignes de ClinVar sont ecartees des la premiere etape parce qu'elles
+La moitie des lignes de ClinVar (50,4 %) est ecartee des la premiere etape parce qu'elles
 decrivent le meme variant sur l'assemblage GRCh37. Parmi les faux-sens identifies, la grande
 majorite des rejets est le fait des **VUS** : 2 149 409 lignes ni pathogenes ni benignes.
 C'est le fond du probleme de tout benchmark sur ClinVar, et pas une particularite de ce
@@ -373,7 +373,7 @@ application **systematique** de PM5, qui produirait exactement la meme stabilite
 > pointent en sens inverse, et la note de lecture du pre-enregistrement (« si <= 0,50, la
 > profondeur n'explique pas la variation ») suit le seuil, pas l'etiquette. **Quelle que
 > soit l'issue, on pouvait donc raconter la meme histoire** : l'hypothese n'etait pas
-> falsifiable telle qu'ecrite. Le defaut a ete trouve par une relecture adverse externe,
+> falsifiable telle qu'ecrite. Le defaut a ete trouve par une relecture adverse,
 > apres publication. Le seuil n'est pas deplace ; la mesure est rapportee ci-dessous pour
 > ce qu'elle vaut, sans verdict.
 

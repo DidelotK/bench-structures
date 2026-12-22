@@ -220,7 +220,7 @@ regroupement opere, ce que B seul ne pouvait pas dire.
 
 ## Defaut de specification releve apres publication (H4)
 
-Declare le 19 decembre 2026, apres une relecture adverse externe. **Aucun seuil n'est
+Declare le 19 decembre 2026, apres une relecture adverse. **Aucun seuil n'est
 deplace** : ce qui suit est un constat, pas un amendement.
 
 H4 est **mal specifiee**. Son intitule — « l'effet n'est pas qu'une affaire de profondeur »
