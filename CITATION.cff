@@ -1,5 +1,8 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce travail, merci de le citer ainsi."
+# DOI de concept : il pointe toujours vers la derniere version archivee.
+doi: "10.5281/zenodo.25533577"
+repository-code: "https://github.com/DidelotK/bench-structures"
 title: "bench-structures : benchmark indépendant d'ESM-2 sur les variants faux-sens de ClinVar"
 abstract: >-
   Évaluation zero-shot d'ESM-2 sur la prédiction de l'effet des variants faux-sens dans des

@@ -1,5 +1,7 @@
 # bench-structures — benchmark independant de modeles proteiques ouverts
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25533577.svg)](https://doi.org/10.5281/zenodo.25533577)
+
 Evaluation zero-shot de **ESM-2** sur la prediction de l'effet des variants faux-sens
 dans des genes du cancer, a partir de **ClinVar** (donnees publiques uniquement), puis
 analyse de la structure meme des etiquettes de ClinVar.
