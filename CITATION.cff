@@ -12,18 +12,16 @@ abstract: >-
   divergent à mesure que l'information disponible se raréfie, et une question
   pré-enregistrée s'est révélée indécidable pour une raison structurelle et non par manque
   de données. Aucune conclusion clinique n'est tirée.
-# AVERTISSEMENT SUR LA SECONDE ENTREE. Claude Opus 5 est un assistant IA, pas une
-# personne. Il figure ici parce qu'il a ecrit le code et conduit les analyses, et
-# que l'effacer serait inexact. Mais la plupart des revues et des serveurs de
-# preprints (ICMJE, bioRxiv) N'ACCEPTENT PAS une IA comme auteur, au motif qu'elle
-# ne peut pas assumer la responsabilite du travail. Pour un depot formel, il faudra
-# la deplacer en remerciements ou en section Contributions. Le fichier CONTRIBUTORS.md
-# dit qui a fait quoi, precisement.
+# QUI A ECRIT CE TRAVAIL. Le code a ete ecrit et les analyses conduites par Claude
+# (Anthropic), un assistant IA. Il est credite comme contributeur dans CONTRIBUTORS.md,
+# et deliberement PAS liste comme auteur ici : l'autorat engage une responsabilite —
+# repondre d'une erreur des annees plus tard — qu'une IA ne peut pas assumer. L'ICMJE et
+# les serveurs de preprints comme bioRxiv refusent les auteurs IA pour la meme raison.
+# L'auteur unique ci-dessous repond de ce qui est publie ici.
 authors:
   - family-names: "Didelot"
     given-names: "Kévin"
     orcid: "https://orcid.org/0009-0002-2559-0767"
-  - name: "Claude Opus 5 (Anthropic) — assistant IA, voir CONTRIBUTORS.md"
 license: MIT
 keywords:
   - ESM-2
