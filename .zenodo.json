@@ -1,0 +1,28 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "fra",
+  "title": "bench-structures : benchmark indépendant d'ESM-2 sur les variants faux-sens de ClinVar",
+  "description": "<p><strong>Évaluation zero-shot d'ESM-2</strong> sur la prédiction de l'effet des variants faux-sens dans des gènes du cancer, à partir de données ClinVar publiques uniquement, puis analyse de la structure même des étiquettes de ClinVar. Aucune conclusion clinique n'est tirée : ce dépôt évalue des modèles et une base de données, pas des patients.</p><p><strong>Résultats principaux.</strong> ESM-2 atteint 0,910 d'AUROC sur un panel de 14 gènes, mais 95 % du signal au-dessus du hasard est positionnel : l'entropie de la position seule atteint 0,890. Sur ClinVar entier (61 936 variants, 6 877 gènes), ESM-2 dépasse de 0,0385 le null d'identité de gène, intervalle [0,0229 ; 0,0549] groupé par gène. Comparé à la conservation évolutive, comparateur entièrement extérieur au modèle, l'écart est établi non nul (+0,0249) mais son amplitude reste indéterminée.</p><p><strong>Deux résultats de méthode.</strong> Deux implémentations indépendantes d'un même calcul de conservation divergent à mesure que l'information disponible se raréfie : 94,8 % de scores identiques sur les gènes les mieux pourvus en orthologues, 57,9 % au plancher. Et une question pré-enregistrée s'est révélée indécidable pour une raison structurelle, démontrée, et non par manque de données.</p><p><strong>Discipline.</strong> Chaque question est pré-enregistrée avec ses seuils avant tout calcul ; les amendements sont additifs et datés ; aucun seuil n'a été déplacé après avoir vu un résultat. Chaque rapport est vérifié par script : tout nombre cité doit provenir d'une clé nommée des fichiers de résultats, et un contrôle négatif mesure la part de coquilles que le vérificateur rejette. Graines fixes, versions épinglées, aucune donnée commitée.</p><p><strong>Limite déclarée.</strong> Aucune relecture humaine extérieure au projet n'a eu lieu.</p><p><strong>Sur la seconde entrée d'auteur.</strong> Claude Opus 5 (Anthropic) est un assistant IA, pas une personne. Il figure ici parce qu'il a écrit le code et conduit les analyses, et que l'effacer serait inexact. La plupart des revues et serveurs de preprints n'acceptent pas une IA comme auteur, au motif qu'elle ne peut pas assumer la responsabilité du travail. Le fichier CONTRIBUTORS.md dit qui a fait quoi, précisément.</p>",
+  "creators": [
+    {
+      "name": "Didelot, Kévin",
+      "orcid": "0009-0002-2559-0767"
+    },
+    {
+      "name": "Claude Opus 5 (Anthropic) — assistant IA, voir CONTRIBUTORS.md"
+    }
+  ],
+  "keywords": [
+    "ESM-2",
+    "protein language model",
+    "variant effect prediction",
+    "ClinVar",
+    "pre-registration",
+    "reproducibility",
+    "Ensembl Compara",
+    "benchmark",
+    "bioinformatics"
+  ]
+}
