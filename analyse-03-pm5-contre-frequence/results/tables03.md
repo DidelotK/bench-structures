@@ -41,14 +41,14 @@
 
 ### Tableau 4 — observe contre attendu sous permutation (1 etoile et plus)
 
-| Classe | Observe | Attendu nul B | obs/att | p | Attendu nul C (25 residus) | obs/att | p |
+| Classe | Observe | Attendu nul B | obs/att | p unilaterale (queue) | Attendu nul C (25 residus) | obs/att | p unilaterale (queue) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| pathogene | 42,89 % | 12,15 % | **3,530** | 0,0001 | 19,58 % | **2,191** | 0,0001 |
-| benin | 0,84 % | 4,11 % | **0,205** | 0,0001 | 2,67 % | **0,316** | 0,0001 |
-| VUS incertain | 40,22 % | 70,78 % | **0,568** | 0,0001 | 64,79 % | **0,621** | 0,0001 |
-| VUS conflit | 16,05 % | 12,96 % | **1,238** | 0,0001 | 12,96 % | **1,238** | 0,0001 |
-| VUS sans classement | 0,00 % | 0,00 % | **11,814** | 0,0001 | 0,00 % | **2,565** | 0,0001 |
-| **VUS, toutes nuances** | 56,26 % | 83,74 % | **0,672** | 0,0001 | 77,75 % | **0,724** | 0,0001 |
+| pathogene | 42,89 % | 12,15 % | **3,530** | 0,0001 (sur) | 19,58 % | **2,191** | 0,0001 (sur) |
+| benin | 0,84 % | 4,11 % | **0,205** | 0,0001 (sous) | 2,67 % | **0,316** | 0,0001 (sous) |
+| VUS incertain | 40,22 % | 70,78 % | **0,568** | 0,0001 (sous) | 64,79 % | **0,621** | 0,0001 (sous) |
+| VUS conflit | 16,05 % | 12,96 % | **1,238** | 0,0001 (sur) | 12,96 % | **1,238** | 0,0001 (sur) |
+| VUS sans classement | 0,00 % | 0,00 % | **11,814** | 0,0001 (sur) | 0,00 % | **2,565** | 0,0001 (sur) |
+| **VUS, toutes nuances** | 56,26 % | 83,74 % | **0,672** | 0,0001 (sous) | 77,75 % | **0,724** | 0,0001 (sous) |
 
 ### Tableau 5 — controle a 2 etoiles et plus
 
@@ -135,6 +135,6 @@ Strate ecartee : 7+ variants, aucun variant du groupe A n'y porte de frequence. 
 | # | Mesure | Seuil | Valeur | IC 95 % | Verdict |
 |---|---|---:|---:|---:|---|
 | **H10** | part des VUS portant une frequence | >= 0,10 | **0,1840** | — | atteinte |
-| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **rejetee** |
-| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | atteinte |
+| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate | >= 0,60 | **0,5825** | [0,5650 ; 0,6003] | **non tranchee** (l'IC franchit le seuil) |
+| **H9** | rapport des medianes A / B | <= 0,50 | **0,3760** | [0,3305 ; 0,5527] | **non tranchee** (l'IC depasse le seuil) |
 

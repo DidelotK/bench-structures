@@ -88,17 +88,24 @@ L += ["", f"{n(c1['n_positions_avec_P_et_2_variants'])} positions portent un pat
 tab("composition brute des « autres » substitutions (1 etoile et plus)", L)
 
 # 4 — observe contre attendu (le tableau central)
-L = ["| Classe | Observe | Attendu nul B | obs/att | p | Attendu nul C (25 residus) "
-     "| obs/att | p |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+# La p affichee est UNILATERALE, et sa queue change de cote d'une ligne a l'autre : elle
+# est prise du cote ou le ratio s'ecarte de 1. Sans le dire, la colonne donnait l'apparence
+# d'une significativite bilaterale sur chaque ligne. Le sens est desormais note en clair,
+# « sous » pour la queue basse (ratio < 1) et « sur » pour la queue haute.
+L = ["| Classe | Observe | Attendu nul B | obs/att | p unilaterale (queue) "
+     "| Attendu nul C (25 residus) | obs/att | p unilaterale (queue) |",
+     "|---|---:|---:|---:|---:|---:|---:|---:|"]
 for k in CLASSES + ["VUS_total"]:
     b, c = pv["tiers"][T1][NB][k], pv["tiers"][T1][NC][k]
     if b["part_observee"] < 1e-5 and b["part_attendue"] < 1e-5:
         continue
+    qb = "sous" if b["ratio"] < 1 else "sur"
+    qc = "sous" if c["ratio"] < 1 else "sur"
     pb = b["p_inf"] if b["ratio"] < 1 else b["p_sup"]
     pcc = c["p_inf"] if c["ratio"] < 1 else c["p_sup"]
     L.append(f"| {LIB_CL[k]} | {pc(b['part_observee'])} | {pc(b['part_attendue'])} "
-             f"| **{n(b['ratio'], 3)}** | {p_fmt(pb)} | {pc(c['part_attendue'])} "
-             f"| **{n(c['ratio'], 3)}** | {p_fmt(pcc)} |")
+             f"| **{n(b['ratio'], 3)}** | {p_fmt(pb)} ({qb}) | {pc(c['part_attendue'])} "
+             f"| **{n(c['ratio'], 3)}** | {p_fmt(pcc)} ({qc}) |")
 tab("observe contre attendu sous permutation (1 etoile et plus)", L)
 
 # 5 — meme chose a >= 2 etoiles
@@ -213,6 +220,23 @@ L += ["", f"Strate ecartee : {tf['strates_exclues'][0]['profondeur']} variants, 
           f"retenus sur {n(tf['n_avec_frequence_total'])}."]
 tab("frequences par strate de profondeur (phase 2)", L)
 
+# Le verdict d'une hypothese a IC se lit sur l'INTERVALLE, pas sur le point. Les clefs
+# H8_atteinte / H9_atteinte de test_frequence.json comparent le point estime au seuil et
+# rendent donc « rejetee » ou « atteinte » la ou l'intervalle, lui, ne tranche pas. Le
+# rapport porte la requalification depuis la relecture ; ce tableau la portait pas, si
+# bien que results/tables03.md contredisait le rapport qu'il sert a produire.
+def verdict_ic(valeur, ic, seuil, sens):
+    """sens = '>=' : l'hypothese demande valeur >= seuil ; '<=' : l'inverse."""
+    franchit = ic[1] > seuil if sens == ">=" else ic[0] < seuil
+    atteint = valeur >= seuil if sens == ">=" else valeur <= seuil
+    if atteint and not franchit:
+        return "atteinte"
+    if not atteint and not franchit:
+        return "**rejetee**"
+    mot = "franchit" if sens == ">=" else "depasse"
+    return f"**non tranchee** (l'IC {mot} le seuil)"
+
+
 tab("verdicts de la phase 2",
     ["| # | Mesure | Seuil | Valeur | IC 95 % | Verdict |",
      "|---|---|---:|---:|---:|---|",
@@ -222,11 +246,11 @@ tab("verdicts de la phase 2",
      f"| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate "
      f"| >= 0,60 | **{n(tf['H8_proba_A_plus_rare'], 4)}** "
      f"| [{n(tf['H8_ic95'][0], 4)} ; {n(tf['H8_ic95'][1], 4)}] "
-     f"| {'atteinte' if tf['H8_atteinte'] else '**rejetee**'} |",
+     f"| {verdict_ic(tf['H8_proba_A_plus_rare'], tf['H8_ic95'], 0.60, '>=')} |",
      f"| **H9** | rapport des medianes A / B | <= 0,50 "
      f"| **{n(tf['H9_rapport_medianes'], 4)}** "
      f"| [{n(tf['H9_ic95'][0], 4)} ; {n(tf['H9_ic95'][1], 4)}] "
-     f"| {'atteinte' if tf['H9_atteinte'] else '**rejetee**'} |"])
+     f"| {verdict_ic(tf['H9_rapport_medianes'], tf['H9_ic95'], 0.50, '<=')} |"])
 
 out = ["<!-- Genere par scripts/09_tables03.py. Ne pas editer a la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):

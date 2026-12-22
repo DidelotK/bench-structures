@@ -1,5 +1,6 @@
 """Tableaux du rapport 05, tous depuis results/*.json."""
 import json
+from statistics import median
 import sys
 from pathlib import Path
 
@@ -31,15 +32,29 @@ P = comp["seuils"][str(comp["seuil_profondeur_primaire"])]
 
 # T1 : provenance
 g = prov["genes"]
+
+# Les deux medianes sont des grandeurs derivees : on les persiste, pour qu'un verificateur
+# puisse les retrouver dans results/ au lieu de devoir les accepter sur parole.
+MED_ORTHO = median(x["n_homologies"] for x in g.values())
+MED_ESP = median(x["n_especes"] for x in g.values())
+(RESULTS / "derives_tables05.json").write_text(json.dumps({
+    "_lisez_moi": "Grandeurs derivees publiees dans les tableaux, calculees par "
+                  "05_tables05.py depuis provenance05.json. Elles portent sur les 14 genes "
+                  "INTERROGES, exclusion comprise, et non sur les 13 retenus.",
+    "n_genes_interroges": len(g),
+    "mediane_orthologues_par_gene_interroge": MED_ORTHO,
+    "mediane_especes_par_gene_interroge": MED_ESP,
+}, ensure_ascii=False, indent=2), encoding="utf-8")
 S.append(("provenance de l'ensemble d'orthologues", [
     "| | |", "|---|---|",
     f"| Source | Ensembl Compara, release **{prov['ensembl_releases'][0]}** "
     f"(REST {prov['ensembl_rest_version']}) |",
     f"| Genes interroges | {len(g)} |",
-    f"| Orthologues, mediane par gene | "
-    f"{sorted(x['n_homologies'] for x in g.values())[len(g) // 2]} |",
-    f"| Especes, mediane par gene | "
-    f"{sorted(x['n_especes'] for x in g.values())[len(g) // 2]} |",
+    # median() et non sorted(...)[len // 2] : sur un effectif pair, l'indice len // 2
+    # rend la borne haute des deux valeurs centrales et non leur moyenne. Sur les 14
+    # genes interroges il publiait 216 (la 8e plus petite) au lieu de 210.
+    f"| Orthologues, mediane par gene interroge | {MED_ORTHO:.0f} |",
+    f"| Especes, mediane par gene interroge | {MED_ESP:.0f} |",
     "| Selection d'especes | **aucune** : tous les orthologues rendus sont retenus |",
     f"| Genes retenus apres la regle de concordance | "
     f"**{len(cons['genes_retenus'])}** sur {len(cons['genes_panel'])} |",
@@ -68,14 +83,18 @@ L += ["", f"Marge d'equivalence **{n(marge['MARGE_EQUIVALENCE_AUROC'])}**, deriv
           f"de faux positifs a {n(marge['sensibilite_fixee'], 2)} de sensibilite."]
 S.append(("tests d'equivalence, profondeur de colonne >= 20", L))
 
-# T4 : sensibilite a la profondeur de colonne
-L = ["| Profondeur minimale | Variants | H1 delta | H1 IC 95 % | H1 verdict |",
-     "|---:|---:|---:|---:|---|"]
+# T4 : sensibilite a la profondeur de colonne.
+# Les CINQ comparaisons aux trois profondeurs, et non la seule H1 : QUESTION-05.md
+# s'engage a ce que « tout est recalcule a 10 et a 40, et les trois valeurs sont
+# rapportees ». N'en publier qu'une cinquieme contredisait la regle ecrite.
+L = ["| Profondeur minimale | Variants | # | Delta | IC 95 % groupe par gene | Verdict |",
+     "|---:|---:|---|---:|---:|---|"]
 for s_, b in comp["seuils"].items():
-    h1 = b["comparaisons"]["H1"]
-    L.append(f"| {s_} | {b['n_variants']} | {n(h1['delta'])} "
-             f"| [{n(h1['ic95_grappe_gene'][0])} ; {n(h1['ic95_grappe_gene'][1])}] "
-             f"| {VERDICT[h1['verdict']]} |")
+    for i, (cle, c) in enumerate(b["comparaisons"].items()):
+        L.append(f"| {s_ if i == 0 else ''} | {b['n_variants'] if i == 0 else ''} "
+                 f"| **{cle}** | {n(c['delta'])} "
+                 f"| [{n(c['ic95_grappe_gene'][0])} ; {n(c['ic95_grappe_gene'][1])}] "
+                 f"| {VERDICT[c['verdict']]} |")
 S.append(("sensibilite au seuil de profondeur de colonne", L))
 
 # T5 : H5 redondance

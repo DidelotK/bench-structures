@@ -297,7 +297,7 @@ La part de variants au score **rigoureusement identique**, elle, n'est pas monot
 
 **Pour B2 et B3, ce ne sont pas des estimations : ce sont les comptes complets de la bande.** Tous les genes eligibles y sont pris — 330 et 597 —, un gene etant eligible s'il porte au moins un variant evalue a la profondeur 20. B4 reste un tirage de 600 genes sur 1 887. Le bilan au niveau variant de chaque bande boucle, et les genes exclus sont listes dans `exclus_recensement07.csv`.
 
-**Et le recensement corrige la courbe de la section precedente, assez pour en inverser l'ordre.** Sur 60 genes tires, la part de variants au score identique se lisait 63,0 % en B2, 76,3 % en B3 et 81,5 % en B4. Recensee, elle vaut 72,8 %, 65,6 % et 88,9 %. L'ecart depasse dix points, et dans les deux sens : B3 passait pour mieux accordee que B2, elle l'est moins. **Un tirage de 60 genes ne suffisait pas a ordonner ces bandes.** Les chiffres du tableau precedent restent ceux qui ont ete pre-enregistres pour B1, B5 et B6, qui n'ont pas ete recensees.
+**Et le recensement corrige la courbe de la section precedente, assez pour en inverser l'ordre.** Sur 60 genes tires, la part de variants au score identique se lisait 63,0 % en B2, 76,3 % en B3 et 81,5 % en B4. Recensee, elle vaut 72,8 %, 65,6 % et 88,9 %. L'ecart va **dans les deux sens** et atteint dix points sur B3, la seule des trois bandes a les depasser : les deux autres se deplacent vers le haut de moins de dix points. B3 passait pour mieux accordee que B2, elle l'est moins. **Un tirage de 60 genes ne suffisait pas a ordonner ces bandes.** Les chiffres du tableau precedent restent ceux qui ont ete pre-enregistres pour B1, B5 et B6, qui n'ont pas ete recensees.
 
 ### Tableau 15 — la precision s'achete-t-elle en ajoutant des genes
 

@@ -261,7 +261,14 @@ soit l'étiquette** — une valeur fabriquée par le garde-fou lui-même. Le lis
 `p_global`, qui est l'estimation honnête en l'absence d'information propre au gène.
 
 L'écart entre le null retenu et tout lissage vaut **0,008 à 0,019**, soit **45 % à 105 % de
-la marge (0,0180)**. Le verdict de H1 dépendait donc d'un choix d'estimateur que je n'avais
+la marge (0,0180)**. *(Note du 2026-12-22, ajoutée sans réécrire ce qui précède : la borne
+basse est fausse. Les trois écarts au null brut, lus dans le tableau ci-dessus, valent
+0,0114, 0,0179 et 0,0183, soit une plage de **0,0114 à 0,0183**, c'est-à-dire **63 % à 102 %**
+de la marge. Les pourcentages annoncés sont cohérents avec le couple « 0,008 à 0,019 », donc
+l'erreur est dans ce couple et non dans la conversion ; avec les valeurs de la relecture elle
+vaudrait 0,0117 à 0,0187, toujours pas 0,008. L'erreur élargit la plage vers le bas, c'est-à-dire
+dans le sens du propos qu'elle sert — la dépendance à l'estimateur — mais la dépendance reste
+établie sur les vraies valeurs, dont la plus faible atteint déjà 63 % de la marge.)* Le verdict de H1 dépendait donc d'un choix d'estimateur que je n'avais
 pas déclaré, et qui allait dans le sens du résultat espéré.
 
 De plus, `scripts/04_baselines.py:150-157` implémente déjà, pour l'analyse 01, un null de
@@ -270,7 +277,13 @@ présentait le laisser-un-dehors comme la correction d'une fuite héritée sans 
 version de l'analyse 01 n'en avait pas.
 
 **Règle corrigée.** H1 est rendue sur le null **lissé vers la prévalence globale avec
-α = 5** (0,8677), et les cinq estimateurs ci-dessus sont tous rapportés. Justification,
+α = 5** (0,8677 — *note du 2026-12-22 : lire **0,8684**. La valeur 0,8677 est celle de la
+relecture, que cette même section vient de déclarer périmée parce que calculée avant
+l'exclusion d'isoforme. La règle de décision citait donc le chiffre que son propre tableau
+invalide. Le rapport publié, lui, porte bien 0,8684, conforme à
+`results/evaluation06_esm2_t33_650M_UR50D.json` : le défaut est circonscrit à ce
+pré-enregistrement et n'a contaminé aucun verdict*), et les cinq estimateurs ci-dessus sont
+tous rapportés. Justification,
 écrite avant de recalculer quoi que ce soit : un estimateur de prévalence sans lissage sur
 un gène à 2 variants n'estime rien, et le lissage bayésien vers la moyenne est le correctif
 standard de ce problème précis. α = 5 est pris au milieu de la plage essayée, et non au

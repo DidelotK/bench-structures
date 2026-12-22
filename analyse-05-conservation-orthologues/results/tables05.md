@@ -6,8 +6,8 @@
 |---|---|
 | Source | Ensembl Compara, release **116** (REST 116) |
 | Genes interroges | 14 |
-| Orthologues, mediane par gene | 216 |
-| Especes, mediane par gene | 189 |
+| Orthologues, mediane par gene interroge | 210 |
+| Especes, mediane par gene interroge | 188 |
 | Selection d'especes | **aucune** : tous les orthologues rendus sont retenus |
 | Genes retenus apres la regle de concordance | **13** sur 14 |
 | Genes exclus | **KRAS** (sequence Ensembl != UniProt (188 vs 189 aa)) |
@@ -38,11 +38,23 @@ Marge d'equivalence **0,0180**, derivee avant tout calcul de 0,05 de taux de fau
 
 ### Tableau 4 — sensibilite au seuil de profondeur de colonne
 
-| Profondeur minimale | Variants | H1 delta | H1 IC 95 % | H1 verdict |
-|---:|---:|---:|---:|---|
-| 10 | 1967 | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
-| 20 | 1967 | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
-| 40 | 1963 | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
+| Profondeur minimale | Variants | # | Delta | IC 95 % groupe par gene | Verdict |
+|---:|---:|---|---:|---:|---|
+| 10 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+|  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
+|  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
+|  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
+|  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
+| 20 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+|  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
+|  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
+|  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
+|  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
+| 40 | 1963 | **H1** | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
+|  |  | **H2** | -0,0118 | [-0,0697 ; 0,0293] | **indetermine** |
+|  |  | **H3** | -0,0809 | [-0,1051 ; -0,0478] | **le second apporte** |
+|  |  | **H4a** | 0,1124 | [0,0268 ; 0,2241] | **le premier apporte** |
+|  |  | **H4b** | 0,1018 | [0,0101 ; 0,2128] | **indetermine** |
 
 ### Tableau 5 — H5, redondance entre le signal positionnel d'ESM-2 et la conservation
 

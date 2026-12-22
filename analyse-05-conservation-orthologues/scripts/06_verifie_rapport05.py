@@ -26,6 +26,11 @@ AUTORISES = {
     "7",               # numero de section
     "493", "882",      # l'incident CDH1, declare dans QUESTION-05.md paragraphe 2
     "95",              # « IC 95 % » : niveau de confiance, convention
+    # Date des corrections du 2026-12-22, portee par les notes de correction ajoutees
+    # dans le rapport apres la relecture adverse. Une date n'est pas un resultat.
+    "2026", "12", "22",
+    "13",              # « de 12 a 13 genes » : le perimetre avant et apres l'incident CDH1
+    "3", "6",          # renvois aux sections 3 et 6
 }
 
 

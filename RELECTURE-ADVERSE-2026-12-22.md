@@ -190,3 +190,75 @@ mais sa raison n'est pas celle qui était écrite.
 - **Ce dépôt n'a aucun vérificateur automatique** qui confronte chaque nombre publié à sa clé de
   fichier. Les constats ci-dessus ont tous été trouvés par relecture, et rien ne garantit qu'ils
   soient les seuls. C'est désormais dit en tête du rapport 01.
+
+---
+
+## Deuxieme passe : analyses 03 a 07
+
+La premiere passe portait sur le rapport 01, le README et l'analyse 02. Celle-ci couvre les
+cinq analyses restantes. Meme discipline : chaque constat a ete **reverifie depuis les
+fichiers** avant toute correction, et deux constats de relecteurs ont ete ecartes ou revus
+a la baisse parce que la verification ne les soutenait pas.
+
+### Ce qui a ete corrige
+
+| # | Ou | Ce qui etait affirme | Ce que disent les fichiers |
+|---|---|---|---|
+| 03-D | rapport 03, conclusion de la phase 2 | H8 « atteint tout juste son seuil **sans le franchir** » | `test_frequence.json` : `H8_ic95` = [0,5650 ; **0,6003**] pour un seuil de 0,60. La borne haute le franchit. Le rapport ecrivait ailleurs « l'IC atteint le seuil » et « sa borne haute atteint 0,6003 » : trois formulations du meme fait, dont la plus favorable au recit etait la seule en conclusion. Le verdict « non tranchee » ne change pas. |
+| 03-B | rapport 03, tableau 4 | une colonne « p » | `09_tables03.py` prenait `p_inf` ou `p_sup` selon le signe du ratio, sans le dire : une p **unilaterale** dont la queue changeait de cote d'une ligne a l'autre. La queue est desormais notee en clair (« sous » / « sur »). |
+| 03-F | `results/tables03.md` | H8 « rejetee », H9 « atteinte » | Les clefs `H8_atteinte` / `H9_atteinte` comparent le **point** au seuil ; le verdict se lit sur l'**intervalle**. Le rapport portait la requalification « non tranchee » depuis une relecture anterieure, mais le fichier genere qui le sert, non : le tableau 12 du rapport contredisait sa propre source. Le generateur calcule maintenant le verdict depuis l'IC. |
+| 04-D | rapport 04, section 10 | « le rapport tombe de 25,634 a 2,605 » | Les deux valeurs ne sont pas calculees sous la **meme regle d'exclusion**. A regle constante la chute est **plus forte**. La quatrieme valeur, `H6_regle_litterale_contaminee` = **0,318**, que le pre-enregistrement s'engageait a publier, n'etait ecrite nulle part : elle passe **sous 1**, le sens de l'effet s'inverse. |
+| 04-E | rapport 04, section 13 | renvoi a `scripts/06_verifie_rapport04.py` | Le fichier s'appelle `11_verifie_rapport04.py`. Renvoi mort, corrige. |
+| 05-A | rapport 05, tableau 1 | mediane de **216** orthologues | `sorted(...)[len // 2]` sur un effectif **pair** rend la borne haute des deux valeurs centrales, pas leur moyenne. La vraie mediane est **210** (et 188,5 especes, non 188). **Seul nombre publie franchement faux des sept rapports.** Les deux medianes sont desormais **persistees** dans `results/derives_tables05.json`, pour qu'un verificateur les retrouve au lieu de les accepter sur parole. |
+| 05-B | rapport 05, tableau 4 | une seule profondeur affichee | Les cinq comparaisons aux trois profondeurs sont maintenant rendues (15 lignes). |
+| 05-C | rapport 05, section 6 | « le seul des cinq tests a trancher » | `comparaison05.json` : **deux** des cinq tranchent (H3 et H4a), en sens opposes. |
+| 05-D | rapport 05, section 9 | `QUESTION-05.md` « commite seul avant le premier calcul » | `git log --name-only 7cfc166` : ce commit portait **trois** fichiers, dont un resultat et un script. La chronologie verifiee remplace l'affirmation. |
+| 05-E | rapport 05, section 1 | « aucun residu sauvage ne contredit **l'alignement** » | Le controle compare a la **sequence UniProt**, non aux colonnes ; et la regle d'inclusion impose deja cette egalite, donc une bonne part du zero est **garantie par la regle elle-meme**. De plus ce zero n'est ecrit dans aucun `results/*.json`, contrairement a ce que la section 7 affirme de tout chiffre du rapport. Les deux points sont declares. |
+| 06-A | `QUESTION-06.md`, regle corrigee | H1 rendue sur le null lisse α = 5, « **0,8677** » | Le tableau de la meme section declare 0,8677 **perime** (calcule avant l'exclusion d'isoforme) et retient **0,8684**. La regle de decision citait le chiffre que son propre tableau invalide. Le rapport publie, lui, porte bien 0,8684 : aucun verdict contamine. |
+| 06-B | `QUESTION-06.md`, meme section | ecart « 0,008 a 0,019, soit **45 % a 105 %** » | Les trois ecarts valent 0,0114 / 0,0179 / 0,0183, soit **63 % a 102 %**. L'erreur elargit la plage **vers le bas**, c'est-a-dire dans le sens du propos qu'elle sert. La dependance a l'estimateur reste etablie : le plus faible ecart atteint deja 63 % de la marge. |
+| 06-C | `04_tables06.py` | trois pourcentages a point decimal | Les seuls nombres du rapport a ne pas passer par le formateur commun. Ils y passent maintenant : valeurs inchangees, provenance homogene. |
+| 07-A | rapport 07, section 9 | « l'ecart depasse dix points, **et dans les deux sens** » | Les trois ecarts valent +9,71, −10,70 et +7,36 points. **Un seul** depasse dix points. La meme affirmation au pluriel (« fausses de plus de dix points ») est corrigee aussi. L'inversion d'ordre des bandes, elle, est bien etablie. |
+| 07-B | rapport 07, section 7 | « **rien n'est mesure** entre ce plafond et le minimum du panel » | Les bandes B1, B2 et B3 couvrent precisement cet intervalle, et le rapport le dit lui-meme quarante lignes plus bas. La phrase, ecrite au present, decrivait l'etat anterieur : elle le dit maintenant. |
+
+Les cinq rapports repassent leur verificateur apres corrections : 419, 421, 236, 236 et
+656 nombres, tous rattaches a `results/`.
+
+### Ce qui n'a PAS ete corrige, et pourquoi
+
+Quatre constats de l'analyse 07 restent ouverts. Aucun ne rend un chiffre faux ; deux
+touchent une conclusion, et je prefere les laisser visibles que les regler vite.
+
+1. **Tableau 15 : la colonne porte `se_moyen`, et `se_median` dit le contraire.** Les deux
+   statistiques sont persistees au meme endroit, et le pre-enregistrement **n'arbitre pas**
+   entre elles. Sur la mediane des replicats, `se × √K` **monte** avec K dans les trois
+   bandes — exactement la tendance que la phrase « aucune des trois bandes ne montre la
+   tendance montante » declare absente, et le « 5,6 % sur B3 », chiffre vedette de la
+   section, passerait a 26,4 %. Le sens de la conclusion sur B2 et B3 survit a la
+   substitution ; la phrase et le chiffre, non. **C'est le constat le plus lourd des sept
+   rapports**, et le corriger demande de choisir l'estimateur **et de le declarer** — pas
+   de reecrire une phrase. Deux details aggravants a traiter en meme temps : la derniere
+   ligne de chaque bande ne repose que sur **un** replicat contre six, ce que le tableau ne
+   dit pas, et c'est elle qui ancre les extrapolations.
+2. **Un garde-fou qui ne peut echouer qu'a zero.** `02_valide_panel.py` ecarte des variants
+   par trois `continue` et ne s'arrete que si la liste finit **vide** ; l'AUROC recalculee
+   est ensuite comparee a l'AUROC publiee sans verifier que les deux portent sur le meme
+   effectif. Dans cette execution les faits sont bons (1 967 = 1 967), mais
+   `QUESTION-07.md` interdit explicitement ce motif : « un `if` qui saute une comparaison
+   est une erreur, pas un succes ». Le reste du depot tient la regle ailleurs. C'est une
+   correction de **code**, pas de prose, et elle doit etre faite a tete reposee.
+3. **Deux « plafonds d'atteignabilite » et deux « Bonferroni » sous le meme nom**, a
+   85 lignes d'ecart (z sur 6 bandes contre z sur 3). Aucun verdict ne bascule, mais un
+   lecteur qui reporte le premier plafond sur les extrapolations du second tombe a cote.
+4. **Trois tableaux montrent un sous-ensemble sans regle ecrite** : le tableau 12 n'affiche
+   le point de fonctionnement que pour un score sur trois — et celui des trois qui soutient
+   le mieux la phrase ; le tableau 13 annonce « 60 genes tires » la ou les bandes reposent
+   sur 58 a 60 ; le tableau 14 rapporte des pourcentages a un denominateur qui n'est pas
+   dans sa ligne.
+
+Et, sur l'ensemble du depot, le constat de methode de la premiere passe tient toujours :
+**un verificateur qui teste l'appartenance d'un nombre a `results/` ne teste pas sa
+provenance.** Je l'ai verifie sur mon propre texte cette nuit — j'avais ecrit dans une note
+de correction quatre rapports calcules a la main, et le verificateur n'en a refuse **qu'un**
+seul ; les trois autres passaient parce que leurs chiffres figuraient ailleurs par
+coincidence. Je les ai tous retires. Seule l'analyse 07 a un verificateur qui remonte a la
+**cle**, et c'est le bon modele : les six autres restent a convertir.

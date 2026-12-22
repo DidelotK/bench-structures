@@ -137,9 +137,12 @@ doit plus etre lue comme une garantie portant sur tout le perimetre.
 
 **Et ce que cela ne fait pas.** La mesure ne dit pas laquelle des deux voies a raison :
 aucune n'est une verite de terrain, un desaccord dit qu'au moins l'une se trompe. Elle ne
-dit pas non plus quelle part du perimetre est concernee — rien n'est mesure entre le
-plafond du groupe plancher et le minimum du panel, et c'est la que vit l'essentiel des
-genes. Enfin, les genes a peu d'orthologues different des autres par bien plus que ce
+dit pas non plus quelle part du perimetre est concernee — **rien ne l'etait, au moment ou
+cette mesure a ete faite**, entre le plafond du groupe plancher et le minimum du panel, et
+c'est la que vit l'essentiel des genes. *(Precision du 2026-12-22 : cette phrase etait
+ecrite au present et le rapport la dementait quarante lignes plus bas. Les bandes B1, B2 et
+B3 couvrent precisement cet intervalle, et le recensement en donne le compte complet pour
+B2 et B3. Le trou a ete comble ; la phrase decrit l'etat anterieur et le dit maintenant.)* Enfin, les genes a peu d'orthologues different des autres par bien plus que ce
 nombre : rien ici n'etablit que c'est la profondeur d'echantillonnage qui produit le
 desaccord.
 
@@ -400,9 +403,12 @@ affirme autour du nombre.
    mince, la regle ne tranche pas a cette taille d'echantillon. Trois bandes
    intermediaires ont depuis ete recensees, deux d'entre elles en entier, ce qui a
    deplace la reponse sur deux points et pas sur un troisieme. Premierement, les parts
-   mesurees sur 60 genes tires etaient fausses de plus de dix points et dans les deux
-   sens, au point d'inverser l'ordre de deux bandes : la courbe de la grille ne suffit
-   pas a ordonner les bandes. Deuxiemement, pour les deux bandes les plus basses recensees,
+   mesurees sur 60 genes tires etaient fausses dans les deux sens, de dix points sur une
+   bande et de moins de dix sur les deux autres, au point d'inverser l'ordre de deux
+   bandes : la courbe de la grille ne suffit pas a ordonner les bandes. *(Correction du
+   2026-12-22 : cette phrase disait « fausses de plus de dix points », au pluriel, ce qui
+   ne vaut que pour une des trois bandes recensees — les deux autres se deplacent de moins
+   de dix points. L'inversion d'ordre, elle, est bien etablie.)* Deuxiemement, pour les deux bandes les plus basses recensees,
    l'indecidabilite est desormais chiffree et definitive — il faudrait plus de genes
    qu'elles n'en contiennent —, alors que la bande au-dessus, elle, a bien ete jugee
    equivalente sur une mesure assez fine pour cela. Troisiemement, et c'est ce qui n'a pas

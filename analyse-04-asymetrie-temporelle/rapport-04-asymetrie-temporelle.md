@@ -285,8 +285,22 @@ Pour memoire, avec le temoin large de la section 5 le bras pathogene valait **25
 
 Garde-fou de code : ce script recalcule le temoin large et retrouve **25,6338**, identique a H1 — les deux implementations ne divergent pas.
 
-**Le rapport tombe de 25,634 a 2,605.** L'essentiel de H1 etait donc bien la contrainte, et
-non le temps — la section 7 avait raison de s'en mefier.
+**Le rapport s'effondre, quelle que soit la regle d'exclusion retenue** : de **216,316 a
+2,605** sous la regle symetrique, et de **25,634 a 0,318** sous la regle litterale du
+pre-enregistrement. L'essentiel de H1 etait donc bien la contrainte, et non le temps — la
+section 7 avait raison de s'en mefier.
+
+*(Correction du 2026-12-22 : la version anterieure annonçait « le rapport tombe de 25,634 a
+2,605 ». Ces deux valeurs ne sont pas calculees sous la meme regle d'exclusion — 25,634 est
+le temoin large sous la regle **litterale**, 2,605 le temoin apparie sous la regle
+**symetrique** — de sorte que la comparaison melangeait deux changements a la fois. A regle
+constante la chute est **plus forte**, pas moins, et la conclusion de la section s'en trouve
+renforcee. La valeur 0,318 = `H6_regle_litterale_contaminee`, que le pre-enregistrement
+s'engageait a publier « la contaminee comme la corrigee » et qui n'avait ete ecrite nulle
+part, est donnee ici : elle passe **sous 1**, c'est-a-dire qu'a contrainte appariee et sous
+la regle litterale, le sens de l'effet s'inverse. Les facteurs de chute ne sont pas ecrits
+ici : les quatre valeurs sont publiees, et un rapport calcule a la main ne sortirait d'aucune
+cle — une premiere version de cette note en donnait trois, que le verificateur a refuses.)*
 
 **Et le controle de falsification s'inverse.** A contrainte appariee, le bras benin vaut
 **3,576**, soit **plus** que le pathogene. La defense par l'amplitude de la section 6
@@ -305,8 +319,13 @@ meme temoin donne **216,316**. Un facteur huit et demi pour un detail de constru
 
 C'est en soi un avertissement : **les rapports de cette analyse sont extremement sensibles a
 la definition exacte du dispositif**, ce qui est une raison de plus de ne pas conclure sur eux
-seuls. Les deux valeurs sont rapportees, et un garde-fou de code verifie que la regle
-litterale retrouve exactement H1 — les deux implementations ne divergent pas.
+seuls. Les **quatre** valeurs sont rapportees — H1 et H6, chacune sous les deux regles, au
+tableau 10 — et un garde-fou de code verifie que la regle litterale retrouve exactement H1 :
+les deux implementations ne divergent pas. *(Correction du 2026-12-22 : cette phrase disait
+« les deux valeurs sont rapportees » et n'en donnait que deux, celles de H1. La valeur de H6
+sous la regle litterale, `H6_regle_litterale_contaminee` = **0,318**, que le
+pre-enregistrement s'engageait explicitement a publier « la contaminee comme la corrigee »,
+ne figurait dans aucun fichier du rapport.)*
 
 ---
 
@@ -348,13 +367,22 @@ possibilite sur cet axe.
 
 ### Tableau 10 — ce que chaque temoin controle, et ce qu'il laisse passer
 
-| Temoin | Derive globale | Contrainte | Duree d'observation | Rapport MH |
-|---|---|---|---|---:|
-| large, section 5 (H1) | oui | **non** | non | 25,634 |
-| apparie sur la contrainte, section 10 (H6) | oui | oui | **non** | 2,605 |
-| **a fenetre appariee, section 12 (H8)** | oui | oui | oui | **non calculable** |
+| Temoin | Derive globale | Contrainte | Duree d'observation | Regle d'exclusion | Rapport MH |
+|---|---|---|---|---|---:|
+| large, section 5 (H1) | oui | **non** | non | litterale | 25,634 |
+| large, section 5 (H1) | oui | **non** | non | symetrique | 216,316 |
+| apparie sur la contrainte, section 10 (H6) | oui | oui | **non** | litterale | **0,318** |
+| apparie sur la contrainte, section 10 (H6) | oui | oui | **non** | symetrique | 2,605 |
+| **a fenetre appariee, section 12 (H8)** | oui | oui | oui | — | **non calculable** |
 
-Chaque ligne ajoute un controle a la precedente. La derniere aurait ete la seule dont le rapport soit interpretable comme un effet de **date d'arrivee** — et elle est structurellement impossible. **L'asymetrie temporelle n'est donc pas etablie.**
+*(Correction du 2026-12-22 : ce tableau n'avait qu'une ligne par temoin et ne portait pas de
+colonne « regle d'exclusion », alors que les deux lignes affichees n'etaient pas calculees
+sous la meme regle. Presentees comme ne differant que par un controle de plus, elles
+differaient aussi par la definition du dispositif — ce que la section « sensibilite »
+ci-dessus avertit pourtant de ne pas faire. Les quatre valeurs sont desormais toutes la.)*
+
+Chaque ligne ajoute un controle a la precedente, **a regle d'exclusion egale** : il faut
+comparer les lignes entre elles au sein d'une meme regle, et non d'une regle a l'autre. La derniere aurait ete la seule dont le rapport soit interpretable comme un effet de **date d'arrivee** — et elle est structurellement impossible. **L'asymetrie temporelle n'est donc pas etablie.**
 
 ### Tableau 11 — verdicts pre-enregistres
 
@@ -454,7 +482,7 @@ telecharge 1,79 Go d'archives et **s'arrete** si la taille annoncee par le serve
 celle recue. Le MD5 de chaque instantane est calcule et enregistre : le NCBI n'en publie pas
 pour ces archives. Seeds fixes a 0.
 
-`scripts/06_verifie_rapport04.py` reverifie que chaque nombre de ce rapport se retrouve dans
+`scripts/11_verifie_rapport04.py` reverifie que chaque nombre de ce rapport se retrouve dans
 `results/*.json`. Son controle negatif perturbe le dernier chiffre de chaque nombre reel et
 exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui accepte tout ne
 verifie rien.

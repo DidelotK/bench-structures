@@ -60,6 +60,9 @@ AUTORISES = {
     "90",              # seuil de tirages finis de l'amendement
     "07", "05", "06", "01", "02", "03", "04", "08", "09", "10", "11", "12", "13",
     "116",             # release Ensembl
+    "2026", "22",      # date des corrections du 2026-12-22, portee par les notes de
+                       # correction ajoutees apres la relecture adverse : une date
+                       # n'est pas un resultat
     "2,5", "97,5",     # percentiles de l'IC
     "50",              # seuil « >= 50 orthologues » de la regle d'exclusion
     "650",             # « 650 millions de parametres » : propriete declaree du modele

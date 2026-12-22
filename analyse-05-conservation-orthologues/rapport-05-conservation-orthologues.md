@@ -10,8 +10,15 @@ est **indetermine**, et c'etait l'une des quatre issues prevues.
 Un resultat en revanche tranche, et il corrobore le rapport 01 : **la substitution n'apporte
 rien, mesuree cette fois sur un comparateur non emboite**.
 
-Pre-enregistrement : [`QUESTION-05.md`](QUESTION-05.md), commite seul avant le premier
-calcul.
+Pre-enregistrement : [`QUESTION-05.md`](QUESTION-05.md), commite avant le premier calcul de
+cette analyse (`7cfc166`), avec le script et le fichier de la marge d'equivalence, qui ne
+depend d'aucune donnee d'ici. **Deux reserves sur cette antecedence, verifiees dans
+l'historique le 2026-12-22** : le commit ne portait pas que le pre-enregistrement, contrairement
+a ce qui etait ecrit ici (« commite seul ») ; et la « Correction du point 3 », celle qui
+reintegre CDH1 et porte le perimetre de 12 a 13 genes, n'a ete ajoutee que dix minutes plus
+tard, dans `522ce3c` — le commit unique qui apporte aussi les six scripts, les cinq fichiers
+de resultats et ce rapport. La regle d'exclusion n'a donc, dans git, aucune anteriorite sur
+les resultats. L'incident CDH1 est raconte en section 6 et n'a jamais ete dissimule.
 
 ---
 
@@ -37,8 +44,8 @@ modele. C'est la contrainte qui donne sa valeur a l'analyse.
 |---|---|
 | Source | Ensembl Compara, release **116** (REST 116) |
 | Genes interroges | 14 |
-| Orthologues, mediane par gene | 216 |
-| Especes, mediane par gene | 189 |
+| Orthologues, mediane par gene interroge | 210 |
+| Especes, mediane par gene interroge | 188 |
 | Selection d'especes | **aucune** : tous les orthologues rendus sont retenus |
 | Genes retenus apres la regle de concordance | **13** sur 14 |
 | Genes exclus | **KRAS** (sequence Ensembl != UniProt (188 vs 189 aa)) |
@@ -48,8 +55,18 @@ Un seul gene est exclu, **KRAS**, parce que la proteine d'Ensembl et celle score
 different d'un residu : les colonnes de l'alignement ne correspondraient pas aux positions
 de ClinVar. C'est exactement la panne silencieuse qu'il fallait attraper, et la regle de
 concordance a ete ecrite pour cela avant de constituer l'ensemble. Sur les 13 genes
-retenus, **aucun residu sauvage ne contredit l'alignement** — la correspondance entre
-positions ClinVar et colonnes est verifiee, pas supposee.
+retenus, **aucun residu sauvage ne contredit la sequence de reference** — la correspondance
+entre positions ClinVar et colonnes est verifiee, pas supposee.
+
+*(Deux precisions ajoutees le 2026-12-22. D'abord, ce compte de zero est calcule par
+`scripts/02_conservation.py` mais seulement **imprime sur la sortie standard** : il n'est
+ecrit dans aucun fichier de `results/`, contrairement a ce que la section 7 affirme de tout
+chiffre de ce rapport, et il n'est donc pas re-derivable sans relancer le script. Ensuite,
+le controle compare le residu sauvage de ClinVar a la **sequence UniProt**, non aux colonnes
+de l'alignement ; or la regle d'inclusion impose deja l'egalite stricte entre proteine
+Ensembl et sequence UniProt pour les 13 genes retenus. Une bonne part de ce zero est donc
+**garantie par la regle d'inclusion elle-meme** — la meme tautologie que le rapport 06
+declare explicitement pour son propre compteur, et qui ne l'etait pas ici.)*
 
 ## 2. Trois scores, dont un conscient de la substitution
 
@@ -72,8 +89,17 @@ jeu, et donc l'analogue externe du log-odds complet.
 
 Le classement se lit mal au premier regard, alors voici ce qu'il dit : **l'entropie de
 colonne (0,9000) fait mieux que l'entropie de position d'ESM-2
-(0,8881)**. La notion de contrainte positionnelle d'un alignement
-d'orthologues est au moins aussi bonne que celle du reseau.
+(0,8881)** — mais **sur l'estimation ponctuelle seulement**. C'est la comparaison H2, dont
+l'IC [-0,0697 ; 0,0290] chevauche la marge des deux cotes et que la section 3 rend
+« indetermine ». On ne peut donc pas conclure que la contrainte positionnelle d'un
+alignement d'orthologues soit meilleure, ni equivalente, ni moins bonne que celle du
+reseau : ces donnees ne le disent pas. Ce qu'on peut dire, c'est qu'un relecteur ne peut
+plus **supposer** que le reseau domine l'alignement.
+
+*(Correction du 2026-12-22 : cette phrase concluait « est au moins aussi bonne que celle du
+reseau », c'est-a-dire un verdict d'ordre rendu sur une estimation ponctuelle — exactement
+ce que la section 3 de ce rapport s'interdit onze lignes plus bas pour H1, « on ne rend pas
+un verdict sur une estimation ponctuelle quand l'intervalle chevauche le seuil ».)*
 
 ## 3. Les tests d'equivalence
 
@@ -115,11 +141,31 @@ Avec 13 genes, l'identite de gene reste un adversaire serieux pour les deux fami
 
 ### Tableau 4 — sensibilite au seuil de profondeur de colonne
 
-| Profondeur minimale | Variants | H1 delta | H1 IC 95 % | H1 verdict |
-|---:|---:|---:|---:|---|
-| 10 | 1967 | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
-| 20 | 1967 | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
-| 40 | 1963 | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
+| Profondeur minimale | Variants | # | Delta | IC 95 % groupe par gene | Verdict |
+|---:|---:|---|---:|---:|---|
+| 10 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+|  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
+|  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
+|  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
+|  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
+| 20 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+|  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
+|  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
+|  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
+|  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
+| 40 | 1963 | **H1** | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
+|  |  | **H2** | -0,0118 | [-0,0697 ; 0,0293] | **indetermine** |
+|  |  | **H3** | -0,0809 | [-0,1051 ; -0,0478] | **le second apporte** |
+|  |  | **H4a** | 0,1124 | [0,0268 ; 0,2241] | **le premier apporte** |
+|  |  | **H4b** | 0,1018 | [0,0101 ; 0,2128] | **indetermine** |
+
+*(Correction du 2026-12-22 : ce tableau ne donnait que H1 aux trois profondeurs, alors que
+`QUESTION-05.md` engage que « tout est recalcule a 10 et a 40, et les trois valeurs sont
+rapportees ». Les quatre autres comparaisons existaient dans `results/comparaison05.json` et
+n'etaient pas publiees. **Aucun verdict ne change** aux trois profondeurs : le sous-ensemble
+montre n'arrangeait rien, mais la regle ecrite demandait l'inverse. A noter aussi, lisible
+maintenant : les profondeurs 10 et 20 donnent exactement les memes chiffres, le jeu ne
+contenant aucune colonne dont la profondeur tombe entre les deux.)*
 
 Le verdict de H1 ne depend pas du seuil de profondeur de colonne : il est indetermine aux
 trois valeurs pre-enregistrees.
@@ -171,7 +217,12 @@ Sur les 6 genes evaluables : ATM, BRCA1, BRCA2, MLH1, MSH2, TP53.
    que soit l'issue finale, un relecteur ne peut plus supposer que le reseau domine un
    alignement.
 3. **La substitution n'apporte rien, et cette fois sur un comparateur non emboite** (H3).
-   C'est le seul des cinq tests a trancher, et il va dans le sens du rapport 01.
+   C'est, avec H4a, l'un des **deux** tests sur cinq a trancher, et le seul des deux qui
+   compare deux predicteurs reels — H4a oppose ESM-2 a un null d'identite de gene, ce qui
+   est un controle et non une comparaison de methodes. Il va dans le sens du rapport 01.
+   *(Correction du 2026-12-22 : cette phrase disait « le seul des cinq tests a trancher »,
+   ce que le tableau 3 dement — H4a y porte le verdict « le premier apporte », son IC etant
+   entierement au-dessus de la marge.)*
 4. **Ni l'equivalence ni l'avantage ne sont etablis** sur la question principale. Avec 13
    genes et un bootstrap honnetement groupe, ces donnees n'ont pas la resolution. Le dire
    est le resultat.

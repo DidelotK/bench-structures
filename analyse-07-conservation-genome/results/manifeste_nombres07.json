@@ -1,6 +1,6 @@
 {
  "a_quoi_ca_sert": "registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. 07_verifie_rapport07.py s'en sert comme ensemble de formes acceptees, a la place d'une recherche de suite de chiffres dans tous les resultats : c'est la difference entre \u00ab ce nombre existe quelque part \u00bb et \u00ab ce nombre vient de cette cle \u00bb.",
- "empreinte_tables07_md": "3427fae6bb517816260aeaddeb191073965f60504e58213a675a3b30b361a683",
+ "empreinte_tables07_md": "f1dac3b1de6142445c7b791e2304441cbcdc7eb5e77341d293b1b9401057ec41",
  "n_rendus": 331,
  "transformations_declarees": [
   "tel quel",

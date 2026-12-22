@@ -76,18 +76,18 @@ S.append(("perimetre, et ce qui en a ete retire", [
     "", f"Le vrai chiffre est en amont, mesure par `00_diagnostic_isoforme.py` : "
         f"**{mil(DIAG['n_discordants'])} faux-sens ecartes sur "
         f"{mil(DIAG['n_faux_sens_mappables'])}, soit "
-        f"{100 * DIAG['part_discordante']:.2f} %**. Cette discordance est "
+        f"{n(100 * DIAG['part_discordante'], 2)} %**. Cette discordance est "
         f"**concentree, pas systematique** : "
         f"{mil(DIAG['n_genes_totalement_concordants_n10'])} genes (n >= 10) sont "
         f"parfaitement concordants, tandis que "
         f"{mil(DIAG['concentration']['0.5']['n_genes'])} genes en portent "
-        f"{100 * DIAG['concentration']['0.5']['part_de_toute_la_discordance']:.1f} %. "
+        f"{n(100 * DIAG['concentration']['0.5']['part_de_toute_la_discordance'], 1)} %. "
         f"Les variants discordants sont **ecartes, pas mal scores**. Le risque "
         f"residuel est ailleurs : chez les variants RETENUS vivant dans un gene casse, "
         f"dont le residu sauvage peut correspondre par hasard a la mauvaise position "
         f"({mil(DIAG['exposition_scoring_silencieux']['n_variants_retenus_exposes'])} "
         f"variants, soit "
-        f"{100 * DIAG['exposition_scoring_silencieux']['part_des_retenus']:.2f} % des "
+        f"{n(100 * DIAG['exposition_scoring_silencieux']['part_des_retenus'], 2)} % des "
         f"retenus a l'echelle de ClinVar entier).",
 ]))
 
