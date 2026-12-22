@@ -12,8 +12,6 @@ abstract: >-
   divergent à mesure que l'information disponible se raréfie, et une question
   pré-enregistrée s'est révélée indécidable pour une raison structurelle et non par manque
   de données. Aucune conclusion clinique n'est tirée.
-# ORCID a completer par Kevin avant tout depot de preprint.
-#
 # AVERTISSEMENT SUR LA SECONDE ENTREE. Claude Opus 5 est un assistant IA, pas une
 # personne. Il figure ici parce qu'il a ecrit le code et conduit les analyses, et
 # que l'effacer serait inexact. Mais la plupart des revues et des serveurs de
@@ -24,6 +22,7 @@ abstract: >-
 authors:
   - family-names: "Didelot"
     given-names: "Kévin"
+    orcid: "https://orcid.org/0009-0002-2559-0767"
   - name: "Claude Opus 5 (Anthropic) — assistant IA, voir CONTRIBUTORS.md"
 license: MIT
 keywords:
