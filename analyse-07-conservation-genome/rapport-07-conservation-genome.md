@@ -209,14 +209,20 @@ bas et les plus hauts du perimetre.
 
 **Combien de genes du perimetre sont dans ce regime ? On ne le sait pas, et il faut le dire.** La bande effectivement mesuree — au plus autant d'orthologues retenus que le plus fourni du groupe plancher — compte 65 genes, soit 1,0 % du perimetre. Ce n'est **ni** la part du perimetre touchee, **ni** une borne : rien n'a ete mesure entre ce plafond et les 138 orthologues du gene le moins fourni du panel, et c'est la que vit l'essentiel du perimetre. L'accord peut s'y retablir progressivement ou pas du tout ; ces deux groupes ne le disent pas. A l'interieur meme de la bande mesuree, la divergence ne frappe qu'une partie des genes.
 
-Au point de fonctionnement pre-enregistre, sur la divergence de Jensen-Shannon — mesure **secondaire et grossiere**, le seuil a 90 % de sensibilite etant fixe par un seul variant :
+Au point de fonctionnement pre-enregistre, **pour les trois scores** — mesure **secondaire et grossiere**, le seuil a 90 % de sensibilite etant fixe par un seul variant. Une version anterieure de ce tableau n'affichait que la divergence de Jensen-Shannon, alors que le fichier porte les trois et que la section 11 du pre-enregistrement ne restreint pas cette mesure descriptive a un score : la restriction a `cons_jsd` declaree en section 12 ne porte que sur la **regle d'equivalence**. Le score omis etait le moins favorable a la phrase qui suit :
 
-| Groupe | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |
-|---|---:|---:|---:|---:|
-| **plancher** | 52 | 28 | 24 | 0,429 |
-| **contraste** | 102 | 102 | 102 | 1,000 |
+| Groupe | Score | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |
+|---|---|---:|---:|---:|---:|
+| **plancher** | cons_jsd | 52 | 28 | 24 | 0,429 |
+| **plancher** | cons_entropie | 51 | 26 | 21 | 0,375 |
+| **plancher** | cons_freq_mutant | 56 | 76 | 56 | 0,737 |
+| **contraste** | cons_jsd | 102 | 102 | 102 | 1,000 |
+| **contraste** | cons_entropie | 106 | 106 | 106 | 1,000 |
+| **contraste** | cons_freq_mutant | 62 | 62 | 62 | 1,000 |
 
-Loin du plancher, les deux voies designent **exactement la meme liste** de benins a relire. Au plancher, elles n'en designent meme pas le meme nombre, et moins de la moitie de l'union est commune. Ce chiffre est grossier et ne doit pas porter la conclusion — c'est la part de variants au score identique, qui ne regarde aucune etiquette, qui la porte — mais il montre que le desaccord a une consequence du cote ou il se lit.
+Loin du plancher, les deux voies designent **exactement la meme liste** de benins a relire. Au plancher, **le desaccord depend du score, et deux des trois seulement vont dans le sens d'un desaccord lourd.** Sur la divergence de Jensen-Shannon et sur l'entropie, les deux voies n'en designent meme pas le meme nombre et moins de la moitie de l'union est commune (Jaccard 0,429 et 0,375). Sur la frequence du mutant, au contraire, la voie en masse en designe **plus** — 76 contre 56 — et pres des trois quarts de l'union sont communs (Jaccard 0,737). Ce chiffre est grossier et ne doit pas porter la conclusion — c'est la part de variants au score identique, qui ne regarde aucune etiquette, qui la porte — mais il montre que le desaccord a une consequence du cote ou il se lit, **sur deux scores sur trois**.
+
+**Et ce que ce tableau ne contient pas.** La section 11 annonce « le recouvrement des erreurs au point de fonctionnement » sans la restreindre aux benins. Le tableau 10, loin du plancher, rend bien les deux ensembles d'erreurs — benins a relire **et** pathogenes manques. Ici les pathogenes manques ne sont ni affiches ni calcules : ils sont absents du fichier. C'est une lacune de la mesure, pas un choix de presentation, et elle est declaree plutot que passee sous silence.
 
 Selection par **rang et non par bande** (QUESTION-07 section 11, commitee avant le premier appel) : les 60 genes aux plus petit et plus grand nombres d'orthologues retenus portant au moins un variant evalue, egalites departagees par le symbole. Aucune frontiere ne pouvait donc etre deplacee apres avoir vu un resultat.
 
@@ -279,9 +285,20 @@ la plus petite bande qui passe, donc une selection sur les donnees.
 | B5 | 200 a 299 | 416 | 301 (72,4 %) | 0,9915 | 0,0011 | [-0,0148 ; 0,0171] | oui | **equivalentes** |
 | B6 | 300 et plus | 433 | 421 (97,2 %) | 0,9999 | 0,0001 | [-0,0011 ; 0,0014] | oui | **equivalentes** |
 
-**La reponse que la regle rend : les deux voies sont jugees equivalentes a partir de la bande B5, au sens de la marge pre-enregistree et apres correction de multiplicite.** Chaque bande compte 60 genes tires, et le bilan au niveau variant de chacune boucle.
+**La reponse que la regle rend : les deux voies sont jugees equivalentes a partir de la bande B5, au sens de la marge pre-enregistree et apres correction de multiplicite.** Chaque bande part de 60 genes **tires**, mais la mesure ne repose pas sur autant : la voie REST en exclut un a deux par bande, si bien que les six bandes portent de **58 a 60 genes**. Une version anterieure de ce paragraphe ecrivait « chaque bande compte 60 genes tires » sans le dire, la ou le tableau 12, pour la meme mesure, porte une ligne « genes exclus par la voie REST ». Le detail des exclusions est dans `convergence_voies07.json`, sous `bilan.genes_exclus` de chaque bande. Le bilan au niveau variant de chacune boucle.
 
-**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit ou les deux voies deviennent equivalentes.** Une equivalence exige que l'ecart ET tout son intervalle tiennent dans la marge, donc que la demi-largeur de l'intervalle soit deja plus petite que la marge a elle seule : au-dela d'un ecart-type de grappe de **0,0068**, aucune bande ne peut etre jugee equivalente, **quel que soit son ecart, meme nul**. Les bandes B1, B2, B3, B4 sont dans ce cas. Leur « indetermine » ne dit donc rien sur l'accord des deux voies : il dit que la bande n'a pas ete mesuree assez precisement pour trancher. **Le seuil rendu marque d'abord l'endroit ou la mesure devient assez fine**, et a 60 genes par bande cette regle mesure autant la precision que l'accord. C'est la fragilite que le banc avait annoncee sous une autre forme en designant l'equivalence comme la branche menacee.
+| bande | genes tires | genes retenus | variants apparies | pathogenes |
+|---|---:|---:|---:|---:|
+| B1 | 60 | 59 | 225 | 13 |
+| B2 | 60 | 59 | 276 | 51 |
+| B3 | 60 | 59 | 414 | 109 |
+| B4 | 60 | 59 | 422 | 139 |
+| B5 | 60 | 60 | 416 | 91 |
+| B6 | 60 | 58 | 433 | 138 |
+
+**La derniere colonne explique l'essentiel des largeurs d'intervalle, et elle manquait.** B1 ne compte que 13 pathogenes pour 225 variants apparies, contre 139 pour B4 : une AUROC se paie en paires, et la colonne « variants apparies » seule ne le laissait pas deviner.
+
+**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit ou les deux voies deviennent equivalentes.** Une equivalence exige que l'ecart ET tout son intervalle tiennent dans la marge, donc que la demi-largeur de l'intervalle soit deja plus petite que la marge a elle seule : au-dela d'un ecart-type de grappe de **0,0068** — le plafond d'atteignabilite **de la grille a 6 bandes**, corrige sur ces 6 comparaisons —, aucune bande ne peut etre jugee equivalente, **quel que soit son ecart, meme nul**. Les bandes B1, B2, B3, B4 sont dans ce cas. Leur « indetermine » ne dit donc rien sur l'accord des deux voies : il dit que la bande n'a pas ete mesuree assez precisement pour trancher. **Le seuil rendu marque d'abord l'endroit ou la mesure devient assez fine**, et a 60 genes par bande cette regle mesure autant la precision que l'accord. C'est la fragilite que le banc avait annoncee sous une autre forme en designant l'equivalence comme la branche menacee.
 
 La comparaison des deux bandes qui encadrent le seuil le montre sans detour : B4 a un ecart de -0,0025 et B5 un ecart de 0,0011 — deux ecarts aussi proches de zero l'un que l'autre. Ce qui les separe n'est pas leur accord mais leur precision : l'ecart-type de grappe passe de 0,0115 a 0,0061. **B4 n'a pas ete jugee non equivalente : elle n'a pas pu etre jugee.**
 
@@ -326,11 +343,11 @@ estimations mais des comptes complets, et elles corrigent celles du tableau prec
 
 ### Tableau 14 — recensement des bandes intermediaires
 
-| bande | orthologues retenus | genes pris | variants apparies | score identique | profondeur identique | genes sans aucune divergence | Spearman | ecart maximum |
+| bande | orthologues retenus | genes pris | variants apparies | score identique | profondeur identique | genes sans divergence / apparies | Spearman | ecart maximum |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| B2 | 75 a 99 | **330, toute la bande** | 1 545 | 1 124 (72,8 %) | 70,6 % | 220 (67,5 %) | 0,9071 | 0,5634 |
-| B3 | 100 a 137 | **597, toute la bande** | 4 972 | 3 263 (65,6 %) | 64,6 % | 401 (68,2 %) | 0,9387 | 0,5717 |
-| B4 | 138 a 199 | 600 tires sur 1 887 | 5 341 | 4 747 (88,9 %) | 88,4 % | 461 (78,5 %) | 0,9912 | 0,3170 |
+| B2 | 75 a 99 | **330, toute la bande** | 1 545 | 1 124 (72,8 %) | 70,6 % | 220 sur 326 (67,5 %) | 0,9071 | 0,5634 |
+| B3 | 100 a 137 | **597, toute la bande** | 4 972 | 3 263 (65,6 %) | 64,6 % | 401 sur 588 (68,2 %) | 0,9387 | 0,5717 |
+| B4 | 138 a 199 | 600 tires sur 1 887 | 5 341 | 4 747 (88,9 %) | 88,4 % | 461 sur 587 (78,5 %) | 0,9912 | 0,3170 |
 
 **Pour B2 et B3, ce ne sont pas des estimations : ce sont les comptes complets de la bande.** Tous les genes eligibles y sont pris — 330 et 597 —, un gene etant eligible s'il porte au moins un variant evalue a la profondeur 20. B4 reste un tirage de 600 genes sur 1 887. Le bilan au niveau variant de chaque bande boucle, et les genes exclus sont listes dans `exclus_recensement07.csv`.
 
@@ -344,29 +361,31 @@ rapport le signale plutot que de le laisser passer.
 
 ### Tableau 15 — la precision s'achete-t-elle en ajoutant des genes
 
-| bande | genes | ecart-type de grappe | ecart-type x racine(genes) |
-|---|---:|---:|---:|
-| B2 | 25 | 0,03932 | 0,19662 |
-| B2 | 50 | 0,05016 | 0,35467 |
-| B2 | 100 | 0,02210 | 0,22099 |
-| B2 | 200 | 0,01705 | 0,24119 |
-| B2 | 326 | 0,01243 | 0,22440 |
-| B3 | 25 | 0,04417 | 0,22084 |
-| B3 | 50 | 0,03360 | 0,23757 |
-| B3 | 100 | 0,02197 | 0,21971 |
-| B3 | 200 | 0,01611 | 0,22789 |
-| B3 | 400 | 0,01189 | 0,23783 |
-| B3 | 588 | 0,00994 | 0,24112 |
-| B4 | 25 | 0,01092 | 0,05458 |
-| B4 | 50 | 0,00994 | 0,07030 |
-| B4 | 100 | 0,00778 | 0,07783 |
-| B4 | 200 | 0,00512 | 0,07245 |
-| B4 | 400 | 0,00269 | 0,05378 |
-| B4 | 587 | 0,00211 | 0,05113 |
+| bande | genes | replicats | ecart-type de grappe (moyenne) | x racine(genes) | ecart-type de grappe (mediane) | x racine(genes) |
+|---|---:|---:|---:|---:|---:|---:|
+| B2 | 25 | 6 | 0,03932 | 0,19662 | 0,03008 | 0,15039 |
+| B2 | 50 | 6 | 0,05016 | 0,35467 | 0,03573 | 0,25263 |
+| B2 | 100 | 6 | 0,02210 | 0,22099 | 0,02094 | 0,20939 |
+| B2 | 200 | 6 | 0,01705 | 0,24119 | 0,01737 | 0,24565 |
+| B2 | 326 | 1 | 0,01243 | 0,22440 | 0,01243 | 0,22440 |
+| B3 | 25 | 6 | 0,04417 | 0,22084 | 0,03326 | 0,16632 |
+| B3 | 50 | 6 | 0,03360 | 0,23757 | 0,02907 | 0,20558 |
+| B3 | 100 | 6 | 0,02197 | 0,21971 | 0,01817 | 0,18172 |
+| B3 | 200 | 6 | 0,01611 | 0,22789 | 0,01364 | 0,19292 |
+| B3 | 400 | 6 | 0,01189 | 0,23783 | 0,01259 | 0,25179 |
+| B3 | 588 | 1 | 0,00994 | 0,24112 | 0,00994 | 0,24112 |
+| B4 | 25 | 6 | 0,01092 | 0,05458 | 0,00515 | 0,02575 |
+| B4 | 50 | 6 | 0,00994 | 0,07030 | 0,00711 | 0,05031 |
+| B4 | 100 | 6 | 0,00778 | 0,07783 | 0,00626 | 0,06264 |
+| B4 | 200 | 6 | 0,00512 | 0,07245 | 0,00448 | 0,06332 |
+| B4 | 400 | 6 | 0,00269 | 0,05378 | 0,00285 | 0,05700 |
+| B4 | 587 | 1 | 0,00211 | 0,05113 | 0,00211 | 0,05113 |
 
-**La colonne de droite est tout le tableau.** Si la precision s'achete en ajoutant des genes au rythme attendu, elle est constante d'une ligne a l'autre d'une meme bande. Elle l'est : son ecart relatif maximal a sa mediane vaut 5,6 % sur B3, 24,6 % sur B4, et 58,1 % sur B2, ou un seul jeu de replicats s'ecarte nettement des autres. **Aucune des trois bandes ne montre la tendance montante** que la section 13 du pre-enregistrement affirmait, et sur laquelle elle s'appuyait pour abandonner la regle d'equivalence. La sonde preliminaire qui l'avait cru ne depassait pas 59 genes : elle avait lu du bruit comme une tendance. La section 14 consigne cette erreur, et ce rapport la signale ici plutot que de la laisser passer.
+**Les deux colonnes « x racine(genes) » sont tout le tableau.** Si la precision s'achete en ajoutant des genes au rythme attendu, elles sont constantes d'une ligne a l'autre d'une meme bande. **Elles ne le sont ni l'une ni l'autre, et elles ne s'ecartent pas de la meme facon.** Sur la moyenne des replicats, l'ecart relatif maximal a la mediane de la colonne vaut 5,6 % sur B3, 24,6 % sur B4 et 58,1 % sur B2 ; sur la mediane des replicats, 26,4 % sur B3, 52,4 % sur B4 et 33,0 % sur B2. **La bande qui parait la plus reguliere change avec l'estimateur** : B3 sur la moyenne, B2 sur la mediane. Aucune des deux agregations n'est arbitree par la section 13 du pre-enregistrement, et choisir celle qui donne le plus petit ecart reviendrait a choisir un estimateur sur son resultat. Les deux sont donc publiees, et ce paragraphe est rendu sur les deux.
 
-**Ce que cela change pour les bandes basses, et ce que cela ne change pas.** La loi etant connue, le nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite de **0,0075** se deduit, par extrapolation declaree : il en faudrait **895** pour B2, qui n'en compte que 330, et **963** pour B3, qui n'en compte que 597. **Ces deux bandes ne peuvent donc pas etre tranchees, meme recensees en entier : la bande s'epuise avant que la precision ne suffise.** L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison change — ce n'est pas que la precision refuse de s'acheter, c'est que la bande ne contient pas assez de genes pour l'acheter. B4, elle, en aurait eu besoin de 70 et en compte 1 887.
+**Ce que cette mesure tranche, et ce qu'elle ne tranche pas.** La section 13 demandait si `se x racine(K)` « se stabilise enfin ou continue de monter ». La reponse honnete est **ni l'un ni l'autre, et cette mesure ne tranche pas**. Elle ne monte pas regulierement : la serie n'est croissante d'un bout a l'autre dans aucune des trois bandes, sur aucun des deux estimateurs. Mais elle ne se stabilise pas non plus : sur la mediane des replicats, le dernier point se tient **1,49 fois** au-dessus du premier sur B2, **1,45 fois** sur B3 et **1,99 fois** sur B4. Une version anterieure de ce paragraphe concluait « aucune des trois bandes ne montre la tendance montante » : c'etait trop dire, et dans le sens de la these. La sonde preliminaire ne depassait pas 59 genes et lisait une tendance dans du bruit — cela reste etabli, la section 14 le consigne. Ce qui ne l'est pas, c'est la conclusion inverse. **Rien ici ne depend de cette lecture** : la section 13 declare explicitement qu'aucun seuil n'est pre-enregistre et qu'aucun verdict n'en depend, et l'extrapolation ci-dessous est conduite sur la moyenne, l'estimateur declare, en le disant.
+
+**Ce que cela change pour les bandes basses, et ce que cela ne change pas.** La loi etant connue, le nombre de genes qu'il faudrait pour que l'ecart-type de grappe passe sous le plafond d'atteignabilite **du recensement**, soit **0,0075** — **et non le 0,0068 de la section precedente** : le recensement ne porte que sur trois bandes, la correction de Bonferroni s'y fait donc sur trois comparaisons et non sur 6, ce qui donne z = 2,3940 au lieu de 2,6383 et releve le plafond. Les deux valeurs sont justes, chacune pour son perimetre ; reporter la premiere sur les extrapolations ci-dessous donnerait des effectifs plus grands et faux. Une version anterieure de ce rapport appelait les deux « le plafond d'atteignabilite » sans les distinguer — se deduit, par extrapolation declaree : il en faudrait **895** pour B2, qui n'en compte que 330, et **963** pour B3, qui n'en compte que 597. Les deux effectifs de comparaison sont les genes **eligibles** ; la loi, elle, est calee sur les genes **apparies**, un peu moins nombreux (326 et 588), ce qui rend la conclusion un peu plus ferme et non moins. **Ces deux bandes ne peuvent donc pas etre tranchees, meme recensees en entier : la bande s'epuise avant que la precision ne suffise.** L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison change — ce n'est pas que la precision refuse de s'acheter, c'est que la bande ne contient pas assez de genes pour l'acheter. B4, elle, en aurait eu besoin de 70 et en compte 1 887.
 
 **La regle d'equivalence, publiee pour continuite et non comme mesure primaire.** La section 13 l'a abandonnee comme primaire AVANT cette mesure, sur la foi de la sonde erronee et du refus du banc qui en decoulait. Appliquee ici, elle rend « indetermine » sur B2 (ecart -0,0108, ecart-type 0,0124) et sur B3 (-0,0143 et 0,0101), les deux restant au-dessus du plafond d'atteignabilite, et **equivalence** sur B4, ou l'ecart vaut 0,0003 pour un ecart-type de 0,0022 et un intervalle de Bonferroni de [-0,0049 ; 0,0056] — cette fois entierement dans la marge, et pour une bande ou l'equivalence etait bel et bien atteignable. **Ce statut n'est pas releve retroactivement parce que le resultat s'avere favorable** : un pre-enregistrement s'ecrit avant la mesure, et le relever apres coup reviendrait a choisir la regle sur ses resultats. Le resultat est publie, son statut reste celui qui avait ete declare, et l'erreur qui a conduit a ce statut est consignee. **Les « indetermine » de B2 et B3 ne valent toujours pas accord des deux voies.**
 

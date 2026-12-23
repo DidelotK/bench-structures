@@ -1,7 +1,7 @@
 {
  "a_quoi_ca_sert": "registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. 07_verifie_rapport07.py s'en sert comme ensemble de formes acceptees, a la place d'une recherche de suite de chiffres dans tous les resultats : c'est la difference entre \u00ab ce nombre existe quelque part \u00bb et \u00ab ce nombre vient de cette cle \u00bb.",
- "empreinte_tables07_md": "f1dac3b1de6142445c7b791e2304441cbcdc7eb5e77341d293b1b9401057ec41",
- "n_rendus": 331,
+ "empreinte_tables07_md": "cef59d0bb926d681821bf21b64308bc26d96c5a90be1c515649b849b8709ff5d",
+ "n_rendus": 380,
  "transformations_declarees": [
   "tel quel",
   "pourcentage d'une fraction"
@@ -1180,6 +1180,25 @@
    ],
    "n_cles": 1
   },
+  "0,00285": {
+   "valeur_persistee": 0.00285022855721,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B4",
+      "loi_d_echelle",
+      "points",
+      "4",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0034": {
    "valeur_persistee": 0.00337160268771,
    "transformation": "tel quel",
@@ -1284,6 +1303,25 @@
    ],
    "n_cles": 4
   },
+  "0,00448": {
+   "valeur_persistee": 0.00447719573535,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B4",
+      "loi_d_echelle",
+      "points",
+      "3",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0047": {
    "valeur_persistee": 0.0046876504495,
    "transformation": "tel quel",
@@ -1372,6 +1410,25 @@
    ],
    "n_cles": 1
   },
+  "0,00515": {
+   "valeur_persistee": 0.00515063282325,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B4",
+      "loi_d_echelle",
+      "points",
+      "0",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0056": {
    "valeur_persistee": 0.00555197017269,
    "transformation": "tel quel",
@@ -1424,6 +1481,25 @@
    ],
    "n_cles": 1
   },
+  "0,00626": {
+   "valeur_persistee": 0.00626416755012,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B4",
+      "loi_d_echelle",
+      "points",
+      "2",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0068": {
    "valeur_persistee": 0.00680826469062,
    "transformation": "tel quel",
@@ -1433,6 +1509,25 @@
      "convergence_voies07.json",
      [
       "ecart_type_de_grappe_maximal_pour_une_equivalence"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,00711": {
+   "valeur_persistee": 0.0071148632179,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B4",
+      "loi_d_echelle",
+      "points",
+      "1",
+      "se_median"
      ]
     ]
    ],
@@ -1641,6 +1736,44 @@
    ],
    "n_cles": 2
   },
+  "0,01259": {
+   "valeur_persistee": 0.0125897477032,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B3",
+      "loi_d_echelle",
+      "points",
+      "4",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,01364": {
+   "valeur_persistee": 0.0136415868545,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B3",
+      "loi_d_echelle",
+      "points",
+      "3",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0140": {
    "valeur_persistee": 0.0140186915888,
    "transformation": "tel quel",
@@ -1807,6 +1940,25 @@
    ],
    "n_cles": 1
   },
+  "0,01737": {
+   "valeur_persistee": 0.0173701442043,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B2",
+      "loi_d_echelle",
+      "points",
+      "3",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0180": {
    "valeur_persistee": 0.0179619538398,
    "transformation": "tel quel",
@@ -1838,6 +1990,44 @@
     ]
    ],
    "n_cles": 6
+  },
+  "0,01817": {
+   "valeur_persistee": 0.0181716939378,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B3",
+      "loi_d_echelle",
+      "points",
+      "2",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,02094": {
+   "valeur_persistee": 0.0209391221342,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B2",
+      "loi_d_echelle",
+      "points",
+      "2",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
   },
   "0,0216": {
    "valeur_persistee": 0.0215874781892,
@@ -2075,6 +2265,20 @@
    ],
    "n_cles": 2
   },
+  "0,02575": {
+   "valeur_persistee": 0.0257531641162,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_25"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0261": {
    "valeur_persistee": 0.026124301868,
    "transformation": "tel quel",
@@ -2143,6 +2347,63 @@
       "B2",
       "regle",
       "delta"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,02907": {
+   "valeur_persistee": 0.0290729891394,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B3",
+      "loi_d_echelle",
+      "points",
+      "1",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,03008": {
+   "valeur_persistee": 0.0300776968146,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B2",
+      "loi_d_echelle",
+      "points",
+      "0",
+      "se_median"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,03326": {
+   "valeur_persistee": 0.0332631883565,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B3",
+      "loi_d_echelle",
+      "points",
+      "0",
+      "se_median"
      ]
     ]
    ],
@@ -2226,6 +2487,25 @@
       "cons_jsd",
       "ecart_des_scores",
       "maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,03573": {
+   "valeur_persistee": 0.035726812317,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "bandes",
+      "B2",
+      "loi_d_echelle",
+      "points",
+      "1",
+      "se_median"
      ]
     ]
    ],
@@ -2507,11 +2787,31 @@
    ],
    "n_cles": 1
   },
+  "0,05031": {
+   "valeur_persistee": 0.0503096802859,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_50"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,05113": {
    "valeur_persistee": 0.0511305115608,
    "transformation": "tel quel",
    "mise_en_forme": "n:5",
    "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_587"
+     ]
+    ],
     [
      "recensement_bandes07.json",
      [
@@ -2524,7 +2824,7 @@
      ]
     ]
    ],
-   "n_cles": 1
+   "n_cles": 2
   },
   "0,05378": {
    "valeur_persistee": 0.0537848369538,
@@ -2594,6 +2894,20 @@
    ],
    "n_cles": 2
   },
+  "0,05700": {
+   "valeur_persistee": 0.0570045711442,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_400"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,0581": {
    "valeur_persistee": 0.058094244954,
    "transformation": "tel quel",
@@ -2637,6 +2951,34 @@
       "scores",
       "cons_jsd",
       "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,06264": {
+   "valeur_persistee": 0.0626416755012,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_100"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,06332": {
+   "valeur_persistee": 0.0633171093033,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B4_200"
      ]
     ]
    ],
@@ -2752,6 +3094,20 @@
    ],
    "n_cles": 1
   },
+  "0,15039": {
+   "valeur_persistee": 0.150388484073,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B2_25"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "0,1619": {
    "valeur_persistee": 0.16193356166,
    "transformation": "tel quel",
@@ -2762,6 +3118,48 @@
      [
       "difference_intra_gene",
       "ecart_type"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,16632": {
+   "valeur_persistee": 0.166315941782,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_25"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,18172": {
+   "valeur_persistee": 0.181716939378,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_100"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,19292": {
+   "valeur_persistee": 0.192921171419,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_200"
      ]
     ]
    ],
@@ -2781,6 +3179,34 @@
       "points",
       "0",
       "se_fois_racine_K"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,20558": {
+   "valeur_persistee": 0.205577077699,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_50"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,20939": {
+   "valeur_persistee": 0.209391221342,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B2_100"
      ]
     ]
    ],
@@ -2867,6 +3293,12 @@
    "mise_en_forme": "n:5",
    "cles": [
     [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B2_326"
+     ]
+    ],
+    [
      "recensement_bandes07.json",
      [
       "bandes",
@@ -2887,7 +3319,7 @@
      ]
     ]
    ],
-   "n_cles": 2
+   "n_cles": 3
   },
   "0,22789": {
    "valeur_persistee": 0.227892191235,
@@ -2952,6 +3384,12 @@
    "mise_en_forme": "n:5",
    "cles": [
     [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_588"
+     ]
+    ],
+    [
      "recensement_bandes07.json",
      [
       "bandes",
@@ -2963,7 +3401,7 @@
      ]
     ]
    ],
-   "n_cles": 1
+   "n_cles": 2
   },
   "0,24119": {
    "valeur_persistee": 0.241185732951,
@@ -2979,6 +3417,48 @@
       "points",
       "3",
       "se_fois_racine_K"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,24565": {
+   "valeur_persistee": 0.245650935141,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B2_200"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,25179": {
+   "valeur_persistee": 0.251794954063,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B3_400"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,25263": {
+   "valeur_persistee": 0.252626712595,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:5",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "se_median_fois_racine_K_B2_50"
      ]
     ]
    ],
@@ -3015,6 +3495,25 @@
       "points",
       "1",
       "se_fois_racine_K"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,375": {
+   "valeur_persistee": 0.375,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "jaccard"
      ]
     ]
    ],
@@ -3104,6 +3603,25 @@
       "scores",
       "cons_freq_mutant",
       "ecart_maximum"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "0,737": {
+   "valeur_persistee": 0.736842105263,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:3",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "jaccard"
      ]
     ]
    ],
@@ -4303,6 +4821,34 @@
    ],
    "n_cles": 2
   },
+  "1,45": {
+   "valeur_persistee": 1.44978388865,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "rapport_dernier_sur_premier_median_B3"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1,49": {
+   "valeur_persistee": 1.49213468187,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "rapport_dernier_sur_premier_median_B2"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "1,9600": {
    "valeur_persistee": 1.95996398454,
    "transformation": "tel quel",
@@ -4312,6 +4858,20 @@
      "convergence_voies07.json",
      [
       "z_non_corrige"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "1,99": {
+   "valeur_persistee": 1.98540697097,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:2",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "rapport_dernier_sur_premier_median_B4"
      ]
     ]
    ],
@@ -4513,6 +5073,64 @@
     ]
    ],
    "n_cles": 3
+  },
+  "106": {
+   "valeur_persistee": 106.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 3
+  },
+  "109": {
+   "valeur_persistee": 109.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B3",
+      "regle",
+      "n_pathogenes"
+     ]
+    ]
+   ],
+   "n_cles": 1
   },
   "11,6": {
    "valeur_persistee": 11.6421404682,
@@ -4909,6 +5527,23 @@
    ],
    "n_cles": 7
   },
+  "139": {
+   "valeur_persistee": 139.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B4",
+      "regle",
+      "n_pathogenes"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "14": {
    "valeur_persistee": 14.0,
    "transformation": "tel quel",
@@ -5218,6 +5853,20 @@
    ],
    "n_cles": 1
   },
+  "2,3940": {
+   "valeur_persistee": 2.39397979982,
+   "transformation": "tel quel",
+   "mise_en_forme": "n:4",
+   "cles": [
+    [
+     "recensement_bandes07.json",
+     [
+      "z_bonferroni"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "2,6383": {
    "valeur_persistee": 2.63825727348,
    "transformation": "tel quel",
@@ -5461,6 +6110,25 @@
    ],
    "n_cles": 1
   },
+  "21": {
+   "valeur_persistee": 21.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "211": {
    "valeur_persistee": 211.0,
    "transformation": "tel quel",
@@ -5669,6 +6337,39 @@
       "arbres",
       "TP53",
       "n_orthologues_retenus"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "26": {
+   "valeur_persistee": 26.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "26,4": {
+   "valeur_persistee": 0.263719249062,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "ecart_relatif_max_a_la_constante_median_B3"
      ]
     ]
    ],
@@ -6043,6 +6744,20 @@
     ]
    ],
    "n_cles": 3
+  },
+  "33,0": {
+   "valeur_persistee": 0.329819209922,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "ecart_relatif_max_a_la_constante_median_B2"
+     ]
+    ]
+   ],
+   "n_cles": 1
   },
   "330": {
    "valeur_persistee": 330.0,
@@ -6754,6 +7469,34 @@
    ],
    "n_cles": 15
   },
+  "51": {
+   "valeur_persistee": 51.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_entropie",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "regle",
+      "n_pathogenes"
+     ]
+    ]
+   ],
+   "n_cles": 2
+  },
   "52": {
    "valeur_persistee": 52.0,
    "transformation": "tel quel",
@@ -6768,6 +7511,20 @@
       "cons_jsd",
       "point_de_fonctionnement",
       "benins_a_relire_rest"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
+  "52,4": {
+   "valeur_persistee": 0.523685311519,
+   "transformation": "pourcentage d'une fraction",
+   "mise_en_forme": "n:1",
+   "cles": [
+    [
+     "derives_tables07.json",
+     [
+      "ecart_relatif_max_a_la_constante_median_B4"
      ]
     ]
    ],
@@ -6806,6 +7563,36 @@
     ]
    ],
    "n_cles": 1
+  },
+  "56": {
+   "valeur_persistee": 56.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 2
   },
   "57": {
    "valeur_persistee": 57.0,
@@ -6897,6 +7684,41 @@
     ]
    ],
    "n_cles": 1
+  },
+  "58": {
+   "valeur_persistee": 58.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "orthologues_retenus_voie_en_masse",
+      "median"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "descriptif",
+      "n_genes_apparies"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B6",
+      "regle",
+      "n_genes"
+     ]
+    ]
+   ],
+   "n_cles": 3
   },
   "58 160": {
    "valeur_persistee": 58160.0,
@@ -7156,6 +7978,48 @@
    ],
    "n_cles": 4
   },
+  "6": {
+   "valeur_persistee": 6.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "variants_differents_par_gene",
+      "PXDNL"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "variants_differents_par_gene",
+      "SLC7A13"
+     ]
+    ],
+    [
+     "banc_seuils07.json",
+     [
+      "n_bandes"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "n_bandes"
+     ]
+    ]
+   ],
+   "n_cles": 18
+  },
   "6 405": {
    "valeur_persistee": 6405.0,
    "transformation": "tel quel",
@@ -7377,6 +8241,47 @@
     ]
    ],
    "n_cles": 4
+  },
+  "62": {
+   "valeur_persistee": 62.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "benins_a_relire_rest"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ],
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "contraste",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "communs"
+     ]
+    ]
+   ],
+   "n_cles": 3
   },
   "63,0": {
    "valeur_persistee": 0.630434782609,
@@ -7659,6 +8564,25 @@
    ],
    "n_cles": 4
   },
+  "76": {
+   "valeur_persistee": 76.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "accord_plancher07.json",
+     [
+      "groupes",
+      "plancher",
+      "scores",
+      "cons_freq_mutant",
+      "point_de_fonctionnement",
+      "benins_a_relire_en_masse"
+     ]
+    ]
+   ],
+   "n_cles": 1
+  },
   "76,3": {
    "valeur_persistee": 0.763285024155,
    "transformation": "pourcentage d'une fraction",
@@ -7824,6 +8748,32 @@
     ]
    ],
    "n_cles": 1
+  },
+  "91": {
+   "valeur_persistee": 91.0,
+   "transformation": "tel quel",
+   "mise_en_forme": "mil",
+   "cles": [
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B2",
+      "orthologues_retenus",
+      "median"
+     ]
+    ],
+    [
+     "convergence_voies07.json",
+     [
+      "bandes",
+      "B5",
+      "regle",
+      "n_pathogenes"
+     ]
+    ]
+   ],
+   "n_cles": 2
   },
   "94,8": {
    "valeur_persistee": 94.8113207547,

@@ -97,8 +97,13 @@ tous = all(s["dans_la_marge"] for s in VAL["scores"].values())
 # aucun de ses variants n'est dans les 1 967. Chiffre juste, grandeur fausse : la classe
 # d'erreur que le verificateur ne peut pas attraper.
 L += ["", f"Critere pre-enregistre : {VAL['critere']}, marge {n(VAL['marge'])}. "
+          # « aucun laisse de cote » etait du TEXTE EN DUR, imprime quels que soient les
+          # deux nombres qui l'encadrent. Dans cette execution les faits le soutiennent,
+          # mais l'affirmation ne derivait de rien. Elle derive maintenant du comptage,
+          # et 02_valide_panel.py s'arrete si les deux effectifs different.
           f"Recalcul sur **exactement** les {mil(VAL['n_variants_publies'])} memes "
-          f"variants que l'analyse 05, aucun laisse de cote "
+          f"variants que l'analyse 05, "
+          f"{'aucun laisse de cote' if not VAL['non_recalcules'] else 'AVEC DES MANQUANTS, voir non_recalcules'} "
           f"({mil(VAL['n_variants_recalcules'])} recalcules), a la profondeur de colonne "
           f"{mil(VAL['seuil_profondeur_colonne'])}. Les {mil(VAL['n_genes_panel'])} genes du panel "
           f"ont tous un arbre proteique dans le dump "
@@ -557,25 +562,53 @@ if PLA:
               f"progressivement ou pas du tout ; ces deux groupes ne le disent pas. "
               f"A l'interieur meme de la bande mesuree, la divergence ne frappe qu'une "
               f"partie des genes.",
-          "", "Au point de fonctionnement pre-enregistre, sur la divergence de "
-              "Jensen-Shannon — mesure **secondaire et grossiere**, le seuil a 90 % de "
-              "sensibilite etant fixe par un seul variant :",
-          "", "| Groupe | Benins a relire, voie REST | Voie en masse | Communs | Jaccard |",
-          "|---|---:|---:|---:|---:|"]
+          "", "Au point de fonctionnement pre-enregistre, **pour les trois scores** — "
+              "mesure **secondaire et grossiere**, le seuil a 90 % de sensibilite etant "
+              "fixe par un seul variant. Une version anterieure de ce tableau n'affichait "
+              "que la divergence de Jensen-Shannon, alors que le fichier porte les trois "
+              "et que la section 11 du pre-enregistrement ne restreint pas cette mesure "
+              "descriptive a un score : la restriction a `cons_jsd` declaree en section 12 "
+              "ne porte que sur la **regle d'equivalence**. Le score omis etait le moins "
+              "favorable a la phrase qui suit :",
+          "", "| Groupe | Score | Benins a relire, voie REST | Voie en masse | Communs "
+              "| Jaccard |",
+          "|---|---|---:|---:|---:|---:|"]
     for k, b in G.items():
-        pf = b["scores"]["cons_jsd"]["point_de_fonctionnement"]
-        if isinstance(pf, str):
-            L.append(f"| **{k}** | — | — | — | non evaluable |")
-            continue
-        L.append(f"| **{k}** | {mil(pf['benins_a_relire_rest'])} "
-                 f"| {mil(pf['benins_a_relire_en_masse'])} | {mil(pf['communs'])} "
-                 f"| {n(pf['jaccard'], 3)} |")
-    L += ["", "Loin du plancher, les deux voies designent **exactement la meme liste** de "
-              "benins a relire. Au plancher, elles n'en designent meme pas le meme "
-              "nombre, et moins de la moitie de l'union est commune. Ce chiffre est "
-              "grossier et ne doit pas porter la conclusion — c'est la part de variants "
-              "au score identique, qui ne regarde aucune etiquette, qui la porte — mais "
-              "il montre que le desaccord a une consequence du cote ou il se lit.",
+        for sc in ("cons_jsd", "cons_entropie", "cons_freq_mutant"):
+            pf = b["scores"][sc]["point_de_fonctionnement"]
+            if isinstance(pf, str):
+                L.append(f"| **{k}** | {sc} | — | — | — | non evaluable |")
+                continue
+            L.append(f"| **{k}** | {sc} | {mil(pf['benins_a_relire_rest'])} "
+                     f"| {mil(pf['benins_a_relire_en_masse'])} | {mil(pf['communs'])} "
+                     f"| {n(pf['jaccard'], 3)} |")
+    _pl = G["plancher"]["scores"]
+    L += ["", f"Loin du plancher, les deux voies designent **exactement la meme liste** de "
+              f"benins a relire. Au plancher, **le desaccord depend du score, et deux des "
+              f"trois seulement vont dans le sens d'un desaccord lourd.** Sur la "
+              f"divergence de Jensen-Shannon et sur l'entropie, les deux voies n'en "
+              f"designent meme pas le meme nombre et moins de la moitie de l'union est "
+              f"commune (Jaccard "
+              f"{n(_pl['cons_jsd']['point_de_fonctionnement']['jaccard'], 3)} et "
+              f"{n(_pl['cons_entropie']['point_de_fonctionnement']['jaccard'], 3)}). Sur "
+              f"la frequence du mutant, au contraire, la voie en masse en designe "
+              f"**plus** — "
+              f"{mil(_pl['cons_freq_mutant']['point_de_fonctionnement']['benins_a_relire_en_masse'])} "
+              f"contre "
+              f"{mil(_pl['cons_freq_mutant']['point_de_fonctionnement']['benins_a_relire_rest'])} "
+              f"— et pres des trois quarts de l'union sont communs (Jaccard "
+              f"{n(_pl['cons_freq_mutant']['point_de_fonctionnement']['jaccard'], 3)}). "
+              f"Ce chiffre est grossier et ne doit pas porter la conclusion — c'est la "
+              f"part de variants au score identique, qui ne regarde aucune etiquette, qui "
+              f"la porte — mais il montre que le desaccord a une consequence du cote ou il "
+              f"se lit, **sur deux scores sur trois**.",
+          "", "**Et ce que ce tableau ne contient pas.** La section 11 annonce « le "
+              "recouvrement des erreurs au point de fonctionnement » sans la restreindre "
+              "aux benins. Le tableau 10, loin du plancher, rend bien les deux ensembles "
+              "d'erreurs — benins a relire **et** pathogenes manques. Ici les pathogenes "
+              "manques ne sont ni affiches ni calcules : ils sont absents du fichier. "
+              "C'est une lacune de la mesure, pas un choix de presentation, et elle est "
+              "declaree plutot que passee sous silence.",
           "", f"Selection par **rang et non par bande** (QUESTION-07 section 11, commitee "
               f"avant le premier appel) : les {mil(PLA['n_par_groupe'])} genes aux plus "
               f"petit et plus grand nombres d'orthologues retenus portant au moins un "
@@ -625,9 +658,31 @@ if CNV is not None and BNC is not None:
     DERIVES["elargissement_ic_bonferroni_pct"] = 100 * (
         CNV["z_bonferroni"] / CNV["z_non_corrige"] - 1)
     rep = CNV["reponse"]
+    _ng = sorted({b["regle"]["n_genes"] for b in CNV["bandes"].values()})
     L += ["", f"**La reponse que la regle rend : {rep['lecture']}.** "
-              f"Chaque bande compte {CNV['bandes']['B1']['n_genes_tires']} genes "
-              f"tires, et le bilan au niveau variant de chacune boucle."]
+              f"Chaque bande part de {CNV['bandes']['B1']['n_genes_tires']} genes "
+              f"**tires**, mais la mesure ne repose pas sur autant : la voie REST en "
+              f"exclut un a deux par bande, si bien que les six bandes portent de "
+              f"**{mil(_ng[0])} a {mil(_ng[-1])} genes**. Une version anterieure de ce "
+              f"paragraphe ecrivait « chaque bande compte 60 genes tires » sans le dire, "
+              f"la ou le tableau 12, pour la meme mesure, porte une ligne « genes exclus "
+              f"par la voie REST ». Le detail des exclusions est dans "
+              f"`convergence_voies07.json`, sous `bilan.genes_exclus` de chaque bande. "
+              f"Le bilan au niveau variant de chacune boucle."]
+    L += ["", "| bande | genes tires | genes retenus | variants apparies | pathogenes |",
+          "|---|---:|---:|---:|---:|"]
+    for _b, _v in CNV["bandes"].items():
+        L.append(f"| {_b} | {mil(_v['n_genes_tires'])} | {mil(_v['regle']['n_genes'])} "
+                 f"| {mil(_v['bilan']['n_variants_apparies'])} "
+                 f"| {mil(_v['regle']['n_pathogenes'])} |")
+    L += ["", "**La derniere colonne explique l'essentiel des largeurs d'intervalle, et "
+              "elle manquait.** B1 ne compte que "
+              f"{mil(CNV['bandes']['B1']['regle']['n_pathogenes'])} pathogenes pour "
+              f"{mil(CNV['bandes']['B1']['bilan']['n_variants_apparies'])} variants "
+              f"apparies, contre "
+              f"{mil(CNV['bandes']['B4']['regle']['n_pathogenes'])} pour B4 : une AUROC "
+              f"se paie en paires, et la colonne « variants apparies » seule ne le "
+              f"laissait pas deviner."]
     inat = rep.get("bandes_ou_l_equivalence_etait_inatteignable") or []
     if inat:
         L += ["", f"**Et voici pourquoi ce seuil ne doit pas se lire comme l'endroit "
@@ -635,7 +690,10 @@ if CNV is not None and BNC is not None:
                   f"que l'ecart ET tout son intervalle tiennent dans la marge, donc "
                   f"que la demi-largeur de l'intervalle soit deja plus petite que la "
                   f"marge a elle seule : au-dela d'un ecart-type de grappe de "
-                  f"**{n(CNV['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)}**, "
+                  f"**{n(CNV['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)}** "
+                  f"— le plafond d'atteignabilite **de la grille a "
+                  f"{CNV['n_bandes']} bandes**, corrige sur ces "
+                  f"{CNV['n_bandes']} comparaisons —, "
                   f"aucune bande ne peut etre jugee equivalente, **quel que soit son "
                   f"ecart, meme nul**. Les bandes "
                   f"{', '.join(inat)} sont dans ce cas. Leur « indetermine » ne dit "
@@ -711,7 +769,7 @@ if CNV is not None and BNC is not None:
 # ------------------------------------------- T14 : recensement des bandes B2 a B4
 if REC is not None:
     L = ["| bande | orthologues retenus | genes pris | variants apparies | "
-         "score identique | profondeur identique | genes sans aucune divergence | "
+         "score identique | profondeur identique | genes sans divergence / apparies | "
          "Spearman | ecart maximum |",
          "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
     for nom, b in REC["bandes"].items():
@@ -727,7 +785,12 @@ if REC is not None:
             f"{mil(r['n_variants_au_score_identique'])} "
             f"({n(100 * r['part_variants_au_score_identique'], 1)} %) | "
             f"{n(100 * r['part_variants_a_profondeur_identique'], 1)} % | "
-            f"{mil(r['n_genes_sans_aucune_divergence'])} "
+            # Le pourcentage se rapporte aux genes APPARIES, qui sont moins nombreux que
+            # les genes PRIS de la meme ligne : un lecteur qui refaisait la division avec
+            # le nombre de sa ligne tombait a cote. Le denominateur est donc dans la
+            # cellule, et la colonne dit lequel c'est.
+            f"{mil(r['n_genes_sans_aucune_divergence'])} sur "
+            f"{mil(r['n_genes_apparies'])} "
             f"({n(100 * r['part_genes_sans_aucune_divergence'], 1)} %) | "
             f"{n(r['spearman_rho'], 4)} | {n(r['ecart_maximum'], 4)} |")
 
@@ -763,43 +826,121 @@ if REC is not None:
                   f"B1, B5 et B6, qui n'ont pas ete recensees."]
     S.append(("recensement des bandes intermediaires", L))
 
+# ------------------------------- grandeurs derivees de la loi d'echelle, persistees
+# Le pre-enregistrement n'arbitre pas entre les deux agregations des replicats. Tout ce
+# que la prose du tableau 15 avance sur la seconde est donc calcule ici et ECRIT dans
+# results/, pour qu'un lecteur le retrouve a sa cle au lieu de l'accepter sur parole.
+if REC is not None:
+    from math import sqrt as _sqrt
+    from statistics import median as _median
+
+    for _nom, _b in REC["bandes"].items():
+        _pts = _b["loi_d_echelle"]["points"]
+        _ser = []
+        for _pt in _pts:
+            _v = _pt["se_median"] * _sqrt(_pt["K"])
+            DERIVES[f"se_median_fois_racine_K_{_nom}_{_pt['K']}"] = _v
+            _ser.append(_v)
+        _med = _median(_ser)
+        DERIVES[f"ecart_relatif_max_a_la_constante_median_{_nom}"] = max(
+            abs(x - _med) / _med for x in _ser)
+        DERIVES[f"rapport_dernier_sur_premier_median_{_nom}"] = _ser[-1] / _ser[0]
+        DERIVES[f"serie_median_monotone_croissante_{_nom}"] = all(
+            _ser[i] <= _ser[i + 1] for i in range(len(_ser) - 1))
+        DERIVES[f"serie_moyen_monotone_croissante_{_nom}"] = all(
+            _pts[i]["se_fois_racine_K"] <= _pts[i + 1]["se_fois_racine_K"]
+            for i in range(len(_pts) - 1))
+
 # --------------------------------------------- T15 : la loi d'echelle de precision
 if REC is not None:
-    L = ["| bande | genes | ecart-type de grappe | ecart-type x racine(genes) |",
-         "|---|---:|---:|---:|"]
+    # Chaque point porte DEUX agregations des replicats, se_moyen et se_median, et le
+    # pre-enregistrement (section 13) n'arbitre pas entre elles. Publier la seule qui
+    # soutient la phrase serait un choix d'estimateur fait sur son resultat : les deux
+    # sont donc affichees, et la phrase est rendue sur les deux. Le nombre de replicats
+    # est affiche aussi, parce que la derniere ligne de chaque bande n'en a qu'un -- la
+    # bande entiere n'admet pas de sous-echantillon -- et c'est elle qui ancre la loi.
+    L = ["| bande | genes | replicats | ecart-type de grappe (moyenne) "
+         "| x racine(genes) | ecart-type de grappe (mediane) | x racine(genes) |",
+         "|---|---:|---:|---:|---:|---:|---:|"]
     for nom, b in REC["bandes"].items():
         for pt in b["loi_d_echelle"]["points"]:
-            L.append(f"| {nom} | {mil(pt['K'])} | {n(pt['se_moyen'], 5)} | "
-                     f"{n(pt['se_fois_racine_K'], 5)} |")
+            L.append(f"| {nom} | {mil(pt['K'])} | {mil(pt['n_replicats'])} "
+                     f"| {n(pt['se_moyen'], 5)} | {n(pt['se_fois_racine_K'], 5)} "
+                     f"| {n(pt['se_median'], 5)} "
+                     f"| {n(DERIVES['se_median_fois_racine_K_' + nom + '_' + str(pt['K'])], 5)} |")
 
-    L += ["", f"**La colonne de droite est tout le tableau.** Si la precision "
-              f"s'achete en ajoutant des genes au rythme attendu, elle est constante "
-              f"d'une ligne a l'autre d'une meme bande. Elle l'est : son ecart relatif "
-              f"maximal a sa mediane vaut "
-              f"{n(100 * REC['bandes']['B3']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
-              f"sur B3, "
-              f"{n(100 * REC['bandes']['B4']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
-              f"sur B4, et "
-              f"{n(100 * REC['bandes']['B2']['loi_d_echelle']['ecart_relatif_max_a_la_constante'], 1)} % "
-              f"sur B2, ou un seul jeu de replicats s'ecarte nettement des autres. "
-              f"**Aucune des trois bandes ne montre la tendance montante** que la "
-              f"section 13 du pre-enregistrement affirmait, et sur laquelle elle "
-              f"s'appuyait pour abandonner la regle d'equivalence. La sonde "
-              f"preliminaire qui l'avait cru ne depassait pas 59 genes : elle avait "
-              f"lu du bruit comme une tendance. La section 14 consigne cette erreur, "
-              f"et ce rapport la signale ici plutot que de la laisser passer."]
+    def _ec(nom, cle="ecart_relatif_max_a_la_constante"):
+        if cle.endswith("constante"):
+            return n(100 * REC["bandes"][nom]["loi_d_echelle"][cle], 1)
+        return n(100 * DERIVES[f"{cle}_{nom}"], 1)
+
+    L += ["", f"**Les deux colonnes « x racine(genes) » sont tout le tableau.** Si la "
+              f"precision s'achete en ajoutant des genes au rythme attendu, elles sont "
+              f"constantes d'une ligne a l'autre d'une meme bande. **Elles ne le sont "
+              f"ni l'une ni l'autre, et elles ne s'ecartent pas de la meme facon.** Sur "
+              f"la moyenne des replicats, l'ecart relatif maximal a la mediane de la "
+              f"colonne vaut {_ec('B3')} % sur B3, {_ec('B4')} % sur B4 et "
+              f"{_ec('B2')} % sur B2 ; sur la mediane des replicats, "
+              f"{_ec('B3', 'ecart_relatif_max_a_la_constante_median')} % sur B3, "
+              f"{_ec('B4', 'ecart_relatif_max_a_la_constante_median')} % sur B4 et "
+              f"{_ec('B2', 'ecart_relatif_max_a_la_constante_median')} % sur B2. "
+              f"**La bande qui parait la plus reguliere change avec l'estimateur** : "
+              f"B3 sur la moyenne, B2 sur la mediane. Aucune des deux agregations n'est "
+              f"arbitree par la section 13 du pre-enregistrement, et choisir celle qui "
+              f"donne le plus petit ecart reviendrait a choisir un estimateur sur son "
+              f"resultat. Les deux sont donc publiees, et ce paragraphe est rendu sur "
+              f"les deux."]
+
+    L += ["", f"**Ce que cette mesure tranche, et ce qu'elle ne tranche pas.** La "
+              f"section 13 demandait si `se x racine(K)` « se stabilise enfin ou "
+              f"continue de monter ». La reponse honnete est **ni l'un ni l'autre, et "
+              f"cette mesure ne tranche pas**. Elle ne monte pas regulierement : la "
+              f"serie n'est croissante d'un bout a l'autre dans aucune des trois bandes, "
+              f"sur aucun des deux estimateurs. Mais elle ne se stabilise pas non plus : "
+              f"sur la mediane des replicats, le dernier point se tient "
+              f"**{n(DERIVES['rapport_dernier_sur_premier_median_B2'], 2)} fois** "
+              f"au-dessus du premier sur B2, "
+              f"**{n(DERIVES['rapport_dernier_sur_premier_median_B3'], 2)} fois** "
+              f"sur B3 et "
+              f"**{n(DERIVES['rapport_dernier_sur_premier_median_B4'], 2)} fois** "
+              f"sur B4. Une version anterieure de ce paragraphe concluait « aucune des "
+              f"trois bandes ne montre la tendance montante » : c'etait trop dire, et "
+              f"dans le sens de la these. La sonde preliminaire ne depassait pas "
+              f"59 genes et lisait une tendance dans du bruit — cela reste etabli, la "
+              f"section 14 le consigne. Ce qui ne l'est pas, c'est la conclusion "
+              f"inverse. **Rien ici ne depend de cette lecture** : la section 13 declare "
+              f"explicitement qu'aucun seuil n'est pre-enregistre et qu'aucun verdict "
+              f"n'en depend, et l'extrapolation ci-dessous est conduite sur la moyenne, "
+              f"l'estimateur declare, en le disant."]
 
     L += ["", f"**Ce que cela change pour les bandes basses, et ce que cela ne change "
               f"pas.** La loi etant connue, le nombre de genes qu'il faudrait pour "
-              f"que l'ecart-type de grappe passe sous le plafond d'atteignabilite de "
+              f"que l'ecart-type de grappe passe sous le plafond d'atteignabilite "
+              f"**du recensement**, soit "
               f"**{n(REC['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)}** "
+              f"— **et non le "
+              f"{n(CNV['ecart_type_de_grappe_maximal_pour_une_equivalence'], 4)} de la "
+              f"section precedente** : le recensement ne porte que sur trois bandes, "
+              f"la correction de Bonferroni s'y fait donc sur trois comparaisons et non "
+              f"sur {CNV['n_bandes']}, ce qui donne z = "
+              f"{n(REC['z_bonferroni'], 4)} au lieu de {n(CNV['z_bonferroni'], 4)} et "
+              f"releve le plafond. Les deux valeurs sont justes, chacune pour son "
+              f"perimetre ; reporter la premiere sur les extrapolations ci-dessous "
+              f"donnerait des effectifs plus grands et faux. Une version anterieure de "
+              f"ce rapport appelait les deux « le plafond d'atteignabilite » sans les "
+              f"distinguer — "
               f"se deduit, par extrapolation declaree : il en faudrait "
               f"**{mil(REC['bandes']['B2']['loi_d_echelle']['n_genes_pour_atteindre_le_plafond'])}** "
               f"pour B2, qui n'en compte que "
               f"{mil(REC['bandes']['B2']['n_genes_eligibles_dans_la_bande'])}, et "
               f"**{mil(REC['bandes']['B3']['loi_d_echelle']['n_genes_pour_atteindre_le_plafond'])}** "
               f"pour B3, qui n'en compte que "
-              f"{mil(REC['bandes']['B3']['n_genes_eligibles_dans_la_bande'])}. **Ces "
+              f"{mil(REC['bandes']['B3']['n_genes_eligibles_dans_la_bande'])}. Les deux "
+              f"effectifs de comparaison sont les genes **eligibles** ; la loi, elle, est "
+              f"calee sur les genes **apparies**, un peu moins nombreux "
+              f"({mil(REC['bandes']['B2']['recensement']['n_genes_apparies'])} et "
+              f"{mil(REC['bandes']['B3']['recensement']['n_genes_apparies'])}), ce qui "
+              f"rend la conclusion un peu plus ferme et non moins. **Ces "
               f"deux bandes ne peuvent donc pas etre tranchees, meme recensees en "
               f"entier : la bande s'epuise avant que la precision ne suffise.** "
               f"L'indecidabilite de B2 et B3 est ainsi confirmee, mais sa raison "

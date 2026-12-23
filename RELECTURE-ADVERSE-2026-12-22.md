@@ -262,3 +262,46 @@ de correction quatre rapports calcules a la main, et le verificateur n'en a refu
 seul ; les trois autres passaient parce que leurs chiffres figuraient ailleurs par
 coincidence. Je les ai tous retires. Seule l'analyse 07 a un verificateur qui remonte a la
 **cle**, et c'est le bon modele : les six autres restent a convertir.
+
+---
+
+## Troisieme passe, 2026-12-23 : les quatre constats laisses ouverts
+
+La section precedente declarait quatre constats de l'analyse 07 non corriges. Ils le sont
+maintenant, tous les quatre. Je ne reecris pas la liste ci-dessus : elle etait vraie quand
+elle a ete ecrite, et une liste de ce qui reste a faire qu'on efface au lieu de la dater ne
+vaut rien.
+
+**Un constat de relecteur ecarte en partie, apres verification.** Le relecteur ecrivait que
+sur `se_median` la serie `se x racine(K)` **monte** dans les trois bandes. C'est faux : elle
+n'est monotone croissante dans aucune des trois, sur aucun des deux estimateurs — je l'ai
+calcule. Ce qui est vrai, et qui suffit, c'est que le dernier point se tient de 1,45 a 1,99
+fois au-dessus du premier sur la mediane. Le relecteur qualifiait aussi ce point de « constat
+le plus lourd des sept rapports » ; la section 13 du pre-enregistrement declare en toutes
+lettres qu'**aucun verdict n'en depend**, ce qui le degonfle. C'est le troisieme relecteur de
+la serie a surevaluer un constat dans le sens qui l'arrangeait, et la raison pour laquelle
+chacun est reverifie depuis les fichiers avant d'etre corrige.
+
+| # | Ou | Ce qui a change |
+|---|---|---|
+| 07-C | rapport 07, tableau 15 | Le tableau portait `se_moyen` seul. Il porte maintenant **les deux agregations** des replicats, plus le **nombre de replicats** par ligne — la derniere ligne de chaque bande n'en a qu'un, la bande entiere n'admettant pas de sous-echantillon, et c'est elle qui ancre la loi. La phrase « elle l'est [constante] » est remplacee : **aucune des deux colonnes n'est constante**, et la bande qui parait la plus reguliere **change avec l'estimateur** (B3 sur la moyenne a 5,6 %, B2 sur la mediane a 33,0 %). La conclusion « aucune des trois bandes ne montre la tendance montante » est retiree comme trop large : la mesure ne tranche ni dans un sens ni dans l'autre. La section 14 de `QUESTION-07.md` portait la meme surevaluation : note datee, par ajout. Les grandeurs derivees sont **persistees** dans `DERIVES`, donc opposables. |
+| 07-D | `scripts/02_valide_panel.py` | Le garde-fou ne pouvait echouer qu'a **zero** variant recalcule. Il s'arrete desormais des que l'effectif recalcule differe de l'effectif publie, **fut-ce d'un seul variant** — sans quoi l'AUROC recalculee serait comparee a l'AUROC publiee sur deux populations differentes, et l'ecart attribue a la voie de calcul. C'est la regle que `QUESTION-07.md` l. 143-144 pose et que ce script etait le seul du depot a ne pas tenir. La phrase « aucun laisse de cote » du tableau 2, qui etait du **texte en dur**, derive maintenant du comptage. |
+| 07-E | rapport 07, sections 11 et 15 | Les deux « plafonds d'atteignabilite » portent desormais leur base de correction (grille a 6 bandes contre recensement a 3), et le second explique pourquoi il differe du premier, avec les deux z. Les deux valeurs etaient justes, chacune pour son perimetre ; seul leur nom commun trompait. |
+| 07-F | rapport 07, tableaux 12, 13 et 14 | Tableau 12 : le point de fonctionnement est rendu **pour les trois scores**, et non pour le seul qui soutenait la phrase. Le score omis, `cons_freq_mutant`, dit le contraire des deux autres — la voie en masse y designe **plus** de benins a relire (76 contre 56) et pres des trois quarts de l'union sont communs. La phrase est donc rendue « sur deux scores sur trois ». L'absence des pathogenes manques, que la section 11 n'excluait pas, est declaree comme une lacune de la mesure. Tableau 13 : « chaque bande compte 60 genes tires » devient le compte reel, **58 a 60 genes retenus**, avec un sous-tableau par bande portant genes tires, genes retenus, variants apparies et **pathogenes** — cette derniere colonne expliquant l'essentiel des largeurs d'intervalle et manquant jusque-la. Tableau 14 : le denominateur des pourcentages (genes **apparies**, moins nombreux que les genes **pris** de la meme ligne) est maintenant dans la cellule et dans l'en-tete. |
+
+### Verifications de cette passe
+
+Le verificateur du rapport 07 repasse : **782 nombres, 379 rendus distincts, chacun
+recontrole contre sa cle**, controle negatif a 89,3 %. Les quatre autres analyses sont
+inchangees et repassent. Deux points que je verifie plutot que de les supposer : la mediane
+des orthologues du perimetre, calculee par `sorted(...)[n // 2]` comme celle du rapport 05
+qui etait fausse, porte ici sur **6 421 genes, un effectif impair** — l'indice rend donc la
+vraie mediane, il n'y a pas de defaut. Et le nouveau garde-fou a ete **teste sur sa
+condition**, pas seulement compile : il passe a 1 967 contre 1 967 et s'arrete a 1 966
+contre 1 967, la ou l'ancien ne s'arretait qu'a zero.
+
+**Ce que je n'ai pas pu verifier.** `02_valide_panel.py` n'a pas ete rejoue de bout en bout :
+il lit le dump Ensembl, et une re-execution complete n'etait pas justifiee pour un garde-fou
+dont la condition est testable a part. Les effectifs persistes dans
+`validation_panel07.json` (1 967 publies, 1 967 recalcules, `non_recalcules` vide) disent
+qu'il passerait.

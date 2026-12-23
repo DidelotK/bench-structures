@@ -254,6 +254,28 @@ if not lignes:
     sys.exit("ARRET : aucun variant recalcule. La comparaison serait vide, et un "
              "garde-fou qui ne peut pas verifier doit echouer, pas passer.")
 
+# Le critere d'echec de la section 4 compare l'AUROC recalculee ici a l'AUROC PUBLIEE sur
+# les variants de l'analyse 05. Cette comparaison n'a de sens que si les deux portent sur
+# le MEME ensemble. Les trois `continue` ci-dessus ecartent des variants sans que rien
+# n'echoue : la seule sortie etait « aucun variant recalcule », c'est-a-dire zero. Une
+# execution qui n'en aurait retenu que les trois quarts aurait donc compare deux
+# populations differentes et rendu le verdict `voie_en_masse_retenue` sans alerte, le
+# comptage des manquants etant imprime et persiste mais jamais confronte.
+#
+# QUESTION-07.md l. 143-144 l'interdit en toutes lettres : « Tout garde-fou doit echouer
+# quand il ne peut pas verifier, jamais passer. Un `if` qui saute une comparaison est une
+# erreur, pas un succes. » Le reste du depot tient cette regle (03_conservation_genome.py,
+# 10_accord_voies07.py, 14_convergence_voies07.py arretent tous sur l'egalite exacte) ;
+# ce script etait le seul a ne pas la tenir, et c'est celui dont depend le choix entre la
+# voie en masse et le repli REST.
+if len(lignes) != len(cons05):
+    sys.exit(
+        f"ARRET : {len(cons05) - len(lignes)} variant(s) sur {len(cons05)} n'ont pas pu "
+        f"etre recalcules, detail ci-dessus. L'AUROC recalculee porterait sur "
+        f"{len(lignes)} variants et l'AUROC publiee sur {len(cons05)} : comparer les deux "
+        f"reviendrait a mesurer un ecart entre deux populations et a l'attribuer a la "
+        f"voie de calcul. Un garde-fou qui ne peut pas verifier doit echouer, pas passer.")
+
 # Les scores de la voie en masse, VARIANT PAR VARIANT, ecrits sur disque. Sans eux, seule
 # l'AUROC agregee des deux voies etait comparable, et le tableau 2 du rapport declarait
 # lui-meme cette limite : « deux instruments peuvent classer les variants differemment et

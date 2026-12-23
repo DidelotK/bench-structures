@@ -558,7 +558,23 @@ AUCUNE des trois bandes : la tendance que la section 13 affirmait n'existe pas. 
 par ailleurs *constant* — c'est-a-dire que la loi en 1/racine(K) tienne — est bien etabli
 sur B3, ou l'ecart relatif maximal a sa mediane vaut 5,6 %, plus lachement sur B4 a 24,6 %,
 et mal sur B2 a 58 %, ou un jeu de replicats aberrant a 50 genes domine l'ecart. La
-precision s'achete donc bien en ajoutant des genes, et a peu pres au rythme attendu. La
+precision s'achete donc bien en ajoutant des genes, et a peu pres au rythme attendu.
+
+*(Note du 2026-12-23, ajoutee sans reecrire ce qui precede : ce paragraphe en dit trop, et
+dans le sens de sa these. Deux points. D'abord, « ne monte dans AUCUNE des trois bandes »
+n'est vrai qu'au sens de la monotonie — aucune serie ne croit d'un bout a l'autre, c'est
+exact — mais sur la **mediane** des replicats le dernier point se tient de 1,45 a 1,99 fois
+au-dessus du premier dans les trois bandes. Dire que la tendance « n'existe pas » depasse ce
+que la mesure etablit ; elle ne tranche ni dans un sens ni dans l'autre. Ensuite, la
+constance est jugee sur la **moyenne** des replicats, et cette section 14 ne dit pas que les
+points portent aussi une mediane, ni que la section 13 n'arbitre pas entre les deux. Sur la
+mediane les ecarts valent 26,4 % sur B3, 52,4 % sur B4 et 33,0 % sur B2 : la bande la plus
+reguliere change d'estimateur. Le rapport porte desormais les deux colonnes et rend la
+lecture sur les deux. Rien n'en depend — la section 13 declare qu'aucun verdict ne repose
+sur cette description — mais une affirmation plus large que ses chiffres reste une
+affirmation plus large que ses chiffres.)*
+
+La
 sonde preliminaire, plafonnee a 59 genes, avait lu du bruit comme une tendance — ce qui est
 exactement l'extrapolation hors du domaine mesure que ce depot s'interdit ailleurs.
 
