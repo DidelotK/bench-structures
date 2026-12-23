@@ -425,3 +425,69 @@ Autres limites declarees :
 - **Les trois verificateurs d'`audit-scoring` ne sont pas convertis.**
 - **Aucune relecture humaine exterieure.** Cela reste la limite la plus serieuse de tout ce
   travail, et aucune machinerie de verification ne la remplace.
+
+---
+
+## Cinquieme passe, 2026-12-23 : ce qu'`audit-scoring` faisait deja
+
+Demande : convertir les trois verificateurs d'`audit-scoring` au modele par cle. **Il n'y
+avait rien a convertir.** Les trois le faisaient deja, et sur deux points ils vont plus loin
+que le module ecrit ici. L'affirmation contraire, portee dans la note precedente et dans un
+message, etait fausse : elle etait reprise sans verification.
+
+Verifie en lisant le code et en l'executant, pas en lisant les docstrings :
+`01_verifie_citations.py` ne verifie pas des nombres du tout — il relit chaque citation de
+code dans l'archive source, apres avoir recalcule son empreinte SHA-256 (20 citations, 75
+lignes confrontees). `05_verifie_rapport.py` (212/212 rendus re-derives, controle negatif
+0,905) et `10_verifie_rapport_q02.py` (207/207, controle negatif 1,000) remontent a la cle
+exactement comme le fait ce depot depuis aujourd'hui.
+
+### Premier avantage, repris ici
+
+**Leurs verificateurs reecrivent la mise en forme, au lieu de la partager avec le
+generateur.** Volontairement autrement : decoupage manuel des milliers plutot qu'une
+f-string. Si le verificateur rejoue la mise en forme avec le MEME code, une erreur dans ce
+code est identique des deux cotes et s'annule : la comparaison passe et le defaut reste
+invisible. Ce depot partageait son formateur.
+
+`provenance.py` a donc recu une seconde implementation, construite autrement (arithmetique
+decimale exacte au lieu du formatage flottant du C), et les trois points de controle
+exigent desormais que les DEUX rendent la meme chaine ; une divergence arrete le script.
+Confronte sur 322 280 comparaisons, 23 020 valeurs par quatorze mises en forme : zero
+divergence.
+
+Ce que la confrontation a trouve, au premier essai :
+
+1. **La premiere version de la seconde implementation etait fausse.** Sur « n:1 » applique
+   a 0,05, la f-string rend « 0,1 » et elle rendait « 0,0 » : multiplier par 10 avant
+   d'arrondir efface l'exces binaire qui decide de l'arrondi. Corrigee par de
+   l'arithmetique decimale exacte. Un code partage n'aurait rien montre.
+2. **`mil` appliquee a un flottant rendait un POINT decimal** — « 12.0 », « 1 290.0 » — la
+   ou tout le depot ecrit une virgule. Aucun rendu de ce genre n'atteignait les tableaux,
+   les valeurs concernees se trouvant etre des entiers, mais le piege etait arme ; c'est la
+   meme classe de defaut que les quatre corriges la veille dans le depot voisin. Corrige
+   (`f"{v:,.0f}"`), `tables07.md` identique a l'octet pres.
+3. **Le verificateur de l'analyse 07 avait la forme de l'independance sans la substance** :
+   son formateur etait un fichier separe, mais son code une copie des memes f-strings. Il
+   est maintenant confronte lui aussi. Sa mise en forme « gio » n'a pas de seconde
+   implementation et reste verifiee par un seul code : c'est dit dans le script.
+
+### Second avantage, PAS repris, et c'est la prochaine faiblesse a corriger
+
+**Chez eux, le generateur RECOIT le chemin de la cle** — il s'ecrit `v("cycle",
+"n_cellules")` — et lit la valeur a travers lui. Le manifeste enregistre donc la vraie
+source du nombre.
+
+**Ici, `ecris_manifeste` fait l'inverse : il CHERCHE, apres coup, les cles dont la valeur
+correspond au nombre affiche.** La « provenance » d'un rendu est donc un ENSEMBLE DE
+CANDIDATS, pas sa source, et le controle passe des qu'UNE de ces cles le reproduit. Mesure
+sur l'analyse 07 : le rendu « 12 » est rattache a deux cles, l'une portant l'entier 12,
+l'autre le flottant 12,0 — et seule la premiere le reproduit. Le contrôle passe grace a
+elle, alors que l'autre cle, listee comme provenance, ne designe pas ce nombre.
+
+Corriger cela demande que chaque generateur declare la cle qu'il lit, au lieu de laisser le
+module la deviner. C'est une reecriture des cinq generateurs concernes, pas un correctif :
+elle n'est pas faite, et elle est nommee ici plutot que passee sous silence. En l'etat, ce
+depot etablit « ce nombre est la mise en forme d'une valeur qui existe sous au moins une cle
+plausible », la ou `audit-scoring` etablit « ce nombre vient de CETTE cle ». La difference
+est reelle.

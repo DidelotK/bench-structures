@@ -57,7 +57,7 @@ def n(x, d=4):
 
 
 def mil(v):
-    return _note(f"{v:,}".replace(",", " "), v, "mil")
+    return _note(f"{v:,.0f}".replace(",", " "), v, "mil")
 
 
 def gio(octets):

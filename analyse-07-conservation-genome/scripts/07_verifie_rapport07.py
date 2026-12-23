@@ -44,6 +44,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import provenance  # noqa: E402
 from paths07 import RESULTS  # noqa: E402
 
 SEUIL_AUTOTEST = 0.75   # part minimale de coquilles d'un chiffre que le controle doit rejeter
@@ -105,15 +107,49 @@ def _canon(s: str) -> str:
 
 
 def _formate(valeur, mise_en_forme: str) -> str:
-    """Reproduit exactement la mise en forme de 06_tables07.py."""
+    """Reproduit la mise en forme de 06_tables07.py, PUIS la confronte a une
+    seconde implementation ecrite autrement.
+
+    Ce fichier etait separe du generateur, mais son code en etait une COPIE :
+    les memes f-strings, les memes remplacements. La forme de l'independance
+    sans la substance — un defaut dans cette facon de formater aurait ete
+    identique des deux cotes et se serait annule, et la comparaison serait
+    passee. `audit-scoring` evitait ce piege depuis le depart en reecrivant la
+    mise en forme autrement dans ses verificateurs ; ce depot ne le faisait pas.
+
+    `provenance.applique_bis` est cette seconde implementation : arithmetique
+    decimale exacte et decoupage manuel des milliers, au lieu du formatage
+    flottant du C. Les deux doivent rendre la meme chaine. Utile de savoir que
+    ce n'est pas theorique : la premiere version de cette seconde
+    implementation etait fausse, et c'est la confrontation qui l'a montre, au
+    premier essai, sur « n:1 » applique a 0,05.
+
+    « gio » n'a pas de seconde implementation : le module ne connait pas cette
+    mise en forme. Ce rendu-la reste donc verifie par un seul code, et c'est dit
+    ici plutot que passe sous silence.
+    """
     if mise_en_forme == "mil":
-        return f"{valeur:,}".replace(",", " ")
+        rendu = f"{valeur:,.0f}".replace(",", " ")
+        _confronte(rendu, "n:0", valeur, mise_en_forme)
+        return rendu
     if mise_en_forme == "gio":
-        return f"{valeur / 2**30:.2f}".replace(".", ",")
+        return f"{valeur / 2**30:.2f}".replace(".", ",")   # une seule implementation
     if mise_en_forme.startswith("n:"):
         d = int(mise_en_forme.split(":")[1])
-        return f"{valeur:,.{d}f}".replace(",", " ").replace(".", ",")
+        rendu = f"{valeur:,.{d}f}".replace(",", " ").replace(".", ",")
+        _confronte(rendu, mise_en_forme, valeur, mise_en_forme)
+        return rendu
     raise ValueError(f"mise en forme inconnue : {mise_en_forme}")
+
+
+def _confronte(rendu: str, spec: str, valeur, mise_en_forme: str) -> None:
+    """ARRETE si la seconde implementation ne rend pas la meme chaine."""
+    autre = provenance.applique_bis(spec, valeur)
+    if autre != rendu:
+        sys.exit(f"ARRET : les deux mises en forme de « {mise_en_forme} » divergent "
+                 f"sur {valeur!r} : « {rendu} » contre « {autre} ». L'une des deux "
+                 f"est fausse ; tant qu'on ne sait pas laquelle, aucun chiffre "
+                 f"n'est verifiable.")
 
 
 def _valeur_a_la_cle(fichier: str, chemin):

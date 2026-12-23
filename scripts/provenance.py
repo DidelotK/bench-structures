@@ -56,9 +56,23 @@ Il controle qu'un nombre vient de la cle annoncee. Il ne controle pas que cette 
 la BONNE pour la phrase qui l'entoure : un rendu du manifeste reste utilisable ailleurs
 dans le rapport sans que rien ne s'en apercoive. Il ne dit rien de la grandeur designee,
 rien des nombres ecrits en toutes lettres, et rien d'une phrase qui compte mal des
-chiffres pourtant exacts. **Ce n'est pas une garantie que le rapport dit vrai.** C'est
+chiffres pourtant exacts. **CE QUE CE MODULE N'ETABLIT PAS, ET QUI EST PLUS FAIBLE QU'IL N'EN A L'AIR
+`ecris_manifeste` ne sait pas quelle cle le generateur a lue : il CHERCHE, apres coup, les
+cles dont la valeur correspond au nombre affiche. La « provenance » d'un rendu est donc un
+ENSEMBLE DE CANDIDATS, et le controle passe des qu'UNE de ces cles le reproduit. Une cle
+listee comme provenance peut tres bien ne pas designer ce nombre : mesure sur l'analyse 07,
+le rendu « 12 » est rattache a deux cles, l'une portant l'entier 12 et l'autre le flottant
+12,0, dont seule la premiere le reproduit.
+`audit-scoring` fait mieux, et depuis le depart : son generateur RECOIT le chemin de la cle
+(`v("cycle", "n_cellules")`) et lit la valeur a travers lui, de sorte que le manifeste
+enregistre la vraie source. Y arriver ici demande que chaque generateur declare la cle qu'il
+lit. Ce n'est pas fait. En l'etat, ce module etablit « ce nombre est la mise en forme d'une
+valeur qui existe sous au moins une cle plausible », et non « ce nombre vient de cette cle ».
+
+Ce n'est pas une garantie que le rapport dit vrai.** C'est
 une garantie que ses chiffres ne sont pas inventes.
 """
+import decimal
 import hashlib
 import json
 import random
@@ -87,6 +101,108 @@ def _mil(v, d=0):
 
 
 MISES_EN_FORME = {"n": _n, "pc": _pc, "mil": _mil}
+
+# ---------------------------------------------------------------------------
+# SECONDE IMPLEMENTATION, VOLONTAIREMENT ECRITE AUTREMENT
+# ---------------------------------------------------------------------------
+# Les mises en forme ci-dessus servent au GENERATEUR. Si le verificateur rejoue
+# la mise en forme avec le MEME code, une erreur dans ce code est identique des
+# deux cotes et s'annule : la comparaison passe, et le defaut reste invisible.
+# Ce n'est pas une crainte abstraite. Le 2026-12-23, `sans_signe` ne retirait
+# pas le signe pour cent ; le defaut n'a ete vu que parce qu'il faisait echouer
+# le controle, pas parce qu'un second calcul l'a contredit. Un defaut qui se
+# contente de decaler les deux cotes de la meme facon ne serait jamais apparu.
+#
+# `audit-scoring` fait cela depuis le depart, dans deux verificateurs, et c'est
+# en cherchant quoi y convertir qu'on s'est apercu que la dette etait ici. Les
+# fonctions qui suivent sont donc construites AUTREMENT a dessein : decoupage
+# manuel des milliers au lieu d'une f-string, pourcentage assemble par morceaux.
+# Elles ne sont pas un doublon a factoriser : les factoriser annulerait l'effet.
+
+def _groupe_milliers(chiffres: str, separateur: str) -> str:
+    """Insere un separateur tous les trois chiffres, en partant de la droite."""
+    morceaux = []
+    while len(chiffres) > 3:
+        morceaux.insert(0, chiffres[-3:])
+        chiffres = chiffres[:-3]
+    morceaux.insert(0, chiffres)
+    return separateur.join(morceaux)
+
+
+def _decimales(x, d: int) -> tuple:
+    """Partie entiere et decimales d'un nombre arrondi a d decimales, sans
+    f-string : arithmetique decimale exacte, puis decoupage de la chaine.
+
+    Premiere version de cette fonction, le 2026-12-23 : multiplier par 10**d
+    puis arrondir en entier. Elle etait FAUSSE, et la confrontation des deux
+    implementations l'a montree au premier essai, sur « n:1 » applique a 0,05 :
+    la f-string rend « 0,1 » parce que le flottant 0,05 vaut en realite un peu
+    PLUS que cinq centiemes, tandis que 0,05 * 10 vaut exactement 0,5 en
+    flottant, et round(0,5) arrondit au pair, donc 0. Multiplier d'abord efface
+    l'exces binaire qui decide de l'arrondi.
+
+    Decimal(float) donne la valeur binaire EXACTE, sans la relire en base dix ;
+    quantize avec ROUND_HALF_EVEN applique la meme regle que format(). Le
+    chemin reste different de celui du generateur : arithmetique decimale ici,
+    formatage flottant du C la-bas.
+    """
+    negatif = float(x) < 0
+    exact = decimal.Decimal(abs(float(x)))
+    pas = decimal.Decimal(1).scaleb(-d)
+    arrondi = exact.quantize(pas, rounding=decimal.ROUND_HALF_EVEN)
+    brut = str(arrondi).replace(".", "").lstrip("-")
+    brut = brut.rjust(d + 1, "0")
+    return negatif, (brut[:-d] if d else brut), (brut[-d:] if d else "")
+
+
+def _n_bis(x, d=4):
+    """Comme _n, ecrit autrement : pas de f-string, milliers decoupes a la main."""
+    negatif, ent, dec = _decimales(x, d)
+    sortie = _groupe_milliers(ent, " ")
+    if d:
+        sortie = sortie + "," + dec
+    return ("-" if negatif else "") + sortie
+
+
+def _pc_bis(x, d=2):
+    """Comme _pc, ecrit autrement : le facteur 100 est applique a l'echelle."""
+    negatif, ent, dec = _decimales(float(x) * 100, d)
+    sortie = ent + ("," + dec if d else "")
+    return ("-" if negatif else "") + sortie + " %"
+
+
+def _mil_bis(v, d=0):
+    """Comme _mil, ecrit autrement."""
+    return _n_bis(v, d)
+
+
+MISES_EN_FORME_BIS = {"n": _n_bis, "pc": _pc_bis, "mil": _mil_bis}
+
+
+def applique_bis(spec, valeur):
+    """Rejoue une mise en forme avec la SECONDE implementation."""
+    nom, _, arg = spec.partition(":")
+    if nom not in MISES_EN_FORME_BIS:
+        raise KeyError(f"mise en forme inconnue : {spec}")
+    f = MISES_EN_FORME_BIS[nom]
+    return f(valeur, int(arg)) if arg else f(valeur)
+
+
+def applique_les_deux(spec, valeur):
+    """Applique les deux implementations et ARRETE si elles divergent.
+
+    C'est le point du dispositif : le verificateur n'accepte un rendu que si
+    deux codes ecrits separement rendent la meme chaine. Une divergence est un
+    defaut dans l'une des deux, jamais quelque chose a contourner.
+    """
+    a = applique(spec, valeur)
+    b = applique_bis(spec, valeur)
+    if a != b:
+        sys.exit(f"ARRET : les deux mises en forme de « {spec} » divergent sur "
+                 f"{valeur!r} : « {a} » contre « {b} ». L'une des deux est fausse ; "
+                 f"tant qu'on ne sait pas laquelle, aucun chiffre n'est verifiable.")
+    return a
+
 
 
 def applique(spec, valeur):
@@ -294,9 +410,9 @@ def rendus_recontroles(results, fichier_tables, nom_manifeste):
                 echecs.append((rendu, f"{fichier}:{chemin} porte {v}, le manifeste "
                                       f"annonce {e['valeur_persistee']}"))
                 continue
-            if applique(e["mise_en_forme"], v) != rendu:
+            if applique_les_deux(e["mise_en_forme"], v) != rendu:
                 echecs.append((rendu, f"{fichier}:{chemin} redonne "
-                                      f"« {applique(e['mise_en_forme'], v)} » et non "
+                                      f"« {applique_les_deux(e['mise_en_forme'], v)} » et non "
                                       f"« {rendu} »"))
                 continue
             reproduit = True
@@ -332,7 +448,7 @@ def citations_recontrolees(results, citations):
         except (KeyError, IndexError, TypeError, ValueError, FileNotFoundError) as x:
             echecs.append((rendu, f"cle illisible {fichier}:{chemin} ({x})"))
             continue
-        obtenu = sans_signe(applique(spec, v))
+        obtenu = sans_signe(applique_les_deux(spec, v))
         if obtenu != sans_signe(rendu):
             echecs.append((rendu, f"{fichier}:{chemin} redonne « {obtenu} »"))
             continue
