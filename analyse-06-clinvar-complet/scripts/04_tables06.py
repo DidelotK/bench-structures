@@ -4,7 +4,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths06 import RESULTS  # noqa: E402
+import provenance  # noqa: E402
 
 PRIM = "esm2_t33_650M_UR50D"
 ds = json.loads((RESULTS / "dataset06.json").read_text(encoding="utf-8"))
@@ -25,8 +27,20 @@ LIB = {"score_esm": "ESM-2 650M, log-odds masque",
                           "(α = 5), tous genes**"}
 
 
-def n(x, d=4):
-    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+# Les mises en forme viennent du module partage, et tout nombre affiche s'enregistre au
+# passage dans REGISTRE : c'est lui qui permet, a la fin, de rattacher chaque nombre
+# publie a la cle de results/*.json dont il est la mise en forme. Un nombre calcule a la
+# main dans une f-string ne se rattache a rien et arrete ce script.
+#
+# pc() prend la FRACTION telle qu'elle est persistee et porte le facteur cent lui-meme.
+# Ce script ecrivait « n(100 * part, 2) » : la valeur enregistree n'etait alors plus celle
+# de la cle, et le rattachement aurait echoue sur une transformation devinee.
+REGISTRE = provenance.Registre()
+n = REGISTRE.n
+pc = REGISTRE.pc
+# REGISTRE.mil(v, 0) rend « 160 117 » comme l'ancien f"{v:,}".replace(",", " ") sur un
+# entier : meme sortie, mais enregistree.
+mil = REGISTRE.mil
 
 
 LIBELLES_EXCLUSION = {
@@ -37,12 +51,6 @@ LIBELLES_EXCLUSION = {
 }
 
 DIAG = json.loads((RESULTS / "diagnostic_isoforme.json").read_text(encoding="utf-8"))
-
-
-def mil(v):
-    """Separateur de milliers par espace insecable fine, comme le reste du depot."""
-    return f"{v:,}".replace(",", " ")
-
 
 S = []
 # Quantites derivees affichees par les tableaux (sommes, ecarts, conversions). Elles
@@ -55,17 +63,17 @@ x = ds["exclusions"]
 S.append(("perimetre, et ce qui en a ete retire", [
     "| | |", "|---|---|",
     f"| Source | recensement de l'analyse 03 ; **rien de retelecharge** |",
-    f"| Variants a >= {ds['etoiles_minimum']} etoiles, classe P ou B | "
-    f"{ds['n_variants_apres_filtre']} |",
+    f"| Variants a >= {n(ds['etoiles_minimum'], 0)} etoiles, classe P ou B | "
+    f"{n(ds['n_variants_apres_filtre'], 0)} |",
     # Boucle sur TOUTES les exclusions. Trois clefs etaient listees en dur, et la
     # quatrieme - 684 variants ecartes par le 2e amendement, la seule exclusion qu'une
     # section entiere du pre-enregistrement justifie - etait invisible : le tableau ne
     # bouclait meme pas arithmetiquement (62 620 - 0 - 0 - 0 != 61 936).
-    *[f"| {LIBELLES_EXCLUSION.get(k, k)} | {v} |" for k, v in x.items()],
-    f"| Variants retenus | **{ds['n_variants_retenus']}** "
-    f"({ds['n_pathogene']} pathogenes, {ds['n_benin']} benins) |",
-    f"| Genes | **{ds['n_genes']}** |",
-    f"| Positions distinctes scorees | {ds['n_positions_distinctes']} |",
+    *[f"| {LIBELLES_EXCLUSION.get(k, k)} | {n(v, 0)} |" for k, v in x.items()],
+    f"| Variants retenus | **{n(ds['n_variants_retenus'], 0)}** "
+    f"({n(ds['n_pathogene'], 0)} pathogenes, {n(ds['n_benin'], 0)} benins) |",
+    f"| Genes | **{n(ds['n_genes'], 0)}** |",
+    f"| Positions distinctes scorees | {n(ds['n_positions_distinctes'], 0)} |",
     "", "Le controle du residu sauvage vaut 0 sur tout le perimetre, mais **ce zero est "
         "tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme "
         "proteome (`01_census03.py:142`), donc ce controle reteste une condition "
@@ -76,18 +84,18 @@ S.append(("perimetre, et ce qui en a ete retire", [
     "", f"Le vrai chiffre est en amont, mesure par `00_diagnostic_isoforme.py` : "
         f"**{mil(DIAG['n_discordants'])} faux-sens ecartes sur "
         f"{mil(DIAG['n_faux_sens_mappables'])}, soit "
-        f"{n(100 * DIAG['part_discordante'], 2)} %**. Cette discordance est "
+        f"{pc(DIAG['part_discordante'], 2)}**. Cette discordance est "
         f"**concentree, pas systematique** : "
         f"{mil(DIAG['n_genes_totalement_concordants_n10'])} genes (n >= 10) sont "
         f"parfaitement concordants, tandis que "
         f"{mil(DIAG['concentration']['0.5']['n_genes'])} genes en portent "
-        f"{n(100 * DIAG['concentration']['0.5']['part_de_toute_la_discordance'], 1)} %. "
+        f"{pc(DIAG['concentration']['0.5']['part_de_toute_la_discordance'], 1)}. "
         f"Les variants discordants sont **ecartes, pas mal scores**. Le risque "
         f"residuel est ailleurs : chez les variants RETENUS vivant dans un gene casse, "
         f"dont le residu sauvage peut correspondre par hasard a la mauvaise position "
         f"({mil(DIAG['exposition_scoring_silencieux']['n_variants_retenus_exposes'])} "
         f"variants, soit "
-        f"{n(100 * DIAG['exposition_scoring_silencieux']['part_des_retenus'], 2)} % des "
+        f"{pc(DIAG['exposition_scoring_silencieux']['part_des_retenus'], 2)} des "
         f"retenus a l'echelle de ClinVar entier).",
 ]))
 
@@ -153,9 +161,14 @@ for k, lib, per in LIB_NULL:
         # perimetre restreint de H1 : l'ecart n'aurait pas de sens, on ne l'ecrit pas.
         col = "— | perimetre non comparable"
     L.append(f"| {lib} | {per} | {gras}{n(nv[k])}{gras} | {col} |")
+# L'etendue entre estimateurs a deux classes est une grandeur DERIVEE : elle n'existe sous
+# aucune cle des JSON d'evaluation, donc on la persiste au lieu de la calculer seulement
+# dans la f-string, ou rien ne permettrait de la retrouver.
+_deux = [nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv]
+DERIVES["etendue_estimateurs_null_deux_classes"] = max(_deux) - min(_deux)
 L += ["", f"Les sept sont rapportees parce que le verdict de H1 depend du choix : entre "
           f"le plus bas et le plus haut des estimateurs a deux classes, l'ecart vaut "
-          f"{n(max(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv) - min(nv[k] for k, _, p in LIB_NULL if p == DEUX and k in nv))}, "
+          f"{n(DERIVES['etendue_estimateurs_null_deux_classes'])}, "
           f"soit l'ordre de grandeur de la marge ({n(h1['marge'])}). "
           f"{mil(nv['n_genes_singletons'])} genes ne portent qu'un seul variant : pour "
           f"eux le laisser-un-dehors brut ne divise plus rien et rend une valeur "
@@ -193,17 +206,25 @@ L = ["| Minimum par classe | Genes evaluables | dont ecartes (AUROC 1,0) "
      "| Retenus pour Q | Mediane | Etendue | Etendue nulle (mediane) | p de l'etendue "
      "| I² | p du Q | Verdict |",
      "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+# Les profondeurs rendues en premiere colonne sont les CLES de ev["H2"] : elles sont dans
+# results/, mais sous aucune cle numerique, et l'index de provenance ne regarde que les
+# valeurs. On les persiste donc en liste, sans quoi « >= 10 » serait un nombre affiche
+# sans source alors qu'il vient bien du fichier d'evaluation.
+DERIVES["profondeurs_min_par_classe_rendues"] = [int(k) for k in ev["H2"]]
 for k, v in ev["H2"].items():
     if not v.get("evaluable", True):
         # une profondeur non evaluable est DITE, pas omise en silence
-        L.append(f"| >= {k} | - | {v.get('n_genes_variance_nulle_ecartes', 0)} "
-                 f"| {v.get('n_genes_a_variance_non_nulle', 0)} | - | - | - | - "
+        L.append(f"| >= {n(int(k), 0)} | - "
+                 f"| {n(v.get('n_genes_variance_nulle_ecartes', 0), 0)} "
+                 f"| {n(v.get('n_genes_a_variance_non_nulle', 0), 0)} | - | - | - | - "
                  f"| - | - | non evaluable : {v.get('motif', '')} |")
         continue
     ecartes = v.get("n_genes_variance_nulle_ecartes", 0)
     DERIVES[f"n_genes_evaluables_avant_retrait_min{k}"] = v['n_genes_evaluables'] + ecartes
-    L.append(f"| >= {k} | **{v['n_genes_evaluables'] + ecartes}** | {ecartes} "
-             f"| {v['n_genes_evaluables']} | {n(v['mediane'])} "
+    L.append(f"| >= {n(int(k), 0)} "
+             f"| **{n(DERIVES[f'n_genes_evaluables_avant_retrait_min{k}'], 0)}** "
+             f"| {n(ecartes, 0)} "
+             f"| {n(v['n_genes_evaluables'], 0)} | {n(v['mediane'])} "
              f"| {n(v['etendue'])} | {n(v['etendue_nulle_mediane'])} "
              f"| {n(v['p_etendue'])} "
              f"| {n(v['I2'], 3)} | {n(v['p_Q_monte_carlo'])} "
@@ -217,17 +238,24 @@ if not p20.get("evaluable", True):
     (RESULTS / "tables06.md").write_text(
         "\n".join(f"## {t}\n\n" + "\n".join(c) + "\n" for t, c in S),
         encoding="utf-8")
+    (RESULTS / "derives_tables06.json").write_text(
+        json.dumps(DERIVES, indent=2, ensure_ascii=False), encoding="utf-8")
     print("tables06.md ecrit (profondeur principale non evaluable)")
+    # Meme sur cette sortie degradee le manifeste est ecrit : un fichier de tableaux sans
+    # manifeste courant ferait echouer le verificateur, qui refuse de travailler a
+    # l'aveugle, et c'est la bonne reaction.
+    provenance.ecris_manifeste(REGISTRE, RESULTS, RESULTS / "tables06.md",
+                               "manifeste_nombres06.json", "06")
     raise SystemExit(0)
 pires = {k: v["p_etendue"] for k, v in ev["H2"].items() if v.get("evaluable", True)}
 L += ["", f"Le rapport 01 ne disposait que de **6** genes evaluables ; il y en a "
-          f"**{p20['n_genes_evaluables'] + p20.get('n_genes_variance_nulle_ecartes', 0)}** "
+          f"**{n(DERIVES['n_genes_evaluables_avant_retrait_min20'], 0)}** "
           f"ici. Son H2 comparait une etendue a un seuil de 0,15 que rien ne calibrait ; "
           f"cette version-ci donne le Q de Cochran, son I² et la distribution nulle de "
           f"l'etendue.",
       "", f"**Et cette distribution nulle ne soutient le verdict a aucune profondeur.** "
           f"La p-valeur de l'etendue vaut "
-          f"{', '.join(f'{n(x)} a >= {k}' for k, x in pires.items())} : aucune n'atteint "
+          f"{', '.join(f'{n(x)} a >= {n(int(k), 0)}' for k, x in pires.items())} : aucune n'atteint "
           f"le seuil de 0,01 que le pre-enregistrement pose pour H2. **Le verdict "
           f"« heterogeneite etablie » repose donc entierement sur le Q de Cochran**, dont "
           f"la p-valeur par Monte-Carlo est, elle, sous le seuil aux trois profondeurs. "
@@ -239,7 +267,7 @@ L += ["", f"Le rapport 01 ne disposait que de **6** genes evaluables ; il y en a
           f"bootstrap nulle et poids infini dans Q). La troncature est par le HAUT : les "
           f"medianes des deux profondeurs de sensibilite sont tirees vers le bas. A la "
           f"profondeur principale le compteur vaut "
-          f"{p20.get('n_genes_variance_nulle_ecartes', 0)}, donc H3 et H5, qui lisent "
+          f"{n(p20.get('n_genes_variance_nulle_ecartes', 0), 0)}, donc H3 et H5, qui lisent "
           f"cette meme table, n'en sont pas affectees numeriquement.",
       "", f"**Un parametre de ce test n'est declare ni dans le pre-enregistrement ni "
           f"ailleurs dans ce rapport** : les variances par gene sont bornees par un "
@@ -259,7 +287,7 @@ S.append(("H3, le panel du rapport 01 se generalise-t-il ?", [
     "| | |", "|---|---|",
     f"| Genes du panel retrouves | {', '.join(h3['genes_panel_retrouves'])} |",
     f"| Mediane intra-gene du panel | {n(h3['mediane_panel'])} |",
-    f"| Mediane sur les {p20['n_genes_evaluables']} genes evaluables | "
+    f"| Mediane sur les {n(p20['n_genes_evaluables'], 0)} genes evaluables | "
     f"{n(h3['mediane_tous_evaluables'])} |",
     f"| Ecart | **{n(h3['ecart'])}** (marge ±{n(h3['marge'])}) |",
     f"| Verdict pre-enregistre | **{h3['verdict']}** |",
@@ -295,14 +323,14 @@ if fic.exists():
               f"d'autre d'une ligne. **(2)** Les deux IC contiennent la marge, donc le "
               f"verdict de H3 n'est etabli **ni a 650M ni a 3B**. Ce n'est pas un defaut "
               f"de la comparaison entre tailles, c'est un defaut de H3 : "
-              f"{ich['n_genes_panel']} genes de panel ne permettent pas de trancher un "
+              f"{n(ich['n_genes_panel'], 0)} genes de panel ne permettent pas de trancher un "
               f"ecart de medianes contre un seuil de {n(ich['marge'])}.",
           "", f"Trois choses que cet IC **n'inclut pas**, et qu'il faut savoir avant "
               f"de s'en servir. **(1)** Il reechantillonne les genes en traitant chaque "
               f"AUROC intra-gene comme fixe : l'erreur d'estimation de ces AUROC n'y est "
               f"pas, donc c'est un **plancher** d'incertitude, pas son compte complet. "
               f"**(2)** la part de tirages finis vaut "
-              f"{n(ich['650M']['part_tirages_finis'])} : les autres sont non finis - ceux ou aucun des {ich['n_genes_panel']} genes "
+              f"{n(ich['650M']['part_tirages_finis'])} : les autres sont non finis - ceux ou aucun des {n(ich['n_genes_panel'], 0)} genes "
               f"du panel n'est retenu - et sont jetes ; ils ne sont pas aleatoires, "
               f"puisque ce sont ceux ou le panel est le moins represente. **(3)** Les "
               f"genes du panel sont un **sous-ensemble** des genes evaluables : les deux "
@@ -311,9 +339,9 @@ if fic.exists():
               f"rechantillon commun en tient compte pour la variance, pas pour ce biais.",
           "", f"**Multiplicite : {ich['multiplicite']['note']}**",
           "", f"Le decompte « dix » de cette note melange deux familles : "
-              f"{ich['multiplicite']['n_hypotheses_analyse06']} hypotheses de l'analyse "
+              f"{n(ich['multiplicite']['n_hypotheses_analyse06'], 0)} hypotheses de l'analyse "
               f"06 et autant de l'analyse 07 font dix comparaisons **a une taille**, et "
-              f"les rendre aux {ich['multiplicite']['n_tailles']} tailles en fait le "
+              f"les rendre aux {n(ich['multiplicite']['n_tailles'], 0)} tailles en fait le "
               f"double. S'y ajoutent les IC post hoc de ce tableau. La note est juste "
               f"dans son principe - aucune correction n'est appliquee et le lecteur doit "
               f"le savoir - mais son arithmetique ne doit pas etre prise pour la taille "
@@ -329,7 +357,7 @@ S.append(("H4 et H5", [
     "**Ablation emboitee** : ne tranche pas seule. Version non emboitee dans "
     "l'analyse 05 |",
     f"| **H5** | Spearman prevalence du gene / AUROC intra-gene, sur "
-    f"{h5['n_genes']} genes | {n(h5['spearman'])} "
+    f"{n(h5['n_genes'], 0)} genes | {n(h5['spearman'])} "
     f"| p = {n(h5['p_permutation'])} par permutation. Seuils "
     f"{n(h5['seuils']['suit_la_composition'], 2)} / "
     f"{n(h5['seuils']['n_explique_pas'], 2)} → **{h5['verdict']}** |",
@@ -360,6 +388,13 @@ for i, (t, lignes) in enumerate(S, 1):
     out.extend(lignes)
     out.append("")
 (RESULTS / "tables06.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+# Les derives sont ecrits AVANT le manifeste : c'est dans results/*.json que celui-ci va
+# chercher la cle de chaque nombre affiche, et une derivee ecrite apres lui serait
+# introuvable.
 (RESULTS / "derives_tables06.json").write_text(
     json.dumps(DERIVES, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"results/tables06.md ({len(S)} tableaux)")
+
+# Rattache chaque nombre affiche a sa cle, et ARRETE si l'un d'eux ne s'y rattache pas.
+provenance.ecris_manifeste(REGISTRE, RESULTS, RESULTS / "tables06.md",
+                           "manifeste_nombres06.json", "06")

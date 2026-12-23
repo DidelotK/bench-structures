@@ -482,10 +482,14 @@ telecharge 1,79 Go d'archives et **s'arrete** si la taille annoncee par le serve
 celle recue. Le MD5 de chaque instantane est calcule et enregistre : le NCBI n'en publie pas
 pour ces archives. Seeds fixes a 0.
 
-`scripts/11_verifie_rapport04.py` reverifie que chaque nombre de ce rapport se retrouve dans
-`results/*.json`. Son controle negatif perturbe le dernier chiffre de chaque nombre reel et
-exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui accepte tout ne
-verifie rien.
+`scripts/11_verifie_rapport04.py` exige, depuis le 2026-12-23, la **provenance** de chaque
+nombre publie et non plus sa simple appartenance a `results/*.json` : `10_tables04.py` le
+rattache a la cle dont il est la mise en forme, et le verificateur reparcourt cette cle,
+relit la valeur et refait la mise en forme au lieu de croire le manifeste. **Il verifie
+donc qu'un nombre vient de cette cle-la, jamais qu'elle designe la bonne grandeur pour la
+phrase qui l'entoure.** Son controle negatif perturbe un chiffre tire au hasard, sous graine fixe, de chaque
+nombre reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur
+qui accepte tout ne verifie rien.
 
 | Fichier | Role |
 |---|---|

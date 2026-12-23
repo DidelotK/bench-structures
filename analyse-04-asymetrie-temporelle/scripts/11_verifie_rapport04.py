@@ -1,126 +1,100 @@
-"""Verifie que chaque nombre du rapport se retrouve dans results/*.json.
+"""Verifie que chaque nombre du rapport 04 vient d'une CLE de results/*.json.
 
-Garde-fou du brief : aucun chiffre du rapport ne doit etre ecrit a la main.
-Le script extrait tous les nombres du rapport et verifie que chacun correspond a une
-valeur presente dans les JSON de resultats (ou a une de leurs mises en forme :
-pourcentage, arrondi a 1-4 decimales, separateur de milliers).
+CE QUI A CHANGE LE 2026-12-23, ET POURQUOI
+==========================================
+La version precedente demandait seulement qu'un nombre du rapport se retrouve QUELQUE
+PART dans results/*.json, sous une de ses mises en forme plausibles : elle fabriquait pour
+cela toutes les formes arrondies de toutes les valeurs de tous les fichiers. C'est un test
+d'APPARTENANCE, et il vaut bien moins qu'il n'en a l'air. Il ne dit rien de la cle, de
+sorte qu'un nombre juste pour une grandeur, recopie a cote d'une autre, passe sans
+broncher ; et un nombre calcule a la main passe des que ses chiffres figurent ailleurs par
+coincidence. Sur cette analyse-ci le defaut etait visible a l'oeil nu : la liste des
+constantes autorisees comptait une trentaine de valeurs a trois ou quatre decimales,
+recopiees des rapports 01 a 03, sans qu'aucune ne porte de raison — et chacune elargissait
+l'ensemble accepte d'autant.
+
+Le defaut n'etait pas le seuil du controle negatif, c'etait le critere. Ce qu'il faut
+exiger n'est pas « ce nombre existe quelque part » mais « ce nombre vient de cette
+cle-la ». Le mecanisme est desormais celui de ../../scripts/provenance.py, dont le
+docstring decrit les deux moities et, surtout, ce qu'elles ne garantissent pas.
+
+Ce controle ne dit pas que le rapport dit vrai. Il dit que ses chiffres ne sont pas
+inventes. Il ne voit ni les erreurs de signe, ni une phrase qui compte mal des chiffres
+pourtant exacts, ni une cle juste citee au mauvais endroit.
 """
-import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths04 import RESULTS  # noqa: E402
+import provenance  # noqa: E402
 
-SEUIL_AUTOTEST = 0.75   # part minimale de coquilles d'un chiffre que le controle doit rejeter
-RAPPORT = Path(__file__).resolve().parent.parent / "rapport-04-asymetrie-temporelle.md"
+RACINE = Path(__file__).resolve().parent.parent
+RAPPORT = RACINE / "rapport-04-asymetrie-temporelle.md"
+TABLES = RESULTS / "tables04.md"
+MANIFESTE = "manifeste_nombres04.json"
 
-# nombres qui ne viennent pas des resultats : seuils pre-enregistres, references,
-# parametres declares dans QUESTION.md, dates, numeros de section.
+# Constantes qui ne sont PAS des mesures. Chacune porte sa raison : une entree sans raison
+# est une porte ouverte, et cette liste est le seul endroit ou ce controle accepte un
+# nombre sans provenance. Les seuils pre-enregistres (1,50 / 1,00 / 1,25 / 0,02) n'y
+# figurent plus : ils sont lus par le generateur dans les fichiers qui les ont figes, donc
+# verifies comme tout le reste.
 AUTORISES = {
-    "1.50", "1.00", "1.25", "0.02", "2",                         # seuils H1 a H5
-    "10000", "0", "20",                                          # tirages, seed, ratio
-    "1", "3", "4",                                               # niveaux d'etoiles
-    "2014", "2015", "2016", "2017", "2018", "2019", "2020",      # annees de la plage
-    "2021", "2022", "2023", "2024", "2025", "2026",
-    "12", "19", "01", "02", "03", "04",                          # dates et renvois
-    "5", "6", "7", "8", "9", "10", "11",                         # numeros de section
-    "1.05", "0.5825", "0.5650", "0.6003", "0.3760", "39.3",      # rappels analyses 01-03
-    "0.092", "0.048", "0.167", "3.530", "0.672", "0.205",
-    "1.238", "0.724", "0.1840", "18.40", "58.25", "60",
-    "53.50", "11.38", "90.28", "81.39", "2277937", "2 277 937",
-    "404", "1.8", "1.79",                                        # code HTTP, volume
+    "23": "jour de la note de conversion : 2026-12-23",
+    # Numeros de section du rapport, de 1 a 13. Ce ne sont pas des grandeurs.
+    "1": "numero de section ; aussi « >= 1 etoile », « T-1 », « T+1 » et « sous 1 »",
+    "4": "numero de section",
+    "5": "numero de section ; aussi « environ 5 % de precision », prix de l'echantillonnage "
+         "des temoins a 20 par cas, declare dans QUESTION.md avant tout calcul",
+    "6": "numero de section",
+    "7": "numero de section",
+    "8": "numero de section",
+    "9": "numero de section",
+    "10": "numero de section et de tableau",
+    "11": "numero de section et de tableau ; aussi scripts/11_verifie_rapport04.py",
+    "12": "numero de section ; aussi le mois des instantanes (2016-12 a 2026-12) et la date "
+          "des notes de correction du 2026-12-22",
+    "15": "jour du fichier hebdomadaire de l'analyse 03 (2026-12-15), et mai 2015",
+    # Renvois et noms de fichiers. Le motif d'extraction ecarte deja un chiffre colle a des
+    # lettres, mais « analyse 03 » et « rapport-04-... » portent un chiffre isole.
+    "03": "renvoi a l'analyse 03, dont le confondant de contrainte est repris ici",
+    "04": "numero de l'analyse, et nom de scripts/..._04.py",
+    # Les annees sont des etiquettes d'instantane, pas des grandeurs : le generateur les
+    # laisse en texte, parce que la convention de milliers du depot en ferait « 2 016 ».
+    "2014": "annee absente sous le nom attendu (section 12)",
+    "2015": "annee exclue pour schema different, et mai 2015 (recommandations ACMG/AMP)",
+    "2016": "etiquette d'instantane annuel, et borne basse de la plage primaire",
+    "2017": "etiquette d'instantane annuel",
+    "2018": "etiquette d'instantane annuel",
+    "2019": "etiquette d'instantane annuel",
+    "2020": "etiquette d'instantane annuel",
+    "2021": "etiquette d'instantane annuel",
+    "2022": "etiquette d'instantane annuel",
+    "2023": "etiquette d'instantane annuel, et borne de la plage de repli",
+    "2024": "etiquette d'instantane annuel, et annee de la scission germinal / somatique",
+    "2025": "etiquette d'instantane annuel",
+    "2026": "etiquette d'instantane annuel, et borne haute de la plage primaire",
+    # Conventions.
+    "95": "« IC 95 % » : niveau de confiance, convention",
+    "75": "seuil du controle negatif de ce script, convention du depot",
+    # Le seul nombre du rapport qui vienne d'une AUTRE analyse.
+    "2277937": "comptage de l'analyse 03 (fichier hebdomadaire du 2026-12-15), cite au "
+               "paragraphe « controle de coherence » de la section 2 ; il ne se trouve dans "
+               "aucun results/ de l'analyse 04, et n'a pas a s'y trouver",
 }
 
+# Nombres de PROSE, hors tableau, dont la cle est declaree ici et verifiee comme une entree
+# de manifeste. Les deux valeurs de la regle d'exclusion litterale / symetrique sont
+# publiees par les notes de correction du 2026-12-22 et par le tableau 10 du rapport, que
+# le generateur ne produit pas : le tableau genere n'a qu'une ligne par temoin.
+CITATIONS_PROSE = {
+    "216,316": ("contrainte.json", ["H1_regle_symetrique"], "n:3"),
+    "0,318": ("contrainte.json", ["H6_regle_litterale_contaminee"], "n:3"),
+}
 
-def valeurs_json() -> set:
-    """Toutes les mises en forme plausibles de toutes les valeurs numeriques des JSON."""
-    vus = set()
-
-    def visite(o):
-        if isinstance(o, dict):
-            for v in o.values():
-                visite(v)
-        elif isinstance(o, list):
-            for v in o:
-                visite(v)
-        elif isinstance(o, bool):
-            pass
-        elif isinstance(o, (int, float)):
-            vus.add(float(o))
-        elif isinstance(o, str) and o.isdigit():
-            # une valeur numerique stockee comme chaine reste une valeur sortie d'un
-            # script : la version de ClinVar, par exemple.
-            vus.add(float(o))
-
-    for f in sorted(RESULTS.glob("*.json")):
-        visite(json.loads(f.read_text(encoding="utf-8")))
-
-    formes = set()
-    for v in vus:
-        for x in (v, v * 100):           # valeur brute et pourcentage
-            for d in range(0, 5):
-                formes.add(f"{x:.{d}f}".rstrip("0").rstrip(".") if d else f"{x:.0f}")
-                formes.add(f"{x:.{d}f}")
-    return {f.lstrip("+") for f in formes}
+surs = provenance.rendus_recontroles(RESULTS, TABLES, MANIFESTE)
+surs |= provenance.citations_recontrolees(RESULTS, CITATIONS_PROSE)
 
 
-def autotest(formes: set, bruts: list) -> float:
-    """Controle negatif : un verificateur qui accepte tout ne verifie rien.
-
-    Plutot que de tester des valeurs inventees - qui peuvent se trouver etre de vrais
-    resultats, et le controle devient alors un faux echec - on perturbe le dernier
-    chiffre de chaque nombre reellement present dans le rapport et on verifie que la
-    version fautive est rejetee. C'est exactement la faute qu'on cherche a attraper :
-    une coquille d'un chiffre. Le taux n'atteint pas 100 % parce qu'un nombre perturbe
-    peut coincider avec un autre resultat reel ; ces collisions sont comptees.
-    """
-    teste = rejete = 0
-    for b in bruts:
-        s = b.replace(" ", "").replace("\u202f", "").replace("\u00a0", "")
-        s = s.replace(",", ".").rstrip(".")
-        if not s or not s[-1].isdigit() or s in AUTORISES:
-            continue
-        faux = s[:-1] + str((int(s[-1]) + 1) % 10)
-        teste += 1
-        if not (faux in AUTORISES or faux in formes
-                or faux.lstrip("0") in formes
-                or faux.rstrip("0").rstrip(".") in formes):
-            rejete += 1
-    taux = rejete / teste if teste else 0.0
-    assert taux >= SEUIL_AUTOTEST, (
-        f"controle negatif insuffisant : seules {taux:.1%} des coquilles d'un chiffre "
-        f"sont rejetees (seuil {SEUIL_AUTOTEST:.0%}). L'ensemble des formes acceptees "
-        f"est trop permissif, la verification ne vaut rien.")
-    return taux
-
-
-texte = RAPPORT.read_text(encoding="utf-8")
-# on ignore les blocs de code (commandes de reproduction)
-texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
-formes = valeurs_json()
-
-# Un nombre colle a des lettres fait partie d'un identifiant (TP53, GRCh37, BRCA1,
-# PM5, BA1, MD5, H1...) et n'est pas un resultat : on ne le controle pas.
-bruts = re.findall(r"(?<![0-9A-Za-z])\d[\d \u202f\u00a0]*(?:[.,]\d+)?(?![0-9A-Za-z])", texte)
-inconnus = []
-for b in bruts:
-    s = b.replace(" ", "").replace("\u202f", "").replace("\u00a0", "").replace(",", ".")
-    s = s.rstrip(".")
-    if not s or s in AUTORISES or s in formes:
-        continue
-    if s.lstrip("0") in formes or s.rstrip("0").rstrip(".") in formes:
-        continue
-    inconnus.append(b.strip())
-
-taux = autotest(formes, bruts)
-
-if inconnus:
-    print(f"ECHEC : {len(inconnus)} nombre(s) du rapport introuvable(s) dans results/*.json")
-    for x in sorted(set(inconnus)):
-        print(f"  {x}")
-    sys.exit(1)
-print(f"OK : les {len(bruts)} nombres du rapport se retrouvent tous dans results/*.json "
-      f"(ou dans la liste des seuils pre-enregistres).")
-print(f"Controle negatif : {taux:.1%} des coquilles d'un chiffre sont rejetees.")
+sys.exit(provenance.controle(RAPPORT, surs, AUTORISES))

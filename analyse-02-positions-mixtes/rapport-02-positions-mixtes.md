@@ -510,8 +510,14 @@ l'analyse 01 et **s'arrete** si son MD5 a change. Seeds fixes a 0 : les deux exe
 faites pour ce rapport donnent des resultats identiques au bit pres, hors champs de
 chronometrage.
 
-`scripts/07_verifie_rapport.py` reverifie que chaque nombre de ce rapport se retrouve dans
-`results/*.json`.
+`scripts/07_verifie_rapport.py` exige, depuis le 2026-12-23, la **provenance** de chaque
+nombre publie et non plus sa simple appartenance a `results/*.json` : `06_tables.py` le
+rattache a la cle dont il est la mise en forme, et le verificateur reparcourt cette cle,
+relit la valeur et refait la mise en forme au lieu de croire le manifeste. **Il verifie
+donc qu'un nombre vient de cette cle-la, jamais qu'elle designe la bonne grandeur pour la
+phrase qui l'entoure.** Son controle negatif perturbe un chiffre tire au hasard, sous graine fixe, de chaque
+nombre reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur
+qui accepte tout ne verifie rien.
 
 | Fichier | Contenu |
 |---|---|

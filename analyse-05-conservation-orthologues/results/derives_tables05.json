@@ -2,5 +2,6 @@
   "_lisez_moi": "Grandeurs derivees publiees dans les tableaux, calculees par 05_tables05.py depuis provenance05.json. Elles portent sur les 14 genes INTERROGES, exclusion comprise, et non sur les 13 retenus.",
   "n_genes_interroges": 14,
   "mediane_orthologues_par_gene_interroge": 210.0,
-  "mediane_especes_par_gene_interroge": 188.5
+  "mediane_especes_par_gene_interroge": 188.5,
+  "n_genes_evaluables_intra_gene": 6
 }

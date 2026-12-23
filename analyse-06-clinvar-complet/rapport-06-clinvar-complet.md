@@ -36,14 +36,14 @@ au moins deux etoiles.
 | | |
 |---|---|
 | Source | recensement de l'analyse 03 ; **rien de retelecharge** |
-| Variants a >= 2 etoiles, classe P ou B | 62620 |
+| Variants a >= 2 etoiles, classe P ou B | 62 620 |
 | Gene absent du proteome | 0 |
 | Position hors sequence | 0 |
 | **Residu sauvage discordant** (tautologique, voir plus bas) | 0 |
 | **Gene a isoforme douteuse** (2e amendement) | 684 |
-| Variants retenus | **61936** (24454 pathogenes, 37482 benins) |
-| Genes | **6877** |
-| Positions distinctes scorees | 55945 |
+| Variants retenus | **61 936** (24 454 pathogenes, 37 482 benins) |
+| Genes | **6 877** |
+| Positions distinctes scorees | 55 945 |
 
 Le controle du residu sauvage vaut 0 sur tout le perimetre, mais **ce zero est tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme proteome (`01_census03.py:142`), donc ce controle reteste une condition garantie vraie. Il ne demontre rien sur le choix d'isoforme.
 
@@ -270,9 +270,13 @@ Le 3B etait pre-enregistre comme simple controle de taille. **La ligne H3 ne doi
 ## 10. Reproduction
 
 Les chiffres de ce rapport sortent tous de `results/*.json`, ecrits par les scripts
-ci-dessous, et sont controles par `05_verifie_rapport06.py`. **Ce controle verifie qu'un
-nombre du rapport se retrouve dans les resultats, jamais qu'il designe la bonne grandeur** ;
-son controle negatif mesure la part des coquilles d'un chiffre qu'il rejette.
+ci-dessous, et sont controles par `05_verifie_rapport06.py`. Depuis le 2026-12-23 ce
+controle exige la **provenance** et non plus la simple appartenance : chaque nombre publie
+est rattache, par `04_tables06.py`, a la cle de `results/*.json` dont il est la mise en
+forme, et le verificateur reparcourt cette cle, relit la valeur et refait la mise en forme
+au lieu de croire le manifeste. **Il verifie donc qu'un nombre vient de cette cle-la,
+jamais qu'elle designe la bonne grandeur pour la phrase qui l'entoure** ; son controle
+negatif mesure la part des coquilles d'un chiffre qu'il rejette.
 
 ```powershell
 python -I scripts/00_diagnostic_isoforme.py   # discordance d'isoforme a l'echelle de ClinVar

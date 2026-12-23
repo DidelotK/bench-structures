@@ -1,0 +1,1743 @@
+{
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "analyse": "06",
+  "fichier_tables": "tables06.md",
+  "empreinte_sha256_du_fichier_tables": "d668844018ba733372a0ba461c21a70800e6ae36429f6d6644495fefe971d704",
+  "n_rendus": 93,
+  "rendus": {
+    "-0,0101": {
+      "valeur_persistee": -0.0100648847932,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "difference_3B_moins_650M",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0129": {
+      "valeur_persistee": -0.0128850697315,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "3B",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0227": {
+      "valeur_persistee": -0.0227291805304,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "650M",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0326": {
+      "valeur_persistee": -0.0326342941376,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H4",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0370": {
+      "valeur_persistee": -0.0369557579018,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H4",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0417": {
+      "valeur_persistee": -0.041700108439,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H4",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0": {
+      "valeur_persistee": 0.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "gene_absent_du_proteome"
+          ]
+        ],
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "position_hors_sequence"
+          ]
+        ],
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "residu_sauvage_discordant"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "seed"
+          ]
+        ]
+      ],
+      "n_cles": 18
+    },
+    "0,0000": {
+      "valeur_persistee": 0.0,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "gene_absent_du_proteome"
+          ]
+        ],
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "position_hors_sequence"
+          ]
+        ],
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "residu_sauvage_discordant"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "seed"
+          ]
+        ]
+      ],
+      "n_cles": 18
+    },
+    "0,0127": {
+      "valeur_persistee": 0.0127,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "p_etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0147": {
+      "valeur_persistee": 0.0147355867045,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H3",
+            "ecart"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "650M",
+            "ecart"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0163": {
+      "valeur_persistee": 0.0163166589788,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "ecart_esm_moins_en_echantillon_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0180": {
+      "valeur_persistee": 0.018,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "marge"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "marge"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H3",
+            "marge"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "marge"
+          ]
+        ]
+      ],
+      "n_cles": 7
+    },
+    "0,0209": {
+      "valeur_persistee": 0.0209,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "p_etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0229": {
+      "valeur_persistee": 0.0228922357552,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0314": {
+      "valeur_persistee": 0.0314006894604,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "difference_3B_moins_650M",
+            "point"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0380": {
+      "valeur_persistee": 0.0379793116971,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "ecart_esm_moins_loo_lisse_alpha10_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0385": {
+      "valeur_persistee": 0.0384529227798,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "ecart_esm_moins_loo_lisse_alpha5_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0400": {
+      "valeur_persistee": 0.040044601549,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "etendue_estimateurs_null_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0449": {
+      "valeur_persistee": 0.0448795447905,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "ecart_esm_moins_loo_lisse_alpha1_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0461": {
+      "valeur_persistee": 0.0461362761649,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H3",
+            "ecart"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "3B",
+            "ecart"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0532": {
+      "valeur_persistee": 0.0531710484425,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "difference_3B_moins_650M",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0549": {
+      "valeur_persistee": 0.0549129432558,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0564": {
+      "valeur_persistee": 0.0563612605278,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "ecart_esm_moins_loo_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0616": {
+      "valeur_persistee": 0.0615631691809,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "650M",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0820": {
+      "valeur_persistee": 0.0820198647147,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "3B",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0853": {
+      "valeur_persistee": 0.0853,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "p_etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1654": {
+      "valeur_persistee": 0.1654,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H5",
+            "p_permutation"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1815": {
+      "valeur_persistee": 0.181454050745,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "etendue_nulle_mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,20": {
+      "valeur_persistee": 0.2,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H5",
+            "seuils",
+            "n_explique_pas"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H5",
+            "seuils",
+            "n_explique_pas"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,2002": {
+      "valeur_persistee": 0.200229622754,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H5",
+            "spearman"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,3082": {
+      "valeur_persistee": 0.308212070611,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,3687": {
+      "valeur_persistee": 0.368738098281,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "etendue_nulle_mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,3948": {
+      "valeur_persistee": 0.394826918109,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "prevalence_globale"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "prevalence_globale"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,4887": {
+      "valeur_persistee": 0.488709229702,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,50": {
+      "valeur_persistee": 0.5,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H5",
+            "seuils",
+            "suit_la_composition"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H5",
+            "seuils",
+            "suit_la_composition"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,6102": {
+      "valeur_persistee": 0.610210353227,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "etendue_nulle_mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,742": {
+      "valeur_persistee": 0.742278822493,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "I2"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,817": {
+      "valeur_persistee": 0.817214725383,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "I2"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8481": {
+      "valeur_persistee": 0.848103169096,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8505": {
+      "valeur_persistee": 0.850464473413,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "loo_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "loo_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8547": {
+      "valeur_persistee": 0.854699745497,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_pos_entropy",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8619": {
+      "valeur_persistee": 0.86194618915,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha1_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha1_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8665": {
+      "valeur_persistee": 0.866530786063,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "auroc_poolee",
+            "score_pos_entropy"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8684": {
+      "valeur_persistee": 0.868372811161,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha5_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "auroc_null"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha5_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H1",
+            "auroc_null"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "0,8688": {
+      "valeur_persistee": 0.868846422244,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha10_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "loo_lisse_alpha10_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8781": {
+      "valeur_persistee": 0.878108546999,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_pos_entropy",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,884": {
+      "valeur_persistee": 0.884125070857,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "I2"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8905": {
+      "valeur_persistee": 0.890509074962,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "en_echantillon_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "en_echantillon_deux_classes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8942": {
+      "valeur_persistee": 0.894171032806,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_esm",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9035": {
+      "valeur_persistee": 0.903486543964,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "auroc_poolee",
+            "score_esm"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9059": {
+      "valeur_persistee": 0.905859250557,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H3",
+            "mediane_panel"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9068": {
+      "valeur_persistee": 0.906825733941,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "auroc_esm"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9094": {
+      "valeur_persistee": 0.909448052514,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_gene_null",
+            "0"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_gene_null",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9127": {
+      "valeur_persistee": 0.912734001152,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_esm",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9184": {
+      "valeur_persistee": 0.918388001618,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "auroc_poolee",
+            "score_gene_null"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "auroc_poolee",
+            "score_gene_null"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9206": {
+      "valeur_persistee": 0.920594837262,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "mediane"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "par_gene",
+            "TSC2"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "par_gene",
+            "TSC2"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "par_gene",
+            "TSC2"
+          ]
+        ]
+      ],
+      "n_cles": 5
+    },
+    "0,9229": {
+      "valeur_persistee": 0.922897873889,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "loo_tous_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "loo_tous_genes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9232": {
+      "valeur_persistee": 0.923202614379,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "par_gene",
+            "NPC1"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "mediane"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "par_gene",
+            "NPC1"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "0,9237": {
+      "valeur_persistee": 0.923722519311,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9258": {
+      "valeur_persistee": 0.925794525182,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_gene_null",
+            "1"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "ic95_grappe_gene",
+            "score_gene_null",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9506": {
+      "valeur_persistee": 0.950604266384,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "en_echantillon_tous_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "en_echantillon_tous_genes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9987": {
+      "valeur_persistee": 0.9987,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "650M",
+            "part_tirages_finis"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "3B",
+            "part_tirages_finis"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "difference_3B_moins_650M",
+            "part_tirages_finis"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "1 828": {
+      "valeur_persistee": 1828.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "n_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H1",
+            "n_genes"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "1,26 %": {
+      "valeur_persistee": 0.0126313925241,
+      "mise_en_forme": "pc:2",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "exposition_scoring_silencieux",
+            "part_des_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "10": {
+      "valeur_persistee": 10.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "profondeurs_min_par_classe_rendues",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "13": {
+      "valeur_persistee": 13.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "n_genes_variance_nulle_ecartes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "146": {
+      "valeur_persistee": 146.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "10",
+            "n_genes_evaluables"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "15 644": {
+      "valeur_persistee": 15644.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "n_genes_totalement_concordants_n10"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "159": {
+      "valeur_persistee": 159.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "n_genes_evaluables_avant_retrait_min10"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "160 117": {
+      "valeur_persistee": 160117.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "n_discordants"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2": {
+      "valeur_persistee": 2.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "etoiles_minimum"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "multiplicite",
+            "n_tailles"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "2 098": {
+      "valeur_persistee": 2098.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "n_genes_singletons"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "n_genes_singletons"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "2 452 580": {
+      "valeur_persistee": 2452580.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "n_faux_sens_mappables"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "20": {
+      "valeur_persistee": 20.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "profondeurs_min_par_classe_rendues",
+            "0"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "profondeur"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "24 454": {
+      "valeur_persistee": 24454.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_pathogene"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "n_pathogene"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "n_pathogene"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "28 957": {
+      "valeur_persistee": 28957.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "exposition_scoring_silencieux",
+            "n_variants_retenus_exposes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "351": {
+      "valeur_persistee": 351.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "n_genes_evaluables"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "37 482": {
+      "valeur_persistee": 37482.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_benin"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "n_benin"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "n_benin"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "40 929": {
+      "valeur_persistee": 40929.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "n_variants_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H1",
+            "n_variants"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "n_variants_deux_classes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H1",
+            "n_variants"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "435": {
+      "valeur_persistee": 435.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "n_genes_evaluables_avant_retrait_min5"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "49": {
+      "valeur_persistee": 49.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "n_genes_evaluables_avant_retrait_min20"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "20",
+            "n_genes_evaluables"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H5",
+            "n_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "H2",
+            "20",
+            "n_genes_evaluables"
+          ]
+        ]
+      ],
+      "n_cles": 6
+    },
+    "5": {
+      "valeur_persistee": 5.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables06.json",
+          [
+            "profondeurs_min_par_classe_rendues",
+            "2"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "alpha"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "alpha"
+          ]
+        ],
+        [
+          "ic_h3.json",
+          [
+            "multiplicite",
+            "n_hypotheses_analyse06"
+          ]
+        ]
+      ],
+      "n_cles": 5
+    },
+    "5 049": {
+      "valeur_persistee": 5049.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "null_variantes",
+            "n_genes_mono_classe"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "null_variantes",
+            "n_genes_mono_classe"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "55 945": {
+      "valeur_persistee": 55945.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_positions_distinctes"
+          ]
+        ],
+        [
+          "scoring06_esm2_t33_650M_UR50D.json",
+          [
+            "n_positions"
+          ]
+        ],
+        [
+          "scoring06_esm2_t36_3B_UR50D.json",
+          [
+            "n_positions"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "6": {
+      "valeur_persistee": 6.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "ic_h3.json",
+          [
+            "n_genes_panel"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "6 877": {
+      "valeur_persistee": 6877.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "n_genes"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "n_genes"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "6,53 %": {
+      "valeur_persistee": 0.0652851283139,
+      "mise_en_forme": "pc:2",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "part_discordante"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "61 936": {
+      "valeur_persistee": 61936.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_variants_retenus"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "n_variants"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t36_3B_UR50D.json",
+          [
+            "n_variants"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "62 620": {
+      "valeur_persistee": 62620.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "n_variants_apres_filtre"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "684": {
+      "valeur_persistee": 684.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "dataset06.json",
+          [
+            "exclusions",
+            "gene_a_isoforme_douteuse"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "84": {
+      "valeur_persistee": 84.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "n_genes_variance_nulle_ecartes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "85,1 %": {
+      "valeur_persistee": 0.851040176871,
+      "mise_en_forme": "pc:1",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "concentration",
+            "0.5",
+            "part_de_toute_la_discordance"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "908": {
+      "valeur_persistee": 908.0,
+      "mise_en_forme": "mil:0",
+      "cles": [
+        [
+          "diagnostic_isoforme.json",
+          [
+            "concentration",
+            "0.5",
+            "n_genes"
+          ]
+        ],
+        [
+          "diagnostic_isoforme.json",
+          [
+            "exposition_scoring_silencieux",
+            "n_genes_casses"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    }
+  }
+}

@@ -748,9 +748,13 @@ affirme autour du nombre.
 ## 10. Reproduction
 
 Tous les chiffres de ce rapport sortent de `results/*.json` et sont controles par
-`07_verifie_rapport07.py`. **Ce controle verifie qu'un nombre du rapport se retrouve dans
-les resultats, jamais qu'il designe la bonne grandeur** — c'est exactement par la que deux
-des defauts ci-dessus sont passes, et c'est une relecture adverse qui les a trouves. La
+`07_verifie_rapport07.py`. Il ne se contente pas de retrouver
+le nombre quelque part : `06_tables07.py` le rattache a la cle de `results/*.json` dont il
+est la mise en forme, et le verificateur reparcourt cette cle, relit la valeur et refait la
+mise en forme au lieu de croire le manifeste. **Il etablit donc qu'un nombre vient de cette
+cle-la, jamais que cette cle est la BONNE pour la phrase qui l'entoure** — c'est exactement
+par la que deux des defauts ci-dessus sont passes, et c'est une relecture adverse qui les a
+trouves, pas ce controle. La
 prose vit dans `rapport-07-source.md` et les tableaux y sont inseres par
 `08_assemble07.py` : aucun tableau n'est recopie a la main.
 

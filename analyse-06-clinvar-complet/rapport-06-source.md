@@ -172,9 +172,13 @@ davantage d'affirmer qu'elle en est independante.
 ## 10. Reproduction
 
 Les chiffres de ce rapport sortent tous de `results/*.json`, ecrits par les scripts
-ci-dessous, et sont controles par `05_verifie_rapport06.py`. **Ce controle verifie qu'un
-nombre du rapport se retrouve dans les resultats, jamais qu'il designe la bonne grandeur** ;
-son controle negatif mesure la part des coquilles d'un chiffre qu'il rejette.
+ci-dessous, et sont controles par `05_verifie_rapport06.py`. Depuis le 2026-12-23 ce
+controle exige la **provenance** et non plus la simple appartenance : chaque nombre publie
+est rattache, par `04_tables06.py`, a la cle de `results/*.json` dont il est la mise en
+forme, et le verificateur reparcourt cette cle, relit la valeur et refait la mise en forme
+au lieu de croire le manifeste. **Il verifie donc qu'un nombre vient de cette cle-la,
+jamais qu'elle designe la bonne grandeur pour la phrase qui l'entoure** ; son controle
+negatif mesure la part des coquilles d'un chiffre qu'il rejette.
 
 ```powershell
 python -I scripts/00_diagnostic_isoforme.py   # discordance d'isoforme a l'echelle de ClinVar

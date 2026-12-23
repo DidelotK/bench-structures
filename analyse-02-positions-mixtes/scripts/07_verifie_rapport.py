@@ -1,119 +1,112 @@
-"""Verifie que chaque nombre du rapport se retrouve dans results/*.json.
+"""Verifie que chaque nombre du rapport 02 vient d'une CLE de results/*.json.
 
-Garde-fou du brief : aucun chiffre du rapport ne doit etre ecrit a la main.
-Le script extrait tous les nombres du rapport et verifie que chacun correspond a une
-valeur presente dans les JSON de resultats (ou a une de leurs mises en forme :
-pourcentage, arrondi a 1-4 decimales, separateur de milliers).
+CE QUI A CHANGE LE 2026-12-23, ET POURQUOI
+==========================================
+La version precedente demandait seulement qu'un nombre du rapport se retrouve QUELQUE
+PART dans results/*.json, sous une de ses mises en forme plausibles : elle fabriquait pour
+cela toutes les formes arrondies de toutes les valeurs de tous les fichiers. C'est un test
+d'APPARTENANCE, et il vaut bien moins qu'il n'en a l'air. Il ne dit rien de la cle, de
+sorte qu'un nombre juste pour une grandeur, recopie a cote d'une autre, passe sans
+broncher ; et un nombre calcule a la main passe des que ses chiffres figurent ailleurs par
+coincidence. Sur cette analyse-ci le risque etait particulierement eleve : les resultats
+comptent des centaines de milliers de valeurs, et les rapports obs/att des trois niveaux
+de preuve a sept echelles de fenetre couvrent densement l'intervalle entre zero et un.
+
+Le defaut n'etait pas le seuil du controle negatif, c'etait le critere. Ce qu'il faut
+exiger est « ce nombre vient de cette cle-la ». Le mecanisme est maintenant celui de
+../../scripts/provenance.py, dont le docstring decrit les deux moities et, surtout, ce
+qu'elles ne garantissent pas.
+
+Ce controle ne dit pas que le rapport dit vrai. Il dit que ses chiffres ne sont pas
+inventes. Il ne verifie pas que la cle rattachee est la BONNE pour la phrase qui
+l'entoure : un rendu du manifeste reste utilisable ailleurs dans le rapport sans que rien
+ne s'en apercoive.
 """
-import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths02 import RESULTS  # noqa: E402
+import provenance  # noqa: E402
 
-SEUIL_AUTOTEST = 0.75   # part minimale de coquilles d'un chiffre que le controle doit rejeter
-RAPPORT = Path(__file__).resolve().parent.parent / "rapport-02-positions-mixtes.md"
+RACINE = Path(__file__).resolve().parent.parent
+RAPPORT = RACINE / "rapport-02-positions-mixtes.md"
+TABLES = RESULTS / "tables.md"
+MANIFESTE = "manifeste_nombres02.json"
 
-# nombres qui ne viennent pas des resultats : seuils pre-enregistres, references,
-# parametres declares dans QUESTION.md, dates, numeros de section.
+# Constantes qui ne sont PAS des mesures. Chacune porte sa raison : une entree sans raison
+# est une porte ouverte, et cette liste est le seul endroit ou ce controle accepte un
+# nombre sans provenance. Aucune n'y designe une grandeur mesuree.
 AUTORISES = {
-    "0.90", "0.80", "0.50", "0.01", "2.0", "0.5", "1.0",        # seuils H1-H5 et nul C
-    "5", "10", "25", "50", "100", "200", "500",                  # fenetres W declarees
-    "10000", "0",                                                # tirages, seed
-    "1", "2", "3", "4",                                          # niveaux d'etoiles
-    "2026", "12", "19", "01", "02", "1974", "2024", "2025",      # dates et references
-    "20", "15", "6", "14", "7", "8", "9", "11", "13", "16", "17", "18",
-    "1425", "1.425", "12", "2002", "2.002", "0.8", "0.84", "21", "0.842",
-    "0.910", "0.890", "0.800", "95.2", "0.089", "0.048",         # rappels analyse 01
-    "2.1", "7.1",                                                # numeros de section
+    "06": "nom de script `06_tables.py`, cite dans la phrase ajoutee le 2026-12-23",
+    "23": "jour de la note de conversion : 2026-12-23",
+    # Seuils pre-enregistres de H1 a H5 et criteres de l'amendement du nul C. Ils sont
+    # ecrits dans QUESTION.md, commite avant le premier comptage : ce sont des
+    # engagements de texte, pas des resultats, et aucun fichier de results/ ne les porte.
+    "0,90": "seuil pre-enregistre de H1 (ratio obs/att), QUESTION.md",
+    "0,80": "seuil pre-enregistre de H2, et critere « segregation regionale » de la "
+            "section 8 de QUESTION.md",
+    "0,01": "seuil pre-enregistre de H3 (p), QUESTION.md",
+    "0,50": "seuil pre-enregistre de H4 (Spearman), et critere « deficit local au "
+            "residu » de la section 8 de QUESTION.md",
+    "2,0": "borne haute du seuil pre-enregistre de H5, QUESTION.md",
+    "0,5": "borne basse du seuil pre-enregistre de H5, QUESTION.md",
+    # Numeros de section du rapport. Ce ne sont pas des grandeurs.
+    "4": "numero de section, et « de 0 a 4 etoiles » : l'echelle de ClinVar",
+    "7": "numero de section",
+    "9": "numero de section",
+    "11": "numero de section",
+    "2.1": "numero de sous-section",
+    # Renvois et noms de fichiers. Le motif d'extraction ecarte deja un chiffre colle a
+    # des lettres, mais « scripts/07_verifie_rapport.py » porte un chiffre suivi d'un
+    # souligne, qui n'est pas une lettre.
+    "01": "renvoi a l'analyse 01 et au rapport 01",
+    "02": "numero de l'analyse, et nom du rapport",
+    "07": "nom de fichier : scripts/07_verifie_rapport.py",
+    # Date du rapport.
+    "2026": "date du rapport : 2026-12-19",
+    "19": "date du rapport : 2026-12-19, et « 19 substitutions » possibles a une "
+          "position : 20 acides amines moins le sauvage, arithmetique du code genetique",
+    # Duree d'execution annoncee dans « Reproduire ». Mesuree a la montre, pas par le
+    # pipeline ; aucun fichier de results/ ne la porte.
+    "20": "« environ 20 minutes » d'execution, ordre de grandeur du bloc « Reproduire »",
 }
 
+# Nombres que la PROSE cite hors tableau. Ils ne sont pas enregistres par le generateur,
+# donc leur cle est declaree ici — et VERIFIEE : citations_recontrolees reparcourt le
+# chemin, relit la valeur, reapplique la mise en forme et exige de retomber sur le rendu.
+# Declarer une cle fausse echoue donc ; c'est une declaration verifiee, pas une dispense.
+CITATIONS_PROSE = {
+    # Section 3, nul A.
+    "0,06 %": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_A",
+                              "ecart_relatif_formule_vs_simulation"], "pc:2"),
+    "60 724,6": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_A",
+                                "attendu_positions_etiquetees"], "n:1"),
+    # Section 4, nul B : perimetre, dispersion, etendue des permutations.
+    "797": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_B",
+                           "n_genes_pouvant_produire_une_mixte"], "n:0"),
+    "22,5": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_B",
+                            "ecart_type"], "n:1"),
+    "1 042": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_B",
+                             "intervalle_95_simulation", "0"], "n:0"),
+    "1 132": ("nulls.json", ["tiers", "tier2_au_moins_2_etoiles", "nul_B",
+                             "intervalle_95_simulation", "1"], "n:0"),
+    "10 000": ("nulls.json", ["n_tirages"], "n:0"),
+    # Section 1 : BRCA2 pris en exemple de proteine longue faiblement echantillonnee.
+    "315": ("panel_analyse01.json", ["par_gene", "BRCA2", "n_variants"], "n:0"),
+    # Section 2 : part des lignes ecartees des la premiere etape du filtrage.
+    "50,4 %": ("derives_tables.json",
+               ["fraction_lignes_assemblage_non_GRCh38"], "pc:1"),
+    # Section 9 : fraction de positions mixtes du panel de l'analyse 01.
+    "0,842 %": ("panel_analyse01.json", ["fraction_positions_mixtes"], "pc:3"),
+    # Section 10 : isoformes.
+    "58": ("provenance.json", ["proteome",
+                               "n_symboles_avec_plusieurs_accessions"], "n:0"),
+}
 
-def valeurs_json() -> set:
-    """Toutes les mises en forme plausibles de toutes les valeurs numeriques des JSON."""
-    vus = set()
-
-    def visite(o):
-        if isinstance(o, dict):
-            for v in o.values():
-                visite(v)
-        elif isinstance(o, list):
-            for v in o:
-                visite(v)
-        elif isinstance(o, bool):
-            pass
-        elif isinstance(o, (int, float)):
-            vus.add(float(o))
-
-    for f in sorted(RESULTS.glob("*.json")):
-        visite(json.loads(f.read_text(encoding="utf-8")))
-
-    formes = set()
-    for v in vus:
-        for x in (v, v * 100):           # valeur brute et pourcentage
-            for d in range(0, 5):
-                formes.add(f"{x:.{d}f}".rstrip("0").rstrip(".") if d else f"{x:.0f}")
-                formes.add(f"{x:.{d}f}")
-    return {f.lstrip("+") for f in formes}
-
-
-def autotest(formes: set, bruts: list) -> float:
-    """Controle negatif : un verificateur qui accepte tout ne verifie rien.
-
-    Plutot que de tester des valeurs inventees - qui peuvent se trouver etre de vrais
-    resultats, et le controle devient alors un faux echec - on perturbe le dernier
-    chiffre de chaque nombre reellement present dans le rapport et on verifie que la
-    version fautive est rejetee. C'est exactement la faute qu'on cherche a attraper :
-    une coquille d'un chiffre. Le taux n'atteint pas 100 % parce qu'un nombre perturbe
-    peut coincider avec un autre resultat reel ; ces collisions sont comptees.
-    """
-    teste = rejete = 0
-    for b in bruts:
-        s = b.replace(" ", "").replace("\u202f", "").replace("\u00a0", "")
-        s = s.replace(",", ".").rstrip(".")
-        if not s or not s[-1].isdigit() or s in AUTORISES:
-            continue
-        faux = s[:-1] + str((int(s[-1]) + 1) % 10)
-        teste += 1
-        if not (faux in AUTORISES or faux in formes
-                or faux.lstrip("0") in formes
-                or faux.rstrip("0").rstrip(".") in formes):
-            rejete += 1
-    taux = rejete / teste if teste else 0.0
-    assert taux >= SEUIL_AUTOTEST, (
-        f"controle negatif insuffisant : seules {taux:.1%} des coquilles d'un chiffre "
-        f"sont rejetees (seuil {SEUIL_AUTOTEST:.0%}). L'ensemble des formes acceptees "
-        f"est trop permissif, la verification ne vaut rien.")
-    return taux
+surs = provenance.rendus_recontroles(RESULTS, TABLES, MANIFESTE)
+surs |= provenance.citations_recontrolees(RESULTS, CITATIONS_PROSE)
 
 
-texte = RAPPORT.read_text(encoding="utf-8")
-# on ignore les blocs de code (commandes de reproduction)
-texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
-formes = valeurs_json()
-
-# Un nombre colle a des lettres fait partie d'un identifiant (TP53, GRCh37, BRCA1,
-# PM5, BA1, MD5, H1...) et n'est pas un resultat : on ne le controle pas.
-bruts = re.findall(r"(?<![0-9A-Za-z])\d[\d \u202f\u00a0]*(?:[.,]\d+)?(?![0-9A-Za-z])", texte)
-inconnus = []
-for b in bruts:
-    s = b.replace(" ", "").replace("\u202f", "").replace("\u00a0", "").replace(",", ".")
-    s = s.rstrip(".")
-    if not s or s in AUTORISES or s in formes:
-        continue
-    if s.lstrip("0") in formes or s.rstrip("0").rstrip(".") in formes:
-        continue
-    inconnus.append(b.strip())
-
-taux = autotest(formes, bruts)
-
-if inconnus:
-    print(f"ECHEC : {len(inconnus)} nombre(s) du rapport introuvable(s) dans results/*.json")
-    for x in sorted(set(inconnus)):
-        print(f"  {x}")
-    sys.exit(1)
-print(f"OK : les {len(bruts)} nombres du rapport se retrouvent tous dans results/*.json "
-      f"(ou dans la liste des seuils pre-enregistres).")
-print(f"Controle negatif : {taux:.1%} des coquilles d'un chiffre sont rejetees.")
+sys.exit(provenance.controle(RAPPORT, surs, AUTORISES))

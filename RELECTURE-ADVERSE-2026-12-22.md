@@ -305,3 +305,123 @@ il lit le dump Ensembl, et une re-execution complete n'etait pas justifiee pour 
 dont la condition est testable a part. Les effectifs persistes dans
 `validation_panel07.json` (1 967 publies, 1 967 recalcules, `non_recalcules` vide) disent
 qu'il passerait.
+
+---
+
+## Quatrieme passe, 2026-12-23 : de l'appartenance a la provenance
+
+Cette passe ne corrige pas un chiffre : elle change le critere que les verificateurs
+appliquent. Les passes precedentes ne sont pas reecrites, et ce qui y est declare « non
+corrige » le reste tant que personne ne l'a corrige.
+
+### Ce qui a motive le changement, mesure et non suppose
+
+Un verificateur qui teste l'APPARTENANCE — « ce nombre existe quelque part dans
+`results/*.json` » — est beaucoup plus faible qu'il n'en a l'air. La mesure a ete faite le
+2026-12-22 sur un texte de la meme main que ces notes : une note de correction contenant
+quatre facteurs calcules a la main n'en a vu refuser qu'UN. Les trois autres passaient
+parce que leurs chiffres figuraient ailleurs par coincidence. Sur des resultats denses,
+« ce nombre existe quelque part » ne veut presque rien dire.
+
+Seule l'analyse 07 remontait deja a la cle. Les six autres testaient l'appartenance.
+
+### Ce qui a ete fait
+
+Le mecanisme de l'analyse 07 a ete extrait dans `scripts/provenance.py`, partage par les
+sept analyses, avec une amelioration : l'analyse 07 enregistre `n(100 * part, 1)`, donc une
+valeur deja multipliee dont son verificateur doit deviner la transformation inverse ; le
+module prend la fraction et porte le facteur 100 lui-meme, de sorte que la valeur
+enregistree EST celle de la cle et que la verification devient une egalite.
+
+Cote generateur, chaque nombre affiche passe par un registre qui retient (rendu, valeur
+source, format). A la fin, chaque rendu est rattache a une cle de `results/*.json` ; un
+orphelin ARRETE le generateur. Cote verificateur, le manifeste n'est pas cru : chaque cle
+annoncee est reparcourue, la valeur relue, le format reapplique, l'egalite exigee.
+
+| Analyse | Nombres du rapport | Rendus recontroles | Controle negatif |
+|---|---:|---:|---:|
+| 02 positions mixtes | 198 | 179 | 85,4 % |
+| 03 PM5 contre frequence | 197 | 170 | 87,8 % |
+| 04 asymetrie temporelle | 197 | 167 | 88,8 % |
+| 05 conservation orthologues | 90 | 70 | 78,9 % |
+| 06 ClinVar complet | 120 | 96 | 84,2 % |
+| 07 conservation genome | 782 | 379 | 89,3 % |
+
+Chaque garde-fou a ete teste en le cassant : coquille dans le rapport, cle modifiee sous le
+manifeste, fichier de tableaux edite a la main, nombre fabrique dans une f-string. Les
+quatre sont refuses, avec un code de sortie non nul.
+
+### Ce que la conversion a trouve
+
+**Un chiffre faux dans un rapport publie.** Le rapport 03 ecrivait « 23,20 % concentres sur
+la seule valeur 1e-05 ». La cle qui porte cette grandeur vaut 0,232 198 99, soit 23,22 %.
+Aucune cle d'aucun fichier ne redonne 23,20. L'ancien controle l'acceptait parce que
+« 23,2 » existait ailleurs. Corrige.
+
+**Une verification croisee qui se comparait a sa propre copie.** Le tableau 3 de l'analyse
+02 compare ses comptes a ceux de l'analyse 01 ; la colonne « Analyse 01 » etait SAISIE A LA
+MAIN dans la f-string (`1 425`, `12`). Elle coincidait donc forcement. Elle est maintenant
+relue de `results/substitution_signal.json`. Les valeurs sont les memes, mais la
+comparaison existe.
+
+**Des grandeurs affichees qui n'etaient persistees nulle part.** Chaque analyse en a eu une
+ou deux : une etendue d'estimateurs calculee par un `max(...) - min(...)` en ligne, une
+grille de profondeurs qui ne vivait que dans les CLES d'un dictionnaire, un arrondi a la
+main (« 2,3 millions ») sans cle derriere, des fractions de lignes qui n'apparaissaient
+que dans la prose. Elles sont desormais ecrites dans un fichier de derivees.
+
+**Quatre nombres qui s'affichaient sans passer par aucun formateur.** Dans le depot voisin,
+`str` servait de formateur a des colonnes entieres, et deux flottants s'imprimaient avec un
+point decimal la ou tout le depot ecrit une virgule (`0.0`, `1.5`, plus `±0.1` et `±0.02`).
+Corriges.
+
+**Une description de garde-fou devenue fausse.** Les rapports 02, 03 et 04 decrivaient un
+controle d'appartenance qui n'existe plus, et deux d'entre eux disaient que le controle
+negatif perturbe « le dernier chiffre » alors qu'il en perturbe un tire au hasard sous
+graine fixe — plus severe, pas moins. Le rapport 07, lui, DECRIVAIT comme une simple
+appartenance un controle qui remontait deja a la cle, et attribuait a cette faiblesse la
+fuite de deux defauts qui sont en realite passes par une autre : une cle juste peut etre la
+mauvaise cle pour la phrase qui l'entoure. Les quatre phrases sont corrigees.
+
+### Un defaut introduit par cette passe meme, et trouve par trois relectures
+
+`sans_signe()`, la forme canonique de comparaison, ne retirait pas le signe pour cent,
+alors que l'extracteur de nombres du rapport s'arrete au premier caractere non numerique.
+Un rendu « 6,53 % » devenait donc `6,53%` d'un cote et `6,53` de l'autre : **aucun
+pourcentage verifie ne pouvait se rattacher au nombre que le rapport affiche**, et toute
+analyse employant cette mise en forme voyait tous ses pourcentages declares orphelins. Le
+defaut poussait vers le mauvais correctif — mettre des grandeurs mesurees dans la liste des
+constantes autorisees. Il n'avait pas ete vu parce que l'analyse 05, prise comme modele,
+n'emploie que les entiers et les decimaux. Trois relectures l'ont signale independamment,
+sans le corriger, comme il leur etait demande. Corrige a la source le jour meme.
+
+### Ce qui n'est PAS corrige, et pourquoi
+
+**La limite de fond demeure, et elle est la plus importante : ce controle n'etablit pas que
+le rapport dit vrai.** Il etablit que ses chiffres ne sont pas inventes. Il ne verifie pas
+que la cle est la BONNE pour la phrase qui l'entoure.
+
+Cette limite se realise concretement, et les cas sont nommes plutot que passes sous
+silence : l'analyse 06 ecrit « l'analyse 05 ne porte que sur 13 genes », accepte parce que
+13 est aussi le nombre de genes ecartes de Q a la profondeur >= 10 — ce n'est pas la meme
+grandeur ; « le rapport 01 ne disposait que de 6 genes evaluables », accepte parce qu'une
+autre cle vaut 6 ; les libelles « alpha = 1 » et « alpha = 10 » passent par un numero de
+section et une profondeur, la grille des lissages essayes n'etant ecrite nulle part.
+L'analyse 02 ecrit « 12 positions et 21 paires », ou le 21 est une grandeur de l'analyse 01
+qui passe parce que 21 est aussi un compte de positions de KRAS.
+
+Autres limites declarees :
+- **Les nombres ecrits en toutes lettres echappent entierement** (« neuf fois », « six fois
+  plus », « vingt fois plus »). Aucun n'est persiste, rien ne les verifie.
+- **Le signe n'est pas capture** : un nombre juste ecrit a l'envers passe toujours.
+- **Aucune mise en forme exponentielle** : les quatre medianes de frequence en `2e-05` du
+  tableau 11 de l'analyse 03 ne passent par aucun registre.
+- **Un nombre cite d'une autre analyse n'a pas de cle a reparcourir.** Le module ne lit que
+  le `results/` de son analyse. Trois valeurs sont dans ce cas (`2 277 937` en 04,
+  `187 049` en 03, `21` en 02), declarees comme constantes avec leur origine faute de mieux.
+- **`rapport-01` n'a toujours aucun verificateur**, et les rapports 02 et 03 du depot voisin
+  utilisent encore l'ancien controle d'appartenance. Le rapport 02 de ce depot voisin a un
+  orphelin anterieur, `0,1371`, dans une citation en bloc.
+- **Les trois verificateurs d'`audit-scoring` ne sont pas convertis.**
+- **Aucune relecture humaine exterieure.** Cela reste la limite la plus serieuse de tout ce
+  travail, et aucune machinerie de verification ne la remplace.

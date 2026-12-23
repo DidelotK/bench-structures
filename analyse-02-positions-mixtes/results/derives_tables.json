@@ -1,0 +1,9 @@
+{
+  "_lisez_moi": "Grandeurs derivees citees par rapport-02-positions-mixtes.md, calculees par scripts/06_tables.py depuis filtering.json et les resultats de l'analyse 01. Elles ne sont pas affichees dans les tableaux : le verificateur les rattache par CITATIONS_PROSE.",
+  "fraction_lignes_assemblage_non_GRCh38": 0.5036085594776653,
+  "reference_analyse_01": {
+    "n_variants_etiquetes": 2002,
+    "n_positions_etiquetees": 1425,
+    "n_positions_mixtes": 12
+  }
+}

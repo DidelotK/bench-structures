@@ -1,0 +1,1456 @@
+{
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "analyse": "05",
+  "fichier_tables": "tables05.md",
+  "empreinte_sha256_du_fichier_tables": "3e2ccf6346e86db6fea4845e15ffd8e2b02d4ceb62953278a8bb1e1421675630",
+  "n_rendus": 69,
+  "rendus": {
+    "-0,0118": {
+      "valeur_persistee": -0.0118321392909,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H2",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0119": {
+      "valeur_persistee": -0.0119193246837,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H2",
+            "delta"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H2",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "-0,0369": {
+      "valeur_persistee": -0.0368733920185,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "-0,0371": {
+      "valeur_persistee": -0.0371240010112,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0478": {
+      "valeur_persistee": -0.0477654580877,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0510": {
+      "valeur_persistee": -0.0510399318279,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "-0,0697": {
+      "valeur_persistee": -0.0697463852413,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H2",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H2",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "-0,0809": {
+      "valeur_persistee": -0.0809025521839,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H3",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,0823": {
+      "valeur_persistee": -0.0823405081356,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H3",
+            "delta"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H3",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "-0,1051": {
+      "valeur_persistee": -0.105101157601,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "-0,1065": {
+      "valeur_persistee": -0.106507681885,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H3",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0015": {
+      "valeur_persistee": 0.0015,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_par_gene",
+            "p_etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0101": {
+      "valeur_persistee": 0.0100721996527,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0106": {
+      "valeur_persistee": 0.0106422756428,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H1",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0113": {
+      "valeur_persistee": 0.0112605138616,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H1",
+            "delta"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H1",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0143": {
+      "valeur_persistee": 0.0142603160565,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0180": {
+      "valeur_persistee": 0.0179619538398,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "marge_equivalence"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H1",
+            "marge"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H2",
+            "marge"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H3",
+            "marge"
+          ]
+        ]
+      ],
+      "n_cles": 17
+    },
+    "0,0268": {
+      "valeur_persistee": 0.0267589112704,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0290": {
+      "valeur_persistee": 0.0290392795791,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H2",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H2",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0293": {
+      "valeur_persistee": 0.0292983312221,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H2",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0302": {
+      "valeur_persistee": 0.030171032309,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,05": {
+      "valeur_persistee": 0.05,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "marge_equivalence.json",
+          [
+            "delta_faux_positifs_juge_perceptible"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0578": {
+      "valeur_persistee": 0.0577955638465,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,0588": {
+      "valeur_persistee": 0.0588183656512,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H1",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,0895": {
+      "valeur_persistee": 0.0894641821238,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "score_esm",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1018": {
+      "valeur_persistee": 0.101761412444,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4b",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1033": {
+      "valeur_persistee": 0.103282016579,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4b",
+            "delta"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4b",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,1124": {
+      "valeur_persistee": 0.112403688087,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4a",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1145": {
+      "valeur_persistee": 0.114542530441,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4a",
+            "delta"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4a",
+            "delta"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,1199": {
+      "valeur_persistee": 0.119940084836,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_entropie",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1429": {
+      "valeur_persistee": 0.142912796189,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "score_pos_entropy",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1641": {
+      "valeur_persistee": 0.164143999647,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_freq_mutant",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,1888": {
+      "valeur_persistee": 0.188844777306,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_jsd",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,2128": {
+      "valeur_persistee": 0.212836167492,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,2132": {
+      "valeur_persistee": 0.213157000363,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4b",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,2241": {
+      "valeur_persistee": 0.224086150845,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,2253": {
+      "valeur_persistee": 0.225262805584,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4a",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,3114": {
+      "valeur_persistee": 0.311372975486,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_par_gene",
+            "etendue_nulle_mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,40": {
+      "valeur_persistee": 0.4,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "seuils_pre_enregistres",
+            "mesures_differentes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,5997": {
+      "valeur_persistee": 0.599672627869,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_poolee",
+            "ic95_grappe_gene",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,70": {
+      "valeur_persistee": 0.7,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "seuils_pre_enregistres",
+            "redondance_large"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,7539": {
+      "valeur_persistee": 0.75392568469,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_poolee",
+            "spearman"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,7865": {
+      "valeur_persistee": 0.786483057634,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_par_gene",
+            "etendue"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,7939": {
+      "valeur_persistee": 0.793928312707,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "score_gene_null"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "score_gene_null"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8135": {
+      "valeur_persistee": 0.813500052636,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "H5_poolee",
+            "ic95_grappe_gene",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8149": {
+      "valeur_persistee": 0.81486982115,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "cons_freq_mutant"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "cons_freq_mutant"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8437": {
+      "valeur_persistee": 0.843699066027,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_freq_mutant",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8698": {
+      "valeur_persistee": 0.869804078328,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "score_pos_entropy",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8881": {
+      "valeur_persistee": 0.888081868225,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "score_pos_entropy"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "score_pos_entropy"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,8883": {
+      "valeur_persistee": 0.888329657274,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_jsd",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8966": {
+      "valeur_persistee": 0.896554985821,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "cons_entropie",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,8972": {
+      "valeur_persistee": 0.897210329286,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "cons_jsd"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "cons_jsd"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,90": {
+      "valeur_persistee": 0.9,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "marge_equivalence.json",
+          [
+            "sensibilite_fixee"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9000": {
+      "valeur_persistee": 0.900001192908,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "cons_entropie"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "cons_entropie"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,9059": {
+      "valeur_persistee": 0.905859250557,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "redondance05.json",
+          [
+            "intra_gene",
+            "predicteurs",
+            "score_esm",
+            "mediane"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,9085": {
+      "valeur_persistee": 0.908470843148,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "auroc",
+            "score_esm"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "auroc",
+            "score_esm"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "1 196": {
+      "valeur_persistee": 1196.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "n_pathogene"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "n_pathogene"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "n_pathogene"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "1 963": {
+      "valeur_persistee": 1963.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "n_variants"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "n_variants_par_seuil",
+            "40"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "1 967": {
+      "valeur_persistee": 1967.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "n_variants"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "n_variants"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "n_variants_par_seuil",
+            "10"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "n_variants_par_seuil",
+            "20"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "10": {
+      "valeur_persistee": 10.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "construction_conservation.json",
+          [
+            "seuils_profondeur_colonne",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "116": {
+      "valeur_persistee": 116.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "provenance05.json",
+          [
+            "ensembl_releases",
+            "0"
+          ]
+        ],
+        [
+          "provenance05.json",
+          [
+            "ensembl_rest_version"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "13": {
+      "valeur_persistee": 13.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "n_genes"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "n_genes"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "40",
+            "n_genes"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "n_genes_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "14": {
+      "valeur_persistee": 14.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "construction_conservation.json",
+          [
+            "n_genes_panel"
+          ]
+        ],
+        [
+          "derives_tables05.json",
+          [
+            "n_genes_interroges"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "188": {
+      "valeur_persistee": 188.5,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables05.json",
+          [
+            "mediane_especes_par_gene_interroge"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "20": {
+      "valeur_persistee": 20.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuil_profondeur_primaire"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "seuils_profondeur_colonne",
+            "1"
+          ]
+        ],
+        [
+          "redondance05.json",
+          [
+            "seuil_profondeur"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "210": {
+      "valeur_persistee": 210.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables05.json",
+          [
+            "mediane_orthologues_par_gene_interroge"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "40": {
+      "valeur_persistee": 40.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "construction_conservation.json",
+          [
+            "seuils_profondeur_colonne",
+            "2"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "6": {
+      "valeur_persistee": 6.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "derives_tables05.json",
+          [
+            "n_genes_evaluables_intra_gene"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "771": {
+      "valeur_persistee": 771.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "10",
+            "n_benin"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "n_benin"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    }
+  }
+}

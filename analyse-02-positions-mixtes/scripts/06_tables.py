@@ -2,6 +2,12 @@
 
 Aucun chiffre du rapport n'est saisi a la main : il est copie depuis results/tables.md,
 et 07_verifie_rapport.py revalide ensuite le rapport ecrit.
+
+Depuis le 2026-12-23, ce script ne se contente plus de mettre en forme : chaque nombre
+affiche passe par le registre de ../../scripts/provenance.py, et le script S'ARRETE si
+l'un d'eux ne se retrouve sous aucune cle de results/*.json. C'est ce qui permet au
+verificateur d'exiger « ce nombre vient de cette cle-la » et non « ce nombre existe
+quelque part », qui ne veut presque rien dire sur des resultats aussi denses.
 """
 import gzip
 import json
@@ -9,7 +15,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths02 import PROCESSED, RESULTS  # noqa: E402
+import provenance  # noqa: E402
 
 census = json.loads((RESULTS / "census.json").read_text())
 nulls = json.loads((RESULTS / "nulls.json").read_text())
@@ -25,21 +33,45 @@ PANEL = ['APC', 'ATM', 'BRCA1', 'BRCA2', 'CDH1', 'KRAS', 'MLH1', 'MSH2', 'PIK3CA
          'PTEN', 'RB1', 'STK11', 'TP53', 'VHL']
 
 
+# La mise en forme vient du module partage, et tout nombre affiche s'enregistre au passage
+# dans REGISTRE : c'est lui qui permet, a la fin, de rattacher chaque nombre publie a la
+# cle de results/*.json dont il est la mise en forme. Un nombre calcule a la main dans une
+# f-string ne se rattache a rien et arrete ce script.
+# Les deux enveloppes gardent les valeurs par defaut de CETTE analyse (zero decimale pour
+# n, trois pour pc) ; les defauts du module sont differents, et s'aligner dessus changerait
+# la sortie de tableaux deja publies.
+REGISTRE = provenance.Registre()
+
+
 def n(x, d=0):
     """Nombre en convention francaise : espace pour les milliers, virgule decimale."""
-    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+    return REGISTRE.n(x, d)
 
 
 def pc(x, d=3):
-    return f"{x * 100:.{d}f}".replace(".", ",") + " %"
+    """Une FRACTION, affichee en pourcentage : le facteur cent appartient au module.
+
+    L'appelant passe donc la fraction telle qu'elle est persistee, et la valeur
+    enregistree reste exactement celle de la cle — sans quoi le verificateur devrait
+    deviner une transformation au lieu de comparer.
+    """
+    return REGISTRE.pc(x, d)
 
 
 sp = nulls["tiers"][TIER_P]
 pf = loc["tiers"][TIER_P]["par_fenetre"]
 with gzip.open(PROCESSED / "per_gene.json.gz", "rt", encoding="utf-8") as fh:
     pg = json.load(fh)[TIER_P]
-a01 = json.loads((Path(__file__).resolve().parent.parent.parent
-                  / "results" / "dataset_composition.json").read_text())
+R01 = Path(__file__).resolve().parent.parent.parent / "results"
+a01 = json.loads((R01 / "dataset_composition.json").read_text())
+# Les trois grandeurs de la colonne « Analyse 01 » du tableau 3 etaient ecrites a la main
+# pour deux d'entre elles. Elles sont maintenant relues des resultats de l'analyse 01 :
+# la comparaison croisee ne vaut que si les deux colonnes viennent chacune de leur propre
+# pipeline, et non d'un chiffre recopie qui se trouverait coincider.
+s01 = json.loads((R01 / "substitution_signal.json").read_text())["esm2_t33_650M_UR50D"]
+REF01 = {"n_variants_etiquetes": a01["n_variants_etiquetes"],
+         "n_positions_etiquetees": s01["n_positions_etiquetees"],
+         "n_positions_mixtes": s01["n_positions_deux_classes"]}
 tv = sum(pg[g]["n_variants"] for g in PANEL)
 tp = sum(pg[g]["n_positions_etiquetees"] for g in PANEL)
 tm = sum(pg[g]["n_positions_mixtes"] for g in PANEL)
@@ -83,11 +115,12 @@ def t_journal():
 
 
 def t_croisee():
-    L = ["| Grandeur, sur le panel de 14 genes a >= 2 etoiles | Analyse 01 | Analyse 02 |",
+    L = [f"| Grandeur, sur le panel de {n(len(PANEL))} genes a "
+         f">= {n(census[TIER_P]['etoiles_minimum'])} etoiles | Analyse 01 | Analyse 02 |",
          "|---|---:|---:|",
-         f"| variants etiquetes | {n(a01['n_variants_etiquetes'])} | {n(tv)} |",
-         f"| positions etiquetees | 1 425 | {n(tp)} |",
-         f"| positions mixtes | 12 | {n(tm)} |",
+         f"| variants etiquetes | {n(REF01['n_variants_etiquetes'])} | {n(tv)} |",
+         f"| positions etiquetees | {n(REF01['n_positions_etiquetees'])} | {n(tp)} |",
+         f"| positions mixtes | {n(REF01['n_positions_mixtes'])} | {n(tm)} |",
          "",
          f"Les deux pipelines sont independants : l'analyse 01 part d'accessions UniProt "
          f"figees gene par gene, l'analyse 02 du proteome Swiss-Prot entier "
@@ -130,7 +163,7 @@ def t_nulc_echelle():
         d = pf[str(w)]
         if d["ratio_observe_sur_attendu"] is None:
             continue
-        L.append(f"| {w} residus | {n(d['n_bins_actifs'])} "
+        L.append(f"| {n(w)} residus | {n(d['n_bins_actifs'])} "
                  f"| {n(d['n_variants_permutes'])} | {n(d['attendu_mixtes'], 1)} "
                  f"| {n(d['ecart_type'], 2)} "
                  f"| **{n(d['ratio_observe_sur_attendu'], 3)}** "
@@ -160,7 +193,7 @@ def t_nulc_niveaux():
         for t in T:
             r = loc["tiers"][t]["par_fenetre"][str(w)]["ratio_observe_sur_attendu"]
             cells.append("—" if r is None else n(r, 3))
-        L.append(f"| {w} residus | " + " | ".join(cells) + " |")
+        L.append(f"| {n(w)} residus | " + " | ".join(cells) + " |")
     L.append("| gene entier (= nul B) | " + " | ".join(
         n(loc["tiers"][t]["gene_entier_nul_B"]["ratio_observe_sur_attendu"], 3)
         for t in T) + " |")
@@ -222,9 +255,29 @@ for i, (titre, lignes) in enumerate(SECTIONS, 1):
     "par_gene": {g: pg[g] for g in PANEL},
 }, indent=2, ensure_ascii=False), encoding="utf-8")
 
+# Grandeurs citees par la PROSE du rapport et calculees nulle part ailleurs. Une grandeur
+# derivee qu'on affiche sans l'ecrire n'est pas re-derivable par un verificateur : il
+# faudrait l'accepter sur parole, ce qui est exactement la porte que le controle de
+# provenance ferme.
+(RESULTS / "derives_tables.json").write_text(json.dumps({
+    "_lisez_moi": "Grandeurs derivees citees par rapport-02-positions-mixtes.md, "
+                  "calculees par scripts/06_tables.py depuis filtering.json et les "
+                  "resultats de l'analyse 01. Elles ne sont pas affichees dans les "
+                  "tableaux : le verificateur les rattache par CITATIONS_PROSE.",
+    # Section 2 : « la moitie des lignes de ClinVar (50,4 %) ».
+    "fraction_lignes_assemblage_non_GRCh38":
+        filt["02_assemblage"] / filt["00_lignes_brutes"],
+    # Colonne « Analyse 01 » du tableau 3, relue des resultats de l'analyse 01.
+    "reference_analyse_01": REF01,
+}, indent=2, ensure_ascii=False), encoding="utf-8")
+
 print(f"results/tables.md ({len(SECTIONS)} tableaux)")
 for i, (titre, _) in enumerate(SECTIONS, 1):
     print(f"  Tableau {i:2d} — {titre}")
 print()
 for k, lab, seuil, val, ok in v_table[2]:
     print(f"  {k} {val:>10s}  {'atteint' if ok else 'REJETEE'}")
+
+# Rattache chaque nombre affiche a sa cle, et ARRETE si l'un d'eux ne s'y rattache pas.
+provenance.ecris_manifeste(REGISTRE, RESULTS, RESULTS / "tables.md",
+                           "manifeste_nombres02.json", "02")

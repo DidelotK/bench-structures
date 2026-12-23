@@ -1,0 +1,3324 @@
+{
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "analyse": "04",
+  "fichier_tables": "tables04.md",
+  "empreinte_sha256_du_fichier_tables": "723a464b2917d132412511192cf516aaf4bb41652902a389d033cc96d41f5a71",
+  "n_rendus": 166,
+  "rendus": {
+    "0": {
+      "valeur_persistee": 0.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "seed"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "8",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "17",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "26",
+            "temoin_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 237
+    },
+    "0,0000": {
+      "valeur_persistee": 0.0,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "seed"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "8",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "17",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "26",
+            "temoin_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 237
+    },
+    "0,0000 %": {
+      "valeur_persistee": 0.0,
+      "mise_en_forme": "pc:4",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "seed"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "8",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "17",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "26",
+            "temoin_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 237
+    },
+    "0,0077 %": {
+      "valeur_persistee": 7.73754255648e-05,
+      "mise_en_forme": "pc:4",
+      "cles": [
+        [
+          "scission2024.json",
+          [
+            "part_perdent_toute_cause"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,02": {
+      "valeur_persistee": 0.02,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "scission2024.json",
+          [
+            "seuil_H5"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "seuils",
+            "H5"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,308 %": {
+      "valeur_persistee": 0.00308235731549,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,505 %": {
+      "valeur_persistee": 0.00505120610879,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "0,872 %": {
+      "valeur_persistee": 0.00871640046747,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "benin_post_hoc",
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 026 557": {
+      "valeur_persistee": 1026557.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2024->2025",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 060 909": {
+      "valeur_persistee": 1060909.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2023",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 087 353": {
+      "valeur_persistee": 1087353.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2023",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 097 237": {
+      "valeur_persistee": 1097237.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2024->2025",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 195": {
+      "valeur_persistee": 1195.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2020->2021",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 209": {
+      "valeur_persistee": 1209.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2021->2022",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2021->2022",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2021->2023",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "1 381 836": {
+      "valeur_persistee": 1381836.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2024",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 422 134": {
+      "valeur_persistee": 1422134.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2024",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 509 498": {
+      "valeur_persistee": 1509498.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2025->2026",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 526": {
+      "valeur_persistee": 1526.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2021->2022",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 544": {
+      "valeur_persistee": 1544.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2022->2023",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2022->2023",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2022->2024",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "1 601 334": {
+      "valeur_persistee": 1601334.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2025->2026",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 824": {
+      "valeur_persistee": 1824.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2024->2025",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1 908": {
+      "valeur_persistee": 1908.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2023->2024",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2023->2024",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2023->2025",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "1 916": {
+      "valeur_persistee": 1916.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2025->2026",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1,00": {
+      "valeur_persistee": 1.0,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2022",
+            "hors_taxonomie_plus_frequents",
+            "8",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2022",
+            "hors_taxonomie_plus_frequents",
+            "9",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "seuils",
+            "H7"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "0",
+            "profondeur"
+          ]
+        ]
+      ],
+      "n_cles": 122
+    },
+    "1,171 %": {
+      "valeur_persistee": 0.0117101980551,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1,25": {
+      "valeur_persistee": 1.25,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "seuils",
+            "H4"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1,50": {
+      "valeur_persistee": 1.5,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "seuils",
+            "H6"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "seuils",
+            "H8"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "seuils",
+            "H1"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "seuils",
+            "H3"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "1,578 %": {
+      "valeur_persistee": 0.0157771985183,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "benin_post_hoc",
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1,79": {
+      "valeur_persistee": 1.79,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "total_go"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "100 760": {
+      "valeur_persistee": 100760.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2024->2025",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "102 500": {
+      "valeur_persistee": 102500.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2023->2024",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "107 579": {
+      "valeur_persistee": 107579.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2018->2019",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "109 948": {
+      "valeur_persistee": 109948.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2017",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "11 080": {
+      "valeur_persistee": 11080.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2017->2018",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "11 520": {
+      "valeur_persistee": 11520.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2019->2020",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "11,3": {
+      "valeur_persistee": 11.3,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2016"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "112 079": {
+      "valeur_persistee": 112079.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2018->2019",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "112 300": {
+      "valeur_persistee": 112300.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2022->2023",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "12 220": {
+      "valeur_persistee": 12220.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2020->2021",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "125 887": {
+      "valeur_persistee": 125887.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2019->2020",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "13": {
+      "valeur_persistee": 13.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2019",
+            "hors_taxonomie_plus_frequents",
+            "8",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2020",
+            "hors_taxonomie_plus_frequents",
+            "8",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "0",
+            "cas_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 13
+    },
+    "13 895": {
+      "valeur_persistee": 13895.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "n_variants_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "131 284": {
+      "valeur_persistee": 131284.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2019->2020",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "135": {
+      "valeur_persistee": 135.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2016->2017",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2016->2017",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2016->2018",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2016",
+            "compte",
+            "07_position_hors_sequence"
+          ]
+        ]
+      ],
+      "n_cles": 7
+    },
+    "145,3": {
+      "valeur_persistee": 145.3,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2022"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "146 095": {
+      "valeur_persistee": 146095.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2018",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "150": {
+      "valeur_persistee": 150.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2024",
+            "hors_taxonomie_plus_frequents",
+            "2",
+            "1"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "evenements_cas"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "16,266": {
+      "valeur_persistee": 16.2661885365,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "arrivee",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "168 312": {
+      "valeur_persistee": 168312.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2018",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "17,726": {
+      "valeur_persistee": 17.7259224362,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "arrivee",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "172 480": {
+      "valeur_persistee": 172480.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2019",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "18": {
+      "valeur_persistee": 18.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2017",
+            "hors_taxonomie_plus_frequents",
+            "9",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "7",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "21",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "scission2024.json",
+          [
+            "n_absents_du_recensement_2024"
+          ]
+        ]
+      ],
+      "n_cles": 7
+    },
+    "186 433": {
+      "valeur_persistee": 186433.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "n_residus_reechantillonnes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "187": {
+      "valeur_persistee": 187.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2018->2019",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "19 641": {
+      "valeur_persistee": 19641.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "n_variants_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "19,353": {
+      "valeur_persistee": 19.3531701625,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "arrivee",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "191 884": {
+      "valeur_persistee": 191884.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2020->2021",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "196 725": {
+      "valeur_persistee": 196725.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2019",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 %": {
+      "valeur_persistee": 0.02,
+      "mise_en_forme": "pc:0",
+      "cles": [
+        [
+          "scission2024.json",
+          [
+            "seuil_H5"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "seuils",
+            "H5"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "2 008 324": {
+      "valeur_persistee": 2008324.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2025",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 102 402": {
+      "valeur_persistee": 2102402.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2025",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 276 878": {
+      "valeur_persistee": 2276878.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2026",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 366 924": {
+      "valeur_persistee": 2366924.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2026",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 393": {
+      "valeur_persistee": 2393.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2019->2020",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2 700": {
+      "valeur_persistee": 2700.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2016->2017",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,244 %": {
+      "valeur_persistee": 0.0224445590511,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "arrivee",
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,390": {
+      "valeur_persistee": 2.38975265763,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "arrivee",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,396": {
+      "valeur_persistee": 2.39587485112,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "H6_ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,605": {
+      "valeur_persistee": 2.60478234867,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "H6_rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,615": {
+      "valeur_persistee": 2.61484832707,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "arrivee",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,852": {
+      "valeur_persistee": 2.85191636371,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "H6_ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,859": {
+      "valeur_persistee": 2.85937978246,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "arrivee",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "2,899": {
+      "valeur_persistee": 2.89929810403,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "20": {
+      "valeur_persistee": 20.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "hors_taxonomie_plus_frequents",
+            "6",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "ratio_temoins_par_cas"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "16",
+            "cas_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "32",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 17
+    },
+    "20 335": {
+      "valeur_persistee": 20335.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "n_variants_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "206": {
+      "valeur_persistee": 206.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "evenements_cas"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "strates",
+            "40",
+            "reclassement",
+            "temoin_total"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "211": {
+      "valeur_persistee": 211.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2016->2017",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "212 649": {
+      "valeur_persistee": 212649.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2020->2021",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "218,0": {
+      "valeur_persistee": 218.0,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2023"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "11",
+            "cas_total"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "benin",
+            "strates",
+            "13",
+            "reclassement",
+            "cas_total"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "22": {
+      "valeur_persistee": 22.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2018",
+            "hors_taxonomie_plus_frequents",
+            "8",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2019",
+            "hors_taxonomie_plus_frequents",
+            "7",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2022",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "24",
+            "cas_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 5
+    },
+    "22,3": {
+      "valeur_persistee": 22.3,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2017"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "23 900": {
+      "valeur_persistee": 23900.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2020->2021",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "23,103": {
+      "valeur_persistee": 23.1028785607,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "24 180": {
+      "valeur_persistee": 24180.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2021->2022",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "249 125": {
+      "valeur_persistee": 249125.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2021->2022",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "25,6338": {
+      "valeur_persistee": 25.6338487455,
+      "mise_en_forme": "n:4",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "garde_fou_temoin_large_recalcule"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "H1_pour_comparaison"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "25,634": {
+      "valeur_persistee": 25.6338487455,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "garde_fou_temoin_large_recalcule"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "H1_pour_comparaison"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "26": {
+      "valeur_persistee": 26.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2017",
+            "hors_taxonomie_plus_frequents",
+            "8",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2020",
+            "hors_taxonomie_plus_frequents",
+            "6",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2023",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "19",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 8
+    },
+    "264": {
+      "valeur_persistee": 264.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2017->2018",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2018->2019",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2017->2018",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2018->2019",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 9
+    },
+    "268 950": {
+      "valeur_persistee": 268950.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "n_variants_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "27 682": {
+      "valeur_persistee": 27682.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2016->2017",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "27 892": {
+      "valeur_persistee": 27892.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "n_variants_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "273 397": {
+      "valeur_persistee": 273397.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2021->2022",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "278 957": {
+      "valeur_persistee": 278957.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2020",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "28": {
+      "valeur_persistee": 28.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "hors_taxonomie_plus_frequents",
+            "5",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2017",
+            "hors_taxonomie_plus_frequents",
+            "7",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2018",
+            "hors_taxonomie_plus_frequents",
+            "7",
+            "1"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2019",
+            "hors_taxonomie_plus_frequents",
+            "6",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 18
+    },
+    "28,501": {
+      "valeur_persistee": 28.5008788474,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "287,3": {
+      "valeur_persistee": 287.3,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2024"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3": {
+      "valeur_persistee": 3.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "9",
+            "cas_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "16",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "18",
+            "profondeur"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "19",
+            "profondeur"
+          ]
+        ]
+      ],
+      "n_cles": 79
+    },
+    "3 740": {
+      "valeur_persistee": 3740.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2018->2019",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3,058": {
+      "valeur_persistee": 3.05820982239,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "benin_post_hoc",
+            "ic95",
+            "0"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3,330": {
+      "valeur_persistee": 3.3295653416,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3,471 %": {
+      "valeur_persistee": 0.0347063187433,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "arrivee",
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3,576": {
+      "valeur_persistee": 3.57601721287,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "benin_post_hoc",
+            "rapport_mh"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "3,796": {
+      "valeur_persistee": 3.796386798,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "30": {
+      "valeur_persistee": 30.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2017",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "5",
+            "cas_evenement"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "32",
+            "temoin_total"
+          ]
+        ]
+      ],
+      "n_cles": 7
+    },
+    "30 520": {
+      "valeur_persistee": 30520.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2021->2022",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "30 719": {
+      "valeur_persistee": 30719.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2016->2017",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "30 880": {
+      "valeur_persistee": 30880.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2022->2023",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "305 384": {
+      "valeur_persistee": 305384.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2020",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "31": {
+      "valeur_persistee": 31.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2018",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2019",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2021",
+            "hors_taxonomie_plus_frequents",
+            "6",
+            "1"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "6",
+            "cas_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 9
+    },
+    "32": {
+      "valeur_persistee": 32.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2025",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "11",
+            "cas_total"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "23",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "35",
+            "temoin_total"
+          ]
+        ]
+      ],
+      "n_cles": 10
+    },
+    "33,9": {
+      "valeur_persistee": 33.9,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2018"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "34": {
+      "valeur_persistee": 34.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2020",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2021",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2022",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2023",
+            "n_colonnes"
+          ]
+        ]
+      ],
+      "n_cles": 13
+    },
+    "36 467": {
+      "valeur_persistee": 36467.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2024->2025",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "362 036": {
+      "valeur_persistee": 362036.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2021",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "38 160": {
+      "valeur_persistee": 38160.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2023->2024",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "38 320": {
+      "valeur_persistee": 38320.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2025->2026",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "38 772": {
+      "valeur_persistee": 38772.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "scission2024.json",
+          [
+            "n_pathogenes_2023"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "384 575": {
+      "valeur_persistee": 384575.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2022->2023",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "39,913 %": {
+      "valeur_persistee": 0.399129623873,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "arrivee",
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "392 150": {
+      "valeur_persistee": 392150.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2021",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "4 169": {
+      "valeur_persistee": 4169.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2025->2026",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "4 220": {
+      "valeur_persistee": 4220.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2016->2017",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "4 959": {
+      "valeur_persistee": 4959.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "n_variants_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "4,245": {
+      "valeur_persistee": 4.24540772901,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "benin_post_hoc",
+            "ic95",
+            "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "40": {
+      "valeur_persistee": 40.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2024",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2026",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "n_strates"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "14",
+            "cas_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 10
+    },
+    "40,7": {
+      "valeur_persistee": 40.7,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2019"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "400 650": {
+      "valeur_persistee": 400650.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "n_residus_reechantillonnes"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "41 725": {
+      "valeur_persistee": 41725.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "412,1": {
+      "valeur_persistee": 412.1,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2025"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "415 833": {
+      "valeur_persistee": 415833.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2022->2023",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "43": {
+      "valeur_persistee": 43.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2025",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2026",
+            "n_colonnes"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "17",
+            "temoin_total"
+          ]
+        ],
+        [
+          "sonde_schemas.json",
+          [
+            "2025",
+            "n_colonnes"
+          ]
+        ]
+      ],
+      "n_cles": 6
+    },
+    "44": {
+      "valeur_persistee": 44.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "14",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "39",
+            "cas_total"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "strates",
+            "43",
+            "reclassement",
+            "cas_total"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "benin",
+            "n_strates"
+          ]
+        ]
+      ],
+      "n_cles": 5
+    },
+    "458,6": {
+      "valeur_persistee": 458.6,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2026"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "46": {
+      "valeur_persistee": 46.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "26",
+            "n_residus_temoin_disponibles"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "26",
+            "n_residus_temoin_retenus"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "n_strates"
+          ]
+        ],
+        [
+          "temporel.json",
+          [
+            "benin",
+            "strates",
+            "43",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "47 860": {
+      "valeur_persistee": 47860.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2019->2020",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "48": {
+      "valeur_persistee": 48.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2019",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2020",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2025",
+            "hors_taxonomie_plus_frequents",
+            "5",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "19",
+            "temoin_total"
+          ]
+        ]
+      ],
+      "n_cles": 9
+    },
+    "5 038": {
+      "valeur_persistee": 5038.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2024->2025",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "5 125": {
+      "valeur_persistee": 5125.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2023->2024",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "5 280": {
+      "valeur_persistee": 5280.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2017->2018",
+            "n_residus_temoin_retenus"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2018->2019",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "5 615": {
+      "valeur_persistee": 5615.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2022->2023",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "53": {
+      "valeur_persistee": 53.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2021",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "census04.json",
+          [
+            "2023",
+            "hors_taxonomie_plus_frequents",
+            "5",
+            "1"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "4",
+            "cas_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "12",
+            "temoin_evenement"
+          ]
+        ]
+      ],
+      "n_cles": 10
+    },
+    "55": {
+      "valeur_persistee": 55.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2018",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "11",
+            "temoin_evenement"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "strates",
+            "37",
+            "temoin_total"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "18",
+            "cas_total"
+          ]
+        ]
+      ],
+      "n_cles": 5
+    },
+    "554": {
+      "valeur_persistee": 554.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2017->2018",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "562 311": {
+      "valeur_persistee": 562311.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2022",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "576": {
+      "valeur_persistee": 576.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2019->2020",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2019->2020",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2019->2021",
+            "n_residus_cas"
+          ]
+        ]
+      ],
+      "n_cles": 3
+    },
+    "591 162": {
+      "valeur_persistee": 591162.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2022",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "6 497": {
+      "valeur_persistee": 6497.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "n_variants_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "6,486 %": {
+      "valeur_persistee": 0.0648635357758,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "taux_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "611": {
+      "valeur_persistee": 611.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2020->2021",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_contrainte",
+            "2020->2021",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_fenetre",
+            "2020->2022",
+            "n_residus_cas"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "12",
+            "temoin_total"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "63 244": {
+      "valeur_persistee": 63244.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2017->2018",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "63 709": {
+      "valeur_persistee": 63709.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2016",
+            "compte",
+            "10_variants_uniques"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "66,9": {
+      "valeur_persistee": 66.9,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2020"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "67 665": {
+      "valeur_persistee": 67665.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2017->2018",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "684 391": {
+      "valeur_persistee": 684391.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "reclassement",
+            "n_variants_temoin"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "7,509 %": {
+      "valeur_persistee": 0.0750889679715,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "73": {
+      "valeur_persistee": 73.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2017",
+            "vocabulaire_clinical_significance"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "pathogene",
+            "strates",
+            "21",
+            "cas_total"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "28",
+            "n_residus_temoin_disponibles"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "strates",
+            "28",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 4
+    },
+    "788 896": {
+      "valeur_persistee": 788896.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2023->2024",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "8 430": {
+      "valeur_persistee": 8430.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "pathogene",
+            "reclassement",
+            "n_variants_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "83 380": {
+      "valeur_persistee": 83380.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "benin_temoin_large",
+            "2025->2026",
+            "n_residus_temoin_retenus"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "844 896": {
+      "valeur_persistee": 844896.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "par_transition",
+            "pathogene_temoin_large",
+            "2023->2024",
+            "n_residus_temoin_disponibles"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "87 176": {
+      "valeur_persistee": 87176.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "census04.json",
+          [
+            "2017",
+            "compte",
+            "11_au_moins_1_etoile_et_taxonomie"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "9 657": {
+      "valeur_persistee": 9657.0,
+      "mise_en_forme": "n:0",
+      "cles": [
+        [
+          "fenetre.json",
+          [
+            "benin_post_hoc",
+            "n_variants_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "9,174 %": {
+      "valeur_persistee": 0.0917447728911,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "temporel.json",
+          [
+            "benin",
+            "arrivee",
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "9,743 %": {
+      "valeur_persistee": 0.0974295828844,
+      "mise_en_forme": "pc:3",
+      "cles": [
+        [
+          "contrainte.json",
+          [
+            "taux_cas"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "95,3": {
+      "valeur_persistee": 95.3,
+      "mise_en_forme": "n:1",
+      "cles": [
+        [
+          "agregats.json",
+          [
+            "tailles_mo",
+            "2021"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    }
+  }
+}

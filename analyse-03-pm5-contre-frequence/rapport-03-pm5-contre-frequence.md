@@ -504,7 +504,7 @@ asymetrique et allait dans le sens du recit.*
 « atteinte » reposait sur le point, pas sur l'intervalle. Et il faut de toute facon la lire
 avec mefiance, pour une raison mesurable. Les trois cohortes
 (ESP, ExAC, 1000 Genomes) rapportent leurs frequences sur tres peu de valeurs distinctes :
-242 valeurs pour 91 301 variants dans la strate de profondeur 2, dont 23,20 % concentres
+242 valeurs pour 91 301 variants dans la strate de profondeur 2, dont 23,22 % concentres
 sur la seule valeur 1e-05. Avec autant d'ex aequo, une mediane est un instrument grossier,
 et le tableau 11 le montre : les medianes des deux groupes sont **egales** des la
 profondeur 4.
@@ -616,10 +616,14 @@ variants. Aucun GPU. Le script reutilise le ClinVar des analyses 01 et 02 et **s
 si son MD5 a change ; la phase 2 telecharge le VCF de la **meme** version et **s'arrete**
 si son MD5 ne correspond pas a celui publie par le NCBI. Seeds fixes a 0.
 
-`scripts/10_verifie_rapport03.py` reverifie que chaque nombre de ce rapport se retrouve
-dans `results/*.json`. Son controle negatif perturbe le dernier chiffre de chaque nombre
-reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur qui accepte
-tout ne verifie rien.
+`scripts/10_verifie_rapport03.py` exige, depuis le 2026-12-23, la **provenance** de chaque
+nombre publie et non plus sa simple appartenance a `results/*.json` : `09_tables03.py` le
+rattache a la cle dont il est la mise en forme, et le verificateur reparcourt cette cle,
+relit la valeur et refait la mise en forme au lieu de croire le manifeste. **Il verifie
+donc qu'un nombre vient de cette cle-la, jamais qu'elle designe la bonne grandeur pour la
+phrase qui l'entoure.** Son controle negatif perturbe un chiffre tire au hasard, sous graine fixe, de chaque
+nombre reel et exige qu'au moins 75 % des coquilles soient rejetees — un verificateur
+qui accepte tout ne verifie rien.
 
 | Fichier | Contenu |
 |---|---|

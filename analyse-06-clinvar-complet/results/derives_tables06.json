@@ -4,6 +4,12 @@
   "ecart_esm_moins_loo_lisse_alpha1_deux_classes": 0.044879544790493275,
   "ecart_esm_moins_loo_lisse_alpha5_deux_classes": 0.03845292277978818,
   "ecart_esm_moins_loo_lisse_alpha10_deux_classes": 0.037979311697092455,
+  "etendue_estimateurs_null_deux_classes": 0.040044601549000025,
+  "profondeurs_min_par_classe_rendues": [
+    20,
+    10,
+    5
+  ],
   "n_genes_evaluables_avant_retrait_min20": 49,
   "n_genes_evaluables_avant_retrait_min10": 159,
   "n_genes_evaluables_avant_retrait_min5": 435

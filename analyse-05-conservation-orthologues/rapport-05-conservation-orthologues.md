@@ -49,7 +49,7 @@ modele. C'est la contrainte qui donne sa valeur a l'analyse.
 | Selection d'especes | **aucune** : tous les orthologues rendus sont retenus |
 | Genes retenus apres la regle de concordance | **13** sur 14 |
 | Genes exclus | **KRAS** (sequence Ensembl != UniProt (188 vs 189 aa)) |
-| Variants scores (profondeur de colonne >= 20) | **1967** (1196 pathogenes, 771 benins) |
+| Variants scores (profondeur de colonne >= 20) | **1 967** (1 196 pathogenes, 771 benins) |
 
 Un seul gene est exclu, **KRAS**, parce que la proteine d'Ensembl et celle scoree par ESM-2
 different d'un residu : les colonnes de l'alignement ne correspondraient pas aux positions
@@ -143,17 +143,17 @@ Avec 13 genes, l'identite de gene reste un adversaire serieux pour les deux fami
 
 | Profondeur minimale | Variants | # | Delta | IC 95 % groupe par gene | Verdict |
 |---:|---:|---|---:|---:|---|
-| 10 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+| 10 | 1 967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
 |  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
 |  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
 |  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
 |  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
-| 20 | 1967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
+| 20 | 1 967 | **H1** | 0,0113 | [-0,0369 ; 0,0588] | **indetermine** |
 |  |  | **H2** | -0,0119 | [-0,0697 ; 0,0290] | **indetermine** |
 |  |  | **H3** | -0,0823 | [-0,1065 ; -0,0510] | **le second apporte** |
 |  |  | **H4a** | 0,1145 | [0,0302 ; 0,2253] | **le premier apporte** |
 |  |  | **H4b** | 0,1033 | [0,0143 ; 0,2132] | **indetermine** |
-| 40 | 1963 | **H1** | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
+| 40 | 1 963 | **H1** | 0,0106 | [-0,0371 ; 0,0578] | **indetermine** |
 |  |  | **H2** | -0,0118 | [-0,0697 ; 0,0293] | **indetermine** |
 |  |  | **H3** | -0,0809 | [-0,1051 ; -0,0478] | **le second apporte** |
 |  |  | **H4a** | 0,1124 | [0,0268 ; 0,2241] | **le premier apporte** |

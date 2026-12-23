@@ -5,7 +5,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths05 import RESULTS  # noqa: E402
+import provenance  # noqa: E402
 
 cons = json.loads((RESULTS / "construction_conservation.json").read_text(encoding="utf-8"))
 comp = json.loads((RESULTS / "comparaison05.json").read_text(encoding="utf-8"))
@@ -23,8 +25,12 @@ VERDICT = {"equivalence": "**equivalence**", "le premier apporte": "**le premier
            "le second apporte": "**le second apporte**", "indetermine": "**indetermine**"}
 
 
-def n(x, d=4):
-    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+# La mise en forme vient du module partage, et tout nombre affiche s'enregistre au
+# passage dans REGISTRE : c'est ce registre qui permet, a la fin, de rattacher chaque
+# nombre publie a la cle de results/*.json dont il est la mise en forme. Un nombre
+# calcule a la main dans une f-string ne se rattache a rien et arrete ce script.
+REGISTRE = provenance.Registre()
+n = REGISTRE.n
 
 
 S = []
@@ -44,23 +50,27 @@ MED_ESP = median(x["n_especes"] for x in g.values())
     "n_genes_interroges": len(g),
     "mediane_orthologues_par_gene_interroge": MED_ORTHO,
     "mediane_especes_par_gene_interroge": MED_ESP,
+    # Affiche par le dernier tableau, donc persiste : une grandeur derivee qu'on affiche
+    # sans l'ecrire nulle part n'est pas re-derivable, et le registre de provenance
+    # l'arrete.
+    "n_genes_evaluables_intra_gene": len(red["intra_gene"]["genes_evaluables"]),
 }, ensure_ascii=False, indent=2), encoding="utf-8")
 S.append(("provenance de l'ensemble d'orthologues", [
     "| | |", "|---|---|",
-    f"| Source | Ensembl Compara, release **{prov['ensembl_releases'][0]}** "
-    f"(REST {prov['ensembl_rest_version']}) |",
-    f"| Genes interroges | {len(g)} |",
+    f"| Source | Ensembl Compara, release **{n(prov['ensembl_releases'][0], 0)}** "
+    f"(REST {n(prov['ensembl_rest_version'], 0)}) |",
+    f"| Genes interroges | {n(len(g), 0)} |",
     # median() et non sorted(...)[len // 2] : sur un effectif pair, l'indice len // 2
     # rend la borne haute des deux valeurs centrales et non leur moyenne. Sur les 14
     # genes interroges il publiait 216 (la 8e plus petite) au lieu de 210.
-    f"| Orthologues, mediane par gene interroge | {MED_ORTHO:.0f} |",
-    f"| Especes, mediane par gene interroge | {MED_ESP:.0f} |",
+    f"| Orthologues, mediane par gene interroge | {n(MED_ORTHO, 0)} |",
+    f"| Especes, mediane par gene interroge | {n(MED_ESP, 0)} |",
     "| Selection d'especes | **aucune** : tous les orthologues rendus sont retenus |",
     f"| Genes retenus apres la regle de concordance | "
-    f"**{len(cons['genes_retenus'])}** sur {len(cons['genes_panel'])} |",
+    f"**{n(len(cons['genes_retenus']), 0)}** sur {n(len(cons['genes_panel']), 0)} |",
     f"| Genes exclus | {', '.join(f'**{k}** ({v.split(' :')[0]})' for k, v in cons['genes_exclus'].items()) or 'aucun'} |",
-    f"| Variants scores (profondeur de colonne >= {comp['seuil_profondeur_primaire']}) | "
-    f"**{P['n_variants']}** ({P['n_pathogene']} pathogenes, {P['n_benin']} benins) |",
+    f"| Variants scores (profondeur de colonne >= {n(comp['seuil_profondeur_primaire'], 0)}) | "
+    f"**{n(P['n_variants'], 0)}** ({n(P['n_pathogene'], 0)} pathogenes, {n(P['n_benin'], 0)} benins) |",
 ]))
 
 # T2 : AUROC poolees
@@ -91,7 +101,7 @@ L = ["| Profondeur minimale | Variants | # | Delta | IC 95 % groupe par gene | V
      "|---:|---:|---|---:|---:|---|"]
 for s_, b in comp["seuils"].items():
     for i, (cle, c) in enumerate(b["comparaisons"].items()):
-        L.append(f"| {s_ if i == 0 else ''} | {b['n_variants'] if i == 0 else ''} "
+        L.append(f"| {n(int(s_), 0) if i == 0 else ''} | {n(b['n_variants'], 0) if i == 0 else ''} "
                  f"| **{cle}** | {n(c['delta'])} "
                  f"| [{n(c['ic95_grappe_gene'][0])} ; {n(c['ic95_grappe_gene'][1])}] "
                  f"| {VERDICT[c['verdict']]} |")
@@ -119,7 +129,7 @@ for c in ("score_esm", "cons_entropie", "cons_jsd", "score_pos_entropy",
           "cons_freq_mutant"):
     v = ig["predicteurs"][c]
     L.append(f"| {LIB[c]} | {n(v['mediane'])} | {n(v['etendue'])} |")
-L += ["", f"Sur les {len(ig['genes_evaluables'])} genes evaluables : "
+L += ["", f"Sur les {n(len(ig['genes_evaluables']), 0)} genes evaluables : "
           f"{', '.join(ig['genes_evaluables'])}."]
 S.append(("AUROC intra-gene sur les genes evaluables", L))
 
@@ -130,3 +140,7 @@ for i, (t, lignes) in enumerate(S, 1):
     out.append("")
 (RESULTS / "tables05.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(f"results/tables05.md ({len(S)} tableaux)")
+
+# Rattache chaque nombre affiche a sa cle, et ARRETE si l'un d'eux ne s'y rattache pas.
+provenance.ecris_manifeste(REGISTRE, RESULTS, RESULTS / "tables05.md",
+                           "manifeste_nombres05.json", "05")

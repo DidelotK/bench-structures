@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Source | recensement de l'analyse 03 ; **rien de retelecharge** |
-| Variants a >= 2 etoiles, classe P ou B | 62620 |
+| Variants a >= 2 etoiles, classe P ou B | 62 620 |
 | Gene absent du proteome | 0 |
 | Position hors sequence | 0 |
 | **Residu sauvage discordant** (tautologique, voir plus bas) | 0 |
 | **Gene a isoforme douteuse** (2e amendement) | 684 |
-| Variants retenus | **61936** (24454 pathogenes, 37482 benins) |
-| Genes | **6877** |
-| Positions distinctes scorees | 55945 |
+| Variants retenus | **61 936** (24 454 pathogenes, 37 482 benins) |
+| Genes | **6 877** |
+| Positions distinctes scorees | 55 945 |
 
 Le controle du residu sauvage vaut 0 sur tout le perimetre, mais **ce zero est tautologique** : le recensement de l'analyse 03 avait deja filtre sur ce meme proteome (`01_census03.py:142`), donc ce controle reteste une condition garantie vraie. Il ne demontre rien sur le choix d'isoforme.
 
