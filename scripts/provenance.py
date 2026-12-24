@@ -56,21 +56,36 @@ Il controle qu'un nombre vient de la cle annoncee. Il ne controle pas que cette 
 la BONNE pour la phrase qui l'entoure : un rendu du manifeste reste utilisable ailleurs
 dans le rapport sans que rien ne s'en apercoive. Il ne dit rien de la grandeur designee,
 rien des nombres ecrits en toutes lettres, et rien d'une phrase qui compte mal des
-chiffres pourtant exacts. **CE QUE CE MODULE N'ETABLIT PAS, ET QUI EST PLUS FAIBLE QU'IL N'EN A L'AIR
+chiffres pourtant exacts. **Ce n'est pas une garantie que le rapport dit vrai.** C'est
+une garantie que ses chiffres ne sont pas inventes.
+
+CE QUE CE MODULE N'ETABLIT PAS, ET QUI EST PLUS FAIBLE QU'IL N'EN A L'AIR
+=========================================================================
 `ecris_manifeste` ne sait pas quelle cle le generateur a lue : il CHERCHE, apres coup, les
 cles dont la valeur correspond au nombre affiche. La « provenance » d'un rendu est donc un
-ENSEMBLE DE CANDIDATS, et le controle passe des qu'UNE de ces cles le reproduit. Une cle
-listee comme provenance peut tres bien ne pas designer ce nombre : mesure sur l'analyse 07,
-le rendu « 12 » est rattache a deux cles, l'une portant l'entier 12 et l'autre le flottant
-12,0, dont seule la premiere le reproduit.
-`audit-scoring` fait mieux, et depuis le depart : son generateur RECOIT le chemin de la cle
-(`v("cycle", "n_cellules")`) et lit la valeur a travers lui, de sorte que le manifeste
-enregistre la vraie source. Y arriver ici demande que chaque generateur declare la cle qu'il
-lit. Ce n'est pas fait. En l'etat, ce module etablit « ce nombre est la mise en forme d'une
-valeur qui existe sous au moins une cle plausible », et non « ce nombre vient de cette cle ».
+ENSEMBLE DE CANDIDATS, et une cle listee peut tres bien ne pas designer ce nombre.
 
-Ce n'est pas une garantie que le rapport dit vrai.** C'est
-une garantie que ses chiffres ne sont pas inventes.
+Mesure le 2026-12-24 sur les cinq analyses de `bench-structures` : 187 rendus sur 652,
+soit 29 %, portaient plusieurs cles candidates, et le rendu « 0 » de l'analyse 04 en
+portait 237. Treize rendus etaient rattaches a une cle SANS AUCUN RAPPORT avec celle que
+le generateur lisait -- dont le « 0 » du resultat central de l'analyse 04, attribue a
+`contrainte.json:seed`, c'est-a-dire A LA GRAINE DU TIRAGE ALEATOIRE. Voila ce que
+« provenance cherchee » veut dire en pratique.
+
+Un exemple anterieur de cette section etait FAUX et a ete retire le 2026-12-24 : il
+disait que le rendu « 12 » se rattachait a deux cles, l'entier 12 et le flottant 12,0,
+« dont seule la premiere le reproduit ». Verifie : `cle_num` ramene les deux a 12,0, c'est
+donc la MEME entree d'index, et `n:0` comme `mil:0` rendent « 12 » dans les deux cas.
+L'exemple n'illustrait pas la faiblesse qu'il pretendait montrer. Il est remplace ci-dessus
+par une mesure, et non par une autre intuition.
+
+LA SORTIE, et elle est en cours : le generateur DECLARE la cle qu'il lit, au lieu de la
+faire chercher. C'est ce que fait `audit-scoring` depuis le depart
+(`v("cycle", "n_cellules")`), et ce que font depuis le 2026-12-24 les cinq
+`analyse-0X/scripts/provenance_declaree.py` de `bench-structures`. Le seul generateur
+encore sur la cle cherchee est `horloges-vieillissement/scripts/tables04.py`. En l'etat,
+pour celui-la seulement, ce module etablit « ce nombre est la mise en forme d'une valeur
+qui existe sous au moins une cle plausible », et non « ce nombre vient de cette cle ».
 """
 import decimal
 import hashlib
@@ -331,8 +346,16 @@ def ecris_manifeste(registre, results, fichier_tables, nom_manifeste, analyse):
         for valeur, spec in sorted(entrees):
             k = cle_num(valeur)
             if k in idx:
+                # `n_cles` annonçait len(idx[k]) alors que `cles` n'en porte que
+                # quatre : jusqu'a 237 cles annoncees pour 4 listees, et rien ne
+                # confrontait les deux. Les deux comptes sont desormais distincts,
+                # nommes, et `rendus_recontroles` s'arrete si le premier ne
+                # correspond pas a la liste. Le second est la MESURE DE LA FAIBLESSE
+                # de ce module : plus il est grand, moins « la » cle veut dire
+                # quelque chose.
                 trouve = {"valeur_persistee": k, "mise_en_forme": spec,
-                          "cles": idx[k][:4], "n_cles": len(idx[k])}
+                          "cles": idx[k][:4], "n_cles_listees": len(idx[k][:4]),
+                          "n_cles_trouvees": len(idx[k])}
                 break
         if trouve:
             manifeste[rendu] = trouve
@@ -360,8 +383,14 @@ def ecris_manifeste(registre, results, fichier_tables, nom_manifeste, analyse):
         "n_rendus": len(manifeste),
         "rendus": manifeste,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+    pire = max(((e["n_cles_trouvees"], r) for r, e in manifeste.items()),
+               default=(0, None))
+    plusieurs = sum(1 for e in manifeste.values() if e["n_cles_trouvees"] > 1)
     print(f"{results.name}/{nom_manifeste} ({len(manifeste)} nombres affiches, tous "
           f"rattaches a une cle)")
+    print(f"  FAIBLESSE MESUREE, et c'est le point a lire : {plusieurs} rendu(s) sur "
+          f"{len(manifeste)} portent PLUSIEURS cles candidates ; le pire est "
+          f"« {pire[1]} » avec {pire[0]}. Une cle cherchee n'est pas une cle declaree.")
     return manifeste
 
 
@@ -380,6 +409,11 @@ def rendus_recontroles(results, fichier_tables, nom_manifeste):
     S'arrete si le manifeste manque, s'il ne correspond plus au fichier de tableaux, ou
     si une seule entree ne se reproduit pas depuis sa cle. Un garde-fou qui ne peut pas
     verifier doit echouer, pas passer.
+
+    TOUTES les cles listees pour un rendu doivent le reproduire. Lister une cle, c'est
+    affirmer qu'elle porte ce nombre ; une seule qui ne le porte pas fait echouer
+    l'entree. Verifie le 2026-12-24 sur les cinq analyses de ce depot, dont des entrees
+    portent jusqu'a onze cles declarees : toutes reproduisent.
     """
     chemin_manifeste = results / nom_manifeste
     if not chemin_manifeste.exists():
@@ -399,7 +433,24 @@ def rendus_recontroles(results, fichier_tables, nom_manifeste):
 
     surs, echecs = set(), []
     for rendu, e in man["rendus"].items():
-        reproduit = False
+        # TOUTES les cles listees doivent reproduire le rendu, pas seulement une.
+        # Avant le 2026-12-24, la boucle s'arretait a la premiere qui reussissait
+        # (`break`) tout en ayant deja consigne en echec celles qui avaient echoue
+        # avant elle : le controle n'etait donc ni « une suffit » ni « toutes »,
+        # mais « toutes jusqu'a la premiere qui marche », ce qui ne veut rien dire.
+        # La docstring, elle, annonçait « une suffit ». On garde la regle la plus
+        # stricte : un manifeste qui LISTE une cle affirme qu'elle porte ce nombre,
+        # donc elle doit le porter. Un garde-fou se resserre, il ne s'aligne pas sur
+        # son commentaire.
+        if not e["cles"]:
+            echecs.append((rendu, "le manifeste ne lui liste aucune cle"))
+            continue
+        n_listees = e.get("n_cles_listees")
+        if n_listees is not None and n_listees != len(e["cles"]):
+            echecs.append((rendu, f"le manifeste annonce {n_listees} cle(s) listee(s) "
+                                  f"et en porte {len(e['cles'])}"))
+            continue
+        reproduisent = 0
         for fichier, chemin in e["cles"]:
             try:
                 v = _lis_a_la_cle(results, fichier, chemin)
@@ -415,12 +466,12 @@ def rendus_recontroles(results, fichier_tables, nom_manifeste):
                                       f"« {applique_les_deux(e['mise_en_forme'], v)} » et non "
                                       f"« {rendu} »"))
                 continue
-            reproduit = True
-            break
-        if reproduit:
+            reproduisent += 1
+        if reproduisent == len(e["cles"]):
             surs.add(sans_signe(rendu))
         else:
-            echecs.append((rendu, "aucune des cles annoncees ne le reproduit"))
+            echecs.append((rendu, f"{reproduisent} cle(s) sur {len(e['cles'])} "
+                                  f"listee(s) reproduisent ce rendu"))
 
     if echecs:
         print(f"ARRET : {len(echecs)} entree(s) du manifeste ne se reproduisent pas "
