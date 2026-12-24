@@ -618,7 +618,7 @@ sur 13 834 variants ne porte aucune information sur l'un d'eux en particulier.
 |---|---|---|---|---|---|
 | H1 | AUROC poolee >= 0,80 | 0,80 | **0,910** | 0,909 | atteint |
 | H2 | etendue de l'AUROC par gene > 0,15 | 0,15 | **0,089** | **0,124** | **rejetee**, mais voir 8bis |
-| H3 | ESM-2 bat la meilleure base naive de >= 0,10 | 0,10 | **+0,231** [0,207–0,256] | +0,231 | atteint |
+| H3 | ESM-2 bat la meilleure base naive de >= 0,10 | 0,10 | **+0,231** [0,207–0,256] | +0,230 | atteint |
 | H4 | ESM-2 bat le null d'identite de gene de >= 0,03 | 0,03 | **+0,110** [0,088–0,131] | +0,109 | atteint, **fragilise par 8bis** |
 | H5 | log-odds bat l'entropie de position de >= 0,05 | 0,05 | **+0,020** [0,011–0,029] | +0,029 | **rejetee** |
 | H6 | 3B bat 650M de >= 0,02 en intra-gene — la grandeur mesuree est une **difference entre les deux tailles**, que ni l'une ni l'autre colonne ne recouvre : **−0,014** | 0,02 | — | — | **rejetee** |
@@ -631,6 +631,14 @@ H5, H6) sont le contenu de ce rapport.
 Les IC indiques dans ce tableau sont ceux initialement publies, calcules par un bootstrap
 stratifie **par etiquette**. La section 8bis montre qu'ils sont trop etroits et donne les
 intervalles corrects.
+
+*(Correction du 2026-12-24 : la colonne « Obtenu (3B) » de H3 annonçait
++0,231, qui est la valeur de la colonne 650M
+(0,23132) recopiee d'une colonne a l'autre. La cle qui porte la
+grandeur du 3B vaut 0,23048, soit
++0,230. **Le verdict n'est pas touche** : les deux depassent le
+seuil de 0,10. L'ecart a ete trouve en cablant la provenance de ce rapport par
+cle declaree, et il est desormais refuse par `scripts/verifie_rapport01.py`.)*
 
 ---
 

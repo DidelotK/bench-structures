@@ -131,6 +131,7 @@ MOTIFS = {
     r"(?<=[A-Z])\d+(?:/\d+)+": "nom de gene abrege, comme BRCA1/2",
     r"ESM-?\d+[a-z]?": "nom de modele, comme ESM-2, ESM2 ou ESM-1b",
     r"(?:section|sections|§)\s+\d[\d.]*(?: ?bis)?": "renvoi a une section, par son numero",
+    r"[a-z_]+\d+[a-z_]*\.py": "nom d'un fichier de script, qui porte son numero d'etape",
 }
 
 ENTETE_TABLE = re.compile(r"^\|[\s\-:|]+\|$")

@@ -627,7 +627,7 @@ sur {{U.esm2_t33_650M_UR50D.vus.n|n}} variants ne porte aucune information sur l
 |---|---|---|---|---|---|
 | H1 | AUROC poolee >= {{V.H1_t33.seuil|2}} | {{V.H1_t33.seuil|2}} | **{{V.H1_t33.obtenu|3}}** | {{V.H1_t36.obtenu|3}} | atteint |
 | H2 | etendue de l'AUROC par gene > {{V.H2_t33.seuil|2}} | {{V.H2_t33.seuil|2}} | **{{V.H2_t33.obtenu|3}}** | **{{V.H2_t36.obtenu|3}}** | **rejetee**, mais voir 8bis |
-| H3 | ESM-2 bat la meilleure base naive de >= {{V.H3_t33.seuil|2}} | {{V.H3_t33.seuil|2}} | **{{V.H3_t33.ic_ecart_poole.delta|+3}}** [{{V.H3_t33.ic_ecart_poole.ci_low|3}}–{{V.H3_t33.ic_ecart_poole.ci_high|3}}] | {{ECART:V.H3_t36.ic_ecart_poole.delta|+3:+0,231}} | atteint |
+| H3 | ESM-2 bat la meilleure base naive de >= {{V.H3_t33.seuil|2}} | {{V.H3_t33.seuil|2}} | **{{V.H3_t33.ic_ecart_poole.delta|+3}}** [{{V.H3_t33.ic_ecart_poole.ci_low|3}}–{{V.H3_t33.ic_ecart_poole.ci_high|3}}] | {{V.H3_t36.ic_ecart_poole.delta|+3}} | atteint |
 | H4 | ESM-2 bat le null d'identite de gene de >= {{V.H4_t33.seuil|2}} | {{V.H4_t33.seuil|2}} | **{{V.H4_t33.ic.delta|+3}}** [{{V.H4_t33.ic.ci_low|3}}–{{V.H4_t33.ic.ci_high|3}}] | {{V.H4_t36.ic.delta|+3}} | atteint, **fragilise par 8bis** |
 | H5 | log-odds bat l'entropie de position de >= {{V.H5_t33.seuil|2}} | {{V.H5_t33.seuil|2}} | **{{V.H5_t33.ic.delta|+3}}** [{{V.H5_t33.ic.ci_low|3}}–{{V.H5_t33.ic.ci_high|3}}] | {{V.H5_t36.ic.delta|+3}} | **rejetee** |
 | H6 | 3B bat 650M de >= {{V.H6.seuil|2}} en intra-gene — la grandeur mesuree est une **difference entre les deux tailles**, que ni l'une ni l'autre colonne ne recouvre : **{{V.H6.obtenu|+3}}** | {{V.H6.seuil|2}} | — | — | **rejetee** |
@@ -640,6 +640,14 @@ H5, H6) sont le contenu de ce rapport.
 Les IC indiques dans ce tableau sont ceux initialement publies, calcules par un bootstrap
 stratifie **par etiquette**. La section 8bis montre qu'ils sont trop etroits et donne les
 intervalles corrects.
+
+*(Correction du 2026-12-24 : la colonne « Obtenu (3B) » de H3 annonçait
+{{V.H3_t33.ic_ecart_poole.delta|+3}}, qui est la valeur de la colonne 650M
+({{V.H3_t33.ic_ecart_poole.delta|5}}) recopiee d'une colonne a l'autre. La cle qui porte la
+grandeur du 3B vaut {{V.H3_t36.ic_ecart_poole.delta|5}}, soit
+{{V.H3_t36.ic_ecart_poole.delta|+3}}. **Le verdict n'est pas touche** : les deux depassent le
+seuil de {{V.H3_t36.seuil|2}}. L'ecart a ete trouve en cablant la provenance de ce rapport par
+cle declaree, et il est desormais refuse par `scripts/verifie_rapport01.py`.)*
 <!-- @fin 8 -->
 
 ---
