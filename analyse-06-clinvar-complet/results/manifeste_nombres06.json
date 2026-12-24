@@ -1,5 +1,6 @@
 {
-  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux. Chaque rendu porte LA CLE que le generateur a lue pour le produire, et non des cles cherchees apres coup : la valeur a ete lue A TRAVERS ce chemin. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin, relit la valeur et reapplique la mise en forme avec une SECONDE implementation.",
+  "provenance": "cle_declaree",
   "analyse": "06",
   "fichier_tables": "tables06.md",
   "empreinte_sha256_du_fichier_tables": "d668844018ba733372a0ba461c21a70800e6ae36429f6d6644495fefe971d704",
@@ -122,45 +123,44 @@
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "seed"
+            "H2",
+            "20",
+            "n_genes_variance_nulle_ecartes"
           ]
         ]
       ],
-      "n_cles": 18
+      "n_cles": 4
     },
     "0,0000": {
       "valeur_persistee": 0.0,
       "mise_en_forme": "n:4",
       "cles": [
         [
-          "dataset06.json",
+          "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "exclusions",
-            "gene_absent_du_proteome"
-          ]
-        ],
-        [
-          "dataset06.json",
-          [
-            "exclusions",
-            "position_hors_sequence"
-          ]
-        ],
-        [
-          "dataset06.json",
-          [
-            "exclusions",
-            "residu_sauvage_discordant"
+            "H2",
+            "20",
+            "p_Q_monte_carlo"
           ]
         ],
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "seed"
+            "H2",
+            "10",
+            "p_Q_monte_carlo"
+          ]
+        ],
+        [
+          "evaluation06_esm2_t33_650M_UR50D.json",
+          [
+            "H2",
+            "5",
+            "p_Q_monte_carlo"
           ]
         ]
       ],
-      "n_cles": 18
+      "n_cles": 3
     },
     "0,0127": {
       "valeur_persistee": 0.0127,
@@ -218,12 +218,6 @@
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "marge"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
             "H1",
             "marge"
           ]
@@ -236,13 +230,13 @@
           ]
         ],
         [
-          "evaluation06_esm2_t36_3B_UR50D.json",
+          "ic_h3.json",
           [
             "marge"
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles": 3
     },
     "0,0209": {
       "valeur_persistee": 0.0209,
@@ -352,13 +346,6 @@
       "mise_en_forme": "n:4",
       "cles": [
         [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H3",
-            "ecart"
-          ]
-        ],
-        [
           "ic_h3.json",
           [
             "3B",
@@ -366,7 +353,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,0532": {
       "valeur_persistee": 0.0531710484425,
@@ -496,17 +483,9 @@
             "seuils",
             "n_explique_pas"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H5",
-            "seuils",
-            "n_explique_pas"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,2002": {
       "valeur_persistee": 0.200229622754,
@@ -562,16 +541,9 @@
             "null_variantes",
             "prevalence_globale"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "prevalence_globale"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,4887": {
       "valeur_persistee": 0.488709229702,
@@ -599,17 +571,9 @@
             "seuils",
             "suit_la_composition"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H5",
-            "seuils",
-            "suit_la_composition"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,6102": {
       "valeur_persistee": 0.610210353227,
@@ -681,16 +645,9 @@
             "null_variantes",
             "loo_deux_classes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "loo_deux_classes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8547": {
       "valeur_persistee": 0.854699745497,
@@ -717,16 +674,9 @@
             "null_variantes",
             "loo_lisse_alpha1_deux_classes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "loo_lisse_alpha1_deux_classes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8665": {
       "valeur_persistee": 0.866530786063,
@@ -759,23 +709,9 @@
             "H1",
             "auroc_null"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "loo_lisse_alpha5_deux_classes"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H1",
-            "auroc_null"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 2
     },
     "0,8688": {
       "valeur_persistee": 0.868846422244,
@@ -787,16 +723,9 @@
             "null_variantes",
             "loo_lisse_alpha10_deux_classes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "loo_lisse_alpha10_deux_classes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8781": {
       "valeur_persistee": 0.878108546999,
@@ -838,16 +767,9 @@
             "null_variantes",
             "en_echantillon_deux_classes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "en_echantillon_deux_classes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8942": {
       "valeur_persistee": 0.894171032806,
@@ -917,17 +839,9 @@
             "score_gene_null",
             "0"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "ic95_grappe_gene",
-            "score_gene_null",
-            "0"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9127": {
       "valeur_persistee": 0.912734001152,
@@ -954,16 +868,9 @@
             "auroc_poolee",
             "score_gene_null"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "auroc_poolee",
-            "score_gene_null"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9206": {
       "valeur_persistee": 0.920594837262,
@@ -980,32 +887,12 @@
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "H2",
-            "20",
-            "par_gene",
-            "TSC2"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "H2",
-            "10",
-            "par_gene",
-            "TSC2"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "H2",
-            "5",
-            "par_gene",
-            "TSC2"
+            "H3",
+            "mediane_tous_evaluables"
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 2
     },
     "0,9229": {
       "valeur_persistee": 0.922897873889,
@@ -1017,16 +904,9 @@
             "null_variantes",
             "loo_tous_genes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "loo_tous_genes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9232": {
       "valeur_persistee": 0.923202614379,
@@ -1036,30 +916,12 @@
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
             "H2",
-            "10",
-            "par_gene",
-            "NPC1"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "H2",
             "5",
             "mediane"
           ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "H2",
-            "5",
-            "par_gene",
-            "NPC1"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "0,9237": {
       "valeur_persistee": 0.923722519311,
@@ -1087,17 +949,9 @@
             "score_gene_null",
             "1"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "ic95_grappe_gene",
-            "score_gene_null",
-            "1"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9506": {
       "valeur_persistee": 0.950604266384,
@@ -1109,16 +963,9 @@
             "null_variantes",
             "en_echantillon_tous_genes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "en_echantillon_tous_genes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9987": {
       "valeur_persistee": 0.9987,
@@ -1130,23 +977,9 @@
             "650M",
             "part_tirages_finis"
           ]
-        ],
-        [
-          "ic_h3.json",
-          [
-            "3B",
-            "part_tirages_finis"
-          ]
-        ],
-        [
-          "ic_h3.json",
-          [
-            "difference_3B_moins_650M",
-            "part_tirages_finis"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "1 828": {
       "valeur_persistee": 1828.0,
@@ -1158,16 +991,9 @@
             "H1",
             "n_genes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H1",
-            "n_genes"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1,26 %": {
       "valeur_persistee": 0.0126313925241,
@@ -1296,16 +1122,9 @@
             "null_variantes",
             "n_genes_singletons"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "n_genes_singletons"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "2 452 580": {
       "valeur_persistee": 2452580.0,
@@ -1330,15 +1149,9 @@
             "profondeurs_min_par_classe_rendues",
             "0"
           ]
-        ],
-        [
-          "ic_h3.json",
-          [
-            "profondeur"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "24 454": {
       "valeur_persistee": 24454.0,
@@ -1349,21 +1162,9 @@
           [
             "n_pathogene"
           ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "n_pathogene"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "n_pathogene"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "28 957": {
       "valeur_persistee": 28957.0,
@@ -1403,21 +1204,9 @@
           [
             "n_benin"
           ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "n_benin"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "n_benin"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "40 929": {
       "valeur_persistee": 40929.0,
@@ -1426,33 +1215,12 @@
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
-            "null_variantes",
-            "n_variants_deux_classes"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "H1",
-            "n_variants"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "n_variants_deux_classes"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
             "H1",
             "n_variants"
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "435": {
       "valeur_persistee": 435.0,
@@ -1491,29 +1259,14 @@
             "H5",
             "n_genes"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "H2",
-            "20",
-            "n_genes_evaluables"
-          ]
         ]
       ],
-      "n_cles": 6
+      "n_cles": 3
     },
     "5": {
       "valeur_persistee": 5.0,
       "mise_en_forme": "n:0",
       "cles": [
-        [
-          "derives_tables06.json",
-          [
-            "profondeurs_min_par_classe_rendues",
-            "2"
-          ]
-        ],
         [
           "evaluation06_esm2_t33_650M_UR50D.json",
           [
@@ -1522,10 +1275,10 @@
           ]
         ],
         [
-          "evaluation06_esm2_t36_3B_UR50D.json",
+          "derives_tables06.json",
           [
-            "null_variantes",
-            "alpha"
+            "profondeurs_min_par_classe_rendues",
+            "2"
           ]
         ],
         [
@@ -1536,7 +1289,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 3
     },
     "5 049": {
       "valeur_persistee": 5049.0,
@@ -1548,16 +1301,9 @@
             "null_variantes",
             "n_genes_mono_classe"
           ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
-          [
-            "null_variantes",
-            "n_genes_mono_classe"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "55 945": {
       "valeur_persistee": 55945.0,
@@ -1568,21 +1314,9 @@
           [
             "n_positions_distinctes"
           ]
-        ],
-        [
-          "scoring06_esm2_t33_650M_UR50D.json",
-          [
-            "n_positions"
-          ]
-        ],
-        [
-          "scoring06_esm2_t36_3B_UR50D.json",
-          [
-            "n_positions"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "6": {
       "valeur_persistee": 6.0,
@@ -1602,25 +1336,13 @@
       "mise_en_forme": "mil:0",
       "cles": [
         [
-          "dataset06.json",
-          [
-            "n_genes"
-          ]
-        ],
-        [
           "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "n_genes"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
           [
             "n_genes"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "6,53 %": {
       "valeur_persistee": 0.0652851283139,
@@ -1640,25 +1362,13 @@
       "mise_en_forme": "mil:0",
       "cles": [
         [
-          "dataset06.json",
-          [
-            "n_variants_retenus"
-          ]
-        ],
-        [
           "evaluation06_esm2_t33_650M_UR50D.json",
-          [
-            "n_variants"
-          ]
-        ],
-        [
-          "evaluation06_esm2_t36_3B_UR50D.json",
           [
             "n_variants"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "62 620": {
       "valeur_persistee": 62620.0,
@@ -1728,16 +1438,35 @@
             "0.5",
             "n_genes"
           ]
-        ],
-        [
-          "diagnostic_isoforme.json",
-          [
-            "exposition_scoring_silencieux",
-            "n_genes_casses"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     }
+  },
+  "n_rendus_exponentiels": 0,
+  "rendus_exponentiels": {},
+  "nombres_dans_une_chaine": {},
+  "constantes_declarees": {
+    "0,01": "seuil de la p-valeur de H2, pose par QUESTION-06.md avant tout calcul ; aucun fichier de results/ ne le persiste",
+    "0,15": "seuil d'etendue du rapport 01, rappele ici pour dire que rien ne le calibrait ; il appartient a un autre rapport",
+    "00": "nom de fichier : scripts/00_diagnostic_isoforme.py",
+    "01": "renvoi au rapport 01",
+    "03": "renvoi a l analyse 03, dont le recensement est reutilise ; aussi le nom de fichier scripts/03_evaluate06.py",
+    "04": "nom de fichier dans l'en-tete du fichier genere : scripts/04_tables06.py",
+    "05": "nom de fichier scripts/05_verifie_rapport06.py, et renvoi a l analyse 05",
+    "06": "numero de cette analyse ; aussi le nom de fichier scripts/06_ic_h3.py",
+    "07": "renvoi a l analyse 07, dont les hypotheses comptent dans la note de multiplicite",
+    "1": "lissage essaye de la grille alpha : la grille n'est persistee nulle part, seul l'alpha RETENU l'est (null_variantes.alpha) ; aussi les enumerateurs « (1) » des listes du rapport ; enumerateur « (1) » d'une liste de la prose, pas une grandeur ; numero de tableau",
+    "1,0": "« AUROC 1,0 » : la separation parfaite, valeur de reference du critere qui ecarte un gene de Q, et non une AUROC mesuree",
+    "10": "lissage essaye de la grille alpha, non persiste ; meme motif que α = 1",
+    "142": "renvoi a une ligne de code, pas une grandeur",
+    "2": "enumerateur « (2) » d'une liste de la prose, pas une grandeur ; numero de tableau",
+    "3": "enumerateur « (3) » d'une liste de la prose, pas une grandeur ; numero de tableau",
+    "4": "numero de tableau",
+    "5": "numero de tableau",
+    "6": "nombre de genes evaluables du rapport 01, perimetre exterieur a cette analyse : aucun fichier de ce results/ ne le porte. L'ancien controle l'acceptait parce que le panel retrouve ici en compte 6 aussi, ce qui est une coincidence et non une source ; numero de tableau",
+    "7": "numero de tableau",
+    "8": "numero de tableau",
+    "95": "« IC 95 % » : niveau de confiance, convention du depot"
   }
 }

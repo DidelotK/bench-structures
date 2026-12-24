@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Grandeurs derivees citees par rapport-02-positions-mixtes.md, calculees par scripts/06_tables.py depuis filtering.json et les resultats de l'analyse 01. Elles ne sont pas affichees dans les tableaux : le verificateur les rattache par CITATIONS_PROSE.",
+  "_lisez_moi": "Grandeurs derivees citees par rapport-02-positions-mixtes.md, calculees par scripts/06_tables.py depuis filtering.json et les resultats de l'analyse 01. La fraction de lignes ecartees n'est pas affichee dans les tableaux : le verificateur la rattache par CITATIONS_PROSE. La reference a l'analyse 01, elle, EST affichee par le tableau 3, et lue a travers ces cles-ci.",
   "fraction_lignes_assemblage_non_GRCh38": 0.5036085594776653,
   "reference_analyse_01": {
     "n_variants_etiquetes": 2002,

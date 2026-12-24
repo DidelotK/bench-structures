@@ -20,6 +20,22 @@ Ce controle ne dit pas que le rapport dit vrai. Il dit que ses chiffres ne sont 
 inventes. Les defauts trouves par la relecture adverse du 2026-12-22 — une phrase qui
 compte mal des chiffres pourtant exacts, un sous-ensemble de tableau sans regle ecrite —
 restent hors de sa portee, et c'est pourquoi le depot porte aussi un fichier de constats.
+
+ET CE QUI A CHANGE DEPUIS : LA CLE EST DECLAREE, PLUS CHERCHEE
+=============================================================
+La version du 2026-12-23 exigeait bien « ce nombre vient de cette cle », mais le manifeste
+qu'elle lisait etait ecrit par `provenance.ecris_manifeste`, qui CHERCHE les cles apres
+coup : chaque rendu y portait un ENSEMBLE DE CANDIDATS, et il suffisait qu'une coincidence
+de chiffres tienne. `provenance.py` le declare lui-meme, et la relecture adverse aussi.
+
+Le generateur recoit desormais le chemin de la cle et lit la valeur a travers lui. Ce
+controle exige donc en plus que le manifeste porte la marque de cette forme et une cle
+UNIQUE par rendu : la recherche devient une egalite. Un manifeste de l'ancienne forme est
+refuse plutot qu'accepte — un garde-fou qui ne peut pas verifier doit echouer.
+
+Deux listes tenues a la main ont disparu avec cela : les nombres qui vivent dans une
+chaine de results/ (le motif d'exclusion de KRAS) sont maintenant declares PAR LE
+GENERATEUR, avec la cle qu'il a reellement lue, au lieu d'etre recopies ici.
 """
 import sys
 from pathlib import Path
@@ -28,6 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths05 import RESULTS  # noqa: E402
 import provenance  # noqa: E402
+import provenance_declaree  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 RAPPORT = RACINE / "rapport-05-conservation-orthologues.md"
@@ -71,16 +88,20 @@ AUTORISES = {
     "22": "date des notes de correction du 2026-12-22",
 }
 
+# Le manifeste doit etre de la forme DECLAREE : marque presente, et une seule cle par
+# rendu. Un manifeste de l'ancienne forme, a cles cherchees, est REFUSE : ses cles sont des
+# candidats, pas la source lue, et l'accepter reviendrait a ne rien verifier de plus
+# qu'avant tout en affichant le contraire.
+provenance_declaree.exige_provenance_declaree(RESULTS, MANIFESTE)
+
 # Nombres qui vivent dans une CHAINE de results/, et non sous une cle numerique : ici le
-# motif d'exclusion de KRAS, qui est une phrase. Verifies par inclusion dans la chaine a
-# la cle declaree. « 188 » passait jusqu'ici par coincidence, en tombant sur une mediane
-# d'especes sans aucun rapport — c'est precisement ce que le test d'appartenance laissait
-# passer, et c'est corrige.
-CITATIONS_TEXTE = {
-    "188": ("construction_conservation.json", ["genes_exclus", "KRAS"]),
-    "189": ("construction_conservation.json", ["genes_exclus", "KRAS"]),
-}
+# motif d'exclusion de KRAS, qui est une phrase. Ils ne sont plus recopies ici : le
+# generateur declare la cle qu'il a lue, et elle est reparcourue comme n'importe quelle
+# autre. « 188 » passait avant par coincidence, en tombant sur la mediane d'especes par
+# gene interroge, qui vaut 188 elle aussi et n'a aucun rapport.
+CITATIONS_TEXTE = provenance_declaree.chaines_declarees(RESULTS, MANIFESTE)
 
 surs = provenance.rendus_recontroles(RESULTS, TABLES, MANIFESTE)
 surs |= provenance.citations_texte_recontrolees(RESULTS, CITATIONS_TEXTE)
+surs |= provenance_declaree.exposants_recontroles(RESULTS, MANIFESTE)
 sys.exit(provenance.controle(RAPPORT, surs, AUTORISES))

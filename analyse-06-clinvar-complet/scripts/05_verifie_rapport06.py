@@ -31,23 +31,39 @@ numeros de ligne et les noms de scripts arrivent donc jusqu'ici, et sont declare
 avec leur raison. C'est plus bavard, mais chaque entree est visible et motivee, au lieu
 d'etre effacee en silence par une expression reguliere.
 
-CE QUI PASSE ENCORE PAR COINCIDENCE, ET QU'IL NE FAUT PAS CROIRE VERIFIE
-=======================================================================
-Le module rattache un nombre a une cle, jamais a la phrase qui l'entoure, et quelques
-petits entiers du rapport sont acceptes parce qu'une cle sans rapport porte la meme
-valeur. Les trois connus :
+ET CE QUI A CHANGE DEPUIS : LA CLE EST DECLAREE, PLUS CHERCHEE
+=============================================================
+La version du 2026-12-23 exigeait bien « ce nombre vient de cette cle », mais le manifeste
+qu'elle lisait etait ecrit par `provenance.ecris_manifeste`, qui CHERCHE les cles apres
+coup : chaque rendu y portait un ENSEMBLE DE CANDIDATS, et il suffisait qu'une coincidence
+de chiffres tienne.
 
-  - « l'analyse 05 ne porte que sur 13 genes » passe parce que 13 est aussi le nombre de
-    genes ecartes de Q a la profondeur >= 10. Ce n'est pas la meme grandeur ;
-  - « le rapport 01 ne disposait que de **6** genes evaluables » passe parce que le panel
+Le generateur recoit desormais le chemin de la cle et lit la valeur a travers lui. Ce
+controle exige donc en plus que le manifeste porte la marque de cette forme, et que CHACUNE
+des cles qu'il annonce — et non une seule — reparcourue, relue et remise en forme, redonne
+le rendu. Un manifeste de l'ancienne forme est refuse plutot qu'accepte : un garde-fou qui
+ne peut pas verifier doit echouer.
+
+CE QUI PASSAIT PAR COINCIDENCE, ET CE QU'IL EN RESTE
+====================================================
+Le module rattache un nombre a une cle, jamais a la phrase qui l'entoure. Trois petits
+entiers du rapport etaient acceptes parce qu'une cle sans rapport portait la meme valeur.
+La conversion en a regle deux, non pas en les verifiant, mais en les faisant DECLARER par
+le generateur comme constantes motivees — ce qu'ils sont :
+
+  - « le rapport 01 ne disposait que de **6** genes evaluables » passait parce que le panel
     retrouve ici en compte 6. Les deux comptes coincident, mais le second ne demontre pas
-    le premier ;
-  - les libelles « α = 1 » et « α = 10 » du tableau 3 passent par le numero de section 1 et
-    par la profondeur >= 10. Le seul alpha persiste est celui qui a ete retenu
-    (`null_variantes.alpha`) : la grille des lissages essayes n'est ecrite nulle part, et
-    la rendre verifiable demanderait que 03_evaluate06.py la persiste.
+    le premier. Le « 6 » est desormais une constante declaree du generateur, avec ce motif ;
+  - les libelles « α = 1 » et « α = 10 » du tableau 3 passaient par le numero de section 1
+    et par la profondeur >= 10. Le seul alpha persiste est celui qui a ete retenu
+    (`null_variantes.alpha`), et le generateur le lit maintenant a cette cle ; les deux
+    autres sont declares comme la grille essayee, que 03_evaluate06.py n'ecrit nulle part.
 
-Les ecrire ici ne les repare pas. Cela evite qu'on les prenne pour des nombres controles.
+Le troisieme reste entier et ne peut pas etre regle ici : « l'analyse 05 ne porte que sur
+13 genes » passe parce que 13 est aussi le nombre de genes ecartes de Q a la profondeur
+>= 10. Ce n'est pas la meme grandeur, et le nombre est dans la PROSE du rapport, pas dans un
+tableau : rien dans ce results/ ne porte le perimetre de l'analyse 05. Il est declare en
+constante plus bas, ce qui ne le verifie pas mais evite qu'on le prenne pour verifie.
 """
 import sys
 from pathlib import Path
@@ -56,6 +72,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths06 import RESULTS  # noqa: E402
 import provenance  # noqa: E402
+import provenance_declaree  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 RAPPORT = RACINE / "rapport-06-clinvar-complet.md"
@@ -74,6 +91,13 @@ AUTORISES = {
     "1,0": "« AUROC 1,0 » : la separation parfaite, valeur de reference du critere qui "
            "ecarte un gene de Q, et non une AUROC mesuree",
     "300": "l'essai a echelle reduite sur 300 genes, declare dans QUESTION-06.md",
+    "6": "nombre de genes evaluables du rapport 01, perimetre exterieur a cette analyse ; "
+         "le generateur le declare avec le meme motif. Passait avant par coincidence, le "
+         "panel retrouve ici en comptant 6 aussi",
+    "13": "perimetre de l'analyse 05 (13 genes), cite en prose. Aucun fichier de ce "
+          "results/ ne le porte ; il passait avant par coincidence, 13 etant aussi le "
+          "nombre de genes ecartes de Q a la profondeur >= 10 — deux grandeurs sans "
+          "rapport. Declare, donc, et non verifie",
     "14": "les 14 genes du panel du rapport 01, perimetre de reference exterieur a cette "
           "analyse",
     # Numeros de section et renvois d'une analyse a l'autre. Ce ne sont pas des grandeurs.
@@ -114,6 +138,15 @@ CITATIONS_PROSE = {
     "10 000": ("evaluation06_esm2_t33_650M_UR50D.json", ["n_bootstrap"], "mil:0"),
 }
 
+# Le manifeste doit etre de la forme DECLAREE : marque presente, et chacune des cles
+# annoncees reproduit son rendu. Un manifeste de l'ancienne forme, a cles cherchees, est
+# REFUSE : ses cles sont des candidats, pas la source lue, et l'accepter reviendrait a ne
+# rien verifier de plus qu'avant tout en affichant le contraire.
+provenance_declaree.exige_provenance_declaree(RESULTS, MANIFESTE)
+
 surs = provenance.rendus_recontroles(RESULTS, TABLES, MANIFESTE)
 surs |= provenance.citations_recontrolees(RESULTS, CITATIONS_PROSE)
+surs |= provenance.citations_texte_recontrolees(
+    RESULTS, provenance_declaree.chaines_declarees(RESULTS, MANIFESTE))
+surs |= provenance_declaree.exposants_recontroles(RESULTS, MANIFESTE)
 sys.exit(provenance.controle(RAPPORT, surs, AUTORISES))

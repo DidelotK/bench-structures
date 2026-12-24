@@ -1,5 +1,6 @@
 {
-  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux. Chaque rendu porte LA CLE que le generateur a lue pour le produire, et non des cles cherchees apres coup : la valeur a ete lue A TRAVERS ce chemin. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin, relit la valeur et reapplique la mise en forme avec une SECONDE implementation.",
+  "provenance": "cle_declaree",
   "analyse": "02",
   "fichier_tables": "tables.md",
   "empreinte_sha256_du_fichier_tables": "d57a23c76577e7bd11f5e5ef6b28246fa5cb7f0c77a6cd817c9f98f2271f79db",
@@ -9,18 +10,6 @@
       "valeur_persistee": 0.0,
       "mise_en_forme": "n:0",
       "cles": [
-        [
-          "null_local.json",
-          [
-            "seed"
-          ]
-        ],
-        [
-          "nulls.json",
-          [
-            "seed"
-          ]
-        ],
         [
           "panel_analyse01.json",
           [
@@ -36,14 +25,113 @@
             "ATM",
             "n_positions_mixtes"
           ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "BRCA2",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "CDH1",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "KRAS",
+            "n_benin"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "KRAS",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "MSH2",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "PIK3CA",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "PTEN",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "RB1",
+            "n_positions_mixtes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
+            "par_gene",
+            "STK11",
+            "n_positions_mixtes"
+          ]
         ]
       ],
-      "n_cles": 13
+      "n_cles": 11
     },
     "0,0001": {
       "valeur_persistee": 9.99900009999e-05,
       "mise_en_forme": "n:4",
       "cles": [
+        [
+          "nulls.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "nul_B",
+            "p_unilateral"
+          ]
+        ],
+        [
+          "nulls.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B",
+            "p_unilateral"
+          ]
+        ],
+        [
+          "nulls.json",
+          [
+            "tiers",
+            "tier3_au_moins_3_etoiles",
+            "nul_B",
+            "p_unilateral"
+          ]
+        ],
         [
           "null_local.json",
           [
@@ -83,29 +171,68 @@
             "50",
             "p_unilateral"
           ]
-        ]
-      ],
-      "n_cles": 30
-    },
-    "0,048": {
-      "valeur_persistee": 0.0478575552999,
-      "mise_en_forme": "n:3",
-      "cles": [
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "par_fenetre",
+            "100",
+            "p_unilateral"
+          ]
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "par_fenetre",
+            "200",
+            "p_unilateral"
+          ]
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "par_fenetre",
+            "500",
+            "p_unilateral"
+          ]
+        ],
         [
           "null_local.json",
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
             "gene_entier_nul_B",
-            "ratio_observe_sur_attendu"
+            "p_unilateral"
           ]
-        ],
+        ]
+      ],
+      "n_cles": 11
+    },
+    "0,048": {
+      "valeur_persistee": 0.0478575552999,
+      "mise_en_forme": "n:3",
+      "cles": [
         [
           "nulls.json",
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
             "nul_B",
+            "ratio_observe_sur_attendu"
+          ]
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "gene_entier_nul_B",
             "ratio_observe_sur_attendu"
           ]
         ]
@@ -168,15 +295,6 @@
       "mise_en_forme": "n:3",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "gene_entier_nul_B",
-            "ratio_observe_sur_attendu"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
@@ -184,26 +302,43 @@
             "nul_B",
             "ratio_observe_sur_attendu"
           ]
-        ]
-      ],
-      "n_cles": 2
-    },
-    "0,087": {
-      "valeur_persistee": 0.0870564574387,
-      "mise_en_forme": "n:3",
-      "cles": [
+        ],
         [
           "null_local.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "par_fenetre",
-            "500",
+            "gene_entier_nul_B",
             "ratio_observe_sur_attendu"
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles": 2
+    },
+    "0,087": {
+      "valeur_persistee": 0.0874973313314,
+      "mise_en_forme": "n:3",
+      "cles": [
+        [
+          "nulls.json",
+          [
+            "tiers",
+            "tier3_au_moins_3_etoiles",
+            "nul_B",
+            "ratio_observe_sur_attendu"
+          ]
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier3_au_moins_3_etoiles",
+            "gene_entier_nul_B",
+            "ratio_observe_sur_attendu"
+          ]
+        ]
+      ],
+      "n_cles": 2
     },
     "0,091": {
       "valeur_persistee": 0.0911838028387,
@@ -254,16 +389,16 @@
       "n_cles": 1
     },
     "0,108": {
-      "valeur_persistee": 0.107852992058,
+      "valeur_persistee": 0.107883705515,
       "mise_en_forme": "n:3",
       "cles": [
         [
           "null_local.json",
           [
             "tiers",
-            "tier3_au_moins_3_etoiles",
+            "tier2_au_moins_2_etoiles",
             "par_fenetre",
-            "200",
+            "50",
             "ratio_observe_sur_attendu"
           ]
         ]
@@ -665,13 +800,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "census.json",
-          [
-            "tier1_au_moins_1_etoile",
-            "etoiles_minimum"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -680,7 +808,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1 019,5": {
       "valeur_persistee": 1019.5414,
@@ -719,20 +847,20 @@
       "mise_en_forme": "n:1",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "gene_entier_nul_B",
-            "attendu_mixtes"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
             "nul_B",
+            "attendu_mixtes"
+          ]
+        ],
+        [
+          "null_local.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "gene_entier_nul_B",
             "attendu_mixtes"
           ]
         ]
@@ -954,17 +1082,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "par_fenetre",
-            "100",
-            "intervalle_95",
-            "0"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -973,7 +1090,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "108": {
       "valeur_persistee": 108.0,
@@ -1104,20 +1221,12 @@
           [
             "tiers",
             "tier3_au_moins_3_etoiles",
-            "n_genes"
-          ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
             "H4_spearman_profondeur_vs_fraction",
             "n_tous_genes"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "128 861": {
       "valeur_persistee": 128861.0,
@@ -1187,13 +1296,19 @@
         [
           "panel_analyse01.json",
           [
+            "n_genes"
+          ]
+        ],
+        [
+          "panel_analyse01.json",
+          [
             "par_gene",
             "APC",
             "n_pathogene"
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles": 2
     },
     "14 762": {
       "valeur_persistee": 14762.0,
@@ -1211,20 +1326,12 @@
           [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "n_genes"
-          ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
             "H4_spearman_profondeur_vs_fraction",
             "n_tous_genes"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "15": {
       "valeur_persistee": 15.0,
@@ -1238,11 +1345,11 @@
           ]
         ],
         [
-          "null_local.json",
+          "panel_analyse01.json",
           [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "observe_positions_mixtes"
+            "par_gene",
+            "CDH1",
+            "n_pathogene"
           ]
         ],
         [
@@ -1252,17 +1359,9 @@
             "tier3_au_moins_3_etoiles",
             "observe_positions_mixtes"
           ]
-        ],
-        [
-          "panel_analyse01.json",
-          [
-            "par_gene",
-            "CDH1",
-            "n_pathogene"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 3
     },
     "150": {
       "valeur_persistee": 150.0,
@@ -1355,17 +1454,9 @@
             "tier1_au_moins_1_etoile",
             "n_positions_etiquetees"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe_positions_etiquetees"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "17": {
       "valeur_persistee": 17.0,
@@ -1395,15 +1486,6 @@
       "mise_en_forme": "n:1",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "gene_entier_nul_B",
-            "attendu_mixtes"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
@@ -1413,7 +1495,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "182,6": {
       "valeur_persistee": 182.61,
@@ -1478,17 +1560,9 @@
           [
             "15_variants_uniques"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "188 564": {
       "valeur_persistee": 188564.0,
@@ -1540,16 +1614,16 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
+          "filtering.json",
+          [
+            "08_classification_ambigue"
+          ]
+        ],
+        [
           "census.json",
           [
             "tier2_au_moins_2_etoiles",
             "etoiles_minimum"
-          ]
-        ],
-        [
-          "filtering.json",
-          [
-            "08_classification_ambigue"
           ]
         ],
         [
@@ -1569,7 +1643,7 @@
           ]
         ]
       ],
-      "n_cles": 14
+      "n_cles": 4
     },
     "2 002": {
       "valeur_persistee": 2002.0,
@@ -1814,20 +1888,9 @@
             "fenetres_W",
             "2"
           ]
-        ],
-        [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "par_fenetre",
-            "5",
-            "intervalle_95",
-            "0"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "269": {
       "valeur_persistee": 269.0,
@@ -1866,13 +1929,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "census.json",
-          [
-            "tier3_au_moins_3_etoiles",
-            "etoiles_minimum"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -1889,7 +1945,7 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "3 056": {
       "valeur_persistee": 3056.0,
@@ -1973,15 +2029,6 @@
       "mise_en_forme": "n:1",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "gene_entier_nul_B",
-            "attendu_mixtes"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
@@ -1991,7 +2038,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "3 782": {
       "valeur_persistee": 3782.0,
@@ -2003,17 +2050,9 @@
             "tier3_au_moins_3_etoiles",
             "n_positions_etiquetees"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "observe_positions_etiquetees"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "302": {
       "valeur_persistee": 302.0,
@@ -2027,14 +2066,6 @@
           ]
         ],
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe_positions_mixtes"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
@@ -2043,7 +2074,7 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "311,2": {
       "valeur_persistee": 311.226241625,
@@ -2098,17 +2129,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "par_fenetre",
-            "10",
-            "intervalle_95",
-            "0"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -2117,7 +2137,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "34": {
       "valeur_persistee": 34.0,
@@ -2139,34 +2159,15 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "par_fenetre",
-            "5",
-            "intervalle_95",
-            "1"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
             "KRAS",
             "n_pathogene"
           ]
-        ],
-        [
-          "panel_analyse01.json",
-          [
-            "par_gene",
-            "KRAS",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "352 499": {
       "valeur_persistee": 352499.0,
@@ -2235,17 +2236,9 @@
             "tier3_au_moins_3_etoiles",
             "n_variants"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "4 715 923": {
       "valeur_persistee": 4715923.0,
@@ -2439,17 +2432,9 @@
             "APC",
             "n_positions_etiquetees"
           ]
-        ],
-        [
-          "panel_analyse01.json",
-          [
-            "par_gene",
-            "RB1",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "52": {
       "valeur_persistee": 52.0,
@@ -2463,31 +2448,15 @@
           ]
         ],
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "observe_positions_mixtes"
-          ]
-        ],
-        [
           "nulls.json",
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
             "observe_positions_mixtes"
           ]
-        ],
-        [
-          "panel_analyse01.json",
-          [
-            "par_gene",
-            "PIK3CA",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 2
     },
     "56 623": {
       "valeur_persistee": 56623.0,
@@ -2499,17 +2468,9 @@
             "tier2_au_moins_2_etoiles",
             "n_positions_etiquetees"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "observe_positions_etiquetees"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "58 188": {
       "valeur_persistee": 58188.0,
@@ -2621,17 +2582,9 @@
             "tier2_au_moins_2_etoiles",
             "n_variants"
           ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "635": {
       "valeur_persistee": 635.0,
@@ -2683,20 +2636,12 @@
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
-            "n_genes"
-          ]
-        ],
-        [
-          "nulls.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
             "H4_spearman_profondeur_vs_fraction",
             "n_tous_genes"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "7,40": {
       "valeur_persistee": 7.40498368522,
@@ -2752,17 +2697,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "null_local.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "par_fenetre",
-            "50",
-            "intervalle_95",
-            "0"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -2771,7 +2705,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "756": {
       "valeur_persistee": 756.0,
@@ -2793,15 +2727,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "nulls.json",
-          [
-            "tiers",
-            "tier3_au_moins_3_etoiles",
-            "nul_B",
-            "n_genes_pouvant_produire_une_mixte"
-          ]
-        ],
-        [
           "panel_analyse01.json",
           [
             "par_gene",
@@ -2810,19 +2735,12 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "8": {
       "valeur_persistee": 8.0,
       "mise_en_forme": "n:0",
       "cles": [
-        [
-          "census.json",
-          [
-            "tier3_au_moins_3_etoiles",
-            "n_genes_avec_au_moins_une_position_mixte"
-          ]
-        ],
         [
           "panel_analyse01.json",
           [
@@ -2832,7 +2750,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "80": {
       "valeur_persistee": 80.0,
@@ -3018,5 +2936,30 @@
       ],
       "n_cles": 1
     }
+  },
+  "n_rendus_exponentiels": 0,
+  "rendus_exponentiels": {},
+  "nombres_dans_une_chaine": {},
+  "constantes_declarees": {
+    "0": "« 0 etoile » dans le libelle d'une etape du journal de filtrage : un niveau de preuve de ClinVar, pas une quantite",
+    "0,01": "seuil pre-enregistre de H3 (p unilaterale), QUESTION.md",
+    "0,5": "borne basse du seuil pre-enregistre de H5, QUESTION.md",
+    "0,50": "seuil pre-enregistre de H4 (Spearman), et critere « deficit local au residu » de la section 8 de QUESTION.md",
+    "0,80": "seuil pre-enregistre de H2 (ratio obs/att), et critere « segregation regionale » de la section 8 de QUESTION.md",
+    "0,90": "seuil pre-enregistre de H1 (ratio obs/att), QUESTION.md",
+    "01": "renvoi a l'analyse 01 : en-tete de colonne du tableau 3 et titre des tableaux 3 et 4, pas une grandeur",
+    "02": "numero de cette analyse : en-tete de colonne du tableau 3, pas une grandeur",
+    "06": "nom de fichier dans l'en-tete du fichier genere : scripts/06_tables.py",
+    "1": "numero de tableau",
+    "10": "numero de tableau",
+    "2": "numero de tableau",
+    "2,0": "borne haute du seuil pre-enregistre de H5, QUESTION.md",
+    "3": "numero de tableau",
+    "4": "numero de tableau",
+    "5": "numero de tableau",
+    "6": "numero de tableau",
+    "7": "numero de tableau",
+    "8": "renvoi a la section 8 de QUESTION.md, qui porte l'amendement du nul C ; numero de tableau",
+    "9": "numero de tableau"
   }
 }

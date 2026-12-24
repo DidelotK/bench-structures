@@ -1,5 +1,6 @@
 {
-  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux. Chaque rendu porte LA CLE que le generateur a lue pour le produire, et non des cles cherchees apres coup : la valeur a ete lue A TRAVERS ce chemin. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin, relit la valeur et reapplique la mise en forme avec une SECONDE implementation.",
+  "provenance": "cle_declaree",
   "analyse": "04",
   "fichier_tables": "tables04.md",
   "empreinte_sha256_du_fichier_tables": "723a464b2917d132412511192cf516aaf4bb41652902a389d033cc96d41f5a71",
@@ -10,111 +11,53 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "contrainte.json",
+          "scission2024.json",
           [
-            "seed"
+            "n_perdent_avec_oncogenicity_non_vide"
           ]
         ],
         [
-          "contrainte.json",
+          "fenetre.json",
           [
-            "strates",
-            "8",
-            "temoin_evenement"
+            "pathogene",
+            "evenements_temoin"
           ]
         ],
         [
-          "contrainte.json",
+          "fenetre.json",
           [
-            "strates",
-            "17",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "26",
-            "temoin_evenement"
+            "benin_post_hoc",
+            "evenements_temoin"
           ]
         ]
       ],
-      "n_cles": 237
+      "n_cles": 3
     },
     "0,0000": {
       "valeur_persistee": 0.0,
       "mise_en_forme": "n:4",
       "cles": [
         [
-          "contrainte.json",
+          "scission2024.json",
           [
-            "seed"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "8",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "17",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "26",
-            "temoin_evenement"
+            "part_H5"
           ]
         ]
       ],
-      "n_cles": 237
+      "n_cles": 1
     },
     "0,0000 %": {
       "valeur_persistee": 0.0,
       "mise_en_forme": "pc:4",
       "cles": [
         [
-          "contrainte.json",
+          "scission2024.json",
           [
-            "seed"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "8",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "17",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "26",
-            "temoin_evenement"
+            "part_H5"
           ]
         ]
       ],
-      "n_cles": 237
+      "n_cles": 1
     },
     "0,0077 %": {
       "valeur_persistee": 7.73754255648e-05,
@@ -134,12 +77,6 @@
       "mise_en_forme": "n:2",
       "cles": [
         [
-          "scission2024.json",
-          [
-            "seuil_H5"
-          ]
-        ],
-        [
           "temporel.json",
           [
             "seuils",
@@ -147,7 +84,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,308 %": {
       "valeur_persistee": 0.00308235731549,
@@ -283,27 +220,9 @@
             "2021->2022",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2021->2022",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2021->2023",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "1 381 836": {
       "valeur_persistee": 1381836.0,
@@ -379,27 +298,9 @@
             "2022->2023",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2022->2023",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2022->2024",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "1 601 334": {
       "valeur_persistee": 1601334.0,
@@ -445,27 +346,9 @@
             "2023->2024",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2023->2024",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2023->2025",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "1 916": {
       "valeur_persistee": 1916.0,
@@ -488,21 +371,10 @@
       "mise_en_forme": "n:2",
       "cles": [
         [
-          "census04.json",
+          "temporel.json",
           [
-            "2022",
-            "hors_taxonomie_plus_frequents",
-            "8",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2022",
-            "hors_taxonomie_plus_frequents",
-            "9",
-            "1"
+            "seuils",
+            "H2"
           ]
         ],
         [
@@ -513,15 +385,14 @@
           ]
         ],
         [
-          "contrainte.json",
+          "fenetre.json",
           [
-            "strates",
-            "0",
-            "profondeur"
+            "seuils",
+            "H9"
           ]
         ]
       ],
-      "n_cles": 122
+      "n_cles": 3
     },
     "1,171 %": {
       "valeur_persistee": 0.0117101980551,
@@ -557,20 +428,6 @@
       "mise_en_forme": "n:2",
       "cles": [
         [
-          "contrainte.json",
-          [
-            "seuils",
-            "H6"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "seuils",
-            "H8"
-          ]
-        ],
-        [
           "temporel.json",
           [
             "seuils",
@@ -582,6 +439,20 @@
           [
             "seuils",
             "H3"
+          ]
+        ],
+        [
+          "contrainte.json",
+          [
+            "seuils",
+            "H6"
+          ]
+        ],
+        [
+          "fenetre.json",
+          [
+            "seuils",
+            "H8"
           ]
         ]
       ],
@@ -797,35 +668,9 @@
             "2016",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "census04.json",
-          [
-            "2019",
-            "hors_taxonomie_plus_frequents",
-            "8",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2020",
-            "hors_taxonomie_plus_frequents",
-            "8",
-            "1"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "0",
-            "cas_evenement"
-          ]
         ]
       ],
-      "n_cles": 13
+      "n_cles": 1
     },
     "13 895": {
       "valeur_persistee": 13895.0,
@@ -869,35 +714,9 @@
             "2016->2017",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2016->2017",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2016->2018",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2016",
-            "compte",
-            "07_position_hors_sequence"
-          ]
         ]
       ],
-      "n_cles": 7
+      "n_cles": 1
     },
     "145,3": {
       "valeur_persistee": 145.3,
@@ -933,15 +752,6 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "census04.json",
-          [
-            "2024",
-            "hors_taxonomie_plus_frequents",
-            "2",
-            "1"
-          ]
-        ],
-        [
           "fenetre.json",
           [
             "benin_post_hoc",
@@ -949,7 +759,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "16,266": {
       "valeur_persistee": 16.2661885365,
@@ -1017,38 +827,13 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "census04.json",
-          [
-            "2017",
-            "hors_taxonomie_plus_frequents",
-            "9",
-            "1"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "7",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "21",
-            "temoin_evenement"
-          ]
-        ],
-        [
           "scission2024.json",
           [
             "n_absents_du_recensement_2024"
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles": 1
     },
     "186 433": {
       "valeur_persistee": 186433.0,
@@ -1151,16 +936,9 @@
           [
             "seuil_H5"
           ]
-        ],
-        [
-          "temporel.json",
-          [
-            "seuils",
-            "H5"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "2 008 324": {
       "valeur_persistee": 2008324.0,
@@ -1378,38 +1156,13 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "census04.json",
-          [
-            "2016",
-            "hors_taxonomie_plus_frequents",
-            "6",
-            "1"
-          ]
-        ],
-        [
-          "contrainte.json",
+          "temporel.json",
           [
             "ratio_temoins_par_cas"
           ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "16",
-            "cas_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "32",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 17
+      "n_cles": 1
     },
     "20 335": {
       "valeur_persistee": 20335.0,
@@ -1434,19 +1187,9 @@
             "pathogene",
             "evenements_cas"
           ]
-        ],
-        [
-          "temporel.json",
-          [
-            "pathogene",
-            "strates",
-            "40",
-            "reclassement",
-            "temoin_total"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "211": {
       "valeur_persistee": 211.0,
@@ -1490,28 +1233,9 @@
             "tailles_mo",
             "2023"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "11",
-            "cas_total"
-          ]
-        ],
-        [
-          "temporel.json",
-          [
-            "benin",
-            "strates",
-            "13",
-            "reclassement",
-            "cas_total"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "22": {
       "valeur_persistee": 22.0,
@@ -1520,38 +1244,12 @@
         [
           "census04.json",
           [
-            "2018",
-            "hors_taxonomie_plus_frequents",
-            "8",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2019",
-            "hors_taxonomie_plus_frequents",
-            "7",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
             "2022",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "24",
-            "cas_evenement"
-          ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "22,3": {
       "valeur_persistee": 22.3,
@@ -1640,32 +1338,20 @@
           [
             "garde_fou_temoin_large_recalcule"
           ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "H1_pour_comparaison"
-          ]
-        ],
-        [
-          "temporel.json",
-          [
-            "pathogene",
-            "reclassement",
-            "rapport_mh"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "25,634": {
       "valeur_persistee": 25.6338487455,
       "mise_en_forme": "n:3",
       "cles": [
         [
-          "contrainte.json",
+          "temporel.json",
           [
-            "garde_fou_temoin_large_recalcule"
+            "pathogene",
+            "reclassement",
+            "rapport_mh"
           ]
         ],
         [
@@ -1673,17 +1359,9 @@
           [
             "H1_pour_comparaison"
           ]
-        ],
-        [
-          "temporel.json",
-          [
-            "pathogene",
-            "reclassement",
-            "rapport_mh"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "26": {
       "valeur_persistee": 26.0,
@@ -1692,39 +1370,12 @@
         [
           "census04.json",
           [
-            "2017",
-            "hors_taxonomie_plus_frequents",
-            "8",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2020",
-            "hors_taxonomie_plus_frequents",
-            "6",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
             "2023",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "19",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 8
+      "n_cles": 1
     },
     "264": {
       "valeur_persistee": 264.0,
@@ -1747,27 +1398,9 @@
             "2018->2019",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2017->2018",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2018->2019",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 9
+      "n_cles": 2
     },
     "268 950": {
       "valeur_persistee": 268950.0,
@@ -1852,41 +1485,12 @@
         [
           "census04.json",
           [
-            "2016",
-            "hors_taxonomie_plus_frequents",
-            "5",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2017",
-            "hors_taxonomie_plus_frequents",
-            "7",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2018",
-            "hors_taxonomie_plus_frequents",
-            "7",
-            "1"
-          ]
-        ],
-        [
-          "census04.json",
-          [
-            "2019",
-            "hors_taxonomie_plus_frequents",
-            "6",
-            "1"
+            "2024",
+            "vocabulaire_clinical_significance"
           ]
         ]
       ],
-      "n_cles": 18
+      "n_cles": 1
     },
     "28,501": {
       "valeur_persistee": 28.5008788474,
@@ -1923,39 +1527,19 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "contrainte.json",
+          "scission2024.json",
           [
-            "strates",
-            "9",
-            "cas_evenement"
+            "n_perdent_etiquette_germinale"
           ]
         ],
         [
-          "contrainte.json",
+          "scission2024.json",
           [
-            "strates",
-            "16",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "18",
-            "profondeur"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "19",
-            "profondeur"
+            "n_perdent_sans_oncogenicity"
           ]
         ]
       ],
-      "n_cles": 79
+      "n_cles": 2
     },
     "3 740": {
       "valeur_persistee": 3740.0,
@@ -2065,27 +1649,9 @@
             "2017",
             "n_colonnes"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "5",
-            "cas_evenement"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "32",
-            "temoin_total"
-          ]
         ]
       ],
-      "n_cles": 7
+      "n_cles": 2
     },
     "30 520": {
       "valeur_persistee": 30520.0,
@@ -2167,27 +1733,9 @@
             "2019",
             "n_colonnes"
           ]
-        ],
-        [
-          "census04.json",
-          [
-            "2021",
-            "hors_taxonomie_plus_frequents",
-            "6",
-            "1"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "6",
-            "cas_evenement"
-          ]
         ]
       ],
-      "n_cles": 9
+      "n_cles": 2
     },
     "32": {
       "valeur_persistee": 32.0,
@@ -2199,33 +1747,9 @@
             "2025",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "11",
-            "cas_total"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "23",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "35",
-            "temoin_total"
-          ]
         ]
       ],
-      "n_cles": 10
+      "n_cles": 1
     },
     "33,9": {
       "valeur_persistee": 33.9,
@@ -2274,7 +1798,7 @@
           ]
         ]
       ],
-      "n_cles": 13
+      "n_cles": 4
     },
     "36 467": {
       "valeur_persistee": 36467.0,
@@ -2482,18 +2006,9 @@
           [
             "n_strates"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "14",
-            "cas_evenement"
-          ]
         ]
       ],
-      "n_cles": 10
+      "n_cles": 3
     },
     "40,7": {
       "valeur_persistee": 40.7,
@@ -2585,56 +2100,14 @@
             "2026",
             "n_colonnes"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "17",
-            "temoin_total"
-          ]
-        ],
-        [
-          "sonde_schemas.json",
-          [
-            "2025",
-            "n_colonnes"
-          ]
         ]
       ],
-      "n_cles": 6
+      "n_cles": 2
     },
     "44": {
       "valeur_persistee": 44.0,
       "mise_en_forme": "n:0",
       "cles": [
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "14",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "39",
-            "cas_total"
-          ]
-        ],
-        [
-          "temporel.json",
-          [
-            "pathogene",
-            "strates",
-            "43",
-            "reclassement",
-            "cas_total"
-          ]
-        ],
         [
           "temporel.json",
           [
@@ -2643,7 +2116,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "458,6": {
       "valeur_persistee": 458.6,
@@ -2664,41 +2137,14 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "26",
-            "n_residus_temoin_disponibles"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "26",
-            "n_residus_temoin_retenus"
-          ]
-        ],
-        [
           "temporel.json",
           [
             "pathogene",
             "n_strates"
           ]
-        ],
-        [
-          "temporel.json",
-          [
-            "benin",
-            "strates",
-            "43",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "47 860": {
       "valeur_persistee": 47860.0,
@@ -2733,26 +2179,9 @@
             "2020",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "census04.json",
-          [
-            "2025",
-            "hors_taxonomie_plus_frequents",
-            "5",
-            "1"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "19",
-            "temoin_total"
-          ]
         ]
       ],
-      "n_cles": 9
+      "n_cles": 2
     },
     "5 038": {
       "valeur_persistee": 5038.0,
@@ -2837,34 +2266,9 @@
             "2021",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "census04.json",
-          [
-            "2023",
-            "hors_taxonomie_plus_frequents",
-            "5",
-            "1"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "4",
-            "cas_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "12",
-            "temoin_evenement"
-          ]
         ]
       ],
-      "n_cles": 10
+      "n_cles": 1
     },
     "55": {
       "valeur_persistee": 55.0,
@@ -2876,34 +2280,9 @@
             "2018",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "11",
-            "temoin_evenement"
-          ]
-        ],
-        [
-          "contrainte.json",
-          [
-            "strates",
-            "37",
-            "temoin_total"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "18",
-            "cas_total"
-          ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "554": {
       "valeur_persistee": 554.0,
@@ -2948,27 +2327,9 @@
             "2019->2020",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2019->2020",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2019->2021",
-            "n_residus_cas"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "591 162": {
       "valeur_persistee": 591162.0,
@@ -3023,36 +2384,9 @@
             "2020->2021",
             "n_residus_cas"
           ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_contrainte",
-            "2020->2021",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "agregats.json",
-          [
-            "par_transition",
-            "pathogene_fenetre",
-            "2020->2022",
-            "n_residus_cas"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "12",
-            "temoin_total"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "63 244": {
       "valeur_persistee": 63244.0,
@@ -3155,36 +2489,9 @@
             "2017",
             "vocabulaire_clinical_significance"
           ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "pathogene",
-            "strates",
-            "21",
-            "cas_total"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "28",
-            "n_residus_temoin_disponibles"
-          ]
-        ],
-        [
-          "fenetre.json",
-          [
-            "benin_post_hoc",
-            "strates",
-            "28",
-            "n_residus_temoin_retenus"
-          ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "788 896": {
       "valeur_persistee": 788896.0,
@@ -3320,5 +2627,47 @@
       ],
       "n_cles": 1
     }
+  },
+  "n_rendus_exponentiels": 0,
+  "rendus_exponentiels": {},
+  "nombres_dans_une_chaine": {
+    "2016": [
+      "scission2024.json",
+      [
+        "plage_primaire"
+      ]
+    ],
+    "2026": [
+      "scission2024.json",
+      [
+        "plage_primaire"
+      ]
+    ]
+  },
+  "constantes_declarees": {
+    "1": "« >= 1 etoile » : le plancher de niveau de preuve, et les pas « T-1 » et « T+1 » du dispositif ; ce sont des etiquettes, pas des grandeurs mesurees ; numero de tableau",
+    "10": "numero de section et de tableau du rapport ; nom de fichier dans l'en-tete du fichier genere : scripts/10_tables04.py ; numero de tableau",
+    "11": "numero de tableau",
+    "12": "mois des instantanes annuels : chaque archive est celle de decembre ; numero de section du rapport ; aussi le mois des instantanes",
+    "2": "numero de tableau",
+    "2016": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2017": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2018": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2019": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2020": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2021": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2022": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2023": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2024": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2025": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "2026": "etiquette d'instantane annuel : nom de cle de census04.json et d'archives_provenance.json, pas une grandeur mesuree",
+    "3": "numero de tableau",
+    "4": "numero de tableau",
+    "5": "numero de section du rapport ; numero de tableau",
+    "6": "numero de tableau",
+    "7": "numero de tableau",
+    "8": "numero de tableau",
+    "9": "numero de tableau",
+    "95": "« IC 95 % » : niveau de confiance, convention du depot"
   }
 }

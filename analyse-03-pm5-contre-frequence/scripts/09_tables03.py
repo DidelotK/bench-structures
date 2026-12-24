@@ -1,4 +1,37 @@
-"""Genere les tableaux du rapport 03 depuis results/*.json, dans l'ordre de lecture."""
+"""Genere les tableaux du rapport 03 depuis des CLES NOMMEES de results/*.json.
+
+CE QUI A CHANGE, ET POURQUOI
+===========================
+Ce script passait a `provenance.Registre` la VALEUR d'un nombre, et
+`provenance.ecris_manifeste` cherchait ensuite, apres coup, les cles de results/*.json qui
+reproduisent le nombre affiche. La provenance etait donc un ENSEMBLE DE CANDIDATS, et le
+controle passait des qu'UNE cle reproduisait le rendu, fut-ce par coincidence de chiffres.
+Sur ce rapport la faiblesse avait deja coute : la section 11 ecrivait « 23,20 % » la ou la
+cle vaut 23,22 %, et l'ancien controle l'acceptait parce que « 23,2 » existait ailleurs.
+
+Desormais ce script RECOIT le chemin de la cle et lit la valeur a travers lui : c'est ce
+chemin-la qui part au manifeste. Le motif `FICHIER("chemin", "de", "cle", mef="n:3")`
+remplace `n(valeur, 3)`. Voir `provenance_declaree.py`, a cote de ce script.
+
+TROIS POINTS PROPRES A CETTE ANALYSE
+====================================
+1. Les seuils de la PHASE 2 sont persistes (`test_frequence.json:seuils`) : ils sont lus a
+   leur cle, et non recopies. Ceux de la phase 1 ne le sont pas — QUESTION.md les fige en
+   texte, avant tout comptage — et sont donc declares en constantes AVEC LEUR MOTIF. Ils
+   etaient jusqu'ici ecrits en clair dans les f-strings du tableau des verdicts, c'est-a-dire
+   affiches sans qu'aucun controle ne les regarde : l'ancien mecanisme cherchait des cles
+   pour ce que le REGISTRE avait vu passer, pas pour ce que le fichier affiche.
+2. Les medianes de frequence sont rendues en notation scientifique, que
+   `../../scripts/provenance.py` ne porte pas. Elles passent par la mise en forme `exp:0`
+   de `provenance_declaree`, declaree a part dans le manifeste et recontrolee par le
+   verificateur avec une seconde implementation. Elles echappaient jusqu'ici completement
+   au registre.
+3. Les libelles de strate de profondeur sont des CHAINES de results/ (« 2 », « 5-6 »,
+   « 7+ ») : ils sont declares comme telles, avec la cle de la chaine.
+
+Le fichier de tableaux produit doit rester IDENTIQUE A L'OCTET a travers cette conversion :
+c'est le seul moyen de distinguer un bug de cablage d'une vraie trouvaille.
+"""
 import json
 import sys
 from pathlib import Path
@@ -6,8 +39,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from paths03 import RESULTS  # noqa: E402
-import provenance  # noqa: E402
+import provenance_declaree  # noqa: E402
 
+MANIFESTE = "manifeste_nombres03.json"
+
+# Les JSON bruts servent a ITERER et a decider (verdicts, branches). Aucun nombre affiche
+# n'en sort directement : tout ce qui s'affiche passe par les noeuds declares plus bas.
 census = json.loads((RESULTS / "census03.json").read_text())
 filt = json.loads((RESULTS / "filtering03.json").read_text())
 comp = json.loads((RESULTS / "composition.json").read_text())
@@ -25,26 +62,30 @@ LIB_CL = {"P": "pathogene", "B": "benin", "VUS_incertain": "VUS incertain",
           "VUS_conflit": "VUS conflit", "VUS_absent": "VUS sans classement",
           "VUS_total": "**VUS, toutes nuances**"}
 
+D = provenance_declaree.RegistreDeclare(RESULTS, MANIFESTE)
+CENSUS = D.fichier("census03.json")
+FILT = D.fichier("filtering03.json")
+COMP = D.fichier("composition.json")
+PV = D.fichier("pvaleurs.json")
+H7 = D.fichier("h7_appariement.json")
+SYM = D.fichier("symetrie.json")
+FRQ = D.fichier("frequences_provenance.json")
+TF = D.fichier("test_frequence.json")
+cst = D.constante
 
-# Les mises en forme viennent du module partage, et tout nombre affiche s'enregistre au
-# passage dans REGISTRE : c'est lui qui permet, a la fin, de rattacher chaque nombre
-# publie a la CLE de results/*.json dont il est la mise en forme. Un nombre calcule a la
-# main dans une f-string ne se rattache a rien et arrete ce script.
-#
-# Deux pieges, et les deux changeraient la valeur enregistree sans changer l'affichage :
-#   - la valeur par defaut du n() local etait 0 decimale, elle est de 4 dans le module ;
-#     les appels passent donc desormais leur nombre de decimales explicitement ;
-#   - pc() du module prend la FRACTION et porte le facteur cent lui-meme, comme la version
-#     locale le faisait deja, de sorte que la valeur enregistree reste exactement celle de
-#     la cle et qu'aucune transformation n'a a etre devinee a la verification.
-REGISTRE = provenance.Registre()
-n = REGISTRE.n
-pc = REGISTRE.pc
-
-
-def p_fmt(x):
-    return n(x, 4)
-
+CST_95 = cst("95", "« IC 95 % » : niveau de confiance, convention du depot")
+# Seuils pre-enregistres de la PHASE 1. Ils sont fixes dans QUESTION.md section 9, commite
+# avant tout comptage, et aucun fichier de results/ ne les porte : ce sont des parametres
+# de la regle de decision, pas des mesures. Ils etaient jusqu'ici ecrits en clair dans les
+# f-strings, donc affiches sans qu'aucun controle les regarde ; ils portent maintenant leur
+# motif, et `constante()` refuse une entree qui n'en aurait pas.
+CST_H1 = cst("1,05", "seuil pre-enregistre de H1 et H6, QUESTION.md section 9")
+CST_H2 = cst("1,50", "seuil pre-enregistre de H2 et H7, QUESTION.md section 9 ; pour H7 "
+                     "il est aussi persiste sous h7_appariement.json:H7_seuil, et c'est a "
+                     "cette cle que ce script le lit")
+CST_H3 = cst("1,20", "seuil pre-enregistre de H3, QUESTION.md section 9")
+CST_H4 = cst("0,85", "seuil pre-enregistre de H4, QUESTION.md section 9")
+CST_H5 = cst("0,90", "seuil pre-enregistre de H5, QUESTION.md section 9")
 
 S = []
 
@@ -57,9 +98,9 @@ def tab(titre, lignes):
 L = ["| Niveau | Genes | Variants | " + " | ".join(LIB_CL[c] for c in CLASSES) + " |",
      "|---|---:|---:|---:|---:|---:|---:|---:|"]
 for t in (T1, T2):
-    c = census[t]
-    L.append(f"| {NOMS[t]} | {n(c['n_genes'], 0)} | {n(c['n_variants'], 0)} | "
-             + " | ".join(n(c["par_classe"][k], 0) for k in CLASSES) + " |")
+    c = CENSUS.sous(t)
+    L.append(f"| {NOMS[t]} | {c('n_genes', mef='n:0')} | {c('n_variants', mef='n:0')} | "
+             + " | ".join(c("par_classe", k, mef="n:0") for k in CLASSES) + " |")
 tab("recensement, VUS inclus", L)
 
 # 2 — journal
@@ -78,23 +119,25 @@ LIB = {"00_lignes_brutes": "lignes lues", "01_ligne_tronquee": "ligne tronquee",
        "13_doublons_fusionnes": "doublons fusionnes (meme substitution)",
        "14_variants_uniques": "**variants faux-sens uniques retenus**"}
 tab("journal de filtrage", ["| Etape | Lignes |", "|---|---:|"]
-    + [f"| {LIB.get(k, k)} | {n(v, 0)} |" for k, v in sorted(filt["journal"].items())])
+    + [f"| {LIB.get(k, k)} | {FILT('journal', k, mef='n:0')} |"
+       for k in sorted(filt["journal"])])
 
 # 3 — composition observee brute
 L = ["| Classe | Aux positions portant un pathogene | Aux positions n'en portant aucun |",
      "|---|---:|---:|"]
+C1 = COMP.sous("tiers", T1)
 c1 = comp["tiers"][T1]
 for k in CLASSES:
     if c1["composition_autres"][k] or c1["composition_positions_sans_P"][k]:
-        L.append(f"| {LIB_CL[k]} | {n(c1['composition_autres'][k], 0)} "
-                 f"({pc(c1['parts_autres'][k])}) | "
-                 f"{n(c1['composition_positions_sans_P'][k], 0)} "
-                 f"({pc(c1['parts_positions_sans_P'][k])}) |")
-L += ["", f"{n(c1['n_positions_avec_P_et_2_variants'], 0)} positions portent un pathogene et "
-          f"au moins deux variants, soit {n(c1['n_autres'], 0)} « autres » substitutions "
-          f"apres retrait d'une ancre pathogene par position. "
-          f"{n(c1['n_positions_sans_P_et_2_variants'], 0)} positions a deux variants ou plus "
-          f"n'en portent aucun."]
+        L.append(f"| {LIB_CL[k]} | {C1('composition_autres', k, mef='n:0')} "
+                 f"({C1('parts_autres', k, mef='pc:2')}) | "
+                 f"{C1('composition_positions_sans_P', k, mef='n:0')} "
+                 f"({C1('parts_positions_sans_P', k, mef='pc:2')}) |")
+L += ["", f"{C1('n_positions_avec_P_et_2_variants', mef='n:0')} positions portent un "
+          f"pathogene et au moins deux variants, soit {C1('n_autres', mef='n:0')} "
+          f"« autres » substitutions apres retrait d'une ancre pathogene par position. "
+          f"{C1('n_positions_sans_P_et_2_variants', mef='n:0')} positions a deux variants "
+          f"ou plus n'en portent aucun."]
 tab("composition brute des « autres » substitutions (1 etoile et plus)", L)
 
 # 4 — observe contre attendu (le tableau central)
@@ -107,45 +150,51 @@ L = ["| Classe | Observe | Attendu nul B | obs/att | p unilaterale (queue) "
      "|---|---:|---:|---:|---:|---:|---:|---:|"]
 for k in CLASSES + ["VUS_total"]:
     b, c = pv["tiers"][T1][NB][k], pv["tiers"][T1][NC][k]
+    B, C = PV.sous("tiers", T1, NB, k), PV.sous("tiers", T1, NC, k)
     if b["part_observee"] < 1e-5 and b["part_attendue"] < 1e-5:
         continue
     qb = "sous" if b["ratio"] < 1 else "sur"
     qc = "sous" if c["ratio"] < 1 else "sur"
-    pb = b["p_inf"] if b["ratio"] < 1 else b["p_sup"]
-    pcc = c["p_inf"] if c["ratio"] < 1 else c["p_sup"]
-    L.append(f"| {LIB_CL[k]} | {pc(b['part_observee'])} | {pc(b['part_attendue'])} "
-             f"| **{n(b['ratio'], 3)}** | {p_fmt(pb)} ({qb}) | {pc(c['part_attendue'])} "
-             f"| **{n(c['ratio'], 3)}** | {p_fmt(pcc)} ({qc}) |")
+    pb = "p_inf" if b["ratio"] < 1 else "p_sup"
+    pcc = "p_inf" if c["ratio"] < 1 else "p_sup"
+    L.append(f"| {LIB_CL[k]} | {B('part_observee', mef='pc:2')} "
+             f"| {B('part_attendue', mef='pc:2')} "
+             f"| **{B('ratio', mef='n:3')}** | {B(pb, mef='n:4')} ({qb}) "
+             f"| {C('part_attendue', mef='pc:2')} "
+             f"| **{C('ratio', mef='n:3')}** | {C(pcc, mef='n:4')} ({qc}) |")
 tab("observe contre attendu sous permutation (1 etoile et plus)", L)
 
 # 5 — meme chose a >= 2 etoiles
 L = ["| Classe | Observe | Attendu nul B | obs/att | Attendu nul C | obs/att |",
      "|---|---:|---:|---:|---:|---:|"]
 for k in CLASSES + ["VUS_total"]:
-    b, c = pv["tiers"][T2][NB][k], pv["tiers"][T2][NC][k]
+    b = pv["tiers"][T2][NB][k]
+    B, C = PV.sous("tiers", T2, NB, k), PV.sous("tiers", T2, NC, k)
     if b["part_observee"] < 1e-5 and b["part_attendue"] < 1e-5:
         continue
-    L.append(f"| {LIB_CL[k]} | {pc(b['part_observee'])} | {pc(b['part_attendue'])} "
-             f"| **{n(b['ratio'], 3)}** | {pc(c['part_attendue'])} "
-             f"| **{n(c['ratio'], 3)}** |")
+    L.append(f"| {LIB_CL[k]} | {B('part_observee', mef='pc:2')} "
+             f"| {B('part_attendue', mef='pc:2')} "
+             f"| **{B('ratio', mef='n:3')}** | {C('part_attendue', mef='pc:2')} "
+             f"| **{C('ratio', mef='n:3')}** |")
 tab("controle a 2 etoiles et plus", L)
 
 # 6 — signatures PM5
-L = ["| Mesure | Pathogenes « seconds » | Pathogenes seuls | Rapport | IC 95 % | Seuil |",
-     "|---|---:|---:|---:|---:|---:|"]
-s, u = c1["pathogenes_seconds"], c1["pathogenes_seuls"]
+L = ["| Mesure | Pathogenes « seconds » | Pathogenes seuls | Rapport | IC "
+     + CST_95 + " % | Seuil |", "|---|---:|---:|---:|---:|---:|"]
+SEC, SEUL = C1.sous("pathogenes_seconds"), C1.sous("pathogenes_seuls")
 for lab, kp, kr, kic, seuil in [
         ("part de *Likely pathogenic*", "part_likely_pathogenic",
-         "H3_ratio_part_likely_pathogenic", "H3_ic95", ">= 1,20"),
+         "H3_ratio_part_likely_pathogenic", "H3_ic95", f">= {CST_H3}"),
         ("soumetteurs (mediane)", "soumetteurs_median",
-         "H4_ratio_soumetteurs_median", "H4_ic95", "<= 0,85"),
+         "H4_ratio_soumetteurs_median", "H4_ic95", f"<= {CST_H4}"),
         ("part a >= 2 etoiles", "part_au_moins_2_etoiles",
-         "H5_ratio_part_2_etoiles", "H5_ic95", "<= 0,90")]:
-    fm = (lambda v: n(v, 1)) if "median" in kp else (lambda v: pc(v))
-    L.append(f"| {lab} | {fm(s[kp])} | {fm(u[kp])} | **{n(c1[kr], 3)}** "
-             f"| [{n(c1[kic][0], 3)} ; {n(c1[kic][1], 3)}] | {seuil} |")
-L += ["", f"Effectifs : {n(s['n'], 0)} pathogenes « seconds » (un autre pathogene au meme "
-          f"residu) contre {n(u['n'], 0)} pathogenes seuls."]
+         "H5_ratio_part_2_etoiles", "H5_ic95", f"<= {CST_H5}")]:
+    mef = "n:1" if "median" in kp else "pc:2"
+    L.append(f"| {lab} | {SEC(kp, mef=mef)} | {SEUL(kp, mef=mef)} "
+             f"| **{C1(kr, mef='n:3')}** "
+             f"| [{C1(kic, 0, mef='n:3')} ; {C1(kic, 1, mef='n:3')}] | {seuil} |")
+L += ["", f"Effectifs : {SEC('n', mef='n:0')} pathogenes « seconds » (un autre pathogene "
+          f"au meme residu) contre {SEUL('n', mef='n:0')} pathogenes seuls."]
 tab("signatures PM5 : les pathogenes « seconds » reposent-ils sur moins de preuve ?", L)
 
 # 7 — H7
@@ -153,48 +202,53 @@ L = ["| Variants a preuve minimale (1 soumetteur, 1 etoile) | n | classes pathog
      "| part |", "|---|---:|---:|---:|"]
 for k, lab in [("avec_autre_P", "un **autre** variant du meme residu est pathogene"),
                ("sans_autre_P", "aucun autre variant pathogene au meme residu")]:
-    L.append(f"| {lab} | {n(h7[k]['n'], 0)} | {n(h7[k]['n_classes_P'], 0)} "
-             f"| {pc(h7[k]['part_P'], 4)} |")
-L += [f"| **rapport** | | | **{n(h7['H7_ratio'], 3)}** |", "",
-      f"IC 95 % [{n(h7['H7_ic95'][0], 2)} ; {n(h7['H7_ic95'][1], 2)}], bootstrap groupe "
-      f"par position sur {n(h7['H7_n_grappes'], 0)} grappes. "
-      f"{n(h7['n_variants_preuve_minimale'], 0)} variants sont a preuve minimale, "
-      f"{n(h7['n_testables'], 0)} sont testables."]
+    g = H7.sous(k)
+    L.append(f"| {lab} | {g('n', mef='n:0')} | {g('n_classes_P', mef='n:0')} "
+             f"| {g('part_P', mef='pc:4')} |")
+L += [f"| **rapport** | | | **{H7('H7_ratio', mef='n:3')}** |", "",
+      f"IC {CST_95} % [{H7('H7_ic95', 0, mef='n:2')} ; {H7('H7_ic95', 1, mef='n:2')}], "
+      f"bootstrap groupe par position sur {H7('H7_n_grappes', mef='n:0')} grappes. "
+      f"{H7('n_variants_preuve_minimale', mef='n:0')} variants sont a preuve minimale, "
+      f"{H7('n_testables', mef='n:0')} sont testables."]
 tab("H7 — l'association survit-elle a l'appariement sur l'attention ?", L)
 
 # 8 — symetrie
-L = ["| Contraste | Avec voisin de la meme classe | Sans | Rapport | IC 95 % |",
-     "|---|---:|---:|---:|---:|"]
+L = ["| Contraste | Avec voisin de la meme classe | Sans | Rapport | IC "
+     + CST_95 + " % |", "|---|---:|---:|---:|---:|"]
 for k, lab in [("P_voisin_P", "etre pathogene, avec un pathogene au meme residu"),
                ("B_voisin_B", "etre benin, avec un benin au meme residu")]:
-    c = sym["contrastes"][k]
-    L.append(f"| {lab} | {pc(c['part_avec_voisin'], 3)} | {pc(c['part_sans_voisin'], 3)} "
-             f"| **{n(c['ratio'], 2)}** | [{n(c['ic95'][0], 2)} ; {n(c['ic95'][1], 2)}] |")
+    c = SYM.sous("contrastes", k)
+    L.append(f"| {lab} | {c('part_avec_voisin', mef='pc:3')} "
+             f"| {c('part_sans_voisin', mef='pc:3')} "
+             f"| **{c('ratio', mef='n:2')}** "
+             f"| [{c('ic95', 0, mef='n:2')} ; {c('ic95', 1, mef='n:2')}] |")
 L += ["", f"Asymetrie : le voisinage pathogene est "
-          f"**{n(sym['asymetrie_P_sur_B'], 1)} fois** plus predictif que le voisinage "
+          f"**{SYM('asymetrie_P_sur_B', mef='n:1')} fois** plus predictif que le voisinage "
           f"benin. Descriptif post-hoc, sans verdict (voir le rapport)."]
 tab("symetrie du regroupement — descriptif post-hoc", L)
 
 # 9 — verdicts
 V = [("H1", "les autres substitutions restent VUS (contrainte)",
-      ">= 1,05", n(pv["tiers"][T1][NB]["VUS_total"]["ratio"], 3),
+      f">= {CST_H1}", PV("tiers", T1, NB, "VUS_total", "ratio", mef="n:3"),
       pv["tiers"][T1][NB]["VUS_total"]["ratio"] >= 1.05),
      ("H2", "enrichissement en pathogenes — *declare non discriminant*",
-      ">= 1,50", n(pv["tiers"][T1][NB]["P"]["ratio"], 3),
+      f">= {CST_H2}", PV("tiers", T1, NB, "P", "ratio", mef="n:3"),
       pv["tiers"][T1][NB]["P"]["ratio"] >= 1.50),
-     ("H3", "PM5 : classement moins ferme", ">= 1,20",
-      n(c1["H3_ratio_part_likely_pathogenic"], 3),
+     ("H3", "PM5 : classement moins ferme", f">= {CST_H3}",
+      C1("H3_ratio_part_likely_pathogenic", mef="n:3"),
       c1["H3_ratio_part_likely_pathogenic"] >= 1.20),
-     ("H4", "PM5 : moins de preuve propre", "<= 0,85",
-      n(c1["H4_ratio_soumetteurs_median"], 3),
+     ("H4", "PM5 : moins de preuve propre", f"<= {CST_H4}",
+      C1("H4_ratio_soumetteurs_median", mef="n:3"),
       c1["H4_ratio_soumetteurs_median"] <= 0.85),
-     ("H5", "PM5 : niveau de preuve plus bas", "<= 0,90",
-      n(c1["H5_ratio_part_2_etoiles"], 3), c1["H5_ratio_part_2_etoiles"] <= 0.90),
-     ("H6", "H1 n'est pas un effet regional", ">= 1,05",
-      n(pv["tiers"][T1][NC]["VUS_total"]["ratio"], 3),
+     ("H5", "PM5 : niveau de preuve plus bas", f"<= {CST_H5}",
+      C1("H5_ratio_part_2_etoiles", mef="n:3"), c1["H5_ratio_part_2_etoiles"] <= 0.90),
+     ("H6", "H1 n'est pas un effet regional", f">= {CST_H1}",
+      PV("tiers", T1, NC, "VUS_total", "ratio", mef="n:3"),
       pv["tiers"][T1][NC]["VUS_total"]["ratio"] >= 1.05),
-     ("H7", "l'association survit a l'appariement sur l'attention", ">= 1,50",
-      n(h7["H7_ratio"], 3), h7["H7_ratio"] >= 1.50)]
+     # Le seuil de H7 est, lui, PERSISTE : on le lit a sa cle au lieu de le recopier.
+     ("H7", "l'association survit a l'appariement sur l'attention",
+      f">= {H7('H7_seuil', mef='n:2')}", H7("H7_ratio", mef="n:3"),
+      h7["H7_ratio"] >= h7["H7_seuil"])]
 tab("verdicts pre-enregistres (niveau primaire : 1 etoile et plus)",
     ["| # | Hypothese | Seuil | Mesure | Verdict |", "|---|---|---:|---:|---|"]
     + [f"| **{k}** | {lab} | {se} | **{va}** | {'atteinte' if ok else '**rejetee**'} |"
@@ -202,38 +256,45 @@ tab("verdicts pre-enregistres (niveau primaire : 1 etoile et plus)",
 
 # ---- phase 2 ----
 cv = frq["couverture"][T1]
+CV = FRQ.sous("couverture", T1)
 L = ["| Classe | Variants | Portent une frequence rapportee |", "|---|---:|---:|"]
 for c in CLASSES:
     if f"n_{c}" in cv:
-        L.append(f"| {LIB_CL[c]} | {n(cv[f'n_{c}'], 0)} "
-                 f"| {pc(cv[f'part_avec_frequence_{c}'])} |")
-L += [f"| **ensemble** | {n(cv['n_variants'], 0)} | **{pc(cv['part_avec_frequence'])}** |",
+        L.append(f"| {LIB_CL[c]} | {CV(f'n_{c}', mef='n:0')} "
+                 f"| {CV(f'part_avec_frequence_{c}', mef='pc:2')} |")
+L += [f"| **ensemble** | {CV('n_variants', mef='n:0')} "
+      f"| **{CV('part_avec_frequence', mef='pc:2')}** |",
       "",
-      f"Sur les {n(tf['n_vus_testables'], 0)} VUS testables, "
-      f"**{pc(tf['H10_part_avec_frequence'])}** portent une frequence : H10 est atteinte, "
-      f"la source suffit.",
+      f"Sur les {TF('n_vus_testables', mef='n:0')} VUS testables, "
+      f"**{TF('H10_part_avec_frequence', mef='pc:2')}** portent une frequence : H10 est "
+      f"atteinte, la source suffit.",
       "",
       "| Taux d'absence, rapporte a part | Groupe A (residu porteur d'un pathogene) "
       "| Groupe B |", "|---|---:|---:|",
-      f"| sans frequence rapportee | {pc(tf['absence']['part_sans_frequence_groupe_A'])} "
-      f"| {pc(tf['absence']['part_sans_frequence_groupe_B'])} |"]
+      f"| sans frequence rapportee "
+      f"| {TF('absence', 'part_sans_frequence_groupe_A', mef='pc:2')} "
+      f"| {TF('absence', 'part_sans_frequence_groupe_B', mef='pc:2')} |"]
 tab("couverture de la source et taux d'absence (phase 2)", L)
 
 L = ["| Profondeur de la position | n groupe A | mediane A | n groupe B | mediane B |",
      "|---|---:|---:|---:|---:|"]
-for s2 in tf["par_strate"]:
-    # La profondeur est un LIBELLE de strate, pas toujours un nombre : « 2 » passe par le
-    # registre et se rattache a sa cle, « 5-6 » est une borne et reste tel quel — int()
-    # leverait. Le verificateur rattache ces libelles a leur cle par citation de texte.
-    prof = s2["profondeur"]
-    L.append(f"| {n(int(prof), 0) if prof.isdigit() else prof} variants "
-             f"| {n(s2['n_A'], 0)} | {s2['mediane_A']:.0e} "
-             f"| {n(s2['n_B'], 0)} | {s2['mediane_B']:.0e} |")
-L += ["", f"Strate ecartee : {tf['strates_exclues'][0]['profondeur']} variants, "
-          f"{tf['strates_exclues'][0]['raison']}. "
-          f"{n(tf['n_avec_frequence_dans_strates_retenues'], 0)} variants a frequence sont "
-          f"retenus sur {n(tf['n_avec_frequence_total'], 0)}."]
+for i2, s2 in enumerate(tf["par_strate"]):
+    # La profondeur est un LIBELLE de strate, pas toujours un nombre : « 2 » est une chaine
+    # de chiffres, « 5-6 » est une borne. Les deux sont declares comme CHAINE, avec la cle
+    # de la chaine, de sorte que le verificateur reparcoure ce chemin plutot que de laisser
+    # « 5 » ou « 6 » se rattacher a une valeur sans rapport.
+    prof = D.texte("test_frequence.json", "par_strate", i2, "profondeur")
+    st = TF.sous("par_strate", i2)
+    L.append(f"| {prof} variants "
+             f"| {st('n_A', mef='n:0')} | {st('mediane_A', mef='exp:0')} "
+             f"| {st('n_B', mef='n:0')} | {st('mediane_B', mef='exp:0')} |")
+L += ["", f"Strate ecartee : "
+          f"{D.texte('test_frequence.json', 'strates_exclues', 0, 'profondeur')} variants, "
+          f"{D.texte('test_frequence.json', 'strates_exclues', 0, 'raison')}. "
+          f"{TF('n_avec_frequence_dans_strates_retenues', mef='n:0')} variants a frequence "
+          f"sont retenus sur {TF('n_avec_frequence_total', mef='n:0')}."]
 tab("frequences par strate de profondeur (phase 2)", L)
+
 
 # Le verdict d'une hypothese a IC se lit sur l'INTERVALLE, pas sur le point. Les clefs
 # H8_atteinte / H9_atteinte de test_frequence.json comparent le point estime au seuil et
@@ -252,20 +313,24 @@ def verdict_ic(valeur, ic, seuil, sens):
     return f"**non tranchee** (l'IC {mot} le seuil)"
 
 
+# Les seuils de la phase 2 SONT persistes : ils sont lus a leur cle, pas recopies.
 tab("verdicts de la phase 2",
-    ["| # | Mesure | Seuil | Valeur | IC 95 % | Verdict |",
+    ["| # | Mesure | Seuil | Valeur | IC " + CST_95 + " % | Verdict |",
      "|---|---|---:|---:|---:|---|",
-     f"| **H10** | part des VUS portant une frequence | >= 0,10 "
-     f"| **{n(tf['H10_part_avec_frequence'], 4)}** | — "
+     f"| **H10** | part des VUS portant une frequence "
+     f"| >= {TF('seuils', 'H10', mef='n:2')} "
+     f"| **{TF('H10_part_avec_frequence', mef='n:4')}** | — "
      f"| {'atteinte' if tf['H10_atteinte'] else '**rejetee**'} |",
      f"| **H8** | P(un VUS du groupe A est plus rare qu'un du groupe B), intra-strate "
-     f"| >= 0,60 | **{n(tf['H8_proba_A_plus_rare'], 4)}** "
-     f"| [{n(tf['H8_ic95'][0], 4)} ; {n(tf['H8_ic95'][1], 4)}] "
-     f"| {verdict_ic(tf['H8_proba_A_plus_rare'], tf['H8_ic95'], 0.60, '>=')} |",
-     f"| **H9** | rapport des medianes A / B | <= 0,50 "
-     f"| **{n(tf['H9_rapport_medianes'], 4)}** "
-     f"| [{n(tf['H9_ic95'][0], 4)} ; {n(tf['H9_ic95'][1], 4)}] "
-     f"| {verdict_ic(tf['H9_rapport_medianes'], tf['H9_ic95'], 0.50, '<=')} |"])
+     f"| >= {TF('seuils', 'H8', mef='n:2')} "
+     f"| **{TF('H8_proba_A_plus_rare', mef='n:4')}** "
+     f"| [{TF('H8_ic95', 0, mef='n:4')} ; {TF('H8_ic95', 1, mef='n:4')}] "
+     f"| {verdict_ic(tf['H8_proba_A_plus_rare'], tf['H8_ic95'], tf['seuils']['H8'], '>=')} |",
+     f"| **H9** | rapport des medianes A / B "
+     f"| <= {TF('seuils', 'H9', mef='n:2')} "
+     f"| **{TF('H9_rapport_medianes', mef='n:4')}** "
+     f"| [{TF('H9_ic95', 0, mef='n:4')} ; {TF('H9_ic95', 1, mef='n:4')}] "
+     f"| {verdict_ic(tf['H9_rapport_medianes'], tf['H9_ic95'], tf['seuils']['H9'], '<=')} |"])
 
 # Une grandeur derivee que la PROSE du rapport cite sans qu'aucun tableau l'affiche : le
 # nombre de variants exprime en millions, « 2,3 millions », dans la section Reproduire.
@@ -279,9 +344,23 @@ tab("verdicts de la phase 2",
     "n_variants_tier1_en_millions": census[T1]["n_variants"] / 1e6,
 }, ensure_ascii=False, indent=2), encoding="utf-8")
 
+# Nombres de l'en-tete et des libelles qui ne sont pas des grandeurs mesurees.
+cst("09", "nom de fichier dans l'en-tete du fichier genere : scripts/09_tables03.py")
+cst(0, "« 0 etoile » dans le libelle d'une etape du journal de filtrage : un niveau de "
+       "preuve de ClinVar, pas une quantite")
+cst(1, "« 1 etoile », « 1 soumetteur » et « ratio < 1 » : des etiquettes de niveau de "
+       "preuve et le point de comparaison d'un rapport, pas des grandeurs mesurees")
+cst(2, "« 2 etoiles », « deux variants » : etiquettes de niveau de preuve et de seuil "
+       "d'effectif, pas des grandeurs mesurees")
+cst(15, "numero d'etape du journal de filtrage : la cle « 15_sans_variation_id » est "
+        "rendue telle quelle faute de libelle, et le motif d'extraction lit le chiffre "
+        "parce qu'un souligne n'est pas une lettre")
+cst(25, "la fenetre du nul C, en residus : elle est persistee sous nulls03.json:W_local "
+        "et nommee dans la cle nul_C_fenetre_25 ; ici elle n'apparait que dans un en-tete "
+        "de colonne")
 out = ["<!-- Genere par scripts/09_tables03.py. Ne pas editer a la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):
-    out.append(f"### Tableau {i} — {titre}\n")
+    out.append(f"### Tableau {cst(i, 'numero de tableau')} — {titre}\n")
     out.extend(lignes)
     out.append("")
 (RESULTS / "tables03.md").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -292,8 +371,6 @@ for k2, v2 in [("H8", tf["H8_atteinte"]), ("H9", tf["H9_atteinte"]),
 for k, lab, se, va, ok in V:
     print(f"  {k} {va:>10s}  seuil {se:>7s}  {'atteinte' if ok else 'REJETEE'}")
 
-# Rattache chaque nombre affiche a sa cle, et ARRETE si l'un d'eux ne s'y rattache pas :
-# une grandeur derivee affichee sans etre persistee n'est pas re-derivable, et la publier
-# reviendrait a demander qu'on la croie sur parole.
-provenance.ecris_manifeste(REGISTRE, RESULTS, RESULTS / "tables03.md",
-                           "manifeste_nombres03.json", "03")
+# Chaque nombre affiche porte LA CLE que ce script a lue. ARRETE si le fichier de tableaux
+# affiche un nombre qui ne vient ni d'une cle declaree ni d'une constante motivee.
+provenance_declaree.ecris_manifeste(D, RESULTS / "tables03.md", "03")

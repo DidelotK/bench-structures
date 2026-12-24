@@ -1,18 +1,20 @@
 {
-  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux. Chaque rendu porte LA CLE que le generateur a lue pour le produire, et non des cles cherchees apres coup : la valeur a ete lue A TRAVERS ce chemin. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin, relit la valeur et reapplique la mise en forme avec une SECONDE implementation.",
+  "provenance": "cle_declaree",
   "analyse": "03",
   "fichier_tables": "tables03.md",
   "empreinte_sha256_du_fichier_tables": "c46423cb1660523f82ef3fecfae48cf882b9812bd4e60184cc96285722e14765",
-  "n_rendus": 154,
+  "n_rendus": 156,
   "rendus": {
     "0": {
       "valeur_persistee": 0.0,
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "composition.json",
+          "filtering03.json",
           [
-            "seed"
+            "journal",
+            "15_sans_variation_id"
           ]
         ],
         [
@@ -32,18 +34,9 @@
             "composition_positions_sans_P",
             "VUS_absent"
           ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "parts_positions_sans_P",
-            "P"
-          ]
         ]
       ],
-      "n_cles": 24
+      "n_cles": 3
     },
     "0,00 %": {
       "valeur_persistee": 0.0,
@@ -52,25 +45,10 @@
         [
           "composition.json",
           [
-            "seed"
-          ]
-        ],
-        [
-          "composition.json",
-          [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "composition_positions_sans_P",
+            "parts_positions_sans_P",
             "P"
-          ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "composition_positions_sans_P",
-            "VUS_absent"
           ]
         ],
         [
@@ -79,61 +57,149 @@
             "tiers",
             "tier1_au_moins_1_etoile",
             "parts_positions_sans_P",
-            "P"
+            "VUS_absent"
+          ]
+        ],
+        [
+          "frequences_provenance.json",
+          [
+            "couverture",
+            "tier1_au_moins_1_etoile",
+            "part_avec_frequence_VUS_absent"
           ]
         ]
       ],
-      "n_cles": 24
+      "n_cles": 3
     },
     "0,0001": {
       "valeur_persistee": 9.99900009999e-05,
       "mise_en_forme": "n:4",
       "cles": [
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_B_gene_entier",
-            "p_unilateral_P_sup"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "p_unilateral_P_sup"
-          ]
-        ],
-        [
-          "nulls03.json",
+          "pvaleurs.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "nuls",
             "nul_B_gene_entier",
-            "p_unilateral_P_sup"
+            "P",
+            "p_sup"
           ]
         ],
         [
-          "nulls03.json",
+          "pvaleurs.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "nuls",
             "nul_C_fenetre_25",
-            "p_unilateral_P_sup"
+            "P",
+            "p_sup"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B_gene_entier",
+            "B",
+            "p_inf"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_C_fenetre_25",
+            "B",
+            "p_inf"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B_gene_entier",
+            "VUS_incertain",
+            "p_inf"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_C_fenetre_25",
+            "VUS_incertain",
+            "p_inf"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B_gene_entier",
+            "VUS_conflit",
+            "p_sup"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_C_fenetre_25",
+            "VUS_conflit",
+            "p_sup"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B_gene_entier",
+            "VUS_absent",
+            "p_sup"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_C_fenetre_25",
+            "VUS_absent",
+            "p_sup"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_B_gene_entier",
+            "VUS_total",
+            "p_inf"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "nul_C_fenetre_25",
+            "VUS_total",
+            "p_inf"
           ]
         ]
       ],
-      "n_cles": 26
+      "n_cles": 12
     },
     "0,01 %": {
-      "valeur_persistee": 5.75369356425e-05,
+      "valeur_persistee": 0.000132030631106,
       "mise_en_forme": "pc:2",
       "cles": [
         [
@@ -141,9 +207,33 @@
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
-            "nul_C_fenetre_25",
+            "nul_B_gene_entier",
+            "VUS_conflit",
+            "part_observee"
+          ]
+        ],
+        [
+          "pvaleurs.json",
+          [
+            "tiers",
+            "tier2_au_moins_2_etoiles",
+            "nul_B_gene_entier",
             "VUS_absent",
-            "part_attendue"
+            "part_observee"
+          ]
+        ]
+      ],
+      "n_cles": 2
+    },
+    "0,10": {
+      "valeur_persistee": 0.1,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "seuils",
+            "H10"
           ]
         ]
       ],
@@ -296,16 +386,6 @@
       "mise_en_forme": "n:3",
       "cles": [
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "ratio_part_VUS"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -316,7 +396,21 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
+    },
+    "0,50": {
+      "valeur_persistee": 0.5,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "seuils",
+            "H9"
+          ]
+        ]
+      ],
+      "n_cles": 1
     },
     "0,5527": {
       "valeur_persistee": 0.552656694671,
@@ -376,6 +470,20 @@
       ],
       "n_cles": 1
     },
+    "0,60": {
+      "valeur_persistee": 0.6,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "seuils",
+            "H8"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
     "0,6003": {
       "valeur_persistee": 0.600347786595,
       "mise_en_forme": "n:4",
@@ -412,16 +520,6 @@
       "mise_en_forme": "n:3",
       "cles": [
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "ratio_part_VUS"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -432,43 +530,12 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,71 %": {
       "valeur_persistee": 0.00712965407975,
       "mise_en_forme": "pc:2",
       "cles": [
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "parts_autres",
-            "B"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "B"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "B"
-          ]
-        ],
         [
           "pvaleurs.json",
           [
@@ -480,22 +547,12 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "0,724": {
       "valeur_persistee": 0.723619137303,
       "mise_en_forme": "n:3",
       "cles": [
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "ratio_part_VUS"
-          ]
-        ],
         [
           "pvaleurs.json",
           [
@@ -507,7 +564,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,797": {
       "valeur_persistee": 0.797054909826,
@@ -570,28 +627,6 @@
           ]
         ],
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "B"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "B"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -602,19 +637,12 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 2
     },
     "1": {
       "valeur_persistee": 1.0,
       "mise_en_forme": "n:0",
       "cles": [
-        [
-          "census03.json",
-          [
-            "tier1_au_moins_1_etoile",
-            "etoiles_minimum"
-          ]
-        ],
         [
           "census03.json",
           [
@@ -639,9 +667,17 @@
             "composition_autres",
             "VUS_absent"
           ]
+        ],
+        [
+          "frequences_provenance.json",
+          [
+            "couverture",
+            "tier1_au_moins_1_etoile",
+            "n_VUS_absent"
+          ]
         ]
       ],
-      "n_cles": 53
+      "n_cles": 4
     },
     "1 181": {
       "valeur_persistee": 1181.0,
@@ -713,39 +749,16 @@
       "mise_en_forme": "n:1",
       "cles": [
         [
-          "census03.json",
-          [
-            "tier1_au_moins_1_etoile",
-            "etoiles_minimum"
-          ]
-        ],
-        [
-          "census03.json",
-          [
-            "tier1_au_moins_1_etoile",
-            "par_classe",
-            "VUS_absent"
-          ]
-        ],
-        [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
-            "par_classe",
-            "VUS_absent"
-          ]
-        ],
-        [
           "composition.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
-            "composition_autres",
-            "VUS_absent"
+            "pathogenes_seuls",
+            "soumetteurs_median"
           ]
         ]
       ],
-      "n_cles": 53
+      "n_cles": 1
     },
     "1,238": {
       "valeur_persistee": 1.23775783989,
@@ -774,30 +787,15 @@
             "sans_autre_P",
             "part_P"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "part_sans_voisin"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1,319 %": {
       "valeur_persistee": 0.0131875908912,
       "mise_en_forme": "pc:3",
       "cles": [
         [
-          "h7_appariement.json",
-          [
-            "sans_autre_P",
-            "part_P"
-          ]
-        ],
-        [
           "symetrie.json",
           [
             "contrastes",
@@ -806,7 +804,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1,414": {
       "valeur_persistee": 1.41428469664,
@@ -850,6 +848,19 @@
             "tier1_au_moins_1_etoile",
             "H5_ic95",
             "1"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "1,50": {
+      "valeur_persistee": 1.5,
+      "mise_en_forme": "n:2",
+      "cles": [
+        [
+          "h7_appariement.json",
+          [
+            "H7_seuil"
           ]
         ]
       ],
@@ -1107,24 +1118,9 @@
             "composition_autres",
             "VUS_incertain"
           ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe",
-            "VUS_incertain"
-          ]
-        ],
-        [
-          "test_frequence.json",
-          [
-            "n_groupe_A"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "143": {
       "valeur_persistee": 143.0,
@@ -1152,18 +1148,9 @@
             "composition_autres",
             "P"
           ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe",
-            "P"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "16,05 %": {
       "valeur_persistee": 0.160463847203,
@@ -1179,28 +1166,6 @@
           ]
         ],
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "VUS_conflit"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "VUS_conflit"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -1211,7 +1176,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 2
     },
     "16,2": {
       "valeur_persistee": 16.1599123978,
@@ -1339,36 +1304,12 @@
           "census03.json",
           [
             "tier2_au_moins_2_etoiles",
-            "etoiles_minimum"
-          ]
-        ],
-        [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
             "par_classe",
             "VUS_conflit"
           ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "pathogenes_seconds",
-            "soumetteurs_median"
-          ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "H4_ratio_soumetteurs_median"
-          ]
         ]
       ],
-      "n_cles": 12
+      "n_cles": 1
     },
     "2 277 937": {
       "valeur_persistee": 2277937.0,
@@ -1432,21 +1373,6 @@
       "mise_en_forme": "n:1",
       "cles": [
         [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
-            "etoiles_minimum"
-          ]
-        ],
-        [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
-            "par_classe",
-            "VUS_conflit"
-          ]
-        ],
-        [
           "composition.json",
           [
             "tiers",
@@ -1454,56 +1380,42 @@
             "pathogenes_seconds",
             "soumetteurs_median"
           ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "H4_ratio_soumetteurs_median"
-          ]
         ]
       ],
-      "n_cles": 12
+      "n_cles": 1
     },
     "2,000": {
       "valeur_persistee": 2.0,
       "mise_en_forme": "n:3",
       "cles": [
         [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
-            "etoiles_minimum"
-          ]
-        ],
-        [
-          "census03.json",
-          [
-            "tier2_au_moins_2_etoiles",
-            "par_classe",
-            "VUS_conflit"
-          ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "pathogenes_seconds",
-            "soumetteurs_median"
-          ]
-        ],
-        [
           "composition.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
             "H4_ratio_soumetteurs_median"
           ]
+        ],
+        [
+          "composition.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "H4_ic95",
+            "0"
+          ]
+        ],
+        [
+          "composition.json",
+          [
+            "tiers",
+            "tier1_au_moins_1_etoile",
+            "H4_ic95",
+            "1"
+          ]
         ]
       ],
-      "n_cles": 12
+      "n_cles": 3
     },
     "2,191": {
       "valeur_persistee": 2.19075989565,
@@ -1662,17 +1574,9 @@
             "avec_autre_P",
             "n"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "n_avec_voisin"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "22 146": {
       "valeur_persistee": 22146.0,
@@ -1732,17 +1636,9 @@
             "par_classe",
             "P"
           ]
-        ],
-        [
-          "frequences_provenance.json",
-          [
-            "couverture",
-            "tier2_au_moins_2_etoiles",
-            "n_P"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "26 172": {
       "valeur_persistee": 26172.0,
@@ -1765,37 +1661,6 @@
       "mise_en_forme": "pc:2",
       "cles": [
         [
-          "composition.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "parts_autres",
-            "VUS_incertain"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "VUS_incertain"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "VUS_incertain"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -1806,54 +1671,24 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "27,57 %": {
       "valeur_persistee": 0.27567995775,
       "mise_en_forme": "pc:2",
       "cles": [
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_VUS_observee"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_VUS_observee"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
             "tier2_au_moins_2_etoiles",
             "nul_B_gene_entier",
-            "VUS_total",
-            "part_observee"
-          ]
-        ],
-        [
-          "pvaleurs.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nul_C_fenetre_25",
             "VUS_total",
             "part_observee"
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "286 207": {
       "valeur_persistee": 286207.0,
@@ -1866,17 +1701,9 @@
             "par_classe",
             "VUS_incertain"
           ]
-        ],
-        [
-          "frequences_provenance.json",
-          [
-            "couverture",
-            "tier2_au_moins_2_etoiles",
-            "n_VUS_incertain"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "289 214": {
       "valeur_persistee": 289214.0,
@@ -1887,47 +1714,9 @@
           [
             "H7_n_grappes"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "n_grappes"
-          ]
         ]
       ],
-      "n_cles": 2
-    },
-    "3": {
-      "valeur_persistee": 3.0,
-      "mise_en_forme": "n:0",
-      "cles": [
-        [
-          "filtering03.json",
-          [
-            "libelles_rencontres",
-            "pathogenic/likely risk allele"
-          ]
-        ],
-        [
-          "test_frequence.json",
-          [
-            "ex_aequo",
-            "1",
-            "profondeur"
-          ]
-        ],
-        [
-          "test_frequence.json",
-          [
-            "par_strate",
-            "1",
-            "profondeur"
-          ]
-        ]
-      ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "3,123": {
       "valeur_persistee": 3.12256116679,
@@ -1975,18 +1764,9 @@
             "composition_autres",
             "B"
           ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe",
-            "B"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "31 692": {
       "valeur_persistee": 31692.0,
@@ -2029,17 +1809,9 @@
             "tier2_au_moins_2_etoiles",
             "n_variants"
           ]
-        ],
-        [
-          "frequences_provenance.json",
-          [
-            "couverture",
-            "tier2_au_moins_2_etoiles",
-            "n_variants"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "35,45 %": {
       "valeur_persistee": 0.354474315285,
@@ -2137,17 +1909,9 @@
             "par_classe",
             "B"
           ]
-        ],
-        [
-          "frequences_provenance.json",
-          [
-            "couverture",
-            "tier2_au_moins_2_etoiles",
-            "n_B"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "39,298": {
       "valeur_persistee": 39.2977806091,
@@ -2158,29 +1922,15 @@
           [
             "H7_ratio"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "ratio"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "39,30": {
       "valeur_persistee": 39.2977806091,
       "mise_en_forme": "n:2",
       "cles": [
         [
-          "h7_appariement.json",
-          [
-            "H7_ratio"
-          ]
-        ],
-        [
           "symetrie.json",
           [
             "contrastes",
@@ -2189,46 +1939,7 @@
           ]
         ]
       ],
-      "n_cles": 2
-    },
-    "4": {
-      "valeur_persistee": 4.0,
-      "mise_en_forme": "n:0",
-      "cles": [
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "pathogenes_seconds",
-            "soumetteurs_median"
-          ]
-        ],
-        [
-          "composition.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "pathogenes_seuls",
-            "soumetteurs_median"
-          ]
-        ],
-        [
-          "filtering03.json",
-          [
-            "libelles_rencontres",
-            "other"
-          ]
-        ],
-        [
-          "filtering03.json",
-          [
-            "libelles_rencontres",
-            "pathogenic/likely pathogenic/likely risk allele"
-          ]
-        ]
-      ],
-      "n_cles": 8
+      "n_cles": 1
     },
     "4 286": {
       "valeur_persistee": 4286.0,
@@ -2321,28 +2032,6 @@
           ]
         ],
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "VUS_incertain"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "VUS_incertain"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -2353,7 +2042,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 2
     },
     "40,65": {
       "valeur_persistee": 40.6483036872,
@@ -2392,28 +2081,6 @@
           ]
         ],
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "P"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "P"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -2424,7 +2091,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 2
     },
     "452": {
       "valeur_persistee": 452.0,
@@ -2451,17 +2118,9 @@
             "sans_autre_P",
             "n"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "n_sans_voisin"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "484 844": {
       "valeur_persistee": 484844.0,
@@ -2472,17 +2131,9 @@
           [
             "n_testables"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "n_testables"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "5 881": {
       "valeur_persistee": 5881.0,
@@ -2496,18 +2147,9 @@
             "composition_autres",
             "VUS_conflit"
           ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "observe",
-            "VUS_conflit"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "5,60 %": {
       "valeur_persistee": 0.0559586389028,
@@ -2563,13 +2205,6 @@
       "mise_en_forme": "pc:3",
       "cles": [
         [
-          "h7_appariement.json",
-          [
-            "avec_autre_P",
-            "part_P"
-          ]
-        ],
-        [
           "symetrie.json",
           [
             "contrastes",
@@ -2578,7 +2213,7 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "51,8243 %": {
       "valeur_persistee": 0.518243053607,
@@ -2590,17 +2225,9 @@
             "avec_autre_P",
             "part_P"
           ]
-        ],
-        [
-          "symetrie.json",
-          [
-            "contrastes",
-            "P_voisin_P",
-            "part_avec_voisin"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "53,50 %": {
       "valeur_persistee": 0.53503016151,
@@ -2622,47 +2249,17 @@
       "mise_en_forme": "pc:2",
       "cles": [
         [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_VUS_observee"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_VUS_observee"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
             "tier1_au_moins_1_etoile",
             "nul_B_gene_entier",
-            "VUS_total",
-            "part_observee"
-          ]
-        ],
-        [
-          "pvaleurs.json",
-          [
-            "tiers",
-            "tier1_au_moins_1_etoile",
-            "nul_C_fenetre_25",
             "VUS_total",
             "part_observee"
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "57 864": {
       "valeur_persistee": 57864.0,
@@ -2811,15 +2408,9 @@
             "composition_positions_sans_P",
             "VUS_incertain"
           ]
-        ],
-        [
-          "test_frequence.json",
-          [
-            "n_groupe_B"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "630 285": {
       "valeur_persistee": 630285.0,
@@ -2890,37 +2481,6 @@
       "mise_en_forme": "pc:2",
       "cles": [
         [
-          "composition.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "parts_autres",
-            "P"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_B_gene_entier",
-            "part_observee",
-            "P"
-          ]
-        ],
-        [
-          "nulls03.json",
-          [
-            "tiers",
-            "tier2_au_moins_2_etoiles",
-            "nuls",
-            "nul_C_fenetre_25",
-            "part_observee",
-            "P"
-          ]
-        ],
-        [
           "pvaleurs.json",
           [
             "tiers",
@@ -2931,7 +2491,7 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles": 1
     },
     "73,93 %": {
       "valeur_persistee": 0.739344580182,
@@ -3147,5 +2707,167 @@
       ],
       "n_cles": 1
     }
+  },
+  "n_rendus_exponentiels": 3,
+  "rendus_exponentiels": {
+    "2e-05": {
+      "valeur_persistee": 2e-05,
+      "mise_en_forme": "exp:0",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "0",
+            "mediane_A"
+          ]
+        ],
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "1",
+            "mediane_A"
+          ]
+        ],
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "2",
+            "mediane_A"
+          ]
+        ],
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "2",
+            "mediane_B"
+          ]
+        ],
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "3",
+            "mediane_A"
+          ]
+        ],
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "3",
+            "mediane_B"
+          ]
+        ]
+      ],
+      "n_cles": 6
+    },
+    "4e-05": {
+      "valeur_persistee": 4e-05,
+      "mise_en_forme": "exp:0",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "1",
+            "mediane_B"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    },
+    "6e-05": {
+      "valeur_persistee": 6e-05,
+      "mise_en_forme": "exp:0",
+      "cles": [
+        [
+          "test_frequence.json",
+          [
+            "par_strate",
+            "0",
+            "mediane_B"
+          ]
+        ]
+      ],
+      "n_cles": 1
+    }
+  },
+  "nombres_dans_une_chaine": {
+    "2": [
+      "test_frequence.json",
+      [
+        "par_strate",
+        "0",
+        "profondeur"
+      ]
+    ],
+    "3": [
+      "test_frequence.json",
+      [
+        "par_strate",
+        "1",
+        "profondeur"
+      ]
+    ],
+    "4": [
+      "test_frequence.json",
+      [
+        "par_strate",
+        "2",
+        "profondeur"
+      ]
+    ],
+    "5": [
+      "test_frequence.json",
+      [
+        "par_strate",
+        "3",
+        "profondeur"
+      ]
+    ],
+    "6": [
+      "test_frequence.json",
+      [
+        "par_strate",
+        "3",
+        "profondeur"
+      ]
+    ],
+    "7": [
+      "test_frequence.json",
+      [
+        "strates_exclues",
+        "0",
+        "profondeur"
+      ]
+    ]
+  },
+  "constantes_declarees": {
+    "0": "« 0 etoile » dans le libelle d'une etape du journal de filtrage : un niveau de preuve de ClinVar, pas une quantite",
+    "0,85": "seuil pre-enregistre de H4, QUESTION.md section 9",
+    "0,90": "seuil pre-enregistre de H5, QUESTION.md section 9",
+    "09": "nom de fichier dans l'en-tete du fichier genere : scripts/09_tables03.py",
+    "1": "« 1 etoile », « 1 soumetteur » et « ratio < 1 » : des etiquettes de niveau de preuve et le point de comparaison d'un rapport, pas des grandeurs mesurees ; numero de tableau",
+    "1,05": "seuil pre-enregistre de H1 et H6, QUESTION.md section 9",
+    "1,20": "seuil pre-enregistre de H3, QUESTION.md section 9",
+    "1,50": "seuil pre-enregistre de H2 et H7, QUESTION.md section 9 ; pour H7 il est aussi persiste sous h7_appariement.json:H7_seuil, et c'est a cette cle que ce script le lit",
+    "10": "numero de tableau",
+    "11": "numero de tableau",
+    "12": "numero de tableau",
+    "15": "numero d'etape du journal de filtrage : la cle « 15_sans_variation_id » est rendue telle quelle faute de libelle, et le motif d'extraction lit le chiffre parce qu'un souligne n'est pas une lettre",
+    "2": "« 2 etoiles », « deux variants » : etiquettes de niveau de preuve et de seuil d'effectif, pas des grandeurs mesurees ; numero de tableau",
+    "25": "la fenetre du nul C, en residus : elle est persistee sous nulls03.json:W_local et nommee dans la cle nul_C_fenetre_25 ; ici elle n'apparait que dans un en-tete de colonne",
+    "3": "numero de tableau",
+    "4": "numero de tableau",
+    "5": "numero de tableau",
+    "6": "numero de tableau",
+    "7": "numero de tableau",
+    "8": "numero de tableau",
+    "9": "numero de tableau",
+    "95": "« IC 95 % » : niveau de confiance, convention du depot"
   }
 }

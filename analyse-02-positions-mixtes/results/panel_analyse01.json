@@ -16,6 +16,7 @@
     "TP53",
     "VHL"
   ],
+  "n_genes": 14,
   "total_variants": 2002,
   "total_positions_etiquetees": 1425,
   "total_positions_mixtes": 12,

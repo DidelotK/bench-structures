@@ -1,5 +1,6 @@
 {
-  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux, chacun rattache a la cle de results/*.json dont il est la mise en forme. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin de cle, relit la valeur et reapplique la mise en forme declaree.",
+  "a_quoi_ca_sert": "Registre des nombres affiches par les tableaux. Chaque rendu porte LA CLE que le generateur a lue pour le produire, et non des cles cherchees apres coup : la valeur a ete lue A TRAVERS ce chemin. Le verificateur ne fait pas confiance a ce fichier : il reparcourt chaque chemin, relit la valeur et reapplique la mise en forme avec une SECONDE implementation.",
+  "provenance": "cle_declaree",
   "analyse": "05",
   "fichier_tables": "tables05.md",
   "empreinte_sha256_du_fichier_tables": "3e2ccf6346e86db6fea4845e15ffd8e2b02d4ceb62953278a8bb1e1421675630",
@@ -30,7 +31,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H2",
             "delta"
@@ -40,7 +41,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H2",
             "delta"
@@ -57,7 +58,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H1",
             "ic95_grappe_gene",
@@ -68,7 +69,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H1",
             "ic95_grappe_gene",
@@ -122,7 +123,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H3",
             "ic95_grappe_gene",
@@ -133,7 +134,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H3",
             "ic95_grappe_gene",
@@ -151,7 +152,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H2",
             "ic95_grappe_gene",
@@ -162,7 +163,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H2",
             "ic95_grappe_gene",
@@ -197,7 +198,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H3",
             "delta"
@@ -207,7 +208,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H3",
             "delta"
@@ -242,7 +243,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H3",
             "ic95_grappe_gene",
@@ -253,7 +254,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H3",
             "ic95_grappe_gene",
@@ -320,7 +321,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H1",
             "delta"
@@ -330,7 +331,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H1",
             "delta"
@@ -347,7 +348,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4b",
             "ic95_grappe_gene",
@@ -358,7 +359,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4b",
             "ic95_grappe_gene",
@@ -375,14 +376,8 @@
         [
           "comparaison05.json",
           [
-            "marge_equivalence"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H1",
             "marge"
@@ -392,7 +387,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H2",
             "marge"
@@ -402,14 +397,40 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H3",
             "marge"
           ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4a",
+            "marge"
+          ]
+        ],
+        [
+          "comparaison05.json",
+          [
+            "seuils",
+            "20",
+            "comparaisons",
+            "H4b",
+            "marge"
+          ]
+        ],
+        [
+          "marge_equivalence.json",
+          [
+            "MARGE_EQUIVALENCE_AUROC"
+          ]
         ]
       ],
-      "n_cles": 17
+      "n_cles": 6
     },
     "0,0268": {
       "valeur_persistee": 0.0267589112704,
@@ -437,7 +458,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H2",
             "ic95_grappe_gene",
@@ -448,7 +469,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H2",
             "ic95_grappe_gene",
@@ -484,7 +505,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4a",
             "ic95_grappe_gene",
@@ -495,7 +516,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4a",
             "ic95_grappe_gene",
@@ -544,7 +565,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H1",
             "ic95_grappe_gene",
@@ -555,7 +576,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H1",
             "ic95_grappe_gene",
@@ -606,7 +627,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4b",
             "delta"
@@ -616,7 +637,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4b",
             "delta"
@@ -650,7 +671,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4a",
             "delta"
@@ -660,7 +681,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4a",
             "delta"
@@ -759,7 +780,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4b",
             "ic95_grappe_gene",
@@ -770,7 +791,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4b",
             "ic95_grappe_gene",
@@ -806,7 +827,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "comparaisons",
             "H4a",
             "ic95_grappe_gene",
@@ -817,7 +838,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "comparaisons",
             "H4a",
             "ic95_grappe_gene",
@@ -920,22 +941,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "score_gene_null"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "score_gene_null"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8135": {
       "valeur_persistee": 0.813500052636,
@@ -960,22 +972,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "cons_freq_mutant"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "cons_freq_mutant"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8437": {
       "valeur_persistee": 0.843699066027,
@@ -1017,22 +1020,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "score_pos_entropy"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "score_pos_entropy"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,8883": {
       "valeur_persistee": 0.888329657274,
@@ -1074,22 +1068,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "cons_jsd"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "cons_jsd"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,90": {
       "valeur_persistee": 0.9,
@@ -1112,22 +1097,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "cons_entropie"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "cons_entropie"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "0,9059": {
       "valeur_persistee": 0.905859250557,
@@ -1153,22 +1129,13 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "auroc",
-            "score_esm"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "auroc",
             "score_esm"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1 196": {
       "valeur_persistee": 1196.0,
@@ -1178,28 +1145,12 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "n_pathogene"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
-            "n_pathogene"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
-            "40",
             "n_pathogene"
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 1
     },
     "1 963": {
       "valeur_persistee": 1963.0,
@@ -1212,16 +1163,9 @@
             "40",
             "n_variants"
           ]
-        ],
-        [
-          "construction_conservation.json",
-          [
-            "n_variants_par_seuil",
-            "40"
-          ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     },
     "1 967": {
       "valeur_persistee": 1967.0,
@@ -1231,7 +1175,7 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
+            "20",
             "n_variants"
           ]
         ],
@@ -1239,26 +1183,12 @@
           "comparaison05.json",
           [
             "seuils",
-            "20",
+            "10",
             "n_variants"
-          ]
-        ],
-        [
-          "construction_conservation.json",
-          [
-            "n_variants_par_seuil",
-            "10"
-          ]
-        ],
-        [
-          "construction_conservation.json",
-          [
-            "n_variants_par_seuil",
-            "20"
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 2
     },
     "10": {
       "valeur_persistee": 10.0,
@@ -1299,52 +1229,28 @@
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "comparaison05.json",
-          [
-            "seuils",
-            "10",
-            "n_genes"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
-            "20",
-            "n_genes"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
-            "40",
-            "n_genes"
-          ]
-        ],
-        [
           "construction_conservation.json",
           [
             "n_genes_retenus"
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles": 1
     },
     "14": {
       "valeur_persistee": 14.0,
       "mise_en_forme": "n:0",
       "cles": [
         [
-          "construction_conservation.json",
-          [
-            "n_genes_panel"
-          ]
-        ],
-        [
           "derives_tables05.json",
           [
             "n_genes_interroges"
+          ]
+        ],
+        [
+          "construction_conservation.json",
+          [
+            "n_genes_panel"
           ]
         ]
       ],
@@ -1379,15 +1285,9 @@
             "seuils_profondeur_colonne",
             "1"
           ]
-        ],
-        [
-          "redondance05.json",
-          [
-            "seuil_profondeur"
-          ]
         ]
       ],
-      "n_cles": 3
+      "n_cles": 2
     },
     "210": {
       "valeur_persistee": 210.0,
@@ -1437,20 +1337,40 @@
           "comparaison05.json",
           [
             "seuils",
-            "10",
-            "n_benin"
-          ]
-        ],
-        [
-          "comparaison05.json",
-          [
-            "seuils",
             "20",
             "n_benin"
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles": 1
     }
+  },
+  "n_rendus_exponentiels": 0,
+  "rendus_exponentiels": {},
+  "nombres_dans_une_chaine": {
+    "188": [
+      "construction_conservation.json",
+      [
+        "genes_exclus",
+        "KRAS"
+      ]
+    ],
+    "189": [
+      "construction_conservation.json",
+      [
+        "genes_exclus",
+        "KRAS"
+      ]
+    ]
+  },
+  "constantes_declarees": {
+    "05": "nom de fichier dans l'en-tete du fichier genere : scripts/05_tables05.py",
+    "1": "numero de tableau",
+    "2": "numero de tableau",
+    "3": "numero de tableau",
+    "4": "numero de tableau",
+    "5": "numero de tableau",
+    "6": "numero de tableau",
+    "95": "« IC 95 % » : niveau de confiance, convention du depot"
   }
 }
